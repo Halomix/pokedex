@@ -1,23 +1,40 @@
 # Pokedex: Implementation Plan
 
-> Working name. A browsable catalogue of the university's **researchers**, **facilities** and
-> **equipment**, built from the capital equipment inventory (`ce_by_building_WORKING.xlsx`).
+> "Pokedex" is the internal working name. The public site needs its own name (see §7).
+
+## 0. What we're building
+
+A **public website** for researchers, companies and partners outside Brandon University (BU).
+It does two jobs:
+
+1. **Find and hire BU expertise.** Profiles of BU researchers and staff, saying what they
+   know, what services they offer (contract research, analysis, consulting, collaboration,
+   student projects) and how to get in touch.
+2. **Discover what BU has.** A collectible-card style catalogue of the cool things on campus
+   that can be used for research or are used on campus. It covers **not only lab
+   instruments** but also performance instruments (concert pianos, harpsichord, marimbas,
+   an organ if we have one), simulation suites, studios, art-making equipment, sports-science
+   gear, collections and specialised spaces. Each one links to the facility it lives in and
+   the people to contact.
+
+Because the site is public, **every page must be safe to show anyone on the internet**,
+and every item must be **current** (still on campus and in working order).
 
 ---
 
 ## 1. What the source data actually is
 
-The workbook has **one sheet, "Working inventory": 2,155 rows × 15 columns**. Each row is one
-fixed asset from the finance/property register. It is **not** a list of researchers or facilities.
-Those have to be *derived* from it and filled in from other sources.
+The workbook (`ce_by_building_WORKING.xlsx`) has **one sheet, "Working inventory": 2,155 rows ×
+15 columns**. Each row is one fixed asset from the finance/property register. It is **not** a list
+of researchers or facilities. Those have to be *derived* from it and filled in from other sources.
 
 | Column | What it holds | State |
 |---|---|---|
 | `BUILDING_CODE` / `BUILDING_DESC` | 26 buildings (BB = Brodie, 791 rows; LB = Library, 254; QEB = Music, 181; …) | Complete |
 | `DEPARTMENT_CODE` / `DEPARTMENT_DESC` | 95 cost centres, e.g. `BIOLOGY (Dr.Bryan Cassone)` | Complete, but the name in brackets is the **budget holder** (chair/director), not necessarily the researcher who uses the item |
 | `PROPERTY_NUM` | Asset tag, unique per row | Complete. 163 tags carry an A/B/C suffix (95 base assets) |
-| `GL_CODE` | Finance account (315 distinct) | Complete. Mostly irrelevant to the app |
-| `ACQUISITION_DATE` | 1985 → 2026 | Complete |
+| `GL_CODE` | Finance account (315 distinct) | Complete. Not needed by the site |
+| `ACQUISITION_DATE` | 1985 → 2026 | Complete. 385 items are from before 2000 |
 | `DESCRIPTION` | Free text, usually `ITEM / MAKE / MODEL / SN:serial` | 3 blank. 143 have no `/` structure. 1,278 have a serial |
 | `ROOM_NO` | e.g. `2-46`, `G-13`, `ROOF`, `HLCGYM` | **49% blank** (1,066). Almost all blank outside BB/CH/QEB/EB |
 | `AMOUNT` | Book cost, CAD | Complete. 100 are `$0` (donated / written down). Median ≈ $4.5k, max $930k |
@@ -26,190 +43,229 @@ Those have to be *derived* from it and filled in from other sources.
 
 ### Things that matter for the build
 
-1. **Researchers are thin in the data.** The only person names are the budget holders on 2,133
-   rows (about 50 unique people, mixing academics such as department chairs with admin staff such
-   as the IT director or Physical Plant), and **3 grant accounts that name an actual PI**
-   (NSERC DGECR-2019-00487 Whittington; SSHRC 435-2020-0292 Schneider; SSHRC 435-2019-0129
-   Douglas). Real researcher profiles need another source (see the questions).
-2. **"Facility" isn't a field.** We have building + room. A research *facility* (e.g. "the SEM lab",
-   "Brodie 2-46") is a grouping we have to define. `FACILITY_ID` was clearly meant for this.
-3. **Most rows aren't "cool stuff".** Copiers, laptops, switches, scrubbers, elevators, chillers
-   and food-service gear make up most of the list. 1,281 rows sit in academic (4xxx) departments.
-   About 300 match research-instrument keywords. Only 166 assets are ≥ $25k.
-4. **There are real gems**: a Bruker Avance 400 NMR ($930k, BB 2-19), a JEOL SEM plus an AZtec EDS
-   upgrade (Geology, BB 2-46), an AB 3130 genetic analyzer, Conviron growth chambers, a Varian
-   ICP-OES, a Rigaku XRD, an Anatomage table, an HPLC, a Saturn GC-MS (Anthropology), a Paramount
-   16" observatory telescope (McMaster Hall), a DJI S1000 drone, Laerdal nursing simulators, and
-   Steinway Model D and Bösendorfer concert grands.
-5. **Duplicates and split costs.** Some assets appear twice with suffixed tags and the same
-   serial (e.g. `96881A/B` Spark Cyto plate reader, `96928A/B` ULT freezer). These are usually one
-   physical item whose cost was booked in two lines. They must be merged into one entry with the
-   costs summed. Not every shared serial is a split, though (e.g. a cooler and a freezer share
-   `10126642`), so merging needs a rule plus a manual check.
-6. **Data-quality flags:** 9 cost centres are named `?????????? ()` (24 rows, mostly old $0
-   admin gear). 7 rooms are `????`. Typos are common (`SPECTOMETER`, `DIFFACTION`, `MICROSCOP`).
-   Descriptions are in UPPER CASE.
-7. **Sensitive fields:** serial numbers, `HOM` = "Home Inventory" (48 items kept at named staff
-   members' homes, some with names in the description), exact asset values, and room locations
-   of high-value kit. None of these should be public by default.
+1. **The inventory is incomplete by design.** About 97% of priced items cost ≥ $2,500, which
+   looks like the threshold for recording an item as an asset. Cheaper items are missing, and
+   so is anything recorded as part of a building rather than as equipment. **There is no organ
+   in this file.** If BU has one, it will have to be added by hand. So we need a
+   **manual-additions source** alongside the spreadsheet.
+2. **Researchers are thin in the data.** The only names are about 50 budget holders, mixing
+   academics such as department chairs with admin staff such as the IT director or Physical
+   Plant, and **3 grant accounts that name an actual PI** (NSERC DGECR-2019-00487 Whittington;
+   SSHRC 435-2020-0292 Schneider; SSHRC 435-2019-0129 Douglas). Hireable-expert profiles need
+   a separate source and **each person's consent**.
+3. **"Facility" isn't a field.** We have building + room. A facility (e.g. "Electron
+   Microscopy Lab", "Lorne Watson Recital Hall", "Nursing Simulation Lab") is a grouping we
+   have to define. `FACILITY_ID` was clearly meant for this.
+4. **Most rows aren't showcase material.** Copiers, laptops, switches, scrubbers, elevators,
+   chillers and food-service gear make up most of the list. About 300 rows match
+   research-instrument keywords, and 166 assets are ≥ $25k.
+5. **There are real gems**, in and out of labs:
+   - *Science:* Bruker Avance 400 NMR, JEOL SEM with AZtec EDS, AB 3130 genetic analyzer,
+     Conviron growth chambers, Varian ICP-OES, Rigaku XRD, Waters HPLC, Saturn GC-MS
+     (Anthropology), Nikon motorized inverted microscopes, real-time PCR, Paramount 16"
+     observatory telescope, DJI S1000 drone, TruSpec CN elemental analyzer.
+   - *Health:* Anatomage virtual dissection table, Laerdal nursing simulators (male/female),
+     VitalSim units.
+   - *Arts & music:* Steinway Model D concert grands (two), Steinway Model B, Bösendorfer
+     semi-concert grand, Zuckermann harpsichord, Yamaha 5-octave marimba, timpani, a historic
+     violin (Thos Smith, London), Bailey studio shuttle kiln, gas kiln, etching press.
+   - *Other:* large-format scanner, 3D printers, an HLC LED display wall.
+6. **Duplicates and split costs.** Some assets appear twice with suffixed tags and the same
+   serial (e.g. `96881A/B` Spark Cyto plate reader, `96928A/B` ULT freezer). These are usually
+   one physical item whose cost was booked in two lines. They must be merged into one entry.
+   Not every shared serial is a split, though (e.g. a cooler and a freezer share `10126642`), so
+   merging needs a rule plus a manual check.
+7. **Data-quality flags:** 9 cost centres are named `?????????? ()` (24 rows). 7 rooms are
+   `????`. Typos are common (`SPECTOMETER`, `DIFFACTION`, `HARPICHORD`). Descriptions are in
+   UPPER CASE.
+8. **Age.** 385 items predate 2000 (a 1990 60 MHz NMR, 1989 recording console). Nothing goes
+   public without a "still here and still working" check.
 
 ---
 
-## 2. Proposed data model
+## 2. Public data policy
 
-```
-Building 1──* Facility 1──* Equipment *──1 Unit (department / cost centre)
-                 │                │                    │
-                 *                *                    1
-             Person ─────────── (owner/contact)    Person (budget holder)
-                                  │
-                                  *──1 Grant (optional)
-```
+| Field | On the public site? |
+|---|---|
+| Serial numbers, asset tags (`PROPERTY_NUM`), `GL_CODE` | **Never** |
+| Exact `AMOUNT` | **Never.** Used only internally to score rarity |
+| `HOM` (Home Inventory: 48 items at staff homes, some with staff names) | **Never.** Excluded entirely |
+| Building | Yes |
+| Room number | Only where the facility owner agrees. Otherwise show the facility name only |
+| Make / model / year acquired | Yes, after verification |
+| People | Only people who have **opted in**, showing only what they approved |
+| Budget-holder names from `DEPARTMENT_DESC` | Not shown as contacts unless that person opts in |
 
-- **Building**: code, name, campus (Brandon / Winnipeg site), optional photo/map pin.
-- **Facility**: id (`FAC-BB-2-46`), name ("Electron Microscopy Lab"), building, rooms[], type
-  (research lab / teaching lab / studio / performance hall / core facility / service), contact
-  person, description, access notes.
-- **Equipment**: asset tag(s), category, make, model, display name, year acquired, value band,
-  facility, unit, research-use flag, **rarity tier**, blurb, image, internal-only fields
-  (serial, exact cost, GL).
-- **Unit**: department code, clean name, faculty, budget-holder person.
-- **Person**: name, title, unit(s), research interests, profile links (faculty page, ORCID,
-  Google Scholar), facilities, equipment.
-- **Grant**: agency, number, PI. Only 3 in this file, but worth modelling.
+Raw data stays out of the public repo. `data/raw/` is gitignored, and only the cleaned,
+public-safe export gets committed or deployed. The internal fields live in a private dataset.
 
 ---
 
-## 3. "Cool stuff" rubric (draft, to be agreed)
+## 3. Data model
 
-Score each asset to decide (a) whether it appears in the Pokedex at all (`DECISION`) and (b)
-how prominently (rarity tier).
+```
+Building 1──* Facility 1──* Item *──1 Unit (department)
+                 │  │          │
+                 │  └──* Service (what outsiders can request)
+                 *             *
+               Person ─────────┘  (contact / expert)
+                 │
+                 *── Expertise, Services offered, Grants
+```
 
-**Inclusion gate (`DECISION = INCLUDE`)** needs at least one of these:
-- research or specialised teaching instrument (category whitelist: microscopes, spectrometers,
-  chromatographs, sequencers/PCR, growth chambers, telescopes, simulators, XRD, drones, etc.)
-- notable cultural or performance asset (concert pianos, gallery collection, specimens)
-- value ≥ $10k **and** not generic infrastructure/IT/furniture
+- **Building**: code, public name, campus (Brandon / Winnipeg site), map pin, photo.
+- **Facility**: id (`FAC-BB-SEM`), name, building, type (research lab / teaching lab /
+  studio / performance space / simulation suite / collection / core facility), description,
+  contact person(s), access summary, photo.
+- **Item** (equipment, instrument or collection piece): display name, category,
+  make/model, year, facility, unit, **access mode**, rarity tier, blurb, image, `verified_on`
+  date, `source` (`inventory` | `manual`). Internal-only: asset tags, serial, cost.
+- **Service**: what an outsider can actually get, e.g. "SEM imaging + EDS analysis",
+  "Recital hall recording session", "Simulation lab training block". It has a facility, a
+  contact, a description and the next step (inquire / book / quote).
+- **Person** (opt-in): name, title, unit, bio, expertise tags, **available for** (contract
+  research · consulting · collaboration · student projects · media), links (faculty page,
+  ORCID, Scholar), facilities, items, contact preference.
+- **Unit**: department code, clean name, faculty.
+
+**Access mode** on each Item/Facility is the key field for visitors:
+`Fee-for-service` · `By collaboration` · `Bookable` · `Teaching use only` · `On display only` ·
+`Not available externally`.
+
+---
+
+## 4. Showcase rubric (draft, to be agreed)
+
+**Include (`DECISION = INCLUDE`)** if a visitor could reasonably care about it:
+- research or specialised instrument (any discipline)
+- performance or creative asset (concert instruments, studios, kilns, presses)
+- simulation, training or sports-science equipment
+- collection piece or notable space
+- anything ≥ $10k that isn't generic infrastructure
 
 **Exclude (`REASON` codes):** `IT-GENERIC`, `OFFICE`, `BUILDING-SYSTEM` (HVAC, elevators,
-boilers), `FOOD-SERVICE`, `FURNITURE`, `SOFTWARE`, `DISPOSED/OBSOLETE`, `UNKNOWN-OWNER`,
-`DUPLICATE` (merged into another row).
+boilers), `FOOD-SERVICE`, `FURNITURE`, `SOFTWARE`, `VEHICLE`, `HOME-INVENTORY`,
+`DISPOSED/OBSOLETE`, `UNKNOWN-OWNER`, `DUPLICATE` (merged into another row).
 
-**Rarity score (0–10):**
+**Rarity tier** (for the collectible feel; uses cost internally but never displays it):
+
 | Factor | Points |
 |---|---|
-| Value: ≥$100k / $25–100k / $10–25k / <$10k | 4 / 3 / 2 / 0–1 |
-| Unique on campus (no other unit has one) | +2 |
-| Research-grade (not purely teaching) | +2 |
-| Wow factor, the kind of thing a visitor would want to see (curated) | +0–2 |
+| Cost band: ≥$100k / $25–100k / $10–25k / <$10k | 4 / 3 / 2 / 0–1 |
+| Only one on campus | +2 |
+| Available to outsiders (any access mode except the last two) | +2 |
+| Wow factor (curated: would a visitor want to see it?) | +0–2 |
 
-Tiers: **Legendary** 9–10 · **Rare** 6–8 · **Uncommon** 3–5 · **Common** 0–2.
+**Legendary** 9–10 · **Rare** 6–8 · **Uncommon** 3–5 · **Common** 0–2.
 
 ---
 
-## 4. Phases
+## 5. Phases
 
-### Phase 0: Decisions and data governance *(short; needs your answers)*
-- Agree audience (internal vs public). This decides whether serials, values and rooms show.
-- Decide where researcher data comes from (see questions).
-- Agree on the rubric above and the facility definition.
-- Pick the stack (recommendation below).
-- Decide where the raw xlsx lives. **Don't commit it to a public repo** (serials, home
-  inventory, names). Keep it in a private repo, or gitignore `data/raw/`.
+### Phase 0: Decisions and sign-off
+- ✅ Audience: public. External researchers hire BU people and discover equipment.
+- ✅ Scope: all disciplines and all interesting equipment, not only labs.
+- Agree on the public data policy (§2) and the rubric (§4).
+- Settle who **owns** the site and handles inquiries (likely the Office of Research Services).
+  Settle whether it carries BU branding, which may need approval from Marketing &
+  Communications.
+- Choose the researcher data source and the consent process.
+- Choose a public name.
 
-**Exit:** written answers in this doc, plus a signed-off rubric.
+**Exit:** the open questions in §7 are answered.
 
 ### Phase 1: Ingest and clean pipeline
-A repeatable script (Python + pandas) turning the xlsx into a clean, versioned dataset.
+A repeatable Python script that turns the xlsx (plus a manual-additions sheet) into a clean dataset.
 - Read the sheet and keep `PROPERTY_NUM` as text (leading zeros like `096985`).
 - Parse `DESCRIPTION` → `item`, `make`, `model`, `serial`, with fallbacks for unstructured rows.
 - Normalise `DEPARTMENT_DESC` → `unit_name` + `budget_holder`. Flag `??????????` units and
   `xx`/`XXX`-prefixed (closed) accounts.
-- Normalise rooms (`2-46`, `G-13`, keep named spaces like `ROOF`, `HLCGYM`). Flag `????`.
-- Detect split-cost groups (same base tag + same serial/desc) and propose merges.
-- Light text cleanup: title case and a typo dictionary for display names.
-- Output `data/clean/equipment.csv` + `units.csv` + `buildings.csv` + a **data-quality report**.
-- Tests on the parser using real tricky rows (the 73 `FIX_NOTE` rows are good fixtures).
+- Normalise rooms. Flag `????`.
+- Detect split-cost groups and propose merges.
+- Category classifier (keyword rules → category).
+- Display-name cleanup: title case and a typo dictionary.
+- **Two outputs:** `private/` (everything) and `public/` (only the fields §2 allows, built
+  from an allow-list, never a deny-list).
+- Data-quality report. Parser tests using the 73 `FIX_NOTE` rows as fixtures.
 
-**Exit:** `make data` rebuilds everything from the xlsx. The DQ report lists every flagged row.
+**Exit:** `make data` rebuilds both datasets. A test fails the build if a serial, tag or cost
+appears in `public/`.
 
-### Phase 2: Triage and curation (fill DECISION / REASON / FACILITY_ID / QUESTION)
-- Auto-classify categories with rules (keyword → category), then auto-suggest `DECISION` and
-  `REASON` from the rubric.
-- A human pass over the suggestions, starting with the ~425 rows ≥ $10k and all research-dept
-  rows. Low-value IT and office kit can be bulk-excluded.
-- Define facilities: cluster research rows by building + room (e.g. BB has 139 distinct rooms),
-  name them, assign `FACILITY_ID`. Rows with no room go to a building-level "unassigned" bucket
-  plus a `QUESTION` for the department.
-- Write the triage results back into the WORKING sheet's columns, so the spreadsheet stays the
-  team's single source of truth (or move curation into the app's admin side in Phase 5).
+### Phase 2: Triage, curation and verification
+- Auto-suggest `DECISION`, `REASON` and category from the rubric. A human reviews, starting
+  with the ~425 rows ≥ $10k and all academic-department rows. Generic IT and office kit gets
+  bulk-excluded.
+- Define facilities and fill `FACILITY_ID`. Unknown locations get a `QUESTION`.
+- **Manual additions:** ask each unit what's missing (the organ, cheaper but cool kit, spaces,
+  collections).
+- **Verification round:** send each department a short checklist covering their included
+  items. Is it still here and working? Can outsiders use it, and how (access mode)? Who's
+  the contact? Can we show the room? Do you have a photo? Their answers fill `verified_on`.
 
-**Exit:** every row has a DECISION. Every INCLUDE row has a category, a rarity tier and a
-facility (or an open QUESTION).
+**Exit:** every row has a DECISION. Every INCLUDE item is verified and has an access mode, a
+facility and a contact.
 
-### Phase 3: People and facility enrichment
-- Seed **Person** records from the ~50 budget holders and 3 grant PIs, tagged by role
-  (academic / admin).
-- Add actual researchers from the chosen source (faculty directory, a CSV from the research
-  office, or ORCID), and link them to facilities and equipment.
-- Write short blurbs for each facility and for each Legendary/Rare item: what it does and
-  what research it enables. Add photos where possible.
-- Collect open `QUESTION`s into a per-department list to send to chairs or lab managers.
+### Phase 3: People and services
+- Build the expert list from the chosen source, then run an **opt-in** invite. Each person
+  approves their own profile: bio, expertise tags, what they're available for, links.
+- Write **Service** entries per facility with their owners ("What can I get done here?").
+- Write blurbs for facilities and Rare+ items. Collect photos.
 
-**Exit:** each in-scope facility has a contact person and a description. Each Rare+ item has a
-blurb.
+**Exit:** a first batch of opted-in experts. Each facility with external access has at least one
+Service and a contact.
 
-### Phase 4: MVP app
-Browse and search, read-only.
-- **Home:** stats (items, facilities, researchers, Legendary count) and featured items.
-- **Equipment index:** filters (building, unit, category, tier, decade) and search. Card grid,
-  with a collectible-card feel.
-- **Equipment profile:** name, image, tier badge, specs (make/model/year), facility, contact.
-- **Facility profile:** location, rooms, equipment list, people.
-- **Researcher profile:** bio, interests, links, facilities, equipment.
-- **Building pages** with a simple campus map.
-- Built from the Phase 1–3 dataset at build time (static JSON). No database needed yet.
+### Phase 4: MVP public site
+- **Home:** search bar ("I need XRD analysis…"), featured Legendary items, two entry
+  paths: *Find an expert* / *Explore equipment*.
+- **Experts:** directory with filters (expertise, faculty, available-for) and profile pages.
+- **Equipment:** card grid with filters (category, discipline, building, access mode, tier) and
+  item pages showing what it does, where it is, how to access it and who to contact.
+- **Facilities** and **Buildings:** pages with equipment, services and people, plus a campus map.
+- **Inquiry flow:** an "Ask about this" / "Hire this expert" form, prefilled with the
+  item/person and routed to the facility contact with the research office copied. Add spam
+  protection, and store no visitor data beyond what's needed to reply.
+- Basics: SEO (good titles, sitemap, Open Graph cards), accessibility (WCAG AA), mobile.
 
-**Exit:** deployed preview that the team can click through.
+**Exit:** live preview reviewed by the research office and a few departments.
 
-### Phase 5: Polish and engagement
-- Collection and gamification: "discovered" badges, completion per building, random "who's
-  that instrument?" item.
-- Comparisons ("2 SEMs on campus"), timelines (equipment acquired by year), value-weighted
-  heatmaps by building.
-- Accessibility pass, mobile layout, share links.
-- Optional admin/edit UI so curators can stop editing the spreadsheet.
+### Phase 5: Launch and engagement
+- Analytics (privacy-friendly), "most viewed" items, inquiry counts per facility.
+- Collectible features: tier badges, "only one in Manitoba"-style callouts, discipline
+  collections, a random "spotlight" item.
+- Editor UI so facility contacts can update their own entries.
 
 ### Phase 6: Maintenance
-- Re-run the pipeline on new inventory exports. Diff report: new assets, disposed assets,
-  moved rooms.
-- Preserve curation across refreshes (key on `PROPERTY_NUM`).
-- Ownership: who approves new entries and profile edits.
+- Re-run the pipeline on new inventory exports. A diff report lists new, disposed and moved
+  assets, with new rows queued for triage.
+- Curation is keyed on `PROPERTY_NUM`, so it survives refreshes.
+- Annual re-verification nudges to contacts. Items not verified in 18 months are hidden.
 
 ---
 
-## 5. Recommended stack (tentative)
+## 6. Recommended stack (tentative)
 
-- **Data:** Python + pandas + openpyxl scripts in `pipeline/`, outputting CSV/JSON in `data/clean/`.
-- **App:** Next.js (or Astro) static site reading the JSON, Tailwind for styling, Fuse.js for
-  client-side search. Deploy on Vercel or GitHub Pages.
-- Move to a real DB (SQLite → Postgres) only if Phase 5's editing UI happens.
+- **Data pipeline:** Python + pandas + openpyxl in `pipeline/`. Outputs JSON.
+- **Site:** Astro (or Next.js static export) + Tailwind. Pagefind or Fuse.js for search.
+  Static hosting (Netlify / Vercel / GitHub Pages).
+- **Inquiry form:** a small serverless function that emails the contact (or a form service).
+  This is the only dynamic piece.
+- **Content:** curated data as YAML/JSON in the repo at first. Move to a headless CMS or
+  database when the editor UI arrives (Phase 5).
 
-## 6. Open questions
+## 7. Open questions
 
-1. **Who is the audience?** Internal staff only, or a public site for prospective
-   students/partners? This decides what's hidden (serials, values, room numbers, home inventory).
-2. **Where should researcher profiles come from?** The sheet only names budget holders plus 3
-   grant PIs. Do you have a faculty/researcher list (names, departments, labs, interests), or
-   should I plan to scrape the public faculty directory?
-3. **What counts as a "facility"?** A room/lab, a named core facility (like "Geology Core
-   Facility", building code `MB`), or a whole building? Should non-research spaces (Music
-   halls, HLC gym, art gallery) be included?
-4. **Scope of "cool stuff":** research equipment only, or also music instruments, gallery
-   pieces, sports and simulation gear?
-5. **What were `DECISION / REASON / FACILITY_ID / QUESTION` intended for?** I've assumed
-   include/exclude triage plus facility mapping. Is that right, and does someone already have
-   rules in mind?
-6. **Stack preference** and where it will be hosted.
-7. **Name:** keep "Pokedex" as an internal working title. A public launch should get its own
-   name and visual identity.
+1. **Researcher data source:** is there a faculty/expertise list (e.g. from the research office),
+   or should we build one from the public faculty directory and then invite people to opt in?
+2. **Who receives inquiries** and owns the site: the research office, each facility contact,
+   or both?
+3. **Is there an organ** (or other notable item) we know about that isn't in the inventory?
+   Who else should we ask for missing items?
+4. **What counts as a facility:** a single lab/room, a named core facility, or a whole
+   building? (Suggestion: a named space with a contact, e.g. "SEM Lab", "Recital Hall".)
+5. **The empty triage columns:** were `DECISION / REASON / FACILITY_ID / QUESTION` meant for
+   include/exclude plus facility mapping, as assumed here?
+6. **Branding and approval:** official BU site (BU branding, BU domain) or an independent
+   project? This affects the name, design and sign-off.
+7. **Public name.** "Pokedex" is a Nintendo/Pokémon trademark, so it can't be the public name
+   or look. We'll keep the collectible-card idea in our own style and pick a name like
+   *BU Research Atlas*, *Brandon Discovery Index*, *What's at BU* or *Bobcat Catalogue*.

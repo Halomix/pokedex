@@ -20,10 +20,11 @@ Everything else (bio, projects, highlights) is there to build trust and spark id
 | 1 | **Hero**: photo, name, title, department, one-liner, expertise tags, available-for, *Work with me* | Answers all three questions above the fold |
 | 2 | **About** | Who they are and why it matters |
 | 3 | **What I'm working on** | Current projects, with photos. Shows the work is real and alive |
-| 4 | **Equipment I use** (sidebar) | Collectible cards linking to the catalogue. Ties people to cool stuff |
-| 5 | **Highlights** | Awards, news, papers. Social proof |
-| 6 | **Work with [name]** box | Repeats the call to action at the end |
-| 7 | **Reviewed by / date** | Shows the profile is current |
+| 4 | **Where I work** | Cards for the labs, studios and halls they work in, with their primary space first. Each links to that space's facility profile: the bridge between people and places |
+| 5 | **Equipment I use** (sidebar) | Cards linking to the catalogue, each naming the space it lives in |
+| 6 | **Highlights** | Awards, news, papers. Social proof |
+| 7 | **Work with [name]** box | Repeats the call to action at the end |
+| 8 | **Reviewed by / date** | Shows the profile is current |
 
 The same person also appears as a **directory card** in the People grid: photo,
 department, name, a short version of the one-liner, 2 tags, an "Open to contract work"
@@ -47,8 +48,8 @@ badge if it applies, and *View profile*.
 | About (bio) | ✅ | 80–150 words, 2 paragraphs | P / A, edited by C | Third person, plain language. Para 1 = the work, para 2 = background and students |
 | Quote | | 25 words | P | Optional pull quote in their own voice, shown with the BU gold bar |
 | **Projects** | ✅ (≥ 1) | 1–3 projects | P | Each: title (≤ 60 chars), 1–2 sentence summary (≤ 200 chars), photo (16:9), status (Active / Completed), partners, equipment used |
-| Equipment I use | | any | I + P | Picked from the catalogue, never free text, so cards link and show the right tier |
-| Facilities | | any | I + P | e.g. "Electron Microscopy Lab, Brodie Building" |
+| Equipment I use | | any | I + P | Picked from the catalogue, never free text, so cards link to the right item and space |
+| **Spaces (Where I work)** | ✅ (≥ 1) | 1–4 | I + P | Picked from the facility list, never free text. Exactly one marked **primary**, the rest "also works in". Card shows space photo, name, building, unit, counts of equipment and people, and links to the facility profile |
 | Highlights | | up to 5 | P / A | Type (Award · In the news · Paper · Grant · Media) + text + link |
 | Links | | | P / A | BU faculty page, ORCID, Google Scholar, lab website, LinkedIn (optional) |
 | "In action" photos | | 2–6 | C | Person working in their lab, studio or hall. Also reused on equipment cards |
@@ -124,7 +125,9 @@ projects:
     partners: [Industry partner]
     equipment: [sem-geology, xrd-geology]
 equipment: [sem-geology, xrd-geology, icp-oes-geography]   # → catalogue ids
-facilities: [fac-bb-sem]
+spaces:                       # → facilities.yaml; drives "Where I work"
+  - {id: fac-bb-em-lab, role: primary}
+  - {id: fac-bb-envgeochem-lab, role: also}
 highlights:
   - {type: news, text: "BU News story headline", url: "https://…", date: 2026-05-01}
 links: {orcid: "https://orcid.org/…", scholar: "https://scholar.google.com/…", bu: "https://…"}
@@ -133,3 +136,11 @@ approved_on: 2026-12-01
 ```
 
 *The sample person ("Dr. Jordan Ellis") is fictional. The equipment is real BU inventory.*
+
+## The bridge to facility profiles
+
+The link runs both ways, from one source of truth. A person lists their spaces, and each
+**facility profile** automatically shows a **"People who work here"** section built from
+those links: primary users first, each with a photo, name, one-liner and a link back to the
+profile. Equipment belongs to a space, so a facility page lists its equipment, and an
+equipment card names the space it's in. Nobody maintains the same link in two places.

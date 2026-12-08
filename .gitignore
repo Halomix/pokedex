@@ -1,2 +1,7 @@
 data/raw/
 *.xlsx
+
+# Credentials and login documents never go in the repo
+*[Ll]ogin*
+*[Pp]assword*
+*[Cc]redential*

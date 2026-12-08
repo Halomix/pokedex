@@ -73,4 +73,8 @@ the colour, with an 80% colour layer on top.
 ## Logo
 
 Use only official files from BU Communications. Never redraw, recolour, stretch or place the
-logo on patterns, busy photos or off-palette colours. The mockup shows a placeholder slot.
+logo on patterns, busy photos or off-palette colours.
+
+The official files are in [`brand/`](../brand/README.md). That README says which version goes
+on which background. For this site, the default is the **Brandon University │ Research** white
+logo on the navy header and footer.

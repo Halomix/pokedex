@@ -44,7 +44,7 @@ badge if it applies, and *View profile*.
 | **Headshot** | ✅ | 4:5 portrait, ≥ 1200 px tall | C | Comms photo session. Consistent background and light across profiles |
 | **One-liner ("what I do")** | ✅ | 25 words / 160 chars | P, edited by C | See writing rules below. The most important field |
 | Expertise tags | ✅ | 3–6 tags | P | From a shared tag list so filters work. New tags need Comms approval |
-| **Available for** | ✅ | pick any | P | Contract research / analysis · Consulting · Research collaboration · Student projects · Media interviews · Not currently available |
+| **Available for** | ✅ | pick any | P | Three statements, each shown only if ticked: "This researcher is available for inquiries from the public." · "…for media inquiries." · "…for collaboration." None ticked = the block is hidden |
 | About (bio) | ✅ | 80–150 words, 2 paragraphs | P / A, edited by C | Third person, plain language. Para 1 = the work, para 2 = background and students |
 | Quote | | 25 words | P | Optional pull quote in their own voice, shown with the BU gold bar |
 | **Projects** | ✅ (≥ 1) | 1–3 projects | P | Each: title (≤ 60 chars), 1–2 sentence summary (≤ 200 chars), photo (16:9), status (Active / Completed), partners, equipment used |
@@ -89,7 +89,7 @@ owner agreed.
 
 1. In one sentence a non-specialist would understand: what do you do, and why does it matter?
 2. Pick 3–6 expertise tags (from the list, or suggest one).
-3. What could outside people hire or approach you for? (tick boxes)
+3. Which inquiries are you open to: from the public, from the media, for collaboration? (tick boxes)
 4. What are you working on right now? Up to 3 projects: title, 1–2 sentences, partners, status.
    Attach a photo if you have one.
 5. Which equipment, spaces or collections do you use? (pick from the catalogue)
@@ -114,7 +114,7 @@ one_liner: >-
   I work out where Manitoba's critical minerals came from, so companies and
   communities can find them without digging blind.
 tags: [critical-minerals, electron-microscopy, geochemistry, field-mapping]
-available_for: [contract-analysis, collaboration, student-projects, media]
+available_for: [public, media, collaboration]
 bio: |
   Two short paragraphs…
 projects:

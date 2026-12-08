@@ -4,18 +4,18 @@
 
 ## 0. What we're building
 
-A **public website** for researchers, companies and partners outside Brandon University (BU).
-It does two jobs:
+A **public website owned by BU Communications** for researchers, companies and partners
+outside Brandon University (BU). It does two jobs:
 
-1. **Find and hire BU expertise.** Profiles of BU researchers and staff, saying what they
-   know, what services they offer (contract research, analysis, consulting, collaboration,
-   student projects) and how to get in touch.
-2. **Discover what BU has.** A collectible-card style catalogue of the cool things on campus
-   that can be used for research or are used on campus. It covers **not only lab
-   instruments** but also performance instruments (concert pianos, harpsichord, marimbas,
-   an organ if we have one), simulation suites, studios, art-making equipment, sports-science
-   gear, collections and specialised spaces. Each one links to the facility it lives in and
-   the people to contact.
+1. **Find and hire BU people.** Rich profiles of BU staff researchers: a photo, what they
+   do in plain words, what they're working on now, project photos and highlights, and what
+   they can be hired or approached for (contract research, analysis, consulting,
+   collaboration, student projects).
+2. **Discover the cool stuff BU has.** A collectible-card style catalogue of interesting things
+   on campus that are used for research or used on campus. **"Cool" is not only
+   scientific.** A concert organ, a Steinway, a harpsichord, a kiln, a nursing simulator or
+   an observatory telescope count just as much as an electron microscope. Each one links to the
+   facility it lives in and the people behind it.
 
 Because the site is public, **every page must be safe to show anyone on the internet**,
 and every item must be **current** (still on campus and in working order).
@@ -45,14 +45,13 @@ of researchers or facilities. Those have to be *derived* from it and filled in f
 
 1. **The inventory is incomplete by design.** About 97% of priced items cost ≥ $2,500, which
    looks like the threshold for recording an item as an asset. Cheaper items are missing, and
-   so is anything recorded as part of a building rather than as equipment. **There is no organ
-   in this file.** If BU has one, it will have to be added by hand. So we need a
-   **manual-additions source** alongside the spreadsheet.
-2. **Researchers are thin in the data.** The only names are about 50 budget holders, mixing
-   academics such as department chairs with admin staff such as the IT director or Physical
-   Plant, and **3 grant accounts that name an actual PI** (NSERC DGECR-2019-00487 Whittington;
-   SSHRC 435-2020-0292 Schneider; SSHRC 435-2019-0129 Douglas). Hireable-expert profiles need
-   a separate source and **each person's consent**.
+   so is anything recorded as part of a building rather than as equipment (built-in organs,
+   stage rigging, specialised rooms). So we need a **manual-additions list** alongside the
+   spreadsheet for cool things the inventory doesn't capture.
+2. **The spreadsheet isn't the people source.** Researcher profiles come from **BU staff**.
+   The spreadsheet only names about 50 budget holders (chairs and directors) and 3 grant PIs.
+   Its job for people is to **link staff to equipment and facilities**, not to say who they
+   are. Profile content (photos, bios, projects) is new material we gather (Phase 3).
 3. **"Facility" isn't a field.** We have building + room. A facility (e.g. "Electron
    Microscopy Lab", "Lorne Watson Recital Hall", "Nursing Simulation Lab") is a grouping we
    have to define. `FACILITY_ID` was clearly meant for this.
@@ -93,8 +92,8 @@ of researchers or facilities. Those have to be *derived* from it and filled in f
 | Building | Yes |
 | Room number | Only where the facility owner agrees. Otherwise show the facility name only |
 | Make / model / year acquired | Yes, after verification |
-| People | Only people who have **opted in**, showing only what they approved |
-| Budget-holder names from `DEPARTMENT_DESC` | Not shown as contacts unless that person opts in |
+| Staff profiles | Yes. Each person **reviews and approves** their profile and photos before it goes live |
+| Budget-holder names from `DEPARTMENT_DESC` | Not shown as a contact unless that person has an approved profile |
 
 Raw data stays out of the public repo. `data/raw/` is gitignored, and only the cleaned,
 public-safe export gets committed or deployed. The internal fields live in a private dataset.
@@ -110,7 +109,7 @@ Building 1──* Facility 1──* Item *──1 Unit (department)
                  *             *
                Person ─────────┘  (contact / expert)
                  │
-                 *── Expertise, Services offered, Grants
+                 *── Projects, Expertise, Services offered, Highlights
 ```
 
 - **Building**: code, public name, campus (Brandon / Winnipeg site), map pin, photo.
@@ -123,9 +122,14 @@ Building 1──* Facility 1──* Item *──1 Unit (department)
 - **Service**: what an outsider can actually get, e.g. "SEM imaging + EDS analysis",
   "Recital hall recording session", "Simulation lab training block". It has a facility, a
   contact, a description and the next step (inquire / book / quote).
-- **Person** (opt-in): name, title, unit, bio, expertise tags, **available for** (contract
-  research · consulting · collaboration · student projects · media), links (faculty page,
-  ORCID, Scholar), facilities, items, contact preference.
+- **Person** (BU staff): name, title, unit, **headshot**, **"what I do" one-liner**, longer
+  bio, expertise tags, **current projects**, highlights (awards, publications, news
+  stories, media appearances), **available for** (contract research · consulting ·
+  collaboration · student projects · media), links (BU faculty page, ORCID, Scholar), the
+  facilities and items they use, contact preference, `approved_on` date.
+- **Project**: title, plain-language summary, photos/video, status (active / completed),
+  people, facilities and items used, funding (optional), partners (optional). Projects make
+  profiles come alive and show what the equipment is actually used for.
 - **Unit**: department code, clean name, faculty.
 
 **Access mode** on each Item/Facility is the key field for visitors:
@@ -136,11 +140,13 @@ Building 1──* Facility 1──* Item *──1 Unit (department)
 
 ## 4. Showcase rubric (draft, to be agreed)
 
-**Include (`DECISION = INCLUDE`)** if a visitor could reasonably care about it:
-- research or specialised instrument (any discipline)
-- performance or creative asset (concert instruments, studios, kilns, presses)
+**Include (`DECISION = INCLUDE`)** if a visitor would find it interesting or useful, in any
+discipline:
+- research or specialised instrument
+- performance or creative asset (concert pianos, organ, harpsichord, percussion, studios,
+  kilns, presses)
 - simulation, training or sports-science equipment
-- collection piece or notable space
+- collection piece, historic object or notable space
 - anything ≥ $10k that isn't generic infrastructure
 
 **Exclude (`REASON` codes):** `IT-GENERIC`, `OFFICE`, `BUILDING-SYSTEM` (HVAC, elevators,
@@ -151,10 +157,13 @@ boilers), `FOOD-SERVICE`, `FURNITURE`, `SOFTWARE`, `VEHICLE`, `HOME-INVENTORY`,
 
 | Factor | Points |
 |---|---|
-| Cost band: ≥$100k / $25–100k / $10–25k / <$10k | 4 / 3 / 2 / 0–1 |
+| Cost band: ≥$100k / $25–100k / $10–25k / <$10k | 3 / 2 / 1 / 0 |
 | Only one on campus | +2 |
 | Available to outsiders (any access mode except the last two) | +2 |
-| Wow factor (curated: would a visitor want to see it?) | +0–2 |
+| Wow and story (curated): would a visitor want to see it? Does it have history? | +0–3 |
+
+Cost is capped and "wow and story" carries real weight. That way a historic violin or a
+harpsichord can be as Legendary as a mass spectrometer.
 
 **Legendary** 9–10 · **Rare** 6–8 · **Uncommon** 3–5 · **Common** 0–2.
 
@@ -164,13 +173,12 @@ boilers), `FOOD-SERVICE`, `FURNITURE`, `SOFTWARE`, `VEHICLE`, `HOME-INVENTORY`,
 
 ### Phase 0: Decisions and sign-off
 - ✅ Audience: public. External researchers hire BU people and discover equipment.
-- ✅ Scope: all disciplines and all interesting equipment, not only labs.
-- Agree on the public data policy (§2) and the rubric (§4).
-- Settle who **owns** the site and handles inquiries (likely the Office of Research Services).
-  Settle whether it carries BU branding, which may need approval from Marketing &
-  Communications.
-- Choose the researcher data source and the consent process.
-- Choose a public name.
+- ✅ Scope: all disciplines. "Cool" includes music, art, health and sport, not only science.
+- ✅ People: BU staff researchers, with rich profiles (photos, what they do, current work).
+- ✅ Owner: BU Communications. Official BU site, so BU brand guidelines and Comms sign-off apply.
+- Agree on the public data policy (§2) and the rubric (§4) with Comms.
+- Settle where inquiries go (see §7).
+- Choose a public name with Comms.
 
 **Exit:** the open questions in §7 are answered.
 
@@ -196,8 +204,8 @@ appears in `public/`.
   with the ~425 rows ≥ $10k and all academic-department rows. Generic IT and office kit gets
   bulk-excluded.
 - Define facilities and fill `FACILITY_ID`. Unknown locations get a `QUESTION`.
-- **Manual additions:** ask each unit what's missing (the organ, cheaper but cool kit, spaces,
-  collections).
+- **Manual additions:** ask each unit what cool things are missing (built-in instruments,
+  cheaper but interesting kit, spaces, collections, historic objects).
 - **Verification round:** send each department a short checklist covering their included
   items. Is it still here and working? Can outsiders use it, and how (access mode)? Who's
   the contact? Can we show the room? Do you have a photo? Their answers fill `verified_on`.
@@ -205,28 +213,45 @@ appears in `public/`.
 **Exit:** every row has a DECISION. Every INCLUDE item is verified and has an access mode, a
 facility and a contact.
 
-### Phase 3: People and services
-- Build the expert list from the chosen source, then run an **opt-in** invite. Each person
-  approves their own profile: bio, expertise tags, what they're available for, links.
-- Write **Service** entries per facility with their owners ("What can I get done here?").
-- Write blurbs for facilities and Rare+ items. Collect photos.
+### Phase 3: People, projects and stories
+Turns a list of names into profiles people want to read.
+- **Roster:** Comms provides the list of BU staff researchers (name, title, unit, email).
+  Link each person to the units, facilities and items from Phases 1–2.
+- **Starter drafts:** pre-fill each profile from public BU sources: faculty pages, BU News
+  stories, grant announcements, ORCID and publications. Mark every pre-filled field as a draft.
+- **Profile questionnaire** (a short form, about 10 minutes for each person):
+  - What do you do, in one sentence a non-specialist gets?
+  - What are you working on right now? (1–3 projects, each with a photo)
+  - What can outside people hire or approach you for?
+  - What equipment or spaces do you use? (pick from the catalogue)
+  - Highlights and links. Do you have a headshot, or would you book a Comms photo session?
+- **Photography:** Comms schedules headshots plus "in action" shots in labs, studios and
+  halls. The same shoots supply photos for equipment and facility cards.
+- **Featured stories:** Comms writes a few longer pieces linking a person, a project and a
+  cool item (e.g. "the pianist and the Steinway Model D", "mapping soil carbon with drones").
+- **Services:** write "What can I get done here?" entries per facility with their owners.
+- **Review and approve:** each person signs off their profile before it goes live.
 
-**Exit:** a first batch of opted-in experts. Each facility with external access has at least one
-Service and a contact.
+**Exit:** a launch set of approved profiles (suggest 20–30 across all faculties) with photos and
+at least one project each. Each facility with external access has a Service and a contact.
 
 ### Phase 4: MVP public site
 - **Home:** search bar ("I need XRD analysis…"), featured Legendary items, two entry
   paths: *Find an expert* / *Explore equipment*.
-- **Experts:** directory with filters (expertise, faculty, available-for) and profile pages.
+- **People:** directory with filters (expertise, faculty, available-for). Profile pages show
+  a photo, "what I do", current projects with images, the equipment they use (as cards),
+  highlights, and a "Work with me" button.
+- **Projects:** a browsable list connecting people and equipment.
 - **Equipment:** card grid with filters (category, discipline, building, access mode, tier) and
   item pages showing what it does, where it is, how to access it and who to contact.
 - **Facilities** and **Buildings:** pages with equipment, services and people, plus a campus map.
 - **Inquiry flow:** an "Ask about this" / "Hire this expert" form, prefilled with the
-  item/person and routed to the facility contact with the research office copied. Add spam
-  protection, and store no visitor data beyond what's needed to reply.
+  item or person and routed as agreed in §7. Add spam protection, and store no visitor data
+  beyond what's needed to reply.
+- BU brand guidelines (colours, type, logo), applied in our own collectible-card style.
 - Basics: SEO (good titles, sitemap, Open Graph cards), accessibility (WCAG AA), mobile.
 
-**Exit:** live preview reviewed by the research office and a few departments.
+**Exit:** live preview reviewed by BU Communications and a few departments.
 
 ### Phase 5: Launch and engagement
 - Analytics (privacy-friendly), "most viewed" items, inquiry counts per facility.
@@ -254,18 +279,19 @@ Service and a contact.
 
 ## 7. Open questions
 
-1. **Researcher data source:** is there a faculty/expertise list (e.g. from the research office),
-   or should we build one from the public faculty directory and then invite people to opt in?
-2. **Who receives inquiries** and owns the site: the research office, each facility contact,
-   or both?
-3. **Is there an organ** (or other notable item) we know about that isn't in the inventory?
-   Who else should we ask for missing items?
-4. **What counts as a facility:** a single lab/room, a named core facility, or a whole
+Answered: audience (public), scope (all disciplines, not only science), people (BU staff),
+owner (BU Communications).
+
+1. **Staff roster:** can Comms export the list of researchers (name, title, department, email),
+   or should we build the first list from BU's public faculty pages?
+2. **Inquiries:** should "Work with me" and "Ask about this" go straight to the person or
+   facility contact, or to a Comms or research-office inbox that forwards them?
+3. **What counts as a facility:** a single lab/room, a named core facility, or a whole
    building? (Suggestion: a named space with a contact, e.g. "SEM Lab", "Recital Hall".)
-5. **The empty triage columns:** were `DECISION / REASON / FACILITY_ID / QUESTION` meant for
+4. **The empty triage columns:** were `DECISION / REASON / FACILITY_ID / QUESTION` meant for
    include/exclude plus facility mapping, as assumed here?
-6. **Branding and approval:** official BU site (BU branding, BU domain) or an independent
-   project? This affects the name, design and sign-off.
-7. **Public name.** "Pokedex" is a Nintendo/Pokémon trademark, so it can't be the public name
-   or look. We'll keep the collectible-card idea in our own style and pick a name like
-   *BU Research Atlas*, *Brandon Discovery Index*, *What's at BU* or *Bobcat Catalogue*.
+5. **Hosting:** on BU's own web platform or CMS (if Comms has one), or a standalone site on a
+   BU subdomain? This decides the stack in §6.
+6. **Public name.** "Pokedex" is a Nintendo/Pokémon trademark, so it can't be the public name
+   or look. We'll keep the collectible-card idea in our own style and pick a name with Comms,
+   e.g. *BU Research Atlas*, *Brandon Discovery Index*, *What's at BU* or *Bobcat Catalogue*.

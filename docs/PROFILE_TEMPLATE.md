@@ -1,0 +1,134 @@
+# Researcher profile template
+
+The standard every researcher profile follows. Pairs with the visual mockup: *Researcher
+profile template* (design canvas).
+
+## What a good profile does
+
+A visitor should be able to answer three questions **in 10 seconds**, from the top of the page:
+
+1. **Who is this, and what do they do?** In plain words, not a list of journal keywords.
+2. **Can they help me?** What they're available for, and what kit they have access to.
+3. **How do I reach them?** One obvious button.
+
+Everything else (bio, projects, highlights) is there to build trust and spark ideas.
+
+## Page order
+
+| # | Section | Purpose |
+|---|---|---|
+| 1 | **Hero**: photo, name, title, department, one-liner, expertise tags, available-for, *Work with me* | Answers all three questions above the fold |
+| 2 | **About** | Who they are and why it matters |
+| 3 | **What I'm working on** | Current projects, with photos. Shows the work is real and alive |
+| 4 | **Equipment I use** (sidebar) | Collectible cards linking to the catalogue. Ties people to cool stuff |
+| 5 | **Highlights** | Awards, news, papers. Social proof |
+| 6 | **Work with [name]** box | Repeats the call to action at the end |
+| 7 | **Reviewed by / date** | Shows the profile is current |
+
+The same person also appears as a **directory card** in the People grid: photo,
+department, name, a short version of the one-liner, 2 tags, an "Open to contract work"
+badge if it applies, and *View profile*.
+
+## Fields
+
+**Req** = required for launch. **Source** = where the content comes from: P = the person
+(questionnaire), C = BU Communications, I = inventory pipeline, A = auto from public sources
+(then confirmed by the person).
+
+| Field | Req | Limit | Source | Notes |
+|---|---|---|---|---|
+| Full name + honorific | ✅ | | C | As the person prefers it ("Dr.", pronouns optional) |
+| Title | ✅ | 60 chars | C | e.g. "Associate Professor" |
+| Department, faculty | ✅ | | C | Drives the breadcrumb and filters |
+| **Headshot** | ✅ | 4:5 portrait, ≥ 1200 px tall | C | Comms photo session. Consistent background and light across profiles |
+| **One-liner ("what I do")** | ✅ | 25 words / 160 chars | P, edited by C | See writing rules below. The most important field |
+| Expertise tags | ✅ | 3–6 tags | P | From a shared tag list so filters work. New tags need Comms approval |
+| **Available for** | ✅ | pick any | P | Contract research / analysis · Consulting · Research collaboration · Student projects · Media interviews · Not currently available |
+| About (bio) | ✅ | 80–150 words, 2 paragraphs | P / A, edited by C | Third person, plain language. Para 1 = the work, para 2 = background and students |
+| **Projects** | ✅ (≥ 1) | 1–3 projects | P | Each: title (≤ 60 chars), 1–2 sentence summary (≤ 200 chars), photo (16:9), status (Active / Completed), partners, equipment used |
+| Equipment I use | | any | I + P | Picked from the catalogue, never free text, so cards link and show the right tier |
+| Facilities | | any | I + P | e.g. "Electron Microscopy Lab, Brodie Building" |
+| Highlights | | up to 5 | P / A | Type (Award · In the news · Paper · Grant · Media) + text + link |
+| Links | | | P / A | BU faculty page, ORCID, Google Scholar, lab website, LinkedIn (optional) |
+| "In action" photos | | 2–6 | C | Person working in their lab, studio or hall. Also reused on equipment cards |
+| Contact routing | ✅ | | C | Where *Work with me* inquiries go (open question in PLAN §7) |
+| `approved_on` | ✅ | date | system | Set when the person signs off. Shown as "Profile reviewed by … · date" |
+
+**Never on a profile:** personal phone numbers, home addresses, salary or grant dollar amounts
+unless already public, student names without consent, or room numbers unless the facility
+owner agreed.
+
+## Writing rules
+
+**One-liner:** "I [verb] [what] so that [who benefits / why it matters]."
+
+| ✅ Good | ❌ Avoid |
+|---|---|
+| "I work out where Manitoba's critical minerals came from, so companies and communities can find them without digging blind." | "Research interests include petrogenesis, geochemistry and mineralogy of rare-element pegmatites." |
+| "I help nurses practise rare emergencies safely, using life-size patient simulators." | "Simulation-based pedagogy in undergraduate nursing education." |
+| "I compose music for the pipe organ and teach people how to play it." | "Composer; organist; Associate Professor of Music." |
+
+**General:**
+- Write for a smart outsider, such as a company R&D lead or a journalist, not a specialist reviewer.
+- Concrete beats abstract. Name the place, the material, the instrument, the people helped.
+- Bio in third person, one-liner in first person.
+- Spell out acronyms on first use (SEM → scanning electron microscope).
+- Equipment names in the catalogue's wording, e.g. "Scanning electron microscope", not "JEOL JSM-6390LV".
+- No stats that can't be checked. Every highlight has a link or a date.
+
+## Photo guide (for Comms)
+
+- **Headshot:** shoulders up, 4:5, neutral or campus background, natural light, eyes to camera.
+- **In action:** the person *using* something: at the microscope, at the organ console, in
+  the sim lab, in the field. Faces visible. Landscape 16:9 for project cards.
+- Get a signed photo release. Name every file `lastname-firstname-[headshot|action-N].jpg`.
+
+## Profile questionnaire (sent to each researcher, about 10 minutes)
+
+1. In one sentence a non-specialist would understand: what do you do, and why does it matter?
+2. Pick 3–6 expertise tags (from the list, or suggest one).
+3. What could outside people hire or approach you for? (tick boxes)
+4. What are you working on right now? Up to 3 projects: title, 1–2 sentences, partners, status.
+   Attach a photo if you have one.
+5. Which equipment, spaces or collections do you use? (pick from the catalogue)
+6. Anything we're missing in the catalogue that you think is cool?
+7. Highlights you're proud of (awards, news, papers): with links.
+8. Links: ORCID, Scholar, lab site.
+9. Headshot: do you have a recent one, or should Comms book a session?
+10. Anything you do **not** want on your profile?
+
+The draft goes back to the person for approval. Nothing is published without it.
+
+## Data shape (for the build)
+
+```yaml
+id: ellis-jordan              # slug, used in the URL
+name: Dr. Jordan Ellis
+title: Associate Professor
+unit: geology                 # → units.yaml
+faculty: science
+headshot: people/ellis-jordan-headshot.jpg
+one_liner: >-
+  I work out where Manitoba's critical minerals came from, so companies and
+  communities can find them without digging blind.
+tags: [critical-minerals, electron-microscopy, geochemistry, field-mapping]
+available_for: [contract-analysis, collaboration, student-projects, media]
+bio: |
+  Two short paragraphs…
+projects:
+  - title: Fingerprinting lithium in Manitoba pegmatites
+    summary: Mapping the chemistry of mineral grains to tell productive rock bodies from barren ones.
+    status: active
+    photo: projects/pegmatites.jpg
+    partners: [Industry partner]
+    equipment: [sem-geology, xrd-geology]
+equipment: [sem-geology, xrd-geology, icp-oes-geography]   # → catalogue ids
+facilities: [fac-bb-sem]
+highlights:
+  - {type: news, text: "BU News story headline", url: "https://…", date: 2026-05-01}
+links: {orcid: "https://orcid.org/…", scholar: "https://scholar.google.com/…", bu: "https://…"}
+contact_route: comms-inbox    # pending PLAN §7
+approved_on: 2026-12-01
+```
+
+*The sample person ("Dr. Jordan Ellis") is fictional. The equipment is real BU inventory.*

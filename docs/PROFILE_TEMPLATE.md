@@ -1,7 +1,7 @@
 # Researcher profile template
 
 The standard every researcher profile follows. Pairs with the visual mockup: *Researcher
-profile template* (design canvas).
+profile template* (design canvas), styled to `docs/BRAND.md`.
 
 ## What a good profile does
 
@@ -45,6 +45,7 @@ badge if it applies, and *View profile*.
 | Expertise tags | ✅ | 3–6 tags | P | From a shared tag list so filters work. New tags need Comms approval |
 | **Available for** | ✅ | pick any | P | Contract research / analysis · Consulting · Research collaboration · Student projects · Media interviews · Not currently available |
 | About (bio) | ✅ | 80–150 words, 2 paragraphs | P / A, edited by C | Third person, plain language. Para 1 = the work, para 2 = background and students |
+| Quote | | 25 words | P | Optional pull quote in their own voice, shown with the BU gold bar |
 | **Projects** | ✅ (≥ 1) | 1–3 projects | P | Each: title (≤ 60 chars), 1–2 sentence summary (≤ 200 chars), photo (16:9), status (Active / Completed), partners, equipment used |
 | Equipment I use | | any | I + P | Picked from the catalogue, never free text, so cards link and show the right tier |
 | Facilities | | any | I + P | e.g. "Electron Microscopy Lab, Brodie Building" |

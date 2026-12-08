@@ -17,10 +17,10 @@ Everything else (bio, projects, highlights) is there to build trust and spark id
 
 | # | Section | Purpose |
 |---|---|---|
-| 1 | **Hero**: photo, name, title, department, one-liner, expertise tags, available-for, *Work with me* | Answers all three questions above the fold |
-| 2 | **About** | Who they are and why it matters |
-| 3 | **What I'm working on** | Current projects, with photos. Shows the work is real and alive |
-| 4 | **Where I work** | Cards for the labs, studios and halls they work in, with their primary space first. Each links to that space's facility profile: the bridge between people and places |
+| 1 | **Hero**: photo, role and department, name, one-liner, available-for, *Work with me*, profile links | Answers all three questions above the fold |
+| 2 | **About** | Who they are and why it matters, plus expertise tags and an optional quote |
+| 3 | **Where I work** | Cards for the labs, studios and halls they work in, with their primary space first. Each links to that space's facility profile: the bridge between people and places |
+| 4 | **What I'm working on** | Current projects, with photos. Shows the work is real and alive |
 | 5 | **Equipment I use** (sidebar) | Cards linking to the catalogue, each naming the space it lives in |
 | 6 | **Highlights** | Awards, news, papers. Social proof |
 | 7 | **Work with [name]** box | Repeats the call to action at the end |

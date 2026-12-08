@@ -277,7 +277,9 @@ at least one project each. Each facility with external access has a Service and 
 - **Content:** curated data as YAML/JSON in the repo at first. Move to a headless CMS or
   database when the editor UI arrives (Phase 5).
 
-## 7. Open questions
+## 7. Open questions (parked)
+
+> Parked until the user asks to revisit them. Then ask these again, one by one.
 
 Answered: audience (public), scope (all disciplines, not only science), people (BU staff),
 owner (BU Communications).

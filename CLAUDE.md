@@ -1,0 +1,8 @@
+# Project notes
+
+- The plan lives in `docs/PLAN.md`.
+- `docs/PLAN.md` §7 holds **parked open questions**. Don't raise them unprompted. When the
+  user asks to revisit the questions, ask them again from that list, and record each answer
+  in the plan.
+- The source spreadsheet (`ce_by_building_WORKING.xlsx`) contains serial numbers, asset values
+  and home-inventory names. Never commit it. Keep it under `data/raw/` (gitignored).

@@ -65,21 +65,31 @@ owner agreed.
 
 ## Name line
 
-Every profile's name line is **[Prefix] Name[, Suffix]**, then pronouns. Mockup: the *Name line*
-board on the design canvas.
+Every profile's name follows one pattern. The **prefix** goes before the name. The **suffix**
+and **pronouns** go on a quiet line under the name, with a small gold dot between them.
+Mockup: the *Name line* board on the design canvas, which also compares the other common
+patterns (same line in grey, a labelled "Pronouns" row, a tag beside the name).
+
+```
+Dr. Alex Morgan          ← prefix + name (the big heading)
+RN  •  she/her           ← suffix, gold dot, pronouns (small, light)
+```
 
 - **All three extras are optional** and come only from the person. Empty means nothing shows:
-  no gap, no "Pronouns: none".
-- **Prefix:** same size as the name, part of the name line.
-- **Suffix:** after a comma, smaller and lighter than the name.
-- **Pronouns:** after the name, smaller and lighter, never inside the name itself. Screen readers
-  hear "Pronouns: they/them".
+  no gap, no "Pronouns: none". Only pronouns: the line under the name is just "he/him".
+- **Prefix:** Dr., Prof., Elder, Rev. Same size as the name.
+- **Suffix:** letters after the name (PhD, RN, P.Geo., FRSC), in the order the person gives
+  them, slightly brighter than the pronouns.
+- **Pronouns:** lighter grey, never inside the heading. Screen readers hear "Pronouns: she/her";
+  the gold dot is skipped.
 - **Dr. or PhD, not both:** they say the same thing. Dr. with other letters (RN, P.Eng.) is fine.
 - **Where each part shows:**
   - Profile hero: everything.
-  - Directory cards and "People who work here" on facility pages: prefix, name and pronouns.
+  - Directory cards and "People who work here" on facility pages: prefix and name, pronouns
+    on the line under. No suffix, to keep cards short.
   - Page title, search results and breadcrumbs: prefix and name only.
   - "Work with [name]" box: first name only.
+  - Sorting: by last name; the prefix is ignored.
 - **Bio:** uses the person's pronouns. With none given, write around them using their name
   ("Jordan's lab studies…").
 

@@ -17,7 +17,7 @@ Everything else (bio, projects, highlights) is there to build trust and spark id
 
 | # | Section | Purpose |
 |---|---|---|
-| 1 | **Hero**: photo, role and department, name, one-liner, available-for, *Work with me*, profile links | Answers all three questions above the fold |
+| 1 | **Hero**: photo, role and department, name line (prefix, name, suffix, pronouns), one-liner, available-for, *Work with me*, profile links | Answers all three questions above the fold |
 | 2 | **About** | Who they are and why it matters, plus expertise tags and an optional quote |
 | 3 | **Where I work** | Cards for the labs, studios and halls they work in, with their primary space first. Each links to that space's facility profile: the bridge between people and places |
 | 4 | **What I'm working on** | Current projects, with photos. Shows the work is real and alive |
@@ -27,7 +27,7 @@ Everything else (bio, projects, highlights) is there to build trust and spark id
 | 8 | **Reviewed by / date** | Shows the profile is current |
 
 The same person also appears as a **directory card** in the People grid: photo,
-department, name, a short version of the one-liner, 2 tags, an "Open to contract work"
+department, prefix, name and pronouns (no suffix), a short version of the one-liner, 2 tags, an "Open to contract work"
 badge if it applies, and *View profile*.
 
 ## Fields
@@ -38,7 +38,10 @@ badge if it applies, and *View profile*.
 
 | Field | Req | Limit | Source | Notes |
 |---|---|---|---|---|
-| Full name + honorific | ✅ | | C | As the person prefers it ("Dr.", pronouns optional) |
+| Name | ✅ | | P | The name they go by, first and last, e.g. "Jordan Ellis". Used for sorting (by last name) |
+| Prefix | | 1 title | P | A title before the name: Dr., Prof., Elder, Rev. Only if the person wants it |
+| Suffix | | up to 3 | P | Letters after the name: degrees, licences, honours (PhD, RN, P.Geo., FRSC), in the order the person gives them |
+| Pronouns | | | P | Only if the person gives them, written exactly as they write them (she/her, they/them, he/him/il). Never guessed |
 | Title | ✅ | 60 chars | C | e.g. "Associate Professor" |
 | Department, faculty | ✅ | | C | Drives the breadcrumb and filters |
 | **Headshot** | ✅ | 4:5 portrait, ≥ 1200 px tall | C | Comms photo session. Consistent background and light across profiles |
@@ -59,6 +62,26 @@ badge if it applies, and *View profile*.
 **Never on a profile:** personal phone numbers, home addresses, salary or grant dollar amounts
 unless already public, student names without consent, or room numbers unless the facility
 owner agreed.
+
+## Name line
+
+Every profile's name line is **[Prefix] Name[, Suffix]**, then pronouns. Mockup: the *Name line*
+board on the design canvas.
+
+- **All three extras are optional** and come only from the person. Empty means nothing shows:
+  no gap, no "Pronouns: none".
+- **Prefix:** same size as the name, part of the name line.
+- **Suffix:** after a comma, smaller and lighter than the name.
+- **Pronouns:** after the name, smaller and lighter, never inside the name itself. Screen readers
+  hear "Pronouns: they/them".
+- **Dr. or PhD, not both:** they say the same thing. Dr. with other letters (RN, P.Eng.) is fine.
+- **Where each part shows:**
+  - Profile hero: everything.
+  - Directory cards and "People who work here" on facility pages: prefix, name and pronouns.
+  - Page title, search results and breadcrumbs: prefix and name only.
+  - "Work with [name]" box: first name only.
+- **Bio:** uses the person's pronouns. With none given, write around them using their name
+  ("Jordan's lab studies…").
 
 ## Writing rules
 
@@ -87,17 +110,19 @@ owner agreed.
 
 ## Profile questionnaire (sent to each researcher, about 10 minutes)
 
-1. In one sentence a non-specialist would understand: what do you do, and why does it matter?
-2. Pick 3–6 expertise tags (from the list, or suggest one).
-3. Which inquiries are you open to: from the public, from the media, for collaboration? (tick boxes)
-4. What are you working on right now? Up to 3 projects: title, 1–2 sentences, partners, status.
+1. How should your name appear? Any title before it (Dr., Prof.), letters after it (PhD, RN),
+   and pronouns, if you want them shown. All optional.
+2. In one sentence a non-specialist would understand: what do you do, and why does it matter?
+3. Pick 3–6 expertise tags (from the list, or suggest one).
+4. Which inquiries are you open to: from the public, from the media, for collaboration? (tick boxes)
+5. What are you working on right now? Up to 3 projects: title, 1–2 sentences, partners, status.
    Attach a photo if you have one.
-5. Which equipment, spaces or collections do you use? (pick from the catalogue)
-6. Anything we're missing in the catalogue that you think is cool?
-7. Highlights you're proud of (awards, news, papers): with links.
-8. Links: your own site (e.g. your people.brandonu.ca page), ORCID, Scholar.
-9. Headshot: do you have a recent one, or should Comms book a session?
-10. Anything you do **not** want on your profile?
+6. Which equipment, spaces or collections do you use? (pick from the catalogue)
+7. Anything we're missing in the catalogue that you think is cool?
+8. Highlights you're proud of (awards, news, papers): with links.
+9. Links: your own site (e.g. your people.brandonu.ca page), ORCID, Scholar.
+10. Headshot: do you have a recent one, or should Comms book a session?
+11. Anything you do **not** want on your profile?
 
 The draft goes back to the person for approval. Nothing is published without it.
 
@@ -105,7 +130,10 @@ The draft goes back to the person for approval. Nothing is published without it.
 
 ```yaml
 id: ellis-jordan              # slug, used in the URL
-name: Dr. Jordan Ellis
+prefix: Dr.                   # optional
+name: Jordan Ellis
+suffix: P.Geo.                # optional; letters after the name
+pronouns: they/them           # optional, as the person writes them
 title: Associate Professor
 unit: geology                 # → units.yaml
 faculty: science

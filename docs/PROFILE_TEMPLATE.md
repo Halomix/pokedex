@@ -65,28 +65,27 @@ owner agreed.
 
 ## Name line
 
-Every profile's name follows one pattern. The **prefix** goes before the name. The **suffix**
-and **pronouns** go on a quiet line under the name, with a small gold dot between them.
+Every profile's name line is **[Prefix] Name[, Suffix]**, then pronouns on the same line.
 Mockup: the *Name line* board on the design canvas, which also compares the other common
-patterns (same line in grey, a labelled "Pronouns" row, a tag beside the name).
+patterns (line under the name, a labelled "Pronouns" row, a tag beside the name).
 
 ```
-Dr. Alex Morgan          ← prefix + name (the big heading)
-RN  •  she/her           ← suffix, gold dot, pronouns (small, light)
+Dr. Alex Morgan, RN   she/her
+└prefix   └name  └suffix  └pronouns
 ```
 
 - **All three extras are optional** and come only from the person. Empty means nothing shows:
-  no gap, no "Pronouns: none". Only pronouns: the line under the name is just "he/him".
+  no gap, no "Pronouns: none".
 - **Prefix:** Dr., Prof., Elder, Rev. Same size as the name.
-- **Suffix:** letters after the name (PhD, RN, P.Geo., FRSC), in the order the person gives
-  them, slightly brighter than the pronouns.
-- **Pronouns:** lighter grey, never inside the heading. Screen readers hear "Pronouns: she/her";
-  the gold dot is skipped.
+- **Suffix:** letters after the name (PhD, RN, P.Geo., FRSC), after a comma, about half the
+  size of the name and lighter, in the order the person gives them.
+- **Pronouns:** after the name, smaller and lighter grey, never inside the heading itself. On a
+  narrow screen they drop to the next line. Screen readers hear "Pronouns: she/her".
 - **Dr. or PhD, not both:** they say the same thing. Dr. with other letters (RN, P.Eng.) is fine.
 - **Where each part shows:**
   - Profile hero: everything.
-  - Directory cards and "People who work here" on facility pages: prefix and name, pronouns
-    on the line under. No suffix, to keep cards short.
+  - Directory cards and "People who work here" on facility pages: prefix, name and pronouns.
+    No suffix, to keep cards short.
   - Page title, search results and breadcrumbs: prefix and name only.
   - "Work with [name]" box: first name only.
   - Sorting: by last name; the prefix is ignored.

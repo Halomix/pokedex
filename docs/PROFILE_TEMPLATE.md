@@ -51,7 +51,7 @@ badge if it applies, and *View profile*.
 | Equipment I use | | any | I + P | Picked from the catalogue, never free text, so cards link to the right item and space |
 | **Spaces (Where I work)** | ✅ (≥ 1) | 1–4 | I + P | Picked from the facility list, never free text. Exactly one marked **primary**, the rest "also works in". Card shows space photo, name, building, unit, counts of equipment and people, and links to the facility profile |
 | Highlights | | up to 5 | P / A | Type (Award · In the news · Paper · Grant · Media) + text + link |
-| Links | | | P / A | BU faculty page, ORCID, Google Scholar, lab website, LinkedIn (optional) |
+| Links | | | P / A | **Researcher's site** first, shown as "Researcher's site: [Name]" and linking to their own page, e.g. `https://people.brandonu.ca/alexandrep/`. Then ORCID, Google Scholar, LinkedIn (optional), each shown only if they have one |
 | "In action" photos | | 2–6 | C | Person working in their lab, studio or hall. Also reused on equipment cards |
 | Contact routing | ✅ | | C | Where *Work with me* inquiries go (open question in PLAN §7) |
 | `approved_on` | ✅ | date | system | Set when the person signs off. Shown as "Profile reviewed by … · date" |
@@ -95,7 +95,7 @@ owner agreed.
 5. Which equipment, spaces or collections do you use? (pick from the catalogue)
 6. Anything we're missing in the catalogue that you think is cool?
 7. Highlights you're proud of (awards, news, papers): with links.
-8. Links: ORCID, Scholar, lab site.
+8. Links: your own site (e.g. your people.brandonu.ca page), ORCID, Scholar.
 9. Headshot: do you have a recent one, or should Comms book a session?
 10. Anything you do **not** want on your profile?
 
@@ -130,7 +130,7 @@ spaces:                       # → facilities.yaml; drives "Where I work"
   - {id: fac-bb-envgeochem-lab, role: also}
 highlights:
   - {type: news, text: "BU News story headline", url: "https://…", date: 2026-05-01}
-links: {orcid: "https://orcid.org/…", scholar: "https://scholar.google.com/…", bu: "https://…"}
+links: {site: "https://people.brandonu.ca/…/", orcid: "https://orcid.org/…", scholar: "https://scholar.google.com/…"}
 contact_route: comms-inbox    # pending PLAN §7
 approved_on: 2026-12-01
 ```

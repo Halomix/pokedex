@@ -82,6 +82,8 @@ analytical labs) so we have strong material early.
 
 ## Phase E: Facility profile drafts
 
+The page design is planned in `docs/FACILITY_DESIGN_PLAN.md`. Finish its first three phases before drafting.
+
 1. Create one draft per facility from `docs/FACILITY_TEMPLATE.md`: name, type, unit, building,
    equipment list (display names only), access mode and photos. Everything else stays blank.
 2. Send each contact their draft for approval. Nothing is published until they sign off.

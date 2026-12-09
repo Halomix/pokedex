@@ -12,11 +12,11 @@ Phase 2 of `docs/PLAN.md`. Brandon campus only; Winnipeg is out of scope.
 | | |
 |---|---|
 | Keep list | 363 rows (about 480 items once identical ones are grouped), every row reviewed by hand |
-| Spaces | 3 flagged: Brandon nursing simulation lab, Healthy Living Centre fitness area, Physics machine shop |
+| Draft facilities | 55 groups (Phase A done). 7 are confirmed by BU's own pages, 7 match a lab BU lists by name, the rest are our grouping or still unsorted |
 | Rooms | About two thirds of keep rows have a room number. The rest are tied to a building and department only |
 | Largest sites | Brodie Building (Biology, Geology, Physics, Geography, Chemistry, Dean of Science), then QE II Music Building |
 
-## Phase A: Draft the facilities (desk work, Claude)
+## Phase A: Draft the facilities (desk work, Claude): done
 
 1. Group keep rows by building, room and department. Merge neighbouring rooms when the
    equipment clearly belongs together (for example the Geology microscope rooms).
@@ -100,3 +100,41 @@ mode and at least one photo.
 
 - What counts as a facility is still parked in `docs/PLAN.md` §7. This plan assumes a named
   room or small cluster of rooms with one contact. Confirm that before Phase A is final.
+
+## What the web research changed
+
+Checked against Brandon University's public pages (research-facilities list, department pages,
+news items and learning-space listings):
+- BU lists about ten named research facilities, each with a contact. Seven of our draft
+  groups match one by name (Micro-Analytical Facility, Environmental Science Laboratories,
+  Functional Genomics, Mycology, Archaeological Residue Analysis, Astronomy Laboratory and
+  the Knowledge Mobilization Suite). We now use BU's names.
+- Confirmed from BU pages: the recital hall, the nursing skills lab, the Visual Art studios'
+  building and the rooftop observatory (renamed the Gulliver Astronomical Observatory in 2025).
+- The Micro-Analytical Facility already serves industry, government and academia, so it is
+  the likeliest first "fee-for-service" facility to profile.
+- Two draft groups were merged or split to follow BU's list: the growth chambers moved into the
+  Environmental Science Laboratories, and the Biology molecular group was split into
+  Functional Genomics, Mycology and a smaller remainder.
+
+## Concerns
+
+1. **Scope.** 55 facilities is too many for a first launch. Suggest three tiers: BU's listed
+   research facilities first, then named teaching and performance spaces, then the rest after
+   the visits.
+2. **Out-of-date sources.** BU pages disagree with each other on some instrument models, so
+   equipment names are "to confirm" until a facility contact checks them.
+3. **A building mismatch** for one lab: the inventory and a BU-related page give different
+   buildings. Resolve on the visit.
+4. **Observatory.** The dome is being replaced (funded November 2025; dates not found). Check
+   before planning photos or visits. Two older telescopes in the inventory may be retired.
+5. **Unlocated spaces.** The Hi-fidelity Simulation Centre, the Media Room's room number and the
+   Sports Medicine Clinic's current room were not confirmed.
+6. **No-room items.** About a quarter of the keep items have no room. They stay in holding
+   groups until the visits.
+7. **Privacy.** Contacts, room numbers, asset tags and costs live only in the private
+   workbook. Nothing about a facility or person goes public until its owner approves. A
+   facility's published fee schedule is theirs to confirm before we repeat it.
+8. **Research limits.** Some BU pages did not load in this environment, so a few facts come
+   from search-result summaries, not from reading the page. The detailed sources and contact
+   names are in the private workbook.

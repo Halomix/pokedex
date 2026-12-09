@@ -62,18 +62,6 @@ html{scroll-behavior:smooth}
 
 </head>
 <body>
-
-<div class="rv-intro" id="top">
-<div class="rv-wrap">
-<p class="rv-eyebrow">Draft for your review · Not published</p>
-<h1>Hi Nick, here's the draft of your profile.</h1>
-<p>BU Communications is building a website where people outside the university can find Brandon University researchers, staff and campus spaces, and get in touch. We wrote this profile from our interview on December 8. Nothing goes live until you approve it.</p>
-<p>Scroll through the page below. Each part has a gold number. Then fill in the <a href="#review">review form at the bottom</a>: tell us what's right, what to change, and whether you approve.</p>
-<p class="rv-small">The website's name isn't decided yet, so it shows as [Site name]. The buttons and links on this draft don't go anywhere yet. Grey boxes are spots for photos we still need.</p>
-<div class="rv-actions"><a class="rv-btn" href="#review">Go to the review form</a><button type="button" class="rv-btn rv-btn-ghost" id="toggleNums" aria-pressed="false">Hide the numbers</button></div>
-</div>
-</div>
-
 <div style="font-family: 'Crimson Text', Georgia, serif; color: #404040; background: #FFFFFF; min-height: 100vh">
 
 
@@ -393,18 +381,9 @@ document.querySelectorAll('[data-goto]').forEach(function(a){
     if(!el) return;
     var box=el.closest('section,aside > section')||el.parentElement;
     if(n==='1'||n==='2') box=el.parentElement;
-    document.body.classList.remove('no-nums');
-    document.getElementById('toggleNums').setAttribute('aria-pressed','false');
-    document.getElementById('toggleNums').textContent='Hide the numbers';
     box.scrollIntoView({block:'center'});
     box.classList.remove('flash'); void box.offsetWidth; box.classList.add('flash');
   });
-});
-var tg=document.getElementById('toggleNums');
-tg.addEventListener('click',function(){
-  var on=document.body.classList.toggle('no-nums');
-  tg.setAttribute('aria-pressed',on?'true':'false');
-  tg.textContent=on?'Show the numbers':'Hide the numbers';
 });
 })();
 </script>

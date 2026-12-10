@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BU Research prototype</title>
+<meta name="claude:search" content="A clickable prototype of a Brandon University research website. Visitors browse people, equipment, facilities and research projects, open a researcher profile, facility pages and a project page, and follow links between them. Navy and gold university styling with a top menu and footer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&amp;family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,700&amp;display=swap" rel="stylesheet">
+<style>
+/* VOICE: the BU pages as designed on the canvas, unchanged.
+   IDEA: a working copy of the site, one page at a time.
+   PICTURE: each page itself. COLOUR and TYPE: BU navy, gold, Figtree, Crimson Text.
+   LAYOUT: one thin prototype note, then the page. */
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#FFFFFF;overflow-x:clip}
+.note{background:#ECECEC;color:#404040;font:13px/1.4 Figtree,Calibri,sans-serif;text-align:center;padding:8px 16px}
+.note a{color:#005283}
+.note{text-wrap:balance}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#003057;color:#FFFFFF;font:15px/1.4 Figtree,Calibri,sans-serif;padding:12px 18px;max-width:calc(100vw - 32px);transition:opacity .2s,transform .2s;pointer-events:none;z-index:9}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="note">Prototype: pages built from interview notes and BU sources. Links that go nowhere yet say so. <a href="#home">Start page</a></div>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<template id="p-nick-brown"><style>
+:host{display:block;margin:0;background:#FFFFFF}
+*,*::before,*::after{box-sizing:border-box}
+a{color:#005283}a:hover{color:#003057}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #005283;outline-offset:2px}
+.on-navy a:focus-visible,.on-navy button:focus-visible{outline-color:#FDBF42}
+.on-gold a:focus-visible,.on-gold button:focus-visible{outline-color:#003057}
+::selection{background:#EAAA00;color:#003057}
+.bu-braid{height:12px;background:url(img/braid.png) repeat-x left center;background-size:auto 12px}
+.card:hover .card-title{text-decoration:underline;text-underline-offset:4px}
+.nav-link{display:inline-block;padding:6px 0 7px;line-height:1.3}
+.btn-solid:hover{background:#004577}
+@media (max-width: 640px){
+.wrap{padding-left:20px !important;padding-right:20px !important}
+.h1{font-size:40px !important}
+.lead{font-size:21px !important}
+.h2{font-size:28px !important}
+.hero-sec{padding-top:28px !important}
+.search-row{flex-direction:column}
+.search-row button{width:100%}
+.hero-pad{padding-top:36px !important;padding-bottom:36px !important}
+.main-pad{padding-top:36px !important;padding-bottom:48px !important}
+.main-nav{gap:0 22px !important}
+.nav-link{padding:10px 0 11px}
+.dl3{grid-template-columns:1fr !important}
+.kick{flex-direction:column;align-items:flex-start !important}
+.kick-sep{display:none !important}
+.tool{flex-direction:column !important;align-items:stretch !important}
+.two{grid-template-columns:1fr !important}
+}
+</style><div style="font-family: 'Crimson Text', Georgia, serif; color: #404040; background: #FFFFFF; min-height: 100vh">
+
+
+
+<header style="background: #FFFFFF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif">
+<div style="display: flex; align-items: center; gap: 16px">
+<a href="#home" style="display: block; line-height: 0"><img src="img/logo-navy.png" alt="Brandon University" style="display: block; height: 44px; width: auto"></a>
+<span aria-hidden="true" style="width: 1px; height: 32px; background: #D0D0D0"></span>
+<a href="#home" style="font-size: 14px; font-weight: 500; letter-spacing: 0.075em; text-transform: uppercase; color: #003057; text-decoration: none">Research</a>
+</div>
+<nav class="main-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
+<a class="nav-link" href="#people" aria-current="page" style="color: #003057; text-decoration: none; font-weight: 600; box-shadow: inset 0 -3px 0 #EAAA00">People</a>
+<a class="nav-link" href="#equipment" style="color: #404040; text-decoration: none">Equipment</a>
+<a class="nav-link" href="#facilities" style="color: #404040; text-decoration: none">Facilities</a>
+<a class="nav-link" href="#projects" style="color: #404040; text-decoration: none">Projects</a>
+</nav>
+</div>
+</header>
+<div class="bu-braid" aria-hidden="true"></div>
+
+<nav class="wrap" aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040"><a href="#">People</a> / <a href="#">Research &amp; Graduate Studies</a> / Knowledge Mobilization</nav>
+
+<section class="on-navy" style="background: #003057; color: #FFFFFF">
+<div class="wrap hero-pad" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<img src="img/nick.jpg" alt="Nick Brown" style="display: block; width: 260px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 40%; background: #11426E; flex: 0 0 auto; border-bottom: 6px solid #EAAA00">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 14px; letter-spacing: 0.075em; text-transform: uppercase; color: #FDBF42; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px" class="kick"><span>Knowledge Mobilization Officer</span><span class="kick-sep" aria-hidden="true" style="width: 1px; height: 14px; background: #5B7894"></span><span>Research &amp; Graduate Studies</span></p>
+<div style="margin: -6px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px">
+<h1 class="h1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em">Nick Brown</h1>
+<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #C9D3DF"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Pronouns: </span>he/him</p>
+</div>
+
+<p class="lead" style="margin: 0; font-size: 26px; line-height: 1.35; max-width: 640px">I help Brandon University researchers share their work with the public, using everything from live broadcast and audio to video and social media.</p>
+<div style="margin-top: 4px; display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; font-family: Figtree, Calibri, sans-serif">
+<span style="font-size: 15px; color: #C9D3DF; margin-right: 4px">This researcher is available for</span>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px">
+<li style="display: inline-flex; gap: 8px; align-items: center; border: 1px solid #5B7894; padding: 6px 12px; font-size: 15px; color: #FFFFFF"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EAAA00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>Public inquiries</li>
+<li style="display: inline-flex; gap: 8px; align-items: center; border: 1px solid #5B7894; padding: 6px 12px; font-size: 15px; color: #FFFFFF"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EAAA00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>Media inquiries</li>
+<li style="display: inline-flex; gap: 8px; align-items: center; border: 1px solid #5B7894; padding: 6px 12px; font-size: 15px; color: #FFFFFF"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EAAA00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>Collaboration</li>
+</ul>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; margin-top: 8px; font-family: Figtree, Calibri, sans-serif">
+<a href="#contact" style="background: #EAAA00; color: #003057; text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Work with me</a>
+<p style="margin: 0; font-size: 15px; color: #C9D3DF">Researcher's site: <a href="https://www.brandonu.ca/vp-research/our-team/nick-brown-he-him/" style="color: #FFFFFF; text-underline-offset: 4px">Nick Brown</a></p>
+</div>
+</div>
+</div>
+</section>
+
+<main class="wrap main-pad" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 72px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 56px">
+
+<section>
+<h2 class="h2" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; color: #003057; letter-spacing: -0.005em">About</h2>
+<div style="font-size: 19px; line-height: 1.6; display: flex; flex-direction: column; gap: 12px; max-width: 700px">
+<p style="margin: 0">Nick Brown is Brandon University's Knowledge Mobilization Officer. He helps researchers take their work beyond campus: he runs BU Research's social media and manages the Knowledge Mobilization Suite, where he produces video, audio and live broadcasts that give faculty a media presence with the general public.</p>
+<p style="margin: 0">Nick grew up in Pinawa, Manitoba, and Deep River, Ontario, and came to BU in 2011. He spent four years on the Brandon University Students' Union executive, including as president, and later worked in Advancement and Alumni Affairs. His background is in music, including a music degree and work as a DJ, and he has taught with the Cadets.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; font-family: Figtree, Calibri, sans-serif">
+<span style="background: #ECECEC; padding: 6px 12px; font-size: 14px">Audio mixing</span>
+<span style="background: #ECECEC; padding: 6px 12px; font-size: 14px">Video editing</span>
+<span style="background: #ECECEC; padding: 6px 12px; font-size: 14px">Broadcast engineering</span>
+<span style="background: #ECECEC; padding: 6px 12px; font-size: 14px">Media communication</span>
+</div>
+<blockquote style="margin: 28px 0 0; padding: 2px 0 2px 18px; border-left: 4px solid #EAAA00; font-family: Figtree, Calibri, sans-serif; font-size: 21px; line-height: 1.4; color: #003057; max-width: 620px">"I help faculty build a media presence, so their research reaches the general public and does some good there."</blockquote>
+</section>
+
+<section>
+<h2 class="h2" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; color: #003057; letter-spacing: -0.005em">Where I work</h2>
+<div style="border-top: 1px solid #E3E3E3; font-family: Figtree, Calibri, sans-serif">
+<a href="#" style="display: flex; gap: 18px; align-items: center; padding: 14px 0; border-bottom: 1px solid #E3E3E3; text-decoration: none; color: #404040">
+<img src="img/kms-thumb.jpg" alt="" style="display: block; width: 72px; height: 72px; flex: 0 0 auto; object-fit: cover; background: #ECECEC">
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #005283">Primary space</span>
+<span style="font-size: 19px; color: #003057">Knowledge Mobilization Suite</span>
+<span style="font-size: 14px; display: flex; gap: 6px; align-items: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5C5C5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Education Building</span>
+</div>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>
+</a>
+
+</div>
+<div style="margin-top: 20px; font-family: Figtree, Calibri, sans-serif"><p style="margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C">Inside the suite</p><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img src="img/kms-control-desk.jpg" alt="Control desk with the TriCaster control surface, camera controller and audio mixer" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #ECECEC"><figcaption style="font-size: 13px; color: #5C5C5C">Control desk</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img src="img/kms-cameras.jpg" alt="PTZ camera and a camcorder on a teleprompter rig, in front of a black backdrop" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #ECECEC"><figcaption style="font-size: 13px; color: #5C5C5C">Cameras and teleprompter</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img src="img/kms-edit-station.jpg" alt="Editing station with two monitors and studio speakers" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #ECECEC"><figcaption style="font-size: 13px; color: #5C5C5C">Editing station</figcaption></figure></div></div>
+</section>
+
+<section>
+<h2 class="h2" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; color: #003057; letter-spacing: -0.005em">What I'm working on</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px">
+<a class="card" href="#what-were-you-wearing" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #404040">
+<div data-picture-slot="" style="width: 100%; aspect-ratio: 16 / 9; background: #ECECEC; color: #404040; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Project photo</div>
+<span style="margin-top: 4px; font-family: Figtree, Calibri, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #005283">Research &amp; Graduate Studies</span>
+<h3 class="card-title" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; line-height: 1.25; color: #003057">What Were You Wearing?</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.45">A virtual gallery built from interviews with survivors of sexual assault about the clothing they were wearing at the time.</p>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px">With Candice Waddell-Henowitch</span>
+</a>
+
+</div>
+</section>
+
+<section>
+<h2 class="h2" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; color: #003057; letter-spacing: -0.005em">Highlights</h2>
+<ul style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #E3E3E3">
+<li style="padding: 12px 0; border-bottom: 1px solid #E3E3E3; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C; width: 110px">Media</span><a href="https://news.brandonu.ca/2026/02/11/brandon-university-announces-video-adaptation-of-it-happened-to-me-its-not-okay/" style="font-size: 18px; line-height: 1.45; flex: 1 1 300px">Video producer and editor for the YouTube adaptation of <i>It Happened to Me &amp; It's Not Okay</i>, BU's graphic novella about sexual violence (2026)</a></li></ul>
+</section>
+</div>
+
+<aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 36px">
+<section>
+<h2 style="margin: 0 0 12px; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; color: #003057">Equipment I use</h2>
+<div style="border-top: 1px solid #E3E3E3; font-family: Figtree, Calibri, sans-serif">
+<a href="#" style="display: flex; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid #E3E3E3; text-decoration: none; color: #404040"><img src="img/eq-tricaster.jpg" alt="" style="display: block; width: 56px; height: 56px; flex: 0 0 auto; object-fit: cover; background: #ECECEC"><div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 16px; color: #003057">TriCaster multi-camera production system</span><span style="font-size: 13px">Knowledge Mobilization Suite</span></div><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a>
+<a href="#" style="display: flex; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid #E3E3E3; text-decoration: none; color: #404040"><img src="img/eq-ptz-camera.jpg" alt="" style="display: block; width: 56px; height: 56px; flex: 0 0 auto; object-fit: cover; background: #ECECEC"><div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 16px; color: #003057">PTZ (pan-tilt-zoom) cameras</span><span style="font-size: 13px">Knowledge Mobilization Suite</span></div><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a>
+<a href="#" style="display: flex; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid #E3E3E3; text-decoration: none; color: #404040"><img src="img/eq-audio-mixer.jpg" alt="" style="display: block; width: 56px; height: 56px; flex: 0 0 auto; object-fit: cover; background: #ECECEC"><div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 16px; color: #003057">Audio mixer</span><span style="font-size: 13px">Knowledge Mobilization Suite</span></div><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a>
+<a href="#" style="display: flex; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid #E3E3E3; text-decoration: none; color: #404040"><img src="img/eq-teleprompter.jpg" alt="" style="display: block; width: 56px; height: 56px; flex: 0 0 auto; object-fit: cover; background: #ECECEC"><div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 16px; color: #003057">Teleprompter</span><span style="font-size: 13px">Knowledge Mobilization Suite</span></div><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a>
+
+</div>
+</section>
+
+<section class="on-gold" id="contact" style="background: #EAAA00; color: #003057; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 500; font-size: 26px; letter-spacing: -0.005em">work with Nick.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.45">Book the Knowledge Mobilization Suite or get help sharing your research. Tell us how long you'd need the space and how much support you'd like. Weekdays only, not evenings or weekends.</p>
+<a href="#" style="background: #003057; color: #FFFFFF; text-decoration: none; font-family: Figtree, Calibri, sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.075em; text-transform: uppercase; padding: 13px 18px; text-align: center; min-height: 46px; box-sizing: border-box">Send an inquiry</a>
+</section>
+
+<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 13px; color: #5C5C5C">Draft from interview on Dec 8, 2026<span aria-hidden="true" style="display: inline-block; width: 1px; height: 10px; background: #9AA6B2; margin: 0 8px; vertical-align: -1px"></span>Awaiting Nick's approval</p>
+</aside>
+</main>
+
+<div class="wrap" aria-hidden="true" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 56px; box-sizing: border-box"><img src="img/wheat-navy.webp" alt="" style="display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto"></div>
+
+<footer class="on-navy" style="background: #003057; color: #C9D3DF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 0; display: flex; flex-wrap: wrap-reverse; gap: 24px 48px; align-items: flex-end">
+<img src="img/chevron.png" alt="" aria-hidden="true" style="display: block; width: 212px; height: auto; flex: 0 0 auto">
+<div style="flex: 1 1 400px; padding-bottom: 48px; display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 14px"><img src="img/research-white.webp" alt="Brandon University Research" style="display: block; height: 40px; width: auto; align-self: flex-start"><p style="margin: 0; letter-spacing: 0.075em; text-transform: uppercase; color: #FFFFFF">Brandon, Manitoba</p></div>
+<p style="margin: 0">Questions about this site? <a href="#" style="color: #FDBF42">Contact BU Communications</a></p>
+</div>
+</div>
+</footer>
+</div></template>
+<template id="p-facilities"><style>
+:host{display:block;margin:0;background:#FFFFFF}
+*,*::before,*::after{box-sizing:border-box}
+a{color:#005283}a:hover{color:#003057}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #005283;outline-offset:2px}
+.on-navy a:focus-visible,.on-navy button:focus-visible{outline-color:#FDBF42}
+.on-gold a:focus-visible,.on-gold button:focus-visible{outline-color:#003057}
+::selection{background:#EAAA00;color:#003057}
+.bu-braid{height:12px;background:url(img/braid.png) repeat-x left center;background-size:auto 12px}
+.card:hover .card-title{text-decoration:underline;text-underline-offset:4px}
+.nav-link{display:inline-block;padding:6px 0 7px;line-height:1.3}
+.btn-solid:hover{background:#004577}
+@media (max-width: 640px){
+.wrap{padding-left:20px !important;padding-right:20px !important}
+.h1{font-size:40px !important}
+.lead{font-size:21px !important}
+.h2{font-size:28px !important}
+.hero-sec{padding-top:28px !important}
+.search-row{flex-direction:column}
+.search-row button{width:100%}
+.hero-pad{padding-top:36px !important;padding-bottom:36px !important}
+.main-pad{padding-top:36px !important;padding-bottom:48px !important}
+.main-nav{gap:0 22px !important}
+.nav-link{padding:10px 0 11px}
+.dl3{grid-template-columns:1fr !important}
+.tool{flex-direction:column !important;align-items:stretch !important}
+.two{grid-template-columns:1fr !important}
+}
+.fac-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 32px}
+.fac.wide{grid-column:span 2}
+.fac .ph{height:280px}
+.fac:hover .fac-t{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.fac:focus-visible{outline-offset:6px}
+.t2-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px;align-items:start}
+.t2-col{display:flex;flex-direction:column;gap:36px}
+.t2-link{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;min-height:48px;font-size:17px;color:#003057;text-decoration:none}
+.t2-link:hover span:first-child{text-decoration:underline;text-underline-offset:4px}
+.rc-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:8px 32px;align-items:baseline;padding:14px 0;font-size:17px;border-bottom:1px solid #E3E3E3}
+.rc-row a{display:inline-flex;align-items:center;min-height:44px;color:#005283}
+@media (max-width:900px){
+  .rc-row{grid-template-columns:minmax(0,1fr)}
+  .fac-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense}
+  .fac.wide{grid-column:span 2}
+  .t2-cols{grid-template-columns:minmax(0,1fr);gap:36px}
+}
+@media (max-width:640px){
+  .fac-grid{grid-template-columns:minmax(0,1fr);gap:44px}
+  .fac.wide{grid-column:auto}
+  .fac .ph{height:auto;aspect-ratio:4 / 3}
+  .band-btn{width:100%;justify-content:center}
+}
+</style><div style="font-family: 'Crimson Text', Georgia, serif; color: #404040; background: #FFFFFF; min-height: 100vh">
+
+
+
+<header style="background: #FFFFFF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif">
+<div style="display: flex; align-items: center; gap: 16px">
+<a href="#home" style="display: block; line-height: 0"><img src="img/logo-navy.png" alt="Brandon University" style="display: block; height: 44px; width: auto"></a>
+<span aria-hidden="true" style="width: 1px; height: 32px; background: #D0D0D0"></span>
+<a href="#home" style="font-size: 14px; font-weight: 500; letter-spacing: 0.075em; text-transform: uppercase; color: #003057; text-decoration: none">Research</a>
+</div>
+<nav class="main-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
+<a class="nav-link" href="#people" style="color: #404040; text-decoration: none">People</a>
+<a class="nav-link" href="#equipment" style="color: #404040; text-decoration: none">Equipment</a>
+<a class="nav-link" href="#facilities" aria-current="page" style="color: #003057; text-decoration: none; font-weight: 600; box-shadow: inset 0 -3px 0 #EAAA00">Facilities</a>
+<a class="nav-link" href="#projects" style="color: #404040; text-decoration: none">Projects</a>
+</nav>
+</div>
+</header>
+<div class="bu-braid" aria-hidden="true"></div>
+
+<section class="wrap hero-sec" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<h1 class="h1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em; color: #003057">Facilities</h1>
+<p class="lead" style="margin: 0; font-size: 24px; line-height: 1.4; max-width: 680px">Labs, studios and spaces at Brandon University where you can get research done, book time or visit.</p>
+<form role="search" style="display: flex; flex-direction: column; gap: 8px; max-width: 720px; margin-top: 4px; font-family: Figtree, Calibri, sans-serif">
+<label for="fac-search" style="font-size: 16px; font-weight: 600; color: #003057">Search facilities</label>
+<div class="search-row" style="display: flex; gap: 8px">
+<input id="fac-search" type="search" placeholder="Try &quot;microscope&quot; or &quot;recording&quot;" style="flex: 1 1 auto; min-width: 0; font: 16px Figtree, Calibri, sans-serif; padding: 12px 14px; min-height: 48px; box-sizing: border-box; border: 1px solid #6B6B6B; color: #404040; background: #FFFFFF">
+<button class="btn-solid" type="submit" style="flex: 0 0 auto; background: #003057; color: #FFFFFF; border: 0; font: 600 15px Figtree, Calibri, sans-serif; letter-spacing: 0.075em; text-transform: uppercase; padding: 0 28px; min-height: 48px; cursor: pointer">Search</button>
+</div>
+</form>
+</section>
+
+<main class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 24px 32px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 88px">
+
+<section aria-labelledby="t1" style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 class="h2" id="t1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.2; letter-spacing: -0.005em; color: #003057">Research facilities</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.4">Full profiles with services, people and how to get access.</p>
+</div>
+<div class="fac-grid">
+
+<a class="fac wide" href="#micro-analytical-facility" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: #404040; min-width: 0">
+<div class="ph" data-picture-slot="" style="width: 100%; background: #11426E; color: #C9D3DF; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Photo: electron microscope in use</div>
+<span class="fac-t" style="font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: clamp(26px, 3vw, 34px); line-height: 1.3; color: #003057; margin-top: 2px">Micro-Analytical Facility</span>
+<span style="font-size: 19px; line-height: 1.4; max-width: 52ch">Sample preparation and electron microscopy for minerals, ores, fossils and other materials.</span>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; line-height: 1.4; color: #595959"><span style="font-weight: 600; color: #404040">Geology</span></span>
+</a>
+
+<a class="fac" href="#" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: #404040; min-width: 0">
+<div class="ph" data-picture-slot="" style="width: 100%; background: #11426E; color: #C9D3DF; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Photo</div>
+<span class="fac-t" style="font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: clamp(23px, 2.4vw, 26px); line-height: 1.3; color: #003057; margin-top: 2px">Laboratory for Applied Research in Resource Geology</span>
+<span style="font-size: 19px; line-height: 1.4; max-width: 36ch">Petrographic, chemical and micro-imaging services for mining, minerals and petroleum.</span>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; line-height: 1.4; color: #595959"><span style="font-weight: 600; color: #404040">Geology</span></span>
+</a>
+
+<a class="fac" href="#" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: #404040; min-width: 0">
+<div class="ph" data-picture-slot="" style="width: 100%; background: #11426E; color: #C9D3DF; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Photo</div>
+<span class="fac-t" style="font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: clamp(23px, 2.4vw, 26px); line-height: 1.3; color: #003057; margin-top: 2px">Environmental Science Laboratories</span>
+<span style="font-size: 19px; line-height: 1.4; max-width: 36ch">Analytical and microscopy suites for soil biology and reconstructing past environments.</span>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; line-height: 1.4; color: #595959"><span style="font-weight: 600; color: #404040">Environmental Science</span></span>
+</a>
+
+<a class="fac wide" href="#" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: #404040; min-width: 0">
+<div class="ph" data-picture-slot="" style="width: 100%; background: #11426E; color: #C9D3DF; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Photo</div>
+<span class="fac-t" style="font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: clamp(26px, 3vw, 34px); line-height: 1.3; color: #003057; margin-top: 2px">Functional Genomics Laboratory</span>
+<span style="font-size: 19px; line-height: 1.4; max-width: 52ch">Gene expression, genotyping and viral-load testing, with level 2 cell culture.</span>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; line-height: 1.4; color: #595959"><span style="font-weight: 600; color: #404040">Biology</span></span>
+</a>
+
+<a class="fac" href="#" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: #404040; min-width: 0">
+<div class="ph" data-picture-slot="" style="width: 100%; background: #11426E; color: #C9D3DF; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Photo</div>
+<span class="fac-t" style="font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: clamp(23px, 2.4vw, 26px); line-height: 1.3; color: #003057; margin-top: 2px">Mycology Research Laboratory</span>
+<span style="font-size: 19px; line-height: 1.4; max-width: 36ch">A containment level 2 lab for identifying microfungi from their DNA.</span>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; line-height: 1.4; color: #595959"><span style="font-weight: 600; color: #404040">Biology</span></span>
+</a>
+
+<a class="fac" href="#" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: #404040; min-width: 0">
+<div class="ph" data-picture-slot="" style="width: 100%; background: #11426E; color: #C9D3DF; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Photo</div>
+<span class="fac-t" style="font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: clamp(23px, 2.4vw, 26px); line-height: 1.3; color: #003057; margin-top: 2px">Ecotoxicology and Health Assessment Laboratory</span>
+<span style="font-size: 19px; line-height: 1.4; max-width: 36ch">Research on controlling parasitic diseases caused by helminths and protozoans, with a benchtop research-grade aquatic system.</span>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; line-height: 1.4; color: #595959"><span style="font-weight: 600; color: #404040">Biology</span></span>
+</a>
+
+<a class="fac" href="#" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: #404040; min-width: 0">
+<div class="ph" data-picture-slot="" style="width: 100%; background: #11426E; color: #C9D3DF; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Photo</div>
+<span class="fac-t" style="font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: clamp(23px, 2.4vw, 26px); line-height: 1.3; color: #003057; margin-top: 2px">Biocontainment and Tissue Culture Laboratory</span>
+<span style="font-size: 19px; line-height: 1.4; max-width: 36ch">Tissue culture and biocontainment work on parasitic diseases caused by helminths and protozoans.</span>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; line-height: 1.4; color: #595959"><span style="font-weight: 600; color: #404040">Biology</span></span>
+</a>
+
+<a class="fac wide" href="#" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: #404040; min-width: 0">
+<div class="ph" data-picture-slot="" style="width: 100%; background: #11426E; color: #C9D3DF; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Photo</div>
+<span class="fac-t" style="font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: clamp(26px, 3vw, 34px); line-height: 1.3; color: #003057; margin-top: 2px">Archaeological Residue Analysis Laboratory</span>
+<span style="font-size: 19px; line-height: 1.4; max-width: 52ch">Find out what ancient pots and tools once held, from the fats left behind on them.</span>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; line-height: 1.4; color: #595959"><span style="font-weight: 600; color: #404040">Anthropology</span></span>
+</a>
+
+<a class="fac" href="#" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: #404040; min-width: 0">
+<img class="ph" src="img/kms-control-desk.jpg" alt="Control desk in the Knowledge Mobilization Suite" style="display: block; width: 100%; object-fit: cover; background: #11426E">
+<span class="fac-t" style="font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: clamp(23px, 2.4vw, 26px); line-height: 1.3; color: #003057; margin-top: 2px">Knowledge Mobilization Suite</span>
+<span style="font-size: 19px; line-height: 1.4; max-width: 36ch">Video, audio and live production for sharing research with academic and public audiences.</span>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; line-height: 1.4; color: #595959"><span style="font-weight: 600; color: #404040">Research &amp; Graduate Studies</span></span>
+</a>
+
+<a class="fac wide" href="#" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: #404040; min-width: 0">
+<div class="ph" data-picture-slot="" style="width: 100%; background: #11426E; color: #C9D3DF; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Photo</div>
+<span class="fac-t" style="font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: clamp(26px, 3vw, 34px); line-height: 1.3; color: #003057; margin-top: 2px">Astronomy Laboratory</span>
+<span style="font-size: 19px; line-height: 1.4; max-width: 52ch">Where the rooftop telescope is run and its data processed for student research.</span>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; line-height: 1.4; color: #595959"><span style="font-weight: 600; color: #404040">Physics &amp; Astronomy</span></span>
+</a>
+
+<a class="fac" href="#" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: #404040; min-width: 0">
+<div class="ph" data-picture-slot="" style="width: 100%; background: #11426E; color: #C9D3DF; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Photo: telescope dome at night</div>
+<span class="fac-t" style="font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: clamp(23px, 2.4vw, 26px); line-height: 1.3; color: #003057; margin-top: 2px">Gulliver Astronomical Observatory</span>
+<span style="font-size: 19px; line-height: 1.4; max-width: 36ch">A high-resolution reflector telescope on the roof of McMaster Hall, used for teaching, research and public events.</span>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; line-height: 1.4; color: #595959"><span style="font-weight: 600; color: #404040">Physics &amp; Astronomy</span></span>
+</a>
+</div>
+</section>
+
+<section aria-labelledby="t2" style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 class="h2" id="t2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.2; letter-spacing: -0.005em; color: #003057">More labs and spaces</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.4">Short pages with what is there and who to ask.</p>
+</div>
+<div class="t2-cols" style="font-family: Figtree, Calibri, sans-serif">
+<div class="t2-col">
+
+<div>
+<h3 style="margin: 0 0 8px; font-size: 22px; line-height: 1.2; font-weight: 600; color: #003057">Brodie Building</h3>
+<ul style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #C8C8C8">
+
+<li style="border-bottom: 1px solid #E3E3E3"><a class="t2-link" href="#chemistry-labs"><span>Chemistry instrument labs</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005283" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+
+<li style="border-bottom: 1px solid #E3E3E3"><a class="t2-link" href="#"><span>Chemistry physical chemistry lab</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005283" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+
+<li style="border-bottom: 1px solid #E3E3E3"><a class="t2-link" href="#"><span>Biology core instrument lab</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005283" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+
+<li style="border-bottom: 1px solid #E3E3E3"><a class="t2-link" href="#"><span>Biology microscopy and imaging labs</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005283" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+
+<li style="border-bottom: 1px solid #E3E3E3"><a class="t2-link" href="#"><span>Biology molecular labs</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005283" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+
+<li style="border-bottom: 1px solid #E3E3E3"><a class="t2-link" href="#"><span>Biology physiology and neuroscience labs</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005283" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+
+<li style="border-bottom: 1px solid #E3E3E3"><a class="t2-link" href="#"><span>Biology respirometry lab</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005283" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+
+<li style="border-bottom: 1px solid #E3E3E3"><a class="t2-link" href="#"><span>Flow cytometry and microscopy lab</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005283" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+
+<li style="border-bottom: 1px solid #E3E3E3"><a class="t2-link" href="#"><span>Solid-state NMR and magnets lab</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005283" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+
+<li style="border-bottom: 1px solid #E3E3E3"><a class="t2-link" href="#"><span>Physics computing cluster</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005283" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+
+<li style="border-bottom: 1px solid #E3E3E3"><a class="t2-link" href="#"><span>Psychology behaviour labs</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005283" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+
+<li style="border-bottom: 1px solid #E3E3E3"><a class="t2-link" href="#"><span>Geography field and remote-sensing lab</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005283" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+
+</ul>
+</div>
+
+</div>
+<div class="t2-col">
+
+<div>
+<h3 style="margin: 0 0 8px; font-size: 22px; line-height: 1.2; font-weight: 600; color: #003057">Geology Core Facility</h3>
+<ul style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #C8C8C8">
+
+<li style="border-bottom: 1px solid #E3E3E3"><a class="t2-link" href="#"><span>Rock mechanics lab</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005283" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+
+</ul>
+</div>
+
+<div>
+<h3 style="margin: 0 0 8px; font-size: 22px; line-height: 1.2; font-weight: 600; color: #003057">Health Studies Building</h3>
+<ul style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #C8C8C8">
+
+<li style="border-bottom: 1px solid #E3E3E3"><a class="t2-link" href="#"><span>Nursing skills and simulation lab</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005283" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+
+</ul>
+</div>
+
+<div>
+<h3 style="margin: 0 0 8px; font-size: 22px; line-height: 1.2; font-weight: 600; color: #003057">Healthy Living Centre</h3>
+<ul style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #C8C8C8">
+
+<li style="border-bottom: 1px solid #E3E3E3"><a class="t2-link" href="#"><span>Kinesiology and exercise physiology lab</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005283" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+
+<li style="border-bottom: 1px solid #E3E3E3"><a class="t2-link" href="#"><span>Sports Medicine Centre</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005283" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+
+</ul>
+</div>
+
+<div>
+<h3 style="margin: 0 0 8px; font-size: 22px; line-height: 1.2; font-weight: 600; color: #003057">Library Building</h3>
+<ul style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #C8C8C8">
+
+<li style="border-bottom: 1px solid #E3E3E3"><a class="t2-link" href="#"><span>Visual Art studios: ceramics and printmaking</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005283" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+
+<li style="border-bottom: 1px solid #E3E3E3"><a class="t2-link" href="#"><span>3D scanning and printing</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005283" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+
+</ul>
+</div>
+
+<div>
+<h3 style="margin: 0 0 8px; font-size: 22px; line-height: 1.2; font-weight: 600; color: #003057">Queen Elizabeth II Music Building</h3>
+<ul style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #C8C8C8">
+
+<li style="border-bottom: 1px solid #E3E3E3"><a class="t2-link" href="#"><span>Lorne Watson Recital Hall</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005283" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+
+<li style="border-bottom: 1px solid #E3E3E3"><a class="t2-link" href="#"><span>Media Room (recording)</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005283" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+
+<li style="border-bottom: 1px solid #E3E3E3"><a class="t2-link" href="#"><span>Electronic music studio</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005283" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+
+<li style="border-bottom: 1px solid #E3E3E3"><a class="t2-link" href="#"><span>Piano studios</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#005283" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a></li>
+
+</ul>
+</div>
+
+</div>
+</div>
+</section>
+
+<section aria-labelledby="rc" style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 class="h2" id="rc" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.2; letter-spacing: -0.005em; color: #003057">Research centres</h2>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #C8C8C8; font-family: Figtree, Calibri, sans-serif">
+<li class="rc-row"><span style="font-weight: 600; color: #003057">Rural Development Institute (RDI)</span><span>Community-based projects with rural partners and communities.</span><a href="https://www.brandonu.ca/rdi/" target="_blank" rel="noopener" aria-label="Visit the Rural Development Institute site (opens a new site)">Visit the centre's site ↗</a></li>
+<li class="rc-row"><span style="font-weight: 600; color: #003057">Centre for Critical Studies of Rural Mental Health</span><span>Rural and remote mental health and wellness, in the Faculty of Health Studies, with results passed to people who can use them.</span><a href="https://www.brandonu.ca/research-connection/faculty-department/centre-for-critical-studies-of-rural-mental-health/" target="_blank" rel="noopener" aria-label="Visit the Centre for Critical Studies of Rural Mental Health site (opens a new site)">Visit the centre's site ↗</a></li>
+<li class="rc-row"><span style="font-weight: 600; color: #003057">BU CARES (Centre for Applied Research and Education in Indigenous, Rural and Remote Settings)</span><span>Social and educational issues for Indigenous and rural communities, in the Faculty of Education.</span><a href="https://www.brandonu.ca/research-connection/faculty-department/bu-cares/" target="_blank" rel="noopener" aria-label="Visit the BU CARES site (opens a new site)">Visit the centre's site ↗</a></li>
+</ul>
+</section>
+</main>
+
+<section class="on-gold" style="background: #EAAA00; color: #003057">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 20px 56px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 500; font-size: clamp(28px, 3.4vw, 34px); line-height: 1.15; letter-spacing: -0.005em">Looking for one instrument?</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.45">Search 376 pieces of equipment across campus, from electron microscopes to a Steinway concert grand.</p>
+</div>
+<a class="band-btn btn-solid" href="#equipment" style="flex: 0 0 auto; background: #003057; color: #FFFFFF; text-decoration: none; font-family: Figtree, Calibri, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Search equipment</a>
+</div>
+</section>
+
+<div class="wrap" aria-hidden="true" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 56px; box-sizing: border-box"><img src="img/wheat-navy.webp" alt="" style="display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto"></div>
+
+<footer class="on-navy" style="background: #003057; color: #C9D3DF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 0; display: flex; flex-wrap: wrap-reverse; gap: 24px 48px; align-items: flex-end">
+<img src="img/chevron.png" alt="" aria-hidden="true" style="display: block; width: 212px; height: auto; flex: 0 0 auto">
+<div style="flex: 1 1 400px; padding-bottom: 48px; display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 14px"><img src="img/research-white.webp" alt="Brandon University Research" style="display: block; height: 40px; width: auto; align-self: flex-start"><p style="margin: 0; letter-spacing: 0.075em; text-transform: uppercase; color: #FFFFFF">Brandon, Manitoba</p></div>
+<p style="margin: 0">Questions about this site? <a href="#" style="color: #FDBF42">Contact BU Communications</a></p>
+</div>
+</div>
+</footer>
+</div></template>
+<template id="p-micro-analytical-facility"><style>
+:host{display:block;margin:0;background:#FFFFFF}
+*,*::before,*::after{box-sizing:border-box}
+a{color:#005283}a:hover{color:#003057}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #005283;outline-offset:2px}
+.on-navy a:focus-visible,.on-navy button:focus-visible{outline-color:#FDBF42}
+.on-gold a:focus-visible,.on-gold button:focus-visible{outline-color:#003057}
+::selection{background:#EAAA00;color:#003057}
+.bu-braid{height:12px;background:url(img/braid.png) repeat-x left center;background-size:auto 12px}
+.card:hover .card-title{text-decoration:underline;text-underline-offset:4px}
+.nav-link{display:inline-block;padding:6px 0 7px;line-height:1.3}
+.btn-solid:hover{background:#004577}
+@media (max-width: 640px){
+.wrap{padding-left:20px !important;padding-right:20px !important}
+.h1{font-size:40px !important}
+.lead{font-size:21px !important}
+.h2{font-size:28px !important}
+.hero-sec{padding-top:28px !important}
+.search-row{flex-direction:column}
+.search-row button{width:100%}
+.hero-pad{padding-top:36px !important;padding-bottom:36px !important}
+.main-pad{padding-top:36px !important;padding-bottom:48px !important}
+.main-nav{gap:0 22px !important}
+.nav-link{padding:10px 0 11px}
+.dl3{grid-template-columns:1fr !important}
+.tool{flex-direction:column !important;align-items:stretch !important}
+.two{grid-template-columns:1fr !important}
+}
+@media (max-width:640px){
+.hero-wrap{gap:28px !important}
+.band{padding-top:44px !important;padding-bottom:44px !important}
+.facts{grid-template-columns:1fr !important;gap:12px !important;padding-top:20px !important}
+}
+</style><div style="font-family: 'Crimson Text', Georgia, serif; color: #404040; background: #FFFFFF; min-height: 100vh">
+
+
+
+<header style="background: #FFFFFF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif">
+<div style="display: flex; align-items: center; gap: 16px">
+<a href="#home" style="display: block; line-height: 0"><img src="img/logo-navy.png" alt="Brandon University" style="display: block; height: 44px; width: auto"></a>
+<span aria-hidden="true" style="width: 1px; height: 32px; background: #D0D0D0"></span>
+<a href="#home" style="font-size: 14px; font-weight: 500; letter-spacing: 0.075em; text-transform: uppercase; color: #003057; text-decoration: none">Research</a>
+</div>
+<nav class="main-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
+<a class="nav-link" href="#people" style="color: #404040; text-decoration: none">People</a>
+<a class="nav-link" href="#equipment" style="color: #404040; text-decoration: none">Equipment</a>
+<a class="nav-link" href="#facilities" aria-current="page" style="color: #003057; text-decoration: none; font-weight: 600; box-shadow: inset 0 -3px 0 #EAAA00">Facilities</a>
+<a class="nav-link" href="#projects" style="color: #404040; text-decoration: none">Projects</a>
+</nav>
+</div>
+</header>
+<div class="bu-braid" aria-hidden="true"></div>
+
+<nav aria-label="Breadcrumb" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040"><a href="#facilities">Facilities</a> / <a href="#">Brodie Building</a> / Micro-Analytical Facility</nav>
+
+<section class="on-navy" style="background: #003057; color: #FFFFFF">
+<div class="wrap hero-pad hero-wrap" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h1 class="h1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em">Micro-Analytical Facility</h1>
+<p style="margin: -8px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 17px; font-weight: 500; color: #FDBF42">Department of Geology</p>
+<p class="lead" style="margin: 0; font-size: 26px; line-height: 1.35; max-width: 560px">Look at minerals, ores, fossils and other materials up close, and find out what they are made of.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; margin-top: 4px; font-family: Figtree, Calibri, sans-serif">
+<a href="#access" style="background: #EAAA00; color: #003057; text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Ask about a project</a>
+<a href="#services" style="color: #FFFFFF; font-size: 16px; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px">See services and fees</a>
+</div>
+<dl class="facts" style="margin: 20px 0 0; padding-top: 24px; border-top: 1px solid #2F5B85; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px 32px; font-family: Figtree, Calibri, sans-serif">
+<div><dt style="font-size: 14px; font-weight: 500; color: #FDBF42">Where</dt><dd style="margin: 2px 0 0; font-size: 17px">Brodie Building</dd></div>
+<div><dt style="font-size: 14px; font-weight: 500; color: #FDBF42">Outside access</dt><dd style="margin: 2px 0 0; font-size: 17px">Paid service or collaboration</dd></div>
+<div><dt style="font-size: 14px; font-weight: 500; color: #FDBF42">Works with</dt><dd style="margin: 2px 0 0; font-size: 17px">Industry, government, universities</dd></div>
+</dl>
+</div>
+<div data-picture-slot="" style="flex: 1 1 400px; min-width: 0; aspect-ratio: 4 / 3; background: #11426E; color: #D6DFE8; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; font-size: 14px; border-bottom: 6px solid #EAAA00">Photo: a researcher loading a sample into the SEM</div>
+</div>
+</section>
+
+<main>
+
+<section class="band wrap" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 0; box-sizing: border-box">
+<h2 class="h2" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.1; color: #003057; letter-spacing: -0.005em">About the facility</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 20px 56px; align-items: flex-start">
+<p style="flex: 1 1 420px; min-width: 0; margin: 0; font-size: 23px; line-height: 1.45">The Micro-Analytical Facility has two labs. In the lapidary lab, samples are cut, ground and polished for analysis. In the scanning electron microscope lab, they are imaged at high magnification and their chemistry is measured.</p>
+<p style="flex: 1 1 420px; min-width: 0; margin: 0; font-size: 19px; line-height: 1.55">The work covers ore mineralogy, mineral exploration, petroleum science and 3D stratigraphy. Brandon University researchers use it, and so do clients from industry, government and other universities. Students learn the instruments through their coursework and research.</p>
+</div>
+</section>
+
+<section class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 72px; box-sizing: border-box">
+<h2 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); margin: -1px; padding: 0; white-space: nowrap">The two labs</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 32px">
+<figure style="flex: 1 1 420px; min-width: 0; margin: 0">
+<div data-picture-slot="" style="width: 100%; aspect-ratio: 16 / 10; background: #ECECEC; color: #404040; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Photo: polishing a thin section</div>
+<figcaption style="margin-top: 16px"><h3 style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-weight: 500; font-size: 21px; color: #003057">Lapidary laboratory</h3><p style="margin: 0; font-size: 18px; line-height: 1.5">Rock saws, lapping machines and polishing machines turn raw samples into flat, polished sections ready for the microscope.</p></figcaption>
+</figure>
+<figure style="flex: 1 1 420px; min-width: 0; margin: 0">
+<div data-picture-slot="" style="width: 100%; aspect-ratio: 16 / 10; background: #ECECEC; color: #404040; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Photo: SEM screen showing an element map</div>
+<figcaption style="margin-top: 16px"><h3 style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-weight: 500; font-size: 21px; color: #003057">Scanning electron microscope laboratory</h3><p style="margin: 0; font-size: 18px; line-height: 1.5">The microscope images the surface of a sample. Its X-ray detector shows which elements are present and where.</p></figcaption>
+</figure>
+</div>
+</section>
+
+<section id="services" style="background: #F5F5F5">
+<div class="band wrap" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 40px; margin-bottom: 36px">
+<h2 class="h2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.1; color: #003057; letter-spacing: -0.005em">Services</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.4; display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px">Rates come from the facility's published fee schedule. <a href="https://www.brandonu.ca/microscope/schedule-of-services-and-fees/" target="_blank" rel="noopener" style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; display: inline-flex; align-items: center; min-height: 44px">See the fee schedule</a></p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 44px 56px; align-items: flex-start">
+<div style="flex: 2 1 520px; min-width: 0">
+<h3 style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 500; font-size: 22px; color: #003057; padding-bottom: 10px; border-bottom: 3px solid #EAAA00; display: inline-block; max-width: 100%">Paid services</h3>
+<p style="margin: 12px 0 22px; font-size: 18px">You send samples and the facility does the work.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 24px 40px">
+
+<li style="min-width: 0"><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; line-height: 1.3; color: #003057">Imaging minerals, fossils and materials</p><p style="margin: 0; font-size: 18px; line-height: 1.45">High-magnification images of surface texture and composition.</p></li>
+
+<li style="min-width: 0"><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; line-height: 1.3; color: #003057">Ore characterization and metal distribution</p><p style="margin: 0; font-size: 18px; line-height: 1.45">Which minerals carry the metals in your ore, and where they sit.</p></li>
+
+<li style="min-width: 0"><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; line-height: 1.3; color: #003057">Concentrate and tailings characterization</p><p style="margin: 0; font-size: 18px; line-height: 1.45">What is in mill concentrate and waste, to help improve recovery.</p></li>
+
+<li style="min-width: 0"><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; line-height: 1.3; color: #003057">Mineral and metallurgical characterization</p><p style="margin: 0; font-size: 18px; line-height: 1.45">Identify and measure the minerals and metal phases in a sample.</p></li>
+
+</ul>
+</div>
+<div style="flex: 1 1 280px; min-width: 0">
+<h3 style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 500; font-size: 22px; color: #003057; padding-bottom: 10px; border-bottom: 3px solid #EAAA00; display: inline-block; max-width: 100%">Research collaboration</h3>
+<p style="margin: 12px 0 22px; font-size: 18px">Longer projects, worked on together with the facility's researchers.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 24px">
+
+<li style="min-width: 0"><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; line-height: 1.3; color: #003057">Hydrothermal alteration studies</p><p style="margin: 0; font-size: 18px; line-height: 1.45">Read how hot fluids changed a rock, as a guide for exploration.</p></li>
+
+<li style="min-width: 0"><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; line-height: 1.3; color: #003057">Deposit genesis, 3D stratigraphy and reservoirs</p><p style="margin: 0; font-size: 18px; line-height: 1.45">How mineral deposits and reservoirs formed.</p></li>
+
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band wrap" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center">
+<div data-picture-slot="" style="flex: 1 1 360px; min-width: 0; aspect-ratio: 3 / 2; background: #ECECEC; color: #404040; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Photo: the JEOL scanning electron microscope</div>
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
+<h2 class="h2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">JEOL JSM-6390LV/GS scanning electron microscope</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.55">It has an Oxford Instruments Ultim Max 100 energy-dispersive X-ray (EDS) detector, plus analytical and imaging software. In low-vacuum mode, many samples can be imaged without a conductive coating.</p>
+<a href="#equipment" style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; font-weight: 500; display: inline-flex; align-items: center; min-height: 44px">See this instrument's page</a>
+</div>
+</section>
+
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 0 32px; box-sizing: border-box"><div style="border-top: 1px solid #D4D4D4"></div></div>
+
+<section class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 72px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 44px 64px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0">
+<h2 class="h2" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">People</h2>
+<a href="#" style="display: flex; gap: 20px; align-items: center; text-decoration: none; color: #404040; font-family: Figtree, Calibri, sans-serif; min-height: 44px">
+<div data-picture-slot="" style="width: 104px; height: 104px; border-radius: 50%; flex: 0 0 auto; background: #ECECEC; color: #404040; display: flex; align-items: center; justify-content: center; font-size: 13px; text-align: center">Photo</div>
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 24px; color: #003057; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #9DB2C5">Ayat Baig</span><span style="font-size: 16px">Facility director</span><span style="font-size: 15px; color: #5C5C5C">Services, quotes and training</span></span>
+</a>
+<p style="margin: 20px 0 0; font-size: 18px; line-height: 1.5; color: #5C5C5C">Other researchers who list the facility on their profile will appear here.</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0">
+<h2 class="h2" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">Research using the facility</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.55">No projects are listed yet. They will appear here when researchers add the facility to their profiles.</p>
+</div>
+</section>
+
+<section style="background: #F5F5F5">
+<div class="band wrap" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 64px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 40px; margin-bottom: 20px">
+<h2 class="h2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.1; color: #003057; letter-spacing: -0.005em">Equipment</h2>
+<a href="#equipment" style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; display: inline-flex; align-items: center; min-height: 44px">See all 18 items</a>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0 48px">
+
+<li style="border-top: 1px solid #D4D4D4"><a href="#equipment" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; min-height: 44px; box-sizing: border-box; text-decoration: none; font-family: Figtree, Calibri, sans-serif; color: #404040">
+<span style="min-width: 0"><span style="display: block; font-size: 17px; color: #003057">Scanning electron microscope</span><span style="display: block; font-size: 14px; color: #5C5C5C">SEM laboratory</span></span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>
+</a></li>
+
+<li style="border-top: 1px solid #D4D4D4"><a href="#equipment" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; min-height: 44px; box-sizing: border-box; text-decoration: none; font-family: Figtree, Calibri, sans-serif; color: #404040">
+<span style="min-width: 0"><span style="display: block; font-size: 17px; color: #003057">Energy-dispersive X-ray detector</span><span style="display: block; font-size: 14px; color: #5C5C5C">SEM laboratory</span></span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>
+</a></li>
+
+<li style="border-top: 1px solid #D4D4D4"><a href="#equipment" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; min-height: 44px; box-sizing: border-box; text-decoration: none; font-family: Figtree, Calibri, sans-serif; color: #404040">
+<span style="min-width: 0"><span style="display: block; font-size: 17px; color: #003057">Portable mining analyzer (XRF)</span><span style="display: block; font-size: 14px; color: #5C5C5C">SEM laboratory</span></span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>
+</a></li>
+
+<li style="border-top: 1px solid #D4D4D4"><a href="#equipment" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; min-height: 44px; box-sizing: border-box; text-decoration: none; font-family: Figtree, Calibri, sans-serif; color: #404040">
+<span style="min-width: 0"><span style="display: block; font-size: 17px; color: #003057">Cathodoluminescence microscope</span><span style="display: block; font-size: 14px; color: #5C5C5C">SEM laboratory</span></span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>
+</a></li>
+
+<li style="border-top: 1px solid #D4D4D4"><a href="#equipment" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; min-height: 44px; box-sizing: border-box; text-decoration: none; font-family: Figtree, Calibri, sans-serif; color: #404040">
+<span style="min-width: 0"><span style="display: block; font-size: 17px; color: #003057">Thin section preparation system</span><span style="display: block; font-size: 14px; color: #5C5C5C">Lapidary laboratory</span></span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>
+</a></li>
+
+<li style="border-top: 1px solid #D4D4D4"><a href="#equipment" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; min-height: 44px; box-sizing: border-box; text-decoration: none; font-family: Figtree, Calibri, sans-serif; color: #404040">
+<span style="min-width: 0"><span style="display: block; font-size: 17px; color: #003057">Lapping and polishing machines</span><span style="display: block; font-size: 14px; color: #5C5C5C">Lapidary laboratory</span></span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>
+</a></li>
+
+<li style="border-top: 1px solid #D4D4D4"><a href="#equipment" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; min-height: 44px; box-sizing: border-box; text-decoration: none; font-family: Figtree, Calibri, sans-serif; color: #404040">
+<span style="min-width: 0"><span style="display: block; font-size: 17px; color: #003057">Rigaku MiniFlex 6G X-ray diffractometer</span><span style="display: block; font-size: 14px; color: #5C5C5C">Micro-Analytical Facility</span></span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>
+</a></li>
+
+</ul>
+</div>
+</section>
+
+<section id="access" style="background: #EAAA00; color: #003057">
+<div class="band wrap" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
+<h2 class="h2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.1; letter-spacing: -0.005em">How to work with the facility</h2>
+<a href="#" style="background: #003057; color: #FFFFFF; text-decoration: none; font-family: Figtree, Calibri, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Send an inquiry</a>
+</div>
+<ol style="flex: 2 1 480px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 22px">
+<li style="display: flex; gap: 20px; align-items: baseline"><span aria-hidden="true" style="flex: 0 0 auto; width: 36px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 40px; line-height: 1">1</span><span style="font-size: 21px; line-height: 1.45; min-width: 0">Tell us about your samples and what you need to find out.</span></li>
+<li style="display: flex; gap: 20px; align-items: baseline"><span aria-hidden="true" style="flex: 0 0 auto; width: 36px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 40px; line-height: 1">2</span><span style="font-size: 21px; line-height: 1.45; min-width: 0">We send you a quote based on the fee schedule.</span></li>
+<li style="display: flex; gap: 20px; align-items: baseline"><span aria-hidden="true" style="flex: 0 0 auto; width: 36px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 40px; line-height: 1">3</span><span style="font-size: 21px; line-height: 1.45; min-width: 0">Send or drop off your samples. We prepare and analyse them, then report back.</span></li>
+</ol>
+</div>
+</section>
+
+<section class="band wrap" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: center">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h2 class="h2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">Contact and location</h2>
+<div style="font-family: Figtree, Calibri, sans-serif; font-size: 17px; line-height: 1.5">
+<p style="margin: 0; font-size: 20px; color: #003057; font-weight: 500">Ayat Baig</p>
+<p style="margin: 0">Facility director</p>
+<a href="mailto:baiga@brandonu.ca" style="display: inline-flex; align-items: center; min-height: 44px">baiga@brandonu.ca</a>
+</div>
+<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 17px; line-height: 1.5">Brodie Building, Brandon University campus.<br>Visits by appointment.</p>
+</div>
+<div data-picture-slot="" style="flex: 1 1 420px; min-width: 0; aspect-ratio: 2 / 1; background: #ECECEC; color: #404040; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Campus map: Brodie Building</div>
+</section>
+
+<p class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 32px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">Last updated [Date]</p>
+</main>
+
+<div aria-hidden="true" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 56px; box-sizing: border-box"><img src="img/wheat-navy.webp" alt="" style="display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto"></div>
+
+<footer class="on-navy" style="background: #003057; color: #C9D3DF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 0; display: flex; flex-wrap: wrap-reverse; gap: 24px 48px; align-items: flex-end">
+<img src="img/chevron.png" alt="" aria-hidden="true" style="display: block; width: 212px; height: auto; flex: 0 0 auto">
+<div style="flex: 1 1 400px; padding-bottom: 48px; display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 14px"><img src="img/research-white.webp" alt="Brandon University Research" style="display: block; height: 40px; width: auto; align-self: flex-start"><p style="margin: 0; letter-spacing: 0.075em; text-transform: uppercase; color: #FFFFFF">Brandon, Manitoba</p></div>
+<p style="margin: 0">Questions about this site? <a href="#" style="color: #FDBF42">Contact BU Communications</a></p>
+</div>
+</div>
+</footer>
+</div></template>
+<template id="p-chemistry-labs"><style>
+:host{display:block;margin:0;background:#FFFFFF}
+*,*::before,*::after{box-sizing:border-box}
+a{color:#005283}a:hover{color:#003057}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #005283;outline-offset:2px}
+.on-navy a:focus-visible,.on-navy button:focus-visible{outline-color:#FDBF42}
+.on-gold a:focus-visible,.on-gold button:focus-visible{outline-color:#003057}
+::selection{background:#EAAA00;color:#003057}
+.bu-braid{height:12px;background:url(img/braid.png) repeat-x left center;background-size:auto 12px}
+.card:hover .card-title{text-decoration:underline;text-underline-offset:4px}
+.nav-link{display:inline-block;padding:6px 0 7px;line-height:1.3}
+.btn-solid:hover{background:#004577}
+@media (max-width: 640px){
+.wrap{padding-left:20px !important;padding-right:20px !important}
+.h1{font-size:40px !important}
+.lead{font-size:21px !important}
+.h2{font-size:28px !important}
+.hero-sec{padding-top:28px !important}
+.search-row{flex-direction:column}
+.search-row button{width:100%}
+.hero-pad{padding-top:36px !important;padding-bottom:36px !important}
+.main-pad{padding-top:36px !important;padding-bottom:48px !important}
+.main-nav{gap:0 22px !important}
+.nav-link{padding:10px 0 11px}
+.dl3{grid-template-columns:1fr !important}
+.tool{flex-direction:column !important;align-items:stretch !important}
+.two{grid-template-columns:1fr !important}
+}
+.gear-row:hover .gear-name{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:640px){
+.hero-wrap{gap:28px !important}
+.facts{grid-template-columns:1fr !important;gap:12px !important}
+}
+</style><div style="font-family: 'Crimson Text', Georgia, serif; color: #404040; background: #FFFFFF; min-height: 100vh">
+
+
+
+<header style="background: #FFFFFF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif">
+<div style="display: flex; align-items: center; gap: 16px">
+<a href="#home" style="display: block; line-height: 0"><img src="img/logo-navy.png" alt="Brandon University" style="display: block; height: 44px; width: auto"></a>
+<span aria-hidden="true" style="width: 1px; height: 32px; background: #D0D0D0"></span>
+<a href="#home" style="font-size: 14px; font-weight: 500; letter-spacing: 0.075em; text-transform: uppercase; color: #003057; text-decoration: none">Research</a>
+</div>
+<nav class="main-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
+<a class="nav-link" href="#people" style="color: #404040; text-decoration: none">People</a>
+<a class="nav-link" href="#equipment" style="color: #404040; text-decoration: none">Equipment</a>
+<a class="nav-link" href="#facilities" aria-current="page" style="color: #003057; text-decoration: none; font-weight: 600; box-shadow: inset 0 -3px 0 #EAAA00">Facilities</a>
+<a class="nav-link" href="#projects" style="color: #404040; text-decoration: none">Projects</a>
+</nav>
+</div>
+</header>
+<div class="bu-braid" aria-hidden="true"></div>
+
+<nav aria-label="Breadcrumb" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040"><a href="#facilities">Facilities</a> / <a href="#">Brodie Building</a> / Chemistry instrument labs</nav>
+
+<section class="on-navy" style="background: #003057; color: #FFFFFF">
+<div class="wrap hero-pad hero-wrap" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h1 class="h1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em">Chemistry instrument labs</h1>
+<p style="margin: -8px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 17px; font-weight: 500; color: #FDBF42">Research lab<span aria-hidden="true" style="display:inline-block;width:1px;height:14px;background:#8FA6BD;margin:0 8px;vertical-align:-1px"></span>Department of Chemistry</p>
+<p class="lead" style="margin: 0; font-size: 26px; line-height: 1.35; max-width: 620px">Separate, identify and measure the compounds in a sample, from NMR and infrared to HPLC.</p>
+</div>
+<div style="flex: 0 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 22px; font-family: Figtree, Calibri, sans-serif">
+<dl class="facts" style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 32px; border-top: 1px solid #2F5B85; padding-top: 20px">
+<div><dt style="font-size: 14px; font-weight: 500; color: #FDBF42">Where</dt><dd style="margin: 2px 0 0; font-size: 17px">Brodie Building</dd></div>
+<div><dt style="font-size: 14px; font-weight: 500; color: #FDBF42">Outside access</dt><dd style="margin: 2px 0 0; font-size: 17px">Ask the department</dd></div>
+</dl>
+<a href="#ask" style="align-self: flex-start; background: #EAAA00; color: #003057; text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Ask about this lab</a>
+</div>
+</div>
+</section>
+
+<main class="wrap main-pad" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 72px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px 64px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 56px">
+
+<section>
+<h2 class="h2" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.1; color: #003057; letter-spacing: -0.005em">About these labs</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; max-width: 700px">The Department of Chemistry's shared instruments for research and senior lab courses. They cover the main ways chemists work out what a substance is: spectroscopy to read its structure, chromatography to separate a mixture, and electrochemistry to see how it reacts.</p>
+</section>
+
+<section>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: baseline; justify-content: space-between; margin-bottom: 20px">
+<h2 class="h2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.1; color: #003057; letter-spacing: -0.005em">Equipment here</h2>
+<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 16px">13 items</p>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0 48px">
+
+<li style="border-top: 1px solid #D4D4D4"><a class="gear-row" href="#equipment" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; min-height: 44px; box-sizing: border-box; text-decoration: none; font-family: Figtree, Calibri, sans-serif; color: #404040">
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 3px"><span class="gear-name" style="font-size: 17px; color: #003057">NMR spectrometer (60 MHz)</span><span style="font-family: 'Crimson Text', Georgia, serif; font-size: 17px; line-height: 1.4">Works out the structure of organic molecules.</span><span style="font-size: 14px; color: #5C5C5C">Varian EM-360L</span></span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>
+</a></li>
+
+<li style="border-top: 1px solid #D4D4D4"><a class="gear-row" href="#equipment" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; min-height: 44px; box-sizing: border-box; text-decoration: none; font-family: Figtree, Calibri, sans-serif; color: #404040">
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 3px"><span class="gear-name" style="font-size: 17px; color: #003057">FT-IR spectrometer</span><span style="font-family: 'Crimson Text', Georgia, serif; font-size: 17px; line-height: 1.4">Identifies chemical bonds from the infrared light a sample absorbs.</span><span style="font-size: 14px; color: #5C5C5C">ABB</span></span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>
+</a></li>
+
+<li style="border-top: 1px solid #D4D4D4"><a class="gear-row" href="#equipment" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; min-height: 44px; box-sizing: border-box; text-decoration: none; font-family: Figtree, Calibri, sans-serif; color: #404040">
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 3px"><span class="gear-name" style="font-size: 17px; color: #003057">UV-visible spectrophotometer</span><span style="font-family: 'Crimson Text', Georgia, serif; font-size: 17px; line-height: 1.4">Measures how much light a solution absorbs, and at which colours.</span><span style="font-size: 14px; color: #5C5C5C">Agilent 8453</span></span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>
+</a></li>
+
+<li style="border-top: 1px solid #D4D4D4"><a class="gear-row" href="#equipment" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; min-height: 44px; box-sizing: border-box; text-decoration: none; font-family: Figtree, Calibri, sans-serif; color: #404040">
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 3px"><span class="gear-name" style="font-size: 17px; color: #003057">HPLC system</span><span style="font-family: 'Crimson Text', Georgia, serif; font-size: 17px; line-height: 1.4">Separates the compounds in a liquid mixture so each can be measured.</span><span style="font-size: 14px; color: #5C5C5C">Waters</span></span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>
+</a></li>
+
+<li style="border-top: 1px solid #D4D4D4"><a class="gear-row" href="#equipment" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; min-height: 44px; box-sizing: border-box; text-decoration: none; font-family: Figtree, Calibri, sans-serif; color: #404040">
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 3px"><span class="gear-name" style="font-size: 17px; color: #003057">Nano-flow LC pump</span><span style="font-family: 'Crimson Text', Georgia, serif; font-size: 17px; line-height: 1.4">Runs separations on very small samples.</span><span style="font-size: 14px; color: #5C5C5C">Agilent 1200 series</span></span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>
+</a></li>
+
+<li style="border-top: 1px solid #D4D4D4"><a class="gear-row" href="#equipment" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; min-height: 44px; box-sizing: border-box; text-decoration: none; font-family: Figtree, Calibri, sans-serif; color: #404040">
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 3px"><span class="gear-name" style="font-size: 17px; color: #003057">Nitrogen generator</span><span style="font-family: 'Crimson Text', Georgia, serif; font-size: 17px; line-height: 1.4">Supplies nitrogen for mass spectrometry.</span><span style="font-size: 14px; color: #5C5C5C">Peak Scientific</span></span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>
+</a></li>
+
+<li style="border-top: 1px solid #D4D4D4"><a class="gear-row" href="#equipment" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; min-height: 44px; box-sizing: border-box; text-decoration: none; font-family: Figtree, Calibri, sans-serif; color: #404040">
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 3px"><span class="gear-name" style="font-size: 17px; color: #003057">Microplate reader</span><span style="font-family: 'Crimson Text', Georgia, serif; font-size: 17px; line-height: 1.4">Reads absorbance and fluorescence across 96-well plates.</span><span style="font-size: 14px; color: #5C5C5C">Molecular Devices SpectraMax M2</span></span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>
+</a></li>
+
+<li style="border-top: 1px solid #D4D4D4"><a class="gear-row" href="#equipment" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; min-height: 44px; box-sizing: border-box; text-decoration: none; font-family: Figtree, Calibri, sans-serif; color: #404040">
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 3px"><span class="gear-name" style="font-size: 17px; color: #003057">Cyclic voltammetry system</span><span style="font-family: 'Crimson Text', Georgia, serif; font-size: 17px; line-height: 1.4">Shows how a compound gains and loses electrons.</span><span style="font-size: 14px; color: #5C5C5C">BASi</span></span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>
+</a></li>
+
+<li style="border-top: 1px solid #D4D4D4"><a class="gear-row" href="#equipment" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; min-height: 44px; box-sizing: border-box; text-decoration: none; font-family: Figtree, Calibri, sans-serif; color: #404040">
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 3px"><span class="gear-name" style="font-size: 17px; color: #003057">Variable-temperature cell holder</span><span style="font-family: 'Crimson Text', Georgia, serif; font-size: 17px; line-height: 1.4">Holds a sample at a set temperature during spectroscopy.</span><span style="font-size: 14px; color: #5C5C5C">Specac</span></span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>
+</a></li>
+
+<li style="border-top: 1px solid #D4D4D4"><a class="gear-row" href="#equipment" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; min-height: 44px; box-sizing: border-box; text-decoration: none; font-family: Figtree, Calibri, sans-serif; color: #404040">
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 3px"><span class="gear-name" style="font-size: 17px; color: #003057">Solvent purification system</span><span style="font-family: 'Crimson Text', Georgia, serif; font-size: 17px; line-height: 1.4">Supplies dry, oxygen-free solvents for sensitive reactions.</span><span style="font-size: 14px; color: #5C5C5C">Innovative Technology</span></span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>
+</a></li>
+
+<li style="border-top: 1px solid #D4D4D4"><a class="gear-row" href="#equipment" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; min-height: 44px; box-sizing: border-box; text-decoration: none; font-family: Figtree, Calibri, sans-serif; color: #404040">
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 3px"><span class="gear-name" style="font-size: 17px; color: #003057">Gel and blot imager</span><span style="font-family: 'Crimson Text', Georgia, serif; font-size: 17px; line-height: 1.4">Photographs gels and blots for protein and DNA work.</span><span style="font-size: 14px; color: #5C5C5C">ChemiDoc</span></span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>
+</a></li>
+
+<li style="border-top: 1px solid #D4D4D4"><a class="gear-row" href="#equipment" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; min-height: 44px; box-sizing: border-box; text-decoration: none; font-family: Figtree, Calibri, sans-serif; color: #404040">
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 3px"><span class="gear-name" style="font-size: 17px; color: #003057">Blot scanner</span><span style="font-family: 'Crimson Text', Georgia, serif; font-size: 17px; line-height: 1.4">Scans western blots.</span><span style="font-size: 14px; color: #5C5C5C">LI-COR C-DiGit</span></span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>
+</a></li>
+
+<li style="border-top: 1px solid #D4D4D4"><a class="gear-row" href="#equipment" style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; min-height: 44px; box-sizing: border-box; text-decoration: none; font-family: Figtree, Calibri, sans-serif; color: #404040">
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 3px"><span class="gear-name" style="font-size: 17px; color: #003057">Inverted microscope</span><span style="font-family: 'Crimson Text', Georgia, serif; font-size: 17px; line-height: 1.4">Views cells growing in dishes and flasks.</span><span style="font-size: 14px; color: #5C5C5C">VWR</span></span>
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>
+</a></li>
+
+</ul>
+</section>
+
+<section style="background: #F5F5F5; padding: 20px 28px; display: flex; flex-wrap: wrap; gap: 4px 32px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif">
+<p style="margin: 0; flex: 1 1 360px; font-size: 17px; line-height: 1.5; color: #404040">A fuller profile, with photos, services and the people who run these labs, is on its way.</p>
+<a href="#ask" style="font-size: 16px; display: inline-flex; align-items: center; min-height: 44px">Tell us what you'd use it for</a>
+</section>
+</div>
+
+<aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 40px">
+<section id="ask" style="background: #EAAA00; color: #003057; padding: 28px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
+<h2 class="h2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; letter-spacing: -0.005em">Ask about this lab</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.45">Tell the Department of Chemistry what you want to measure. They'll tell you if it's possible and who can help.</p>
+<a href="#" style="background: #003057; color: #FFFFFF; text-decoration: none; font-family: Figtree, Calibri, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; margin-top: 6px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Send an inquiry</a>
+</section>
+
+<section style="font-family: Figtree, Calibri, sans-serif; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-weight: 500; font-size: 22px; color: #003057">Find it</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.5">Brodie Building, Brandon University campus. Visits by appointment.</p>
+</section>
+
+<section style="font-family: Figtree, Calibri, sans-serif; display: flex; flex-direction: column; gap: 4px">
+<h2 style="margin: 0 0 6px; font-weight: 500; font-size: 22px; color: #003057">Also in Brodie Building</h2>
+<a href="#micro-analytical-facility" style="display: flex; align-items: center; padding: 10px 0; border-bottom: 1px solid #D4D4D4; font-size: 17px; text-decoration: none; min-height: 48px; box-sizing: border-box">Micro-Analytical Facility</a>
+<a href="#" style="display: flex; align-items: center; padding: 10px 0; border-bottom: 1px solid #D4D4D4; font-size: 17px; text-decoration: none; min-height: 48px; box-sizing: border-box">Chemistry physical chemistry lab</a>
+<a href="#" style="display: flex; align-items: center; padding: 10px 0; border-bottom: 1px solid #D4D4D4; font-size: 17px; text-decoration: none; min-height: 48px; box-sizing: border-box">Functional Genomics Laboratory</a>
+</section>
+
+<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">Last updated [Date]</p>
+</aside>
+</main>
+
+<div aria-hidden="true" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 56px; box-sizing: border-box"><img src="img/wheat-navy.webp" alt="" style="display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto"></div>
+
+<footer class="on-navy" style="background: #003057; color: #C9D3DF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 0; display: flex; flex-wrap: wrap-reverse; gap: 24px 48px; align-items: flex-end">
+<img src="img/chevron.png" alt="" aria-hidden="true" style="display: block; width: 212px; height: auto; flex: 0 0 auto">
+<div style="flex: 1 1 400px; padding-bottom: 48px; display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 14px"><img src="img/research-white.webp" alt="Brandon University Research" style="display: block; height: 40px; width: auto; align-self: flex-start"><p style="margin: 0; letter-spacing: 0.075em; text-transform: uppercase; color: #FFFFFF">Brandon, Manitoba</p></div>
+<p style="margin: 0">Questions about this site? <a href="#" style="color: #FDBF42">Contact BU Communications</a></p>
+</div>
+</div>
+</footer>
+</div></template>
+<template id="p-equipment"><style>
+:host{display:block;margin:0;background:#FFFFFF}
+*,*::before,*::after{box-sizing:border-box}
+a{color:#005283}a:hover{color:#003057}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #005283;outline-offset:2px}
+.on-navy a:focus-visible,.on-navy button:focus-visible{outline-color:#FDBF42}
+.on-gold a:focus-visible,.on-gold button:focus-visible{outline-color:#003057}
+::selection{background:#EAAA00;color:#003057}
+.bu-braid{height:12px;background:url(img/braid.png) repeat-x left center;background-size:auto 12px}
+.card:hover .card-title{text-decoration:underline;text-underline-offset:4px}
+.nav-link{display:inline-block;padding:6px 0 7px;line-height:1.3}
+.btn-solid:hover{background:#004577}
+@media (max-width: 640px){
+.wrap{padding-left:20px !important;padding-right:20px !important}
+.h1{font-size:40px !important}
+.lead{font-size:21px !important}
+.h2{font-size:28px !important}
+.hero-sec{padding-top:28px !important}
+.search-row{flex-direction:column}
+.search-row button{width:100%}
+.hero-pad{padding-top:36px !important;padding-bottom:36px !important}
+.main-pad{padding-top:36px !important;padding-bottom:48px !important}
+.main-nav{gap:0 22px !important}
+.nav-link{padding:10px 0 11px}
+.dl3{grid-template-columns:1fr !important}
+.tool{flex-direction:column !important;align-items:stretch !important}
+.two{grid-template-columns:1fr !important}
+}
+summary:focus-visible{outline:3px solid #005283;outline-offset:3px}
+.eq-row:hover .eq-name{text-decoration:underline;text-underline-offset:4px}
+.f-opt{display:flex;gap:12px;align-items:center;min-height:44px;font-size:16px;cursor:pointer}
+.f-opt input{width:20px;height:20px;margin:0;accent-color:#003057;flex:0 0 auto}
+.f-sum{list-style:none;display:none;align-items:center;justify-content:space-between;min-height:48px;padding:0 16px;border:1px solid #003057;color:#003057;font-weight:600;font-size:15px;cursor:pointer;box-sizing:border-box}
+.f-sum::-webkit-details-marker{display:none}
+details[open] .f-chev{transform:rotate(180deg)}
+details.filters::details-content{content-visibility:visible;display:block}
+@supports not selector(::details-content){.f-sum{display:flex}}
+.btn-ghost:hover{background:#F0F4F8}
+@media (max-width:640px){
+.f-aside{max-width:none !important;flex:1 1 100% !important}
+.f-sum{display:flex}
+details.filters:not([open])::details-content{content-visibility:hidden;display:none}
+.filters-:host{display:block;padding-top:16px}
+.eq-row{grid-template-columns:minmax(0,1fr) !important}
+.eq-side{flex-direction:row !important;justify-content:space-between !important;align-items:center !important;text-align:left !important}
+}
+</style><div style="font-family: 'Crimson Text', Georgia, serif; color: #404040; background: #FFFFFF; min-height: 100vh">
+
+
+
+<header style="background: #FFFFFF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif">
+<div style="display: flex; align-items: center; gap: 16px">
+<a href="#home" style="display: block; line-height: 0"><img src="img/logo-navy.png" alt="Brandon University" style="display: block; height: 44px; width: auto"></a>
+<span aria-hidden="true" style="width: 1px; height: 32px; background: #D0D0D0"></span>
+<a href="#home" style="font-size: 14px; font-weight: 500; letter-spacing: 0.075em; text-transform: uppercase; color: #003057; text-decoration: none">Research</a>
+</div>
+<nav class="main-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
+<a class="nav-link" href="#people" style="color: #404040; text-decoration: none">People</a>
+<a class="nav-link" href="#equipment" aria-current="page" style="color: #003057; text-decoration: none; font-weight: 600; box-shadow: inset 0 -3px 0 #EAAA00">Equipment</a>
+<a class="nav-link" href="#facilities" style="color: #404040; text-decoration: none">Facilities</a>
+<a class="nav-link" href="#projects" style="color: #404040; text-decoration: none">Projects</a>
+</nav>
+</div>
+</header>
+<div class="bu-braid" aria-hidden="true"></div>
+
+<section class="wrap hero-sec" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<h1 class="h1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em; color: #003057">Equipment</h1>
+<p class="lead" style="margin: 0; font-size: 24px; line-height: 1.4; max-width: 680px">Instruments, collections and specialist gear across campus. If it's here, you can ask about it.</p>
+<form role="search" style="display: flex; flex-direction: column; gap: 8px; max-width: 720px; margin-top: 4px; font-family: Figtree, Calibri, sans-serif">
+<label for="eq-search" style="font-size: 16px; font-weight: 600; color: #003057">Search equipment</label>
+<div class="search-row" style="display: flex; gap: 8px">
+<input id="eq-search" type="search" placeholder="Try &quot;spectrometer&quot;, &quot;piano&quot; or &quot;3D&quot;" style="flex: 1 1 auto; min-width: 0; font: 16px Figtree, Calibri, sans-serif; padding: 12px 14px; min-height: 48px; box-sizing: border-box; border: 1px solid #6B6B6B; color: #404040; background: #FFFFFF">
+<button class="btn-solid" type="submit" style="flex: 0 0 auto; background: #003057; color: #FFFFFF; border: 0; font: 600 15px Figtree, Calibri, sans-serif; letter-spacing: 0.075em; text-transform: uppercase; padding: 0 28px; min-height: 48px; cursor: pointer">Search</button>
+</div>
+</form>
+</section>
+
+<main class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 16px 32px 64px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
+
+<aside class="f-aside" aria-label="Filters" style="flex: 1 1 240px; max-width: 300px; min-width: 0; font-family: Figtree, Calibri, sans-serif">
+<details class="filters">
+<summary class="f-sum"><span>Filters</span><svg class="f-chev" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></summary>
+<div class="filters-body" style="display: flex; flex-direction: column; gap: 28px">
+<fieldset style="margin: 0; padding: 0; border: 0; min-width: 0">
+<legend style="padding: 0 0 4px; font-size: 18px; font-weight: 600; color: #003057">Can I use it?</legend>
+
+<label class="f-opt"><input type="checkbox"><span>Paid service</span></label>
+
+<label class="f-opt"><input type="checkbox"><span>Collaboration</span></label>
+
+<label class="f-opt"><input type="checkbox"><span>Bookable</span></label>
+
+<label class="f-opt"><input type="checkbox"><span>Teaching use only</span></label>
+
+<label class="f-opt"><input type="checkbox"><span>On display</span></label>
+
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0; min-width: 0">
+<legend style="padding: 0 0 4px; font-size: 18px; font-weight: 600; color: #003057">Building</legend>
+
+<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Brodie Building</span><span style="color: #5C5C5C; font-size: 15px">251</span></label>
+
+<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Queen Elizabeth II Music Building</span><span style="color: #5C5C5C; font-size: 15px">71</span></label>
+
+<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Library Building</span><span style="color: #5C5C5C; font-size: 15px">18</span></label>
+
+<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Health Studies Building</span><span style="color: #5C5C5C; font-size: 15px">10</span></label>
+
+<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Healthy Living Centre</span><span style="color: #5C5C5C; font-size: 15px">10</span></label>
+
+<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Clark Hall</span><span style="color: #5C5C5C; font-size: 15px">8</span></label>
+
+<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Geology Core Facility</span><span style="color: #5C5C5C; font-size: 15px">3</span></label>
+
+<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Education Building</span><span style="color: #5C5C5C; font-size: 15px">2</span></label>
+
+<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">McMaster Hall</span><span style="color: #5C5C5C; font-size: 15px">2</span></label>
+
+<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">McKenzie Building</span><span style="color: #5C5C5C; font-size: 15px">1</span></label>
+
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0; min-width: 0">
+<legend style="padding: 0 0 4px; font-size: 18px; font-weight: 600; color: #003057">Kind of equipment</legend>
+
+<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Imaging and microscopy</span><span style="color: #5C5C5C; font-size: 15px">80</span></label>
+
+<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Music and performance</span><span style="color: #5C5C5C; font-size: 15px">69</span></label>
+
+<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Life sciences</span><span style="color: #5C5C5C; font-size: 15px">49</span></label>
+
+<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Earth and field</span><span style="color: #5C5C5C; font-size: 15px">46</span></label>
+
+<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Analytical chemistry</span><span style="color: #5C5C5C; font-size: 15px">43</span></label>
+
+<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Physics and astronomy</span><span style="color: #5C5C5C; font-size: 15px">26</span></label>
+
+<a href="#" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 16px">Show all 12 kinds</a>
+</fieldset>
+</div>
+</details>
+</aside>
+
+<section aria-label="Results" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 2px solid #003057; font-family: Figtree, Calibri, sans-serif">
+<p style="margin: 0; font-size: 17px">Showing 12 of 376 items</p>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 16px">Sort by <select style="font: 16px Figtree, Calibri, sans-serif; padding: 8px 10px; border: 1px solid #6B6B6B; background: #FFFFFF; color: #404040; min-height: 44px"><option>Most relevant</option><option>Name A to Z</option><option>Building</option></select></label>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none">
+
+<li class="eq-row" style="padding: 22px 0; border-bottom: 1px solid #D4D4D4; display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px 32px; align-items: start">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<a class="eq-name" href="#micro-analytical-facility" style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #003057; text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; align-self: flex-start">Scanning electron microscope</a>
+<span style="font-size: 18px; line-height: 1.45">Images surfaces at very high magnification and maps the elements in them.</span>
+
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">JEOL JSM-6390LV</span>
+
+
+<span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 16px; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap"><span>In the</span><a href="#micro-analytical-facility" style="display: inline-flex; align-items: center; gap: 4px; min-height: 32px">Micro-Analytical Facility<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a></span>
+
+
+</div>
+<div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
+<span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">Paid service</span>
+<a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
+</div>
+</li>
+
+<li class="eq-row" style="padding: 22px 0; border-bottom: 1px solid #D4D4D4; display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px 32px; align-items: start">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<a class="eq-name" href="#chemistry-labs" style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #003057; text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; align-self: flex-start">NMR spectrometer (60 MHz)</a>
+<span style="font-size: 18px; line-height: 1.45">Works out the structure of organic molecules.</span>
+
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Varian EM-360L</span>
+
+
+<span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 16px; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap"><span>In the</span><a href="#chemistry-labs" style="display: inline-flex; align-items: center; gap: 4px; min-height: 32px">Chemistry instrument labs<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a></span>
+
+
+</div>
+<div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
+<span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">Ask the department</span>
+<a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
+</div>
+</li>
+
+<li class="eq-row" style="padding: 22px 0; border-bottom: 1px solid #D4D4D4; display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px 32px; align-items: start">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<a class="eq-name" href="#" style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #003057; text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; align-self: flex-start">Virtual dissection table</a>
+<span style="font-size: 18px; line-height: 1.45">A life-size touchscreen for exploring human anatomy in 3D.</span>
+
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Anatomage</span>
+
+
+
+<span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Brodie Building<span aria-hidden="true" style="display:inline-block;width:1px;height:11px;background:#9AA6B2;margin:0 8px;vertical-align:-1px"></span>Faculty of Science</span>
+
+</div>
+<div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
+<span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">Teaching use only</span>
+<a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
+</div>
+</li>
+
+<li class="eq-row" style="padding: 22px 0; border-bottom: 1px solid #D4D4D4; display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px 32px; align-items: start">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<a class="eq-name" href="#" style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #003057; text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; align-self: flex-start">X-ray diffractometer</a>
+<span style="font-size: 18px; line-height: 1.45">Identifies the minerals and crystals in a powdered sample.</span>
+
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Rigaku MiniFlex</span>
+
+
+
+<span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Brodie Building<span aria-hidden="true" style="display:inline-block;width:1px;height:11px;background:#9AA6B2;margin:0 8px;vertical-align:-1px"></span>Department of Geology</span>
+
+</div>
+<div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
+<span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">Ask the department</span>
+<a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
+</div>
+</li>
+
+<li class="eq-row" style="padding: 22px 0; border-bottom: 1px solid #D4D4D4; display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px 32px; align-items: start">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<a class="eq-name" href="#" style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #003057; text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; align-self: flex-start">Gravity meter</a>
+<span style="font-size: 18px; line-height: 1.45">Measures tiny changes in gravity to map what lies underground.</span>
+
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">LaCoste &amp; Romberg</span>
+
+
+
+<span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Brodie Building<span aria-hidden="true" style="display:inline-block;width:1px;height:11px;background:#9AA6B2;margin:0 8px;vertical-align:-1px"></span>Department of Geology</span>
+
+</div>
+<div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
+<span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">Ask the department</span>
+<a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
+</div>
+</li>
+
+<li class="eq-row" style="padding: 22px 0; border-bottom: 1px solid #D4D4D4; display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px 32px; align-items: start">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<a class="eq-name" href="#" style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #003057; text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; align-self: flex-start">Eye tracker</a>
+<span style="font-size: 18px; line-height: 1.45">Records where people look on a screen, for reading and attention studies.</span>
+
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Tobii Pro Fusion</span>
+
+
+
+<span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Brodie Building<span aria-hidden="true" style="display:inline-block;width:1px;height:11px;background:#9AA6B2;margin:0 8px;vertical-align:-1px"></span>Physics and Astronomy</span>
+
+</div>
+<div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
+<span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">Ask the department</span>
+<a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
+</div>
+</li>
+
+<li class="eq-row" style="padding: 22px 0; border-bottom: 1px solid #D4D4D4; display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px 32px; align-items: start">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<a class="eq-name" href="#" style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #003057; text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; align-self: flex-start">Bioreactor (7.5 litre)</a>
+<span style="font-size: 18px; line-height: 1.45">Grows cells and microbes under tightly controlled conditions.</span>
+
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">BioFlo 310</span>
+
+
+
+<span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Brodie Building<span aria-hidden="true" style="display:inline-block;width:1px;height:11px;background:#9AA6B2;margin:0 8px;vertical-align:-1px"></span>Department of Biology</span>
+
+</div>
+<div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
+<span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">Ask the department</span>
+<a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
+</div>
+</li>
+
+<li class="eq-row" style="padding: 22px 0; border-bottom: 1px solid #D4D4D4; display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px 32px; align-items: start">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<a class="eq-name" href="#" style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #003057; text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; align-self: flex-start">Swimming respirometer</a>
+<span style="font-size: 18px; line-height: 1.45">Measures how much oxygen fish use as they swim.</span>
+
+
+
+<span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Brodie Building<span aria-hidden="true" style="display:inline-block;width:1px;height:11px;background:#9AA6B2;margin:0 8px;vertical-align:-1px"></span>Department of Biology</span>
+
+</div>
+<div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
+<span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">Ask the department</span>
+<a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
+</div>
+</li>
+
+<li class="eq-row" style="padding: 22px 0; border-bottom: 1px solid #D4D4D4; display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px 32px; align-items: start">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<a class="eq-name" href="#" style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #003057; text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; align-self: flex-start">Mass spectrometer</a>
+<span style="font-size: 18px; line-height: 1.45">Identifies molecules by their mass.</span>
+
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Bruker HCT Ultra</span>
+
+
+
+<span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Brodie Building<span aria-hidden="true" style="display:inline-block;width:1px;height:11px;background:#9AA6B2;margin:0 8px;vertical-align:-1px"></span>Environmental and Life Sciences</span>
+
+</div>
+<div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
+<span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">Ask the department</span>
+<a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
+</div>
+</li>
+
+<li class="eq-row" style="padding: 22px 0; border-bottom: 1px solid #D4D4D4; display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px 32px; align-items: start">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<a class="eq-name" href="#" style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #003057; text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; align-self: flex-start">Patient simulator</a>
+<span style="font-size: 18px; line-height: 1.45">A full-size manikin for practising nursing care.</span>
+
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Laerdal Nursing Anne</span>
+
+
+
+<span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Clark Hall<span aria-hidden="true" style="display:inline-block;width:1px;height:11px;background:#9AA6B2;margin:0 8px;vertical-align:-1px"></span>Faculty of Health Studies</span>
+
+</div>
+<div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
+<span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">Teaching use only</span>
+<a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
+</div>
+</li>
+
+<li class="eq-row" style="padding: 22px 0; border-bottom: 1px solid #D4D4D4; display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px 32px; align-items: start">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<a class="eq-name" href="#" style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #003057; text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; align-self: flex-start">Concert grand piano</a>
+<span style="font-size: 18px; line-height: 1.45">A nine-foot concert grand used for performance and teaching.</span>
+
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Steinway &amp; Sons Model D</span>
+
+
+
+<span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">QE II Music Building<span aria-hidden="true" style="display:inline-block;width:1px;height:11px;background:#9AA6B2;margin:0 8px;vertical-align:-1px"></span>School of Music</span>
+
+</div>
+<div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
+<span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">Ask the department</span>
+<a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
+</div>
+</li>
+
+<li class="eq-row" style="padding: 22px 0; border-bottom: 1px solid #D4D4D4; display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px 32px; align-items: start">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<a class="eq-name" href="#" style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #003057; text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; align-self: flex-start">Polar bear</a>
+<span style="font-size: 18px; line-height: 1.45">A mounted polar bear from the natural history collection.</span>
+
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Natural history display</span>
+
+
+
+<span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Brodie Building<span aria-hidden="true" style="display:inline-block;width:1px;height:11px;background:#9AA6B2;margin:0 8px;vertical-align:-1px"></span>Natural history collection</span>
+
+</div>
+<div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
+<span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">On display</span>
+<a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
+</div>
+</li>
+
+</ul>
+<a class="btn-ghost" href="#" style="align-self: center; margin-top: 32px; border: 1px solid #003057; color: #003057; text-decoration: none; font-family: Figtree, Calibri, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Show more</a>
+</section>
+</main>
+
+<div aria-hidden="true" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 56px; box-sizing: border-box"><img src="img/wheat-navy.webp" alt="" style="display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto"></div>
+
+<footer class="on-navy" style="background: #003057; color: #C9D3DF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 0; display: flex; flex-wrap: wrap-reverse; gap: 24px 48px; align-items: flex-end">
+<img src="img/chevron.png" alt="" aria-hidden="true" style="display: block; width: 212px; height: auto; flex: 0 0 auto">
+<div style="flex: 1 1 400px; padding-bottom: 48px; display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 14px"><img src="img/research-white.webp" alt="Brandon University Research" style="display: block; height: 40px; width: auto; align-self: flex-start"><p style="margin: 0; letter-spacing: 0.075em; text-transform: uppercase; color: #FFFFFF">Brandon, Manitoba</p></div>
+<p style="margin: 0">Questions about this site? <a href="#" style="color: #FDBF42">Contact BU Communications</a></p>
+</div>
+</div>
+</footer>
+</div></template>
+<template id="p-projects"><style>
+:host{display:block;margin:0;background:#FFFFFF}
+*,*::before,*::after{box-sizing:border-box}
+a{color:#005283}a:hover{color:#003057}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #005283;outline-offset:2px}
+.on-navy a:focus-visible,.on-navy button:focus-visible{outline-color:#FDBF42}
+.on-gold a:focus-visible,.on-gold button:focus-visible{outline-color:#003057}
+::selection{background:#EAAA00;color:#003057}
+.bu-braid{height:12px;background:url(img/braid.png) repeat-x left center;background-size:auto 12px}
+.card:hover .card-title{text-decoration:underline;text-underline-offset:4px}
+.nav-link{display:inline-block;padding:6px 0 7px;line-height:1.3}
+.btn-solid:hover{background:#004577}
+@media (max-width: 640px){
+.wrap{padding-left:20px !important;padding-right:20px !important}
+.h1{font-size:40px !important}
+.lead{font-size:21px !important}
+.h2{font-size:28px !important}
+.hero-sec{padding-top:28px !important}
+.search-row{flex-direction:column}
+.search-row button{width:100%}
+.hero-pad{padding-top:36px !important;padding-bottom:36px !important}
+.main-pad{padding-top:36px !important;padding-bottom:48px !important}
+.main-nav{gap:0 22px !important}
+.nav-link{padding:10px 0 11px}
+.dl3{grid-template-columns:1fr !important}
+.tool{flex-direction:column !important;align-items:stretch !important}
+.two{grid-template-columns:1fr !important}
+}
+</style><div style="font-family: 'Crimson Text', Georgia, serif; color: #404040; background: #FFFFFF; min-height: 100vh">
+
+
+<header style="background: #FFFFFF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif">
+<div style="display: flex; align-items: center; gap: 16px">
+<a href="#home" style="display: block; line-height: 0"><img src="img/logo-navy.png" alt="Brandon University" style="display: block; height: 44px; width: auto"></a>
+<span aria-hidden="true" style="width: 1px; height: 32px; background: #D0D0D0"></span>
+<a href="#home" style="font-size: 14px; font-weight: 500; letter-spacing: 0.075em; text-transform: uppercase; color: #003057; text-decoration: none">Research</a>
+</div>
+<nav class="main-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
+<a class="nav-link" href="#people" style="color: #404040; text-decoration: none">People</a>
+<a class="nav-link" href="#equipment" style="color: #404040; text-decoration: none">Equipment</a>
+<a class="nav-link" href="#facilities" style="color: #404040; text-decoration: none">Facilities</a>
+<a class="nav-link" href="#projects" aria-current="page" style="color: #003057; text-decoration: none; font-weight: 600; box-shadow: inset 0 -3px 0 #EAAA00">Projects</a>
+</nav>
+</div>
+</header>
+<div class="bu-braid" aria-hidden="true"></div>
+
+<section class="wrap hero-sec" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 32px; display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h1 class="h1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em; color: #003057">Projects</h1>
+<p class="lead" style="margin: 0; font-size: 24px; line-height: 1.4; max-width: 680px">Research under way and recently finished at Brandon University, with the people and equipment behind it.</p>
+</div>
+<form role="search" style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 8px; font-family: Figtree, Calibri, sans-serif">
+<label for="pj-search" style="font-size: 14px; font-weight: 600; color: #003057">Search projects</label>
+<div class="search-row" style="display: flex; gap: 8px">
+<input id="pj-search" type="search" placeholder="Try &quot;gallery&quot; or a researcher's name" style="flex: 1 1 auto; min-width: 0; font: 16px Figtree, Calibri, sans-serif; padding: 12px 14px; border: 1px solid #8A8A8A; color: #404040; background: #FFFFFF">
+<button type="submit" style="flex: 0 0 auto; background: #003057; color: #FFFFFF; border: 0; font: 600 14px Figtree, Calibri, sans-serif; letter-spacing: 0.075em; text-transform: uppercase; padding: 0 20px; min-height: 48px; cursor: pointer">Search</button>
+</div>
+</form>
+</section>
+
+<main class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
+
+<div class="tool" style="display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between; border-bottom: 1px solid #D0D0D0; font-family: Figtree, Calibri, sans-serif">
+<p style="margin: 0; font-size: 15px; padding-bottom: 8px">Showing 9 projects</p>
+<label style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 15px; padding-bottom: 8px">Department
+<select style="font: 15px Figtree, Calibri, sans-serif; padding: 8px 10px; border: 1px solid #8A8A8A; background: #FFFFFF; color: #404040; min-height: 44px; min-width: 0; max-width: 100%">
+<option>All departments</option><option>Anthropology</option><option>Biology</option><option>Environmental Science</option><option>Geology</option><option>Physics &amp; Astronomy</option><option>Research &amp; Graduate Studies</option>
+</select></label>
+</div>
+
+<section aria-label="Results" style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 44px 32px">
+
+<a class="card" href="#what-were-you-wearing" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #404040; min-width: 0">
+<div style="width: 100%; aspect-ratio: 16 / 9; background: #ECECEC; color: #404040; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Project photo</div>
+<span style="margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-family: Figtree, Calibri, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #005283">Research &amp; Graduate Studies</span>
+<span class="card-title" style="font-family: Figtree, Calibri, sans-serif; font-size: 22px; line-height: 1.25; color: #003057">What Were You Wearing?</span>
+<span style="font-size: 18px; line-height: 1.45">A virtual gallery built from interviews with survivors of sexual assault about the clothing they were wearing at the time.</span>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040">Nick Brown, with Candice Waddell-Henowitch</span>
+</a>
+
+<a class="card" href="#" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #404040; min-width: 0">
+<div style="width: 100%; aspect-ratio: 16 / 9; background: #ECECEC; color: #404040; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Project photo</div>
+<span style="margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-family: Figtree, Calibri, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #005283">Geology</span>
+<span class="card-title" style="font-family: Figtree, Calibri, sans-serif; font-size: 22px; line-height: 1.25; color: #003057">[Project title]</span>
+<span style="font-size: 18px; line-height: 1.45">[One or two sentences in plain language about what the project is and why it matters.]</span>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040">[Lead researcher]</span>
+</a>
+
+<a class="card" href="#" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #404040; min-width: 0">
+<div style="width: 100%; aspect-ratio: 16 / 9; background: #ECECEC; color: #404040; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Project photo</div>
+<span style="margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-family: Figtree, Calibri, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #005283">Biology</span>
+<span class="card-title" style="font-family: Figtree, Calibri, sans-serif; font-size: 22px; line-height: 1.25; color: #003057">[Project title]</span>
+<span style="font-size: 18px; line-height: 1.45">[One or two sentences in plain language about what the project is and why it matters.]</span>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040">[Lead researcher]</span>
+</a>
+
+<a class="card" href="#" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #404040; min-width: 0">
+<div style="width: 100%; aspect-ratio: 16 / 9; background: #ECECEC; color: #404040; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Project photo</div>
+<span style="margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-family: Figtree, Calibri, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #005283">Environmental Science</span>
+<span class="card-title" style="font-family: Figtree, Calibri, sans-serif; font-size: 22px; line-height: 1.25; color: #003057">[Project title]</span>
+<span style="font-size: 18px; line-height: 1.45">[One or two sentences in plain language about what the project is and why it matters.]</span>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040">[Lead researcher], with [Name]</span>
+</a>
+
+<a class="card" href="#" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #404040; min-width: 0">
+<div style="width: 100%; aspect-ratio: 16 / 9; background: #ECECEC; color: #404040; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Project photo</div>
+<span style="margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-family: Figtree, Calibri, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #005283">Anthropology</span>
+<span class="card-title" style="font-family: Figtree, Calibri, sans-serif; font-size: 22px; line-height: 1.25; color: #003057">[Project title]</span>
+<span style="font-size: 18px; line-height: 1.45">[One or two sentences in plain language about what the project is and why it matters.]</span>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040">[Lead researcher]</span>
+</a>
+
+<a class="card" href="#" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #404040; min-width: 0">
+<div style="width: 100%; aspect-ratio: 16 / 9; background: #ECECEC; color: #404040; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Project photo</div>
+<span style="margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-family: Figtree, Calibri, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #005283">Physics &amp; Astronomy</span>
+<span class="card-title" style="font-family: Figtree, Calibri, sans-serif; font-size: 22px; line-height: 1.25; color: #003057">[Project title]</span>
+<span style="font-size: 18px; line-height: 1.45">[One or two sentences in plain language about what the project is and why it matters.]</span>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040">[Lead researcher]</span>
+</a>
+
+<a class="card" href="#" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #404040; min-width: 0">
+<div style="width: 100%; aspect-ratio: 16 / 9; background: #ECECEC; color: #404040; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Project photo</div>
+<span style="margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-family: Figtree, Calibri, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #005283">Biology</span>
+<span class="card-title" style="font-family: Figtree, Calibri, sans-serif; font-size: 22px; line-height: 1.25; color: #003057">[Project title]</span>
+<span style="font-size: 18px; line-height: 1.45">[One or two sentences in plain language about what the project is and why it matters.]</span>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040">[Lead researcher], with [Name]</span>
+</a>
+
+<a class="card" href="#" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #404040; min-width: 0">
+<div style="width: 100%; aspect-ratio: 16 / 9; background: #ECECEC; color: #404040; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Project photo</div>
+<span style="margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-family: Figtree, Calibri, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #005283">Geology</span>
+<span class="card-title" style="font-family: Figtree, Calibri, sans-serif; font-size: 22px; line-height: 1.25; color: #003057">[Project title]</span>
+<span style="font-size: 18px; line-height: 1.45">[One or two sentences in plain language about what the project is and why it matters.]</span>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040">[Lead researcher]</span>
+</a>
+
+<a class="card" href="#" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #404040; min-width: 0">
+<div style="width: 100%; aspect-ratio: 16 / 9; background: #ECECEC; color: #404040; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Project photo</div>
+<span style="margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-family: Figtree, Calibri, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #005283">Anthropology</span>
+<span class="card-title" style="font-family: Figtree, Calibri, sans-serif; font-size: 22px; line-height: 1.25; color: #003057">[Project title]</span>
+<span style="font-size: 18px; line-height: 1.45">[One or two sentences in plain language about what the project is and why it matters.]</span>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040">[Lead researcher]</span>
+</a>
+
+</div>
+<a href="#" style="align-self: center; margin-top: 12px; border: 1px solid #003057; color: #003057; text-decoration: none; font-family: Figtree, Calibri, sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.075em; text-transform: uppercase; padding: 13px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Show more</a>
+</section>
+
+<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 14px; max-width: 720px">Working on a project that isn't listed? Tell BU Communications and we'll add it. <a href="#">Contact BU Communications</a></p>
+</main>
+
+<div aria-hidden="true" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 56px; box-sizing: border-box"><img src="img/wheat-navy.webp" alt="" style="display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto"></div>
+
+<footer class="on-navy" style="background: #003057; color: #C9D3DF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 0; display: flex; flex-wrap: wrap-reverse; gap: 24px 48px; align-items: flex-end">
+<img src="img/chevron.png" alt="" aria-hidden="true" style="display: block; width: 212px; height: auto; flex: 0 0 auto">
+<div style="flex: 1 1 400px; padding-bottom: 48px; display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 14px"><img src="img/research-white.webp" alt="Brandon University Research" style="display: block; height: 40px; width: auto; align-self: flex-start"><p style="margin: 0; letter-spacing: 0.075em; text-transform: uppercase; color: #FFFFFF">Brandon, Manitoba</p></div>
+<p style="margin: 0">Questions about this site? <a href="#" style="color: #FDBF42">Contact BU Communications</a></p>
+</div>
+</div>
+</footer>
+</div></template>
+<template id="p-what-were-you-wearing"><style>
+:host{display:block;margin:0;background:#FFFFFF}
+*,*::before,*::after{box-sizing:border-box}
+a{color:#005283}a:hover{color:#003057}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #005283;outline-offset:2px}
+.on-navy a:focus-visible,.on-navy button:focus-visible{outline-color:#FDBF42}
+.on-gold a:focus-visible,.on-gold button:focus-visible{outline-color:#003057}
+::selection{background:#EAAA00;color:#003057}
+.bu-braid{height:12px;background:url(img/braid.png) repeat-x left center;background-size:auto 12px}
+.card:hover .card-title{text-decoration:underline;text-underline-offset:4px}
+.nav-link{display:inline-block;padding:6px 0 7px;line-height:1.3}
+.btn-solid:hover{background:#004577}
+@media (max-width: 640px){
+.wrap{padding-left:20px !important;padding-right:20px !important}
+.h1{font-size:40px !important}
+.lead{font-size:21px !important}
+.h2{font-size:28px !important}
+.hero-sec{padding-top:28px !important}
+.search-row{flex-direction:column}
+.search-row button{width:100%}
+.hero-pad{padding-top:36px !important;padding-bottom:36px !important}
+.main-pad{padding-top:36px !important;padding-bottom:48px !important}
+.main-nav{gap:0 22px !important}
+.nav-link{padding:10px 0 11px}
+.dl3{grid-template-columns:1fr !important}
+.tool{flex-direction:column !important;align-items:stretch !important}
+.two{grid-template-columns:1fr !important}
+}
+</style><div style="font-family: 'Crimson Text', Georgia, serif; color: #404040; background: #FFFFFF; min-height: 100vh">
+
+
+<header style="background: #FFFFFF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif">
+<div style="display: flex; align-items: center; gap: 16px">
+<a href="#home" style="display: block; line-height: 0"><img src="img/logo-navy.png" alt="Brandon University" style="display: block; height: 44px; width: auto"></a>
+<span aria-hidden="true" style="width: 1px; height: 32px; background: #D0D0D0"></span>
+<a href="#home" style="font-size: 14px; font-weight: 500; letter-spacing: 0.075em; text-transform: uppercase; color: #003057; text-decoration: none">Research</a>
+</div>
+<nav class="main-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
+<a class="nav-link" href="#people" style="color: #404040; text-decoration: none">People</a>
+<a class="nav-link" href="#equipment" style="color: #404040; text-decoration: none">Equipment</a>
+<a class="nav-link" href="#facilities" style="color: #404040; text-decoration: none">Facilities</a>
+<a class="nav-link" href="#projects" aria-current="page" style="color: #003057; text-decoration: none; font-weight: 600; box-shadow: inset 0 -3px 0 #EAAA00">Projects</a>
+</nav>
+</div>
+</header>
+<div class="bu-braid" aria-hidden="true"></div>
+
+<nav aria-label="Breadcrumb" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040"><a href="#projects">Projects</a> / What Were You Wearing?</nav>
+
+<section class="on-navy" style="background: #003057; color: #FFFFFF">
+<div class="wrap hero-pad" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap-reverse; gap: 48px; align-items: center">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h1 class="h1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em">What Were You Wearing?</h1>
+<p class="lead" style="margin: 0; font-size: 26px; line-height: 1.35; max-width: 600px">A virtual gallery built from interviews with survivors of sexual assault about the clothing they were wearing at the time.</p>
+<dl class="dl3" style="margin: 4px 0 0; display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 16px 40px; font-family: Figtree, Calibri, sans-serif; border-top: 1px solid #23507A; padding-top: 16px">
+<div><dt style="font-size: 12px; letter-spacing: 0.075em; text-transform: uppercase; color: #FDBF42">Status</dt><dd style="margin: 4px 0 0; font-size: 16px; display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #EAAA00; display: inline-block"></span>Active</dd></div>
+<div><dt style="font-size: 12px; letter-spacing: 0.075em; text-transform: uppercase; color: #FDBF42">Lead researcher</dt><dd style="margin: 4px 0 0; font-size: 16px"><a href="#nick-brown" style="color: #FFFFFF; text-underline-offset: 4px">Nick Brown</a></dd></div>
+<div><dt style="font-size: 12px; letter-spacing: 0.075em; text-transform: uppercase; color: #FDBF42">Working with</dt><dd style="margin: 4px 0 0; font-size: 16px"><a href="#" style="color: #FFFFFF; text-underline-offset: 4px">Candice Waddell-Henowitch</a></dd></div>
+</dl>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; margin-top: 8px; font-family: Figtree, Calibri, sans-serif">
+<a href="#contact" style="background: #EAAA00; color: #003057; text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Contact Nick about this project</a>
+<a href="#equipment" style="color: #FFFFFF; font-size: 15px; text-underline-offset: 4px">See the equipment used</a>
+</div>
+</div>
+<div data-picture-slot="" style="flex: 1 1 420px; aspect-ratio: 16 / 9; background: #11426E; color: #C9D3DF; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px; border-bottom: 6px solid #EAAA00">Photo: [a still from the gallery]</div>
+</div>
+</section>
+
+<main class="wrap main-pad" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 72px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 56px">
+
+<section>
+<h2 class="h2" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; color: #003057; letter-spacing: -0.005em">About the project</h2>
+<div style="font-size: 19px; line-height: 1.6; display: flex; flex-direction: column; gap: 12px; max-width: 700px">
+<p style="margin: 0">What Were You Wearing? is a virtual gallery built from interviews with survivors of sexual assault. Each person talks about the clothing they were wearing at the time.</p>
+<p style="margin: 0; border: 1px dashed #B5B5B5; color: #5C5C5C; padding: 14px 16px; box-sizing: border-box">[Two or three short paragraphs in plain language: why the project exists, who took part, and what a visitor to the gallery sees and hears. To be written with Nick and Candice.]</p>
+</div>
+</section>
+
+<section>
+<h2 class="h2" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; color: #003057; letter-spacing: -0.005em">Photos and video</h2>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div data-picture-slot="" style="width: 100%; aspect-ratio: 16 / 9; background: #ECECEC; color: #404040; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px; text-align: center; padding: 0 16px; box-sizing: border-box">Video: [project video, if there is one]</div>
+<div class="two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+<div data-picture-slot="" style="width: 100%; aspect-ratio: 3 / 2; background: #ECECEC; color: #404040; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 13px">Photo: [the gallery]</div>
+<div data-picture-slot="" style="width: 100%; aspect-ratio: 3 / 2; background: #ECECEC; color: #404040; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 13px">Photo: [filming or editing]</div>
+</div>
+</div>
+</section>
+
+<section>
+<h2 class="h2" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; color: #003057; letter-spacing: -0.005em">People involved</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 24px; font-family: Figtree, Calibri, sans-serif">
+<a class="card" href="#nick-brown" style="display: flex; gap: 14px; align-items: center; text-decoration: none; color: #404040">
+<img src="img/nick.jpg" alt="" style="display: block; width: 72px; height: 72px; flex: 0 0 auto; border-radius: 50%; object-fit: cover; object-position: 50% 30%; background: #ECECEC">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #005283">Lead researcher</span><span class="card-title" style="font-size: 18px; color: #003057">Nick Brown</span><span style="font-size: 14px">Knowledge Mobilization Officer</span></span>
+</a>
+<a class="card" href="#" style="display: flex; gap: 14px; align-items: center; text-decoration: none; color: #404040">
+<div data-picture-slot="" style="width: 72px; height: 72px; border-radius: 50%; flex: 0 0 auto; background: #ECECEC; color: #404040; display: flex; align-items: center; justify-content: center; font-size: 11px">Photo</div>
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #005283">Researcher</span><span class="card-title" style="font-size: 18px; color: #003057">Candice Waddell-Henowitch</span><span style="font-size: 14px">[Role and department]</span></span>
+</a>
+</div>
+</section>
+
+<section aria-labelledby="pf">
+<h2 id="pf" class="h2" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; color: #003057; letter-spacing: -0.005em">Partners and funding</h2>
+<div class="two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; font-family: Figtree, Calibri, sans-serif">
+
+<div><h3 style="margin: 0 0 12px; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; color: #003057">Partners</h3><p style="margin: 0; font-size: 15px; line-height: 1.45; border: 1px dashed #B5B5B5; color: #5C5C5C; padding: 14px 16px; box-sizing: border-box">[Partner organizations, if any. Optional: this block is left out if empty.]</p></div>
+
+<div><h3 style="margin: 0 0 12px; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; color: #003057">Funding</h3><p style="margin: 0; font-size: 15px; line-height: 1.45; border: 1px dashed #B5B5B5; color: #5C5C5C; padding: 14px 16px; box-sizing: border-box">[Funder and program, if any. Optional: this block is left out if empty.]</p></div>
+</div>
+</section>
+</div>
+
+<aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 36px">
+<section class="on-gold" id="contact" style="background: #EAAA00; color: #003057; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 500; font-size: 26px; letter-spacing: -0.005em">get in touch.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.45">Questions about the project, a media request, or a way to take part? Write to Nick Brown, the lead researcher, and say a little about what you're after.</p>
+<a href="#nick-brown" style="background: #003057; color: #FFFFFF; text-decoration: none; font-family: Figtree, Calibri, sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.075em; text-transform: uppercase; padding: 13px 18px; text-align: center; min-height: 46px; box-sizing: border-box" data-anchor="contact">Contact Nick Brown</a>
+</section>
+
+<section id="equipment">
+<h2 style="margin: 0 0 12px; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; color: #003057">Facility and equipment used</h2>
+<div style="border-top: 1px solid #E3E3E3; font-family: Figtree, Calibri, sans-serif">
+<a class="card" href="#facilities" style="display: flex; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid #E3E3E3; text-decoration: none; color: #404040"><img src="img/kms-control-desk.jpg" alt="" style="display: block; width: 56px; height: 56px; flex: 0 0 auto; object-fit: cover; background: #ECECEC"><div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span class="card-title" style="font-size: 16px; color: #003057">Knowledge Mobilization Suite</span><span style="font-size: 13px">Facility<span aria-hidden="true" style="display: inline-block; width: 1px; height: 10px; background: #9AA6B2; margin: 0 6px; vertical-align: -1px"></span>Research &amp; Graduate Studies</span></div><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a>
+
+<a class="card" href="#equipment" style="display: flex; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid #E3E3E3; text-decoration: none; color: #404040"><img src="img/eq-tricaster.jpg" alt="" style="display: block; width: 56px; height: 56px; flex: 0 0 auto; object-fit: cover; background: #ECECEC"><div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span class="card-title" style="font-size: 16px; color: #003057">TriCaster multi-camera production system</span><span style="font-size: 13px">Knowledge Mobilization Suite</span></div><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a>
+
+<a class="card" href="#equipment" style="display: flex; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid #E3E3E3; text-decoration: none; color: #404040"><img src="img/eq-ptz-camera.jpg" alt="" style="display: block; width: 56px; height: 56px; flex: 0 0 auto; object-fit: cover; background: #ECECEC"><div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span class="card-title" style="font-size: 16px; color: #003057">PTZ (pan-tilt-zoom) cameras</span><span style="font-size: 13px">Knowledge Mobilization Suite</span></div><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a>
+
+<a class="card" href="#equipment" style="display: flex; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid #E3E3E3; text-decoration: none; color: #404040"><img src="img/eq-teleprompter.jpg" alt="" style="display: block; width: 56px; height: 56px; flex: 0 0 auto; object-fit: cover; background: #ECECEC"><div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span class="card-title" style="font-size: 16px; color: #003057">Teleprompter</span><span style="font-size: 13px">Knowledge Mobilization Suite</span></div><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a>
+
+</div>
+<p style="margin: 10px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 13px; color: #5C5C5C">[Confirm the full equipment list with Nick.]</p>
+</section>
+
+<section style="font-family: Figtree, Calibri, sans-serif">
+<h2 style="margin: 0 0 12px; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; color: #003057">Project details</h2>
+<dl style="margin: 0; border-top: 1px solid #E3E3E3; font-size: 16px">
+<div style="display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px solid #E3E3E3"><dt style="width: 96px; flex: 0 0 auto; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C; padding-top: 3px">Status</dt><dd style="margin: 0">Active</dd></div>
+<div style="display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px solid #E3E3E3"><dt style="width: 96px; flex: 0 0 auto; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C; padding-top: 3px">Started</dt><dd style="margin: 0; color: #5C5C5C">[Year]</dd></div>
+<div style="display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px solid #E3E3E3"><dt style="width: 96px; flex: 0 0 auto; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C; padding-top: 3px">Department</dt><dd style="margin: 0">Research &amp; Graduate Studies</dd></div>
+
+</dl>
+</section>
+
+<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 13px; color: #5C5C5C">Last updated [Date]</p>
+</aside>
+</main>
+
+<div aria-hidden="true" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 56px; box-sizing: border-box"><img src="img/wheat-navy.webp" alt="" style="display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto"></div>
+
+<footer class="on-navy" style="background: #003057; color: #C9D3DF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 0; display: flex; flex-wrap: wrap-reverse; gap: 24px 48px; align-items: flex-end">
+<img src="img/chevron.png" alt="" aria-hidden="true" style="display: block; width: 212px; height: auto; flex: 0 0 auto">
+<div style="flex: 1 1 400px; padding-bottom: 48px; display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 14px"><img src="img/research-white.webp" alt="Brandon University Research" style="display: block; height: 40px; width: auto; align-self: flex-start"><p style="margin: 0; letter-spacing: 0.075em; text-transform: uppercase; color: #FFFFFF">Brandon, Manitoba</p></div>
+<p style="margin: 0">Questions about this site? <a href="#" style="color: #FDBF42">Contact BU Communications</a></p>
+</div>
+</div>
+</footer>
+</div></template>
+<template id="p-home"><style>
+:host{display:block;margin:0;background:#FFFFFF}
+*,*::before,*::after{box-sizing:border-box}
+a{color:#005283}a:hover{color:#003057}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #005283;outline-offset:2px}
+.on-navy a:focus-visible,.on-navy button:focus-visible{outline-color:#FDBF42}
+.on-gold a:focus-visible,.on-gold button:focus-visible{outline-color:#003057}
+::selection{background:#EAAA00;color:#003057}
+.bu-braid{height:12px;background:url(img/braid.png) repeat-x left center;background-size:auto 12px}
+.card:hover .card-title{text-decoration:underline;text-underline-offset:4px}
+.nav-link{display:inline-block;padding:6px 0 7px;line-height:1.3}
+.btn-solid:hover{background:#004577}
+@media (max-width: 640px){
+.wrap{padding-left:20px !important;padding-right:20px !important}
+.h1{font-size:40px !important}
+.lead{font-size:21px !important}
+.h2{font-size:28px !important}
+.hero-sec{padding-top:28px !important}
+.search-row{flex-direction:column}
+.search-row button{width:100%}
+.hero-pad{padding-top:36px !important;padding-bottom:36px !important}
+.main-pad{padding-top:36px !important;padding-bottom:48px !important}
+.main-nav{gap:0 22px !important}
+.nav-link{padding:10px 0 11px}
+.dl3{grid-template-columns:1fr !important}
+.tool{flex-direction:column !important;align-items:stretch !important}
+.two{grid-template-columns:1fr !important}
+}
+</style><div style="font-family: 'Crimson Text', Georgia, serif; color: #404040; background: #FFFFFF; min-height: 100vh">
+
+
+<header style="background: #FFFFFF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif">
+<div style="display: flex; align-items: center; gap: 16px">
+<a href="#home" style="display: block; line-height: 0"><img src="img/logo-navy.png" alt="Brandon University" style="display: block; height: 44px; width: auto"></a>
+<span aria-hidden="true" style="width: 1px; height: 32px; background: #D0D0D0"></span>
+<a href="#home" style="font-size: 14px; font-weight: 500; letter-spacing: 0.075em; text-transform: uppercase; color: #003057; text-decoration: none">Research</a>
+</div>
+<nav class="main-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
+<a class="nav-link" href="#people" style="color: #404040; text-decoration: none">People</a>
+<a class="nav-link" href="#equipment" style="color: #404040; text-decoration: none">Equipment</a>
+<a class="nav-link" href="#facilities" style="color: #404040; text-decoration: none">Facilities</a>
+<a class="nav-link" href="#projects" aria-current="page" style="color: #003057; text-decoration: none; font-weight: 600; box-shadow: inset 0 -3px 0 #EAAA00">Projects</a>
+</nav>
+</div>
+</header>
+<section class="on-navy" style="background:#003057;color:#FFFFFF">
+<div class="wrap hero-pad" style="max-width:1200px;margin:0 auto;padding:72px 32px 80px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px 56px;align-items:center"><div style="display:flex;flex-direction:column;gap:22px">
+<h1 class="h1" style="margin:0;font-family:Figtree,Calibri,sans-serif;font-weight:300;font-size:60px;line-height:1.05;max-width:16ch">Work with Brandon University researchers</h1>
+<p class="lead" style="margin:0;font-size:24px;line-height:1.4;max-width:40ch;color:#E4E9EF">Find the people, equipment and spaces behind research at BU, and get in touch with them directly.</p>
+<form data-go="equipment" class="search-row" style="display:flex;flex-wrap:wrap;gap:8px;max-width:640px;font-family:Figtree,Calibri,sans-serif">
+<label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search</label>
+<input id="q" type="search" placeholder="Try &quot;microscope&quot; or a researcher's name" style="flex:1 1 280px;font:16px Figtree,Calibri,sans-serif;padding:12px 14px;border:0;min-height:48px">
+<button style="background:#EAAA00;color:#003057;border:0;font:600 15px Figtree,Calibri,sans-serif;letter-spacing:.075em;text-transform:uppercase;padding:0 26px;min-height:48px;cursor:pointer">Search</button>
+</form></div><figure style="margin:0"><img src="img/kms-control-desk.jpg" alt="The control desk in the Knowledge Mobilization Suite" style="display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:6px solid #EAAA00"><figcaption style="margin-top:10px;font:14px Figtree,Calibri,sans-serif;color:#C9D3DF">The Knowledge Mobilization Suite</figcaption></figure></div></section>
+<div class="bu-braid"></div>
+<main class="wrap main-pad" style="max-width:1200px;margin:0 auto;padding:64px 32px 88px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:8px 40px">
+<a class="card" href="#people" style="display:flex;flex-direction:column;gap:8px;padding:24px 0;border-top:3px solid #003057;text-decoration:none;color:#404040"><span class="card-title" style="font-family:Figtree,Calibri,sans-serif;font-size:24px;color:#003057">People &#8250;</span><span style="font-size:18px;line-height:1.45">Researchers and staff, what they work on and how to reach them.</span></a>
+<a class="card" href="#equipment" style="display:flex;flex-direction:column;gap:8px;padding:24px 0;border-top:3px solid #003057;text-decoration:none;color:#404040"><span class="card-title" style="font-family:Figtree,Calibri,sans-serif;font-size:24px;color:#003057">Equipment &#8250;</span><span style="font-size:18px;line-height:1.45">Search instruments and tools across campus, from microscopes to recording gear.</span></a>
+<a class="card" href="#facilities" style="display:flex;flex-direction:column;gap:8px;padding:24px 0;border-top:3px solid #003057;text-decoration:none;color:#404040"><span class="card-title" style="font-family:Figtree,Calibri,sans-serif;font-size:24px;color:#003057">Facilities &#8250;</span><span style="font-size:18px;line-height:1.45">Labs and spaces, with the services they offer to partners and the public.</span></a>
+<a class="card" href="#projects" style="display:flex;flex-direction:column;gap:8px;padding:24px 0;border-top:3px solid #003057;text-decoration:none;color:#404040"><span class="card-title" style="font-family:Figtree,Calibri,sans-serif;font-size:24px;color:#003057">Projects &#8250;</span><span style="font-size:18px;line-height:1.45">Research under way and recently finished, with the people behind it.</span></a>
+</main><footer class="on-navy" style="background: #003057; color: #C9D3DF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 0; display: flex; flex-wrap: wrap-reverse; gap: 24px 48px; align-items: flex-end">
+<img src="img/chevron.png" alt="" aria-hidden="true" style="display: block; width: 212px; height: auto; flex: 0 0 auto">
+<div style="flex: 1 1 400px; padding-bottom: 48px; display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 14px"><img src="img/research-white.webp" alt="Brandon University Research" style="display: block; height: 40px; width: auto; align-self: flex-start"><p style="margin: 0; letter-spacing: 0.075em; text-transform: uppercase; color: #FFFFFF">Brandon, Manitoba</p></div>
+<p style="margin: 0">Questions about this site? <a href="#" style="color: #FDBF42">Contact BU Communications</a></p>
+</div>
+</div>
+</footer>
+</div></template>
+<template id="p-people"><style>
+:host{display:block;margin:0;background:#FFFFFF}
+*,*::before,*::after{box-sizing:border-box}
+a{color:#005283}a:hover{color:#003057}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #005283;outline-offset:2px}
+.on-navy a:focus-visible,.on-navy button:focus-visible{outline-color:#FDBF42}
+.on-gold a:focus-visible,.on-gold button:focus-visible{outline-color:#003057}
+::selection{background:#EAAA00;color:#003057}
+.bu-braid{height:12px;background:url(img/braid.png) repeat-x left center;background-size:auto 12px}
+.card:hover .card-title{text-decoration:underline;text-underline-offset:4px}
+.nav-link{display:inline-block;padding:6px 0 7px;line-height:1.3}
+.btn-solid:hover{background:#004577}
+@media (max-width: 640px){
+.wrap{padding-left:20px !important;padding-right:20px !important}
+.h1{font-size:40px !important}
+.lead{font-size:21px !important}
+.h2{font-size:28px !important}
+.hero-sec{padding-top:28px !important}
+.search-row{flex-direction:column}
+.search-row button{width:100%}
+.hero-pad{padding-top:36px !important;padding-bottom:36px !important}
+.main-pad{padding-top:36px !important;padding-bottom:48px !important}
+.main-nav{gap:0 22px !important}
+.nav-link{padding:10px 0 11px}
+.dl3{grid-template-columns:1fr !important}
+.tool{flex-direction:column !important;align-items:stretch !important}
+.two{grid-template-columns:1fr !important}
+}
+</style><div style="font-family: 'Crimson Text', Georgia, serif; color: #404040; background: #FFFFFF; min-height: 100vh">
+
+
+<header style="background: #FFFFFF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif">
+<div style="display: flex; align-items: center; gap: 16px">
+<a href="#home" style="display: block; line-height: 0"><img src="img/logo-navy.png" alt="Brandon University" style="display: block; height: 44px; width: auto"></a>
+<span aria-hidden="true" style="width: 1px; height: 32px; background: #D0D0D0"></span>
+<a href="#home" style="font-size: 14px; font-weight: 500; letter-spacing: 0.075em; text-transform: uppercase; color: #003057; text-decoration: none">Research</a>
+</div>
+<nav class="main-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
+<a class="nav-link" href="#people" style="color: #404040; text-decoration: none">People</a>
+<a class="nav-link" href="#equipment" style="color: #404040; text-decoration: none">Equipment</a>
+<a class="nav-link" href="#facilities" style="color: #404040; text-decoration: none">Facilities</a>
+<a class="nav-link" href="#projects" aria-current="page" style="color: #003057; text-decoration: none; font-weight: 600; box-shadow: inset 0 -3px 0 #EAAA00">Projects</a>
+</nav>
+</div>
+</header>
+<div class="bu-braid" aria-hidden="true"></div>
+<section class="wrap hero-sec" style="max-width:1200px;margin:0 auto;padding:48px 32px 32px;display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;justify-content:space-between">
+<div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:14px">
+<h1 class="h1" style="margin:0;font-family:Figtree,Calibri,sans-serif;font-weight:300;font-size:60px;line-height:1.02;letter-spacing:-0.005em;color:#003057">People</h1>
+<p class="lead" style="margin:0;font-size:24px;line-height:1.4;max-width:680px">Brandon University researchers and staff you can contact about their work.</p>
+</div>
+<form role="search" style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:8px;font-family:Figtree,Calibri,sans-serif">
+<label for="pp-search" style="font-size:14px;font-weight:600;color:#003057">Search people</label>
+<div class="search-row" style="display:flex;gap:8px">
+<input id="pp-search" type="search" placeholder="Try a name or a topic, like &quot;video&quot;" style="flex:1 1 auto;min-width:0;font:16px Figtree,Calibri,sans-serif;padding:12px 14px;border:1px solid #8A8A8A;color:#404040;background:#FFFFFF">
+<button type="submit" style="flex:0 0 auto;background:#003057;color:#FFFFFF;border:0;font:600 14px Figtree,Calibri,sans-serif;letter-spacing:0.075em;text-transform:uppercase;padding:0 20px;min-height:48px;cursor:pointer">Search</button>
+</div>
+</form>
+</section>
+<main class="wrap main-pad" style="max-width:1200px;margin:0 auto;padding:0 32px 64px;display:flex;flex-direction:column;gap:32px">
+<div class="tool" style="display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;border-bottom:1px solid #D0D0D0;font-family:Figtree,Calibri,sans-serif">
+<p style="margin:0;font-size:15px;padding-bottom:8px">Showing 3 people</p>
+<label style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;padding-bottom:8px">Department
+<select style="font:15px Figtree,Calibri,sans-serif;padding:8px 10px;border:1px solid #8A8A8A;background:#FFFFFF;color:#404040;min-height:44px;min-width:0;max-width:100%">
+<option>All departments</option><option>Anthropology</option><option>Biology</option><option>Environmental Science</option><option>Geology</option><option>Physics &amp; Astronomy</option><option>Research &amp; Graduate Studies</option>
+</select></label>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:44px 32px;align-items:start"><article style="background: #ECECEC; display: flex; flex-direction: column">
+<div style="position: relative">
+<img src="img/nick.jpg" alt="Nick Brown" style="display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 10%; background: #D6D6D6; border-bottom: 5px solid #EAAA00">
+
+</div>
+<div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 12px; letter-spacing: 0.075em; text-transform: uppercase; color: #003057"><span style="display: block">Knowledge Mobilization</span><span style="display: block; margin-top: 3px">Research &amp; Graduate Studies</span></p>
+<div>
+<h2 style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 30px; line-height: 1.1; letter-spacing: -0.005em; color: #003057">Nick Brown</h2>
+<p style="margin: 4px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Pronouns: </span>he/him</p>
+</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.45">Helps BU researchers share their work with the public through broadcast, audio, video and social media.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; font-family: Figtree, Calibri, sans-serif">
+<span style="border: 1px solid #9AA6B2; background: #FFFFFF; padding: 4px 10px; font-size: 13px">Audio mixing</span>
+<span style="border: 1px solid #9AA6B2; background: #FFFFFF; padding: 4px 10px; font-size: 13px">Video editing</span>
+</div>
+<a href="#nick-brown" style="margin-top: 4px; background: #003057; color: #FFFFFF; text-decoration: none; font-family: Figtree, Calibri, sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.075em; text-transform: uppercase; padding: 13px 16px; text-align: center; min-height: 46px; box-sizing: border-box">View profile</a>
+</div>
+</article><article style="background:#ECECEC;display:flex;flex-direction:column"><div style="aspect-ratio:5/4;background:#D6D6D6;border-bottom:5px solid #EAAA00"></div><div style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;font-family:Figtree,Calibri,sans-serif"><span style="font-size:22px;color:#003057">Researcher 2</span><span style="font-size:15px">Profile coming soon</span></div></article><article style="background:#ECECEC;display:flex;flex-direction:column"><div style="aspect-ratio:5/4;background:#D6D6D6;border-bottom:5px solid #EAAA00"></div><div style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;font-family:Figtree,Calibri,sans-serif"><span style="font-size:22px;color:#003057">Researcher 3</span><span style="font-size:15px">Profile coming soon</span></div></article></div>
+</main><footer class="on-navy" style="background: #003057; color: #C9D3DF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 0; display: flex; flex-wrap: wrap-reverse; gap: 24px 48px; align-items: flex-end">
+<img src="img/chevron.png" alt="" aria-hidden="true" style="display: block; width: 212px; height: auto; flex: 0 0 auto">
+<div style="flex: 1 1 400px; padding-bottom: 48px; display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 14px"><img src="img/research-white.webp" alt="Brandon University Research" style="display: block; height: 40px; width: auto; align-self: flex-start"><p style="margin: 0; letter-spacing: 0.075em; text-transform: uppercase; color: #FFFFFF">Brandon, Manitoba</p></div>
+<p style="margin: 0">Questions about this site? <a href="#" style="color: #FDBF42">Contact BU Communications</a></p>
+</div>
+</div>
+</footer>
+</div></template>
+<script>
+{
+  const SECTION = {people: 'People', 'nick-brown': 'People', equipment: 'Equipment', facilities: 'Facilities',
+    'micro-analytical-facility': 'Facilities', 'chemistry-labs': 'Facilities', projects: 'Projects', 'what-were-you-wearing': 'Projects'};
+  const ON = 'color:#003057;text-decoration:none;font-weight:600;box-shadow:inset 0 -3px 0 #EAAA00';
+  const OFF = 'color:#404040;text-decoration:none';
+  const toast = document.getElementById('toast');
+  let timer, pending = null, root = null;
+
+  function say(msg) {
+    toast.textContent = msg; toast.classList.add('on');
+    clearTimeout(timer); timer = setTimeout(() => toast.classList.remove('on'), 2600);
+  }
+
+  function show() {
+    const id = location.hash.slice(1);
+    const tpl = document.getElementById('p-' + id) || document.getElementById('p-home');
+    const host = document.createElement('div');
+    document.getElementById('app').replaceWith(host); host.id = 'app';
+    root = host.attachShadow({mode: 'open'});
+    root.append(tpl.content.cloneNode(true));
+    for (const a of root.querySelectorAll('header nav a')) {
+      const on = SECTION[id] === a.textContent.trim();
+      a.style.cssText = on ? ON : OFF;
+      on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+    }
+    root.addEventListener('click', onClick);
+    root.addEventListener('submit', onSubmit);
+    const target = pending && root.getElementById(pending); pending = null;
+    target ? target.scrollIntoView() : window.scrollTo(0, 0);
+  }
+
+  function onClick(e) {
+    const a = e.composedPath().find(n => n.tagName === 'A');
+    if (!a) {
+      const b = e.composedPath().find(n => n.tagName === 'BUTTON');
+      if (b && !b.closest('form')) say("That control isn't wired up in this prototype.");
+      return;
+    }
+    const href = a.getAttribute('href') || '';
+    if (!href.startsWith('#')) return;
+    const name = href.slice(1);
+    if (document.getElementById('p-' + name)) {
+      pending = a.dataset.anchor || null;
+      if (location.hash === href) { e.preventDefault(); show(); }
+      return;
+    }
+    e.preventDefault();
+    const el = name && root.getElementById(name);
+    el ? el.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'})
+       : say("That page isn't part of this prototype yet.");
+  }
+
+  function onSubmit(e) {
+    e.preventDefault();
+    const go = e.target.dataset.go;
+    go ? (location.hash = go) : say("Search and filters aren't wired up in this prototype.");
+  }
+
+  window.addEventListener('hashchange', show);
+  show();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Equipment cards — design preview | BU Research</title>
+  <style>
+    :root {
+      --navy: #003057;
+      --gold: #EAAA00;
+      --light-gold: #FDBF42;
+      --blue: #005283;
+      --dark-blue: #11426E;
+      --ink: #404040;
+      --muted: #60656a;
+      --line: #d8dde0;
+      --paper: #fff;
+      --soft: #f3f4f5;
+      --sans: 'Brandon Text', Figtree, Calibri, Arial, sans-serif;
+      --serif: 'Crimson Text', Georgia, serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.5 var(--serif); }
+    .wrap { max-width: 1240px; padding-inline: clamp(20px, 4vw, 48px); margin: 0 auto; }
+    .site-header { background: var(--navy); color: white; }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 88px; }
+    .brand { display: block; width: min(280px, 50vw); height: auto; }
+    .preview-label { font: 600 11px/1.3 var(--sans); color: var(--light-gold); text-transform: uppercase; letter-spacing: .11em; text-align: right; }
+    .brand-braid { height: 10px; background: var(--navy) url("../../brand/graphics/bu-braid.png") repeat-x left center; background-size: auto 10px; }
+    main { padding-block: 46px 68px; }
+    .eyebrow { margin: 0 0 12px; color: var(--blue); font: 600 12px/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { color: var(--navy); font: 300 clamp(40px, 6vw, 66px)/1.04 var(--sans); letter-spacing: -.035em; }
+    .intro { display: grid; grid-template-columns: minmax(0, 1fr) 285px; align-items: end; gap: 36px; margin-bottom: 30px; }
+    .intro p:not(.eyebrow) { max-width: 680px; margin-top: 14px; font-size: 21px; line-height: 1.45; }
+    .review-note { border-left: 4px solid var(--gold); padding-left: 16px; font: 13px/1.5 var(--sans); color: var(--muted); }
+    .review-note strong { color: var(--navy); display: block; margin-bottom: 3px; font-size: 13px; }
+    .collection-heading { display: flex; gap: 12px; align-items: center; justify-content: space-between; margin: 0 0 16px; padding-top: 20px; border-top: 1px solid var(--line); font-family: var(--sans); }
+    .collection-heading h2 { font-size: 20px; font-weight: 500; color: var(--navy); }
+    .collection-heading span { font-size: 13px; color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .card { --tier: var(--line); --badge-bg: #ececec; --badge-text: var(--ink); display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-top: 5px solid var(--tier); background: white; }
+    .legendary { --tier: var(--gold); --badge-bg: var(--gold); --badge-text: var(--navy); border-color: var(--gold); }
+    .rare { --tier: var(--blue); --badge-bg: var(--blue); --badge-text: white; }
+    .uncommon { --tier: var(--dark-blue); --badge-bg: #e7eef3; --badge-text: var(--navy); }
+    .common { --tier: #91989e; --badge-bg: #ececec; --badge-text: var(--ink); }
+    .card-kicker { min-height: 44px; display: flex; justify-content: space-between; align-items: center; gap: 11px; padding: 10px 15px; font: 600 10px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+    .category { color: var(--blue); min-width: 0; overflow-wrap: anywhere; }
+    .tier { color: var(--badge-text); background: var(--badge-bg); display: inline-flex; align-items: center; gap: 5px; padding: 6px 8px; white-space: nowrap; }
+    .tier svg { width: 12px; height: 12px; flex: none; }
+    .image { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; background: var(--soft); }
+    .image.placeholder { position: relative; display: grid; place-items: center; overflow: hidden; isolation: isolate; background: #e7eef3; color: #557180; }
+    .image.placeholder::before { content: ''; position: absolute; z-index: -1; inset: 14px; border: 1px solid #c2d0d8; }
+    .image.placeholder svg { width: 42%; height: 66%; }
+    .image.placeholder span { position: absolute; bottom: 7px; right: 10px; background: #e7eef3; font: 600 10px/1.2 var(--sans); text-transform: uppercase; letter-spacing: .09em; padding: 3px 6px; }
+    .card-content { flex: 1; display: flex; flex-direction: column; padding: 18px 18px 12px; }
+    .card h3 { color: var(--navy); font: 600 26px/1.12 var(--sans); letter-spacing: -.025em; }
+    .description { margin-top: 9px; line-height: 1.38; font-size: 18px; }
+    .facility { display: flex; gap: 8px; align-items: flex-start; margin-top: auto; padding-top: 19px; font: 500 13px/1.3 var(--sans); color: var(--navy); }
+    .facility svg, .access svg { flex: none; width: 16px; height: 16px; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid var(--line); padding: 10px 18px; font: 12px/1.3 var(--sans); color: var(--muted); }
+    .access { display: inline-flex; align-items: center; gap: 7px; }
+    .access svg { width: 15px; height: 15px; color: var(--blue); }
+    .footer-mark { font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: 10px; }
+    .explanation { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; color: var(--ink); }
+    .explanation h2 { font: 500 20px/1.3 var(--sans); color: var(--navy); margin-bottom: 5px; }
+    .explanation p { font-size: 16px; }
+    .site-footer { background: var(--navy); color: white; font: 13px/1.4 var(--sans); padding-block: 23px; }
+    .site-footer .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    @media (max-width: 850px) {
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+      .intro { grid-template-columns: 1fr; gap: 20px; }
+      .review-note { max-width: 640px; }
+    }
+    @media (max-width: 520px) {
+      .header-inner { min-height: 70px; }
+      .preview-label { font-size: 10px; }
+      main { padding-block: 30px 40px; }
+      .intro { margin-bottom: 22px; }
+      .intro p:not(.eyebrow) { font-size: 18px; }
+      .cards { grid-template-columns: 1fr; gap: 20px; }
+      .card h3 { font-size: 25px; }
+      .explanation { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <img class="brand" src="../../brand/logos/bu-research-logo-horizontal-white.webp" alt="Brandon University Research">
+      <div class="preview-label">Draft for design review<br>Not a live catalogue</div>
+    </div>
+    <div class="brand-braid" aria-hidden="true"></div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <p class="eyebrow">Equipment collection</p>
+        <h1>Discover what’s possible.</h1>
+        <p>From capturing a live performance to seeing the unseen, explore the instruments and spaces that make research possible at BU.</p>
+      </div>
+      <aside class="review-note"><strong>Design samples only</strong>Rarity and access labels show visual states, not verified ratings. Existing review photos are reused; unphotographed items have a clearly marked fallback.</aside>
+    </div>
+    <div class="collection-heading">
+      <h2>Equipment cards</h2>
+      <span>6 sample cards</span>
+    </div>
+    <div class="cards">
+      <!-- Cards generated from the six sample entries below. No inventory IDs or costs. -->
+      <article class="card rare">
+        <div class="card-kicker"><span class="category">Media production</span><span class="tier" aria-label="Rare sample rarity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 9-9 9-9-9z" fill="currentColor"/></svg>Rare</span></div>
+        <img class="image" src="../nick-brown/img/eq-tricaster.jpg" alt="Existing review photo of the TriCaster control system">
+        <div class="card-content">
+          <h3>TriCaster production system</h3>
+          <p class="description">Switch between cameras and produce a live broadcast or recorded program.</p>
+          <div class="facility"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s6-5.1 6-11a6 6 0 1 0-12 0c0 5.9 6 11 6 11Z"/><circle cx="12" cy="10" r="2"/></svg><span>Knowledge Mobilization Suite</span></div>
+        </div>
+        <div class="card-footer"><span class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>Access to confirm</span><span class="footer-mark">Draft</span></div>
+      </article>
+      <article class="card legendary">
+        <div class="card-kicker"><span class="category">Microscopy</span><span class="tier" aria-label="Legendary sample rarity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="currentColor"/></svg>Legendary</span></div>
+        <div class="image placeholder" role="img" aria-label="Illustrative equipment outline; actual photo pending"><svg viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="25" y="16" width="76" height="74" rx="3"/><path d="M25 66h76M42 16V8h29v8M38 76h16M62 76h15M35 96h57"/><rect x="46" y="30" width="34" height="29" rx="5"/><circle cx="63" cy="44.5" r="8"/><rect x="109" y="28" width="38" height="29" rx="2"/><path d="M116 66h24M128 57v9M106 87h45M119 70h16l13 11h-42z"/></svg><span>Photo pending</span></div>
+        <div class="card-content">
+          <h3>Scanning electron microscope</h3>
+          <p class="description">See microscopic surface details and examine materials at high magnification.</p>
+          <div class="facility"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s6-5.1 6-11a6 6 0 1 0-12 0c0 5.9 6 11 6 11Z"/><circle cx="12" cy="10" r="2"/></svg><span>Micro-Analytical Facility</span></div>
+        </div>
+        <div class="card-footer"><span class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>Access to confirm</span><span class="footer-mark">Draft</span></div>
+      </article>
+      <article class="card uncommon">
+        <div class="card-kicker"><span class="category">Media production</span><span class="tier" aria-label="Uncommon sample rarity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 8 15H4z" fill="currentColor"/></svg>Uncommon</span></div>
+        <img class="image" src="../nick-brown/img/eq-ptz-camera.jpg" alt="Existing review photo of a compact PTZ camera">
+        <div class="card-content">
+          <h3>PTZ camera</h3>
+          <p class="description">Capture a presentation or performance from multiple angles without a camera operator at every position.</p>
+          <div class="facility"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s6-5.1 6-11a6 6 0 1 0-12 0c0 5.9 6 11 6 11Z"/><circle cx="12" cy="10" r="2"/></svg><span>Knowledge Mobilization Suite</span></div>
+        </div>
+        <div class="card-footer"><span class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>Access to confirm</span><span class="footer-mark">Draft</span></div>
+      </article>
+      <article class="card legendary">
+        <div class="card-kicker"><span class="category">Music &amp; performance</span><span class="tier" aria-label="Legendary sample rarity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="currentColor"/></svg>Legendary</span></div>
+        <div class="image placeholder" role="img" aria-label="Illustrative equipment outline; actual photo pending"><svg viewBox="0 0 160 110" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 70h112V51C104 48 107 22 72 22H26zM26 70v22m112-22v22M38 77h90M58 91v7m5-7v7M23 54h116M30 50 22 19 103 36"/><path d="M30 62h102M38 54v8m9-8v8m9-8v8m9-8v8m9-8v8m9-8v8m9-8v8m9-8v8m9-8v8m9-8v8"/></svg><span>Photo pending</span></div>
+        <div class="card-content">
+          <h3>Steinway Model D</h3>
+          <p class="description">A concert grand built for expressive performance, recital and recording work.</p>
+          <div class="facility"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s6-5.1 6-11a6 6 0 1 0-12 0c0 5.9 6 11 6 11Z"/><circle cx="12" cy="10" r="2"/></svg><span>Music facilities — location to confirm</span></div>
+        </div>
+        <div class="card-footer"><span class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>Access to confirm</span><span class="footer-mark">Draft</span></div>
+      </article>
+      <article class="card common">
+        <div class="card-kicker"><span class="category">Media production</span><span class="tier" aria-label="Common sample rarity"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="currentColor"/></svg>Common</span></div>
+        <img class="image" src="../nick-brown/img/eq-audio-mixer.jpg" alt="Existing review photo of the audio mixer">
+        <div class="card-content">
+          <h3>Audio mixer</h3>
+          <p class="description">Mix voices, music and other sound sources for a clear recording or livestream.</p>
+          <div class="facility"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s6-5.1 6-11a6 6 0 1 0-12 0c0 5.9 6 11 6 11Z"/><circle cx="12" cy="10" r="2"/></svg><span>Knowledge Mobilization Suite</span></div>
+        </div>
+        <div class="card-footer"><span class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>Access to confirm</span><span class="footer-mark">Draft</span></div>
+      </article>
+      <article class="card uncommon">
+        <div class="card-kicker"><span class="category">Media production</span><span class="tier" aria-label="Uncommon sample rarity"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 8 15H4z" fill="currentColor"/></svg>Uncommon</span></div>
+        <img class="image" src="../nick-brown/img/eq-teleprompter.jpg" alt="Existing review photo of a camera-mounted teleprompter">
+        <div class="card-content">
+          <h3>Teleprompter</h3>
+          <p class="description">Read a script naturally while looking directly toward the camera.</p>
+          <div class="facility"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s6-5.1 6-11a6 6 0 1 0-12 0c0 5.9 6 11 6 11Z"/><circle cx="12" cy="10" r="2"/></svg><span>Knowledge Mobilization Suite</span></div>
+        </div>
+        <div class="card-footer"><span class="access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>Access to confirm</span><span class="footer-mark">Draft</span></div>
+      </article>
+    </div>
+
+    <div class="explanation">
+      <section><h2>Collectible, but useful.</h2><p>Each card leads with the equipment, then explains what it does, where it lives and whether access has been confirmed. Rarity adds discovery, never replaces practical information.</p></section>
+      <section><h2>Designed for real content.</h2><p>Long names, small screens, an unverified access state and missing photography all use the same card structure. Final cards will use approved details and authentic campus photos.</p></section>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="wrap"><span>Brandon University Research · Internal design draft</span><span>Equipment card system / 01</span></div></footer>
+</body>
+</html>

@@ -204,7 +204,7 @@ appears in `public/`.
   with the ~425 rows ≥ $10k and all academic-department rows. Generic IT and office kit gets
   bulk-excluded.
 - Define facilities and fill `FACILITY_ID`. Unknown locations get a `QUESTION`. Step-by-step
-  plan in `docs/FACILITIES_PLAN.md`.
+  plan in [Facilities plan](planning/facilities.md).
 - **Manual additions:** ask each unit what cool things are missing (built-in instruments,
   cheaper but interesting kit, spaces, collections, historic objects).
 - **Verification round:** send each department a short checklist covering their included

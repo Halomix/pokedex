@@ -1,7 +1,7 @@
 # Brand assets
 
 Official Brandon University files from BU Communications, for the site and the mockups. The
-rules for using them are in [`docs/BRAND.md`](../docs/BRAND.md).
+rules for using them are in [Brand guidelines](../docs/design/brand-guidelines.md).
 
 These copies came through chat, so some may have been compressed or converted (the wheat
 dividers and the Research logo arrived as WebP). Before launch, ask Comms for the **vector

@@ -7,7 +7,7 @@ the people, and one clear way to ask.
 
 ## What already exists
 
-- `docs/FACILITY_TEMPLATE.md`: the written standard (page order, fields, limits, never-show rules).
+- [Facility profile template](facility-profile-template.md): the written standard (page order, fields, limits, never-show rules).
 - A full-page **Facility profile** board in the design canvas (hero, key facts, services,
   people, research, equipment, "use this space", find-it). It uses a placeholder lab name and a
   real instrument list as sample content.
@@ -28,14 +28,14 @@ So this plan is about **refining and extending** that board, not starting over.
 
 | Phase | Work | Output |
 |---|---|---|
-| **D1. Audit** | Review the current board against the researcher profile and `docs/BRAND.md`. List what to keep, change and add. | A short change list |
+| **D1. Audit** | Review the current board against the researcher profile and [Brand guidelines](brand-guidelines.md). List what to keep, change and add. | A short change list |
 | **D2. Type variants** | Design how the page flexes for: core facility / research lab, teaching lab, studio, performance space, simulation suite, collection, observatory or field site. Test each with a real, confirmed example from our research (for instance the Micro-Analytical Facility, the Lorne Watson Recital Hall, the nursing skills lab, the Gulliver Astronomical Observatory). | One board per type, sharing one skeleton |
-| **D3. Photo direction** | Decide the hero photo (the space in use, people, 4:3), supporting shots, equipment shots and a branded fallback. This list also feeds the visit shot list in `docs/FACILITIES_PLAN.md` Phase B, so it should be settled before any photo shoots. | A one-page shot guide and a fallback design |
+| **D3. Photo direction** | Decide the hero photo (the space in use, people, 4:3), supporting shots, equipment shots and a branded fallback. This list also feeds the visit shot list in [Facilities plan](../planning/facilities.md) Phase B, so it should be settled before any photo shoots. | A one-page shot guide and a fallback design |
 | **D4. Cards** | Facility directory card (grid), equipment card and a simple equipment page. Use real display names from the inventory, never tags or costs. | Card boards |
 | **D5. States and rules** | Empty sections hidden or "coming soon"; many-items collapse; long names; access-mode badges; the room number off by default. | Rules in the template doc, plus example boards |
 | **D6. Mobile and accessibility** | Check at phone width, contrast, focus order, alt text for photos, pronouns and name line consistent with researcher pages. | Fix list, then fixes |
 | **D7. Review** | Show BU Communications and one facility contact. Revise. | Approved design |
-| **D8. Freeze** | Update `docs/FACILITY_TEMPLATE.md` to match and mark the canvas boards as the standard. | Final template |
+| **D8. Freeze** | Update [Facility profile template](facility-profile-template.md) to match and mark the canvas boards as the standard. | Final template |
 
 ## Suggested order
 

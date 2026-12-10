@@ -1,7 +1,7 @@
 # Researcher profile template
 
 The standard every researcher profile follows. Pairs with the visual mockup: *Researcher
-profile template* (design canvas), styled to `docs/BRAND.md`.
+profile template* (design canvas), styled to [Brand guidelines](brand-guidelines.md).
 
 ## What a good profile does
 

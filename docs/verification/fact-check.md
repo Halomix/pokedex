@@ -52,7 +52,7 @@ Status: ✅ confirmed · ⚠️ needs a change · ❓ not found publicly (confir
 | Astronomy Laboratory runs the rooftop telescope | ✅ | Contact Tyler Foster |
 | LARRG, Env. Sci. Labs, Functional Genomics, Mycology (CL2), Archaeological Residue | ✅ | Wording matches BU's Research Facilities page |
 | BU lists 10 facilities | ✅ added | The directory omits two BU-listed labs: **Ecotoxicology and Health Assessment Laboratory** and **Biocontainment and Tissue Culture Laboratory** (both Bernadette Ardelli, Biology) |
-| Three research centres and their links | ✅ | See CENTRES_PLAN.md |
+| Three research centres and their links | ✅ | See [Research centres plan](../planning/research-centres.md) |
 
 ## Sources
 

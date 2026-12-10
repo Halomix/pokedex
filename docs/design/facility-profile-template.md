@@ -2,7 +2,7 @@
 
 The standard for every facility page: a lab, studio, hall, simulation suite, collection or
 other named space. Pairs with the *Facility profile* artboard in the design canvas (next to
-the researcher profile), styled to `docs/BRAND.md`.
+the researcher profile), styled to [Brand guidelines](brand-guidelines.md).
 
 ## What a good facility page does
 

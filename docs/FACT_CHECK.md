@@ -8,7 +8,7 @@ Status: ✅ confirmed · ⚠️ needs a change · ❓ not found publicly (confir
 | Claim on the site | Status | Source says |
 |---|---|---|
 | Knowledge Mobilization Officer | ✅ | BU VP Research team page |
-| Grew up in Pinawa, Manitoba | ⚠️ | "Pinawa, Manitoba, and Deep River, Ontario" |
+| Grew up in Pinawa, Manitoba | ✅ fixed | "Pinawa, Manitoba, and Deep River, Ontario" |
 | Came to BU in 2011 | ✅ | "moved to Brandon in 2011" |
 | Four years on the BUSU executive, including president | ✅ | Team page (four years); president in 2018 per Wikipedia |
 | Worked in Advancement and Alumni Affairs | ✅ | "Advancement Officer for Advancement and Alumni Affairs" |
@@ -34,13 +34,13 @@ Status: ✅ confirmed · ⚠️ needs a change · ❓ not found publicly (confir
 | Department of Geology | ✅ | |
 | Ayat Baig, Facility director | ✅ | "Facility Director: Ayat Baig" (MAF site) |
 | JEOL JSM-6390LV SEM | ✅ | |
-| Oxford Instruments INCA x-act EDS detector | ⚠️ | MAF site now lists **Oxford Instruments Ultim Max 100**. The INCA name is from the older Research Facilities page |
-| Rigaku MiniFlex 6G X-ray diffractometer | ⚠️ | Listed by MAF but missing from the tier 1 page's highlights |
+| Oxford Instruments INCA x-act EDS detector | ✅ fixed | MAF site now lists **Oxford Instruments Ultim Max 100**. The INCA name is from the older Research Facilities page |
+| Rigaku MiniFlex 6G X-ray diffractometer | ✅ added | Listed by MAF but missing from the tier 1 page's highlights |
 | Clients: industry, government, universities | ✅ | "industry, government and academia" |
 | Students are trained on the instruments | ❓ | Not stated |
 | Low-vacuum imaging without coating | ❓ | Inferred from the "LV" model name; not stated |
 | Visits by appointment | ❓ | Not stated; site says "contact us to discuss your project" |
-| Fee schedule link | — | Real page: brandonu.ca/microscope/schedule-of-services-and-fees/ |
+| Fee schedule link | ✅ linked | Real page: brandonu.ca/microscope/schedule-of-services-and-fees/ |
 | Portable XRF and cathodoluminescence in this facility | ❓ | BU lists those under the Laboratory for Applied Research in Resource Geology (Hamid Mumin) |
 
 ## Facilities directory
@@ -48,10 +48,10 @@ Status: ✅ confirmed · ⚠️ needs a change · ❓ not found publicly (confir
 | Claim | Status | Source says |
 |---|---|---|
 | Gulliver Astronomical Observatory, roof of McMaster Hall | ✅ | Renamed 2025 (BU News) |
-| "Open for public viewing nights" | ⚠️ | Long history of public nights; no current 2026 schedule found, and the dome is being replaced |
+| "Open for public viewing nights" | ✅ softened | Long history of public nights; no current 2026 schedule found, and the dome is being replaced |
 | Astronomy Laboratory runs the rooftop telescope | ✅ | Contact Tyler Foster |
 | LARRG, Env. Sci. Labs, Functional Genomics, Mycology (CL2), Archaeological Residue | ✅ | Wording matches BU's Research Facilities page |
-| BU lists 10 facilities | ⚠️ | The directory omits two BU-listed labs: **Ecotoxicology and Health Assessment Laboratory** and **Biocontainment and Tissue Culture Laboratory** (both Bernadette Ardelli, Biology) |
+| BU lists 10 facilities | ✅ added | The directory omits two BU-listed labs: **Ecotoxicology and Health Assessment Laboratory** and **Biocontainment and Tissue Culture Laboratory** (both Bernadette Ardelli, Biology) |
 | Three research centres and their links | ✅ | See CENTRES_PLAN.md |
 
 ## Sources

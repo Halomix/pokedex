@@ -121,7 +121,8 @@ news items and learning-space listings):
 
 ## Concerns
 
-1. **Scope.** 55 facilities is too many for a first launch. Suggest three tiers: BU's listed
+1. **Scope.** 55 facilities is too many for a first launch. Draft tiers are in the
+   [facilities ranking](facilities-ranking.md). Suggest three tiers: BU's listed
    research facilities first, then named teaching and performance spaces, then the rest after
    the visits.
 2. **Out-of-date sources.** BU pages disagree with each other on some instrument models, so

@@ -5,6 +5,7 @@ Start with the [project plan](PLAN.md). It is the source of truth for scope, pri
 ## Planning
 
 - [Facilities plan](planning/facilities.md): grouping inventory, preparing visits, verifying facilities and collecting content.
+- [Facilities ranking](planning/facilities-ranking.md): draft Tier 1 to 3 ranking, the facilities/researchers split and the inventory mapping.
 - [Research centres plan](planning/research-centres.md): how to link researchers and projects to existing centre websites.
 
 ## Design
@@ -24,5 +25,6 @@ Start with the [project plan](PLAN.md). It is the source of truth for scope, pri
 | --- | --- | --- |
 | Researcher | [Web form](interview/researcher-interview.html) | [PDF](interview/researcher-interview-printable.pdf) |
 | Facility | [Web form](interview/facility-interview.html) | [PDF](interview/facility-interview-printable.pdf) |
+| Tier 1 facilities (Nick) | [Questions](interview/tier1-questions-for-nick.md) | — |
 
 Interview forms are for collecting and reviewing information. They do not replace the owner's approval before publication.

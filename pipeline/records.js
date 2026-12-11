@@ -15,6 +15,8 @@ const PAGES = arg('--pages', process.env.RECORDS_PAGES || '');
 const PAGE_MAP = {
   'Main.dc.html': { ids: ['nick-brown'], single: true },
   'FacilityTier1.dc.html': { ids: ['maf'], single: true },
+  'Majumder.dc.html': { ids: ['mousumi-majumder'], single: true },
+  'MajumderLab.dc.html': { ids: ['breast-cancer-lab'], single: true },
   'FacilitiesIndex.dc.html': { ids: ['kms', 'maf'], single: false },
 };
 const SOCIAL = [['linkedin', 'LinkedIn'], ['instagram', 'Instagram'], ['x', 'X'], ['youtube', 'YouTube'], ['orcid', 'ORCID']];
@@ -86,7 +88,9 @@ function flyerHTML(r) {
   if (r.website) rows.push(['Web', short(r.website)]);
   for (const [l, u] of socials) rows.push([l, u]);
   const sub = [r.role_or_location, r.department].filter(Boolean).map(esc).join('<span class="dot" aria-hidden="true"></span>');
-  const big = r.name.length > 22 ? 'long' : r.name.length > 14 ? 'mid' : '';
+  // long name + long description would run into the contact block: tighten both a little
+  const tight = r.name.length >= 19 && r.short_description.length > 100 ? ' tight' : '';
+  const big = (r.name.length > 22 ? 'long' : r.name.length > 14 ? 'mid' : '') + tight;
   const qr = r.page_url ? `<figure class="qr">${qrSvg(r.page_url)}<figcaption>Scan for the full page</figcaption></figure>` : '';
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>${esc(r.name)} - Brandon University Research</title>
@@ -104,6 +108,8 @@ header img{height:.62in;width:auto;display:block}
 main{padding:.62in .7in 0;display:flex;flex-direction:column;gap:.22in}
 h1{margin:0;font:300 88px/1 Figtree,Calibri,sans-serif;letter-spacing:-.01em;color:#003057;text-wrap:balance}
 h1.mid{font-size:76px}h1.long{font-size:68px;line-height:1.04}
+h1.mid.tight{font-size:66px}h1.long.tight{font-size:58px}
+.desc.tight{font-size:25pt}
 .sub{margin:0;font:500 12pt/1.35 Figtree,Calibri,sans-serif;letter-spacing:.075em;text-transform:uppercase;color:#005283;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
 .dot{width:1px;height:16px;background:#9AA6B2}
 .desc{margin:.2in 0 0;font-size:29pt;line-height:1.28;max-width:6.6in;color:#404040;text-wrap:pretty}
@@ -123,7 +129,7 @@ footer p{margin:0;font:500 10.5pt Figtree,Calibri,sans-serif;letter-spacing:.075
 </style></head><body>
 <header><img src="${brand('logos/bu-logo-horizontal-navy.png')}" alt="Brandon University"></header>
 <div class="braid"></div>
-<main><h1 class="${big}">${esc(r.name)}</h1>${sub ? `<p class="sub">${sub}</p>` : ''}<p class="desc">${esc(r.short_description)}</p></main>
+<main><h1 class="${big}">${esc(r.name)}</h1>${sub ? `<p class="sub">${sub}</p>` : ''}<p class="desc${tight}">${esc(r.short_description)}</p></main>
 <section class="contact">${rows.length ? `<dl>${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : `<p class="none">More about ${esc(r.name)} is on the Brandon University Research website.</p>`}${qr}</section>
 <footer><img class="chev" src="${brand('graphics/bu-chevron.png')}" alt=""><div class="mid"><img src="${brand('logos/bu-research-logo-horizontal-white.webp')}" alt="Brandon University Research"><p>Brandon, Manitoba</p></div></footer>
 </body></html>`;

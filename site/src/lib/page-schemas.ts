@@ -168,8 +168,29 @@ const knowledgeMobilizationSuite = obj({
   updated: str,
 });
 
+const whatWereYouWearing = obj({
+  page: z.literal('what-were-you-wearing'),
+  status: str,
+  lead: obj({ label: str, name: str, person: route }),
+  working_with: obj({ label: str, name: str, person: route.optional() }),
+  buttons: obj({ primary: str, secondary: str }),
+  hero_photo: placeholder,
+  about: strs,
+  about_todo: str.optional(),
+  media: obj({ video: placeholder, photos: z.array(placeholder) }),
+  people: z.array(obj({ label: str, name: str, role: str, person: route.optional(), photo: file.optional() })),
+  partners_todo: str,
+  funding_todo: str,
+  contact: obj({ heading: str, text: str, button: str }),
+  used: z.array(obj({ name: str, place: strs, photo: file, link: route })),
+  used_note: str.optional(),
+  started: str,
+  updated: str,
+});
+
 export const pageSchema = z.discriminatedUnion('page', [
   nickBrown, mousumiMajumder, breastCancerLab, microAnalyticalFacility, chemistryLabs, knowledgeMobilizationSuite,
+  whatWereYouWearing,
 ]);
 export type PageText = z.infer<typeof pageSchema>;
 export { photo, chip, link, quote, named, awaiting, labeled, obj, strs, file, route, url };

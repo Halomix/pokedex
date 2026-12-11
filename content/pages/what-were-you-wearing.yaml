@@ -1,0 +1,43 @@
+# The "What Were You Wearing?" project page (/projects/what-were-you-wearing/).
+# Its title, summary and department come from content/projects.csv (row what-were-you-wearing).
+# Text in [square brackets] is a placeholder still to be written. Fields ending in _todo show in a dashed box.
+# Formatting inside text: *italic* and **bold** only.
+page: what-were-you-wearing
+
+status: Active
+lead: { label: Lead researcher, name: Nick Brown, person: nick-brown }
+working_with: { label: Working with, name: Candice Waddell-Henowitch }
+buttons: { primary: Contact Nick about this project, secondary: See the equipment used }
+hero_photo: "Photo: [a still from the gallery]"
+
+about:
+  - What Were You Wearing? is a virtual gallery built from interviews with survivors of sexual assault. Each person talks about the clothing they were wearing at the time.
+about_todo: "[Two or three short paragraphs in plain language: why the project exists, who took part, and what a visitor to the gallery sees and hears. To be written with Nick and Candice.]"
+
+media:
+  video: "Video: [project video, if there is one]"
+  photos: ["Photo: [the gallery]", "Photo: [filming or editing]"]
+
+# `person` links to their profile page; leave out `photo` to show a grey placeholder.
+people:
+  - { label: Lead researcher, name: Nick Brown, role: Knowledge Mobilization Officer, person: nick-brown, photo: nick.jpg }
+  - { label: Researcher, name: Candice Waddell-Henowitch, role: "[Role and department]" }
+
+partners_todo: "[Partner organizations, if any. Optional: this block is left out if empty.]"
+funding_todo: "[Funder and program, if any. Optional: this block is left out if empty.]"
+
+contact:
+  heading: get in touch.
+  text: "Questions about the project, a media request, or a way to take part? Write to Nick Brown, the lead researcher, and say a little about what you're after."
+  button: Contact Nick Brown
+
+# `link` is the page each row opens; `place` lines are separated by a thin rule.
+used:
+  - { name: Knowledge Mobilization Suite, place: [Facility, Research & Graduate Studies], photo: kms-control-desk.jpg, link: facilities }
+  - { name: TriCaster multi-camera production system, place: [Knowledge Mobilization Suite], photo: eq-tricaster.jpg, link: equipment }
+  - { name: PTZ (pan-tilt-zoom) cameras, place: [Knowledge Mobilization Suite], photo: eq-ptz-camera.jpg, link: equipment }
+  - { name: Teleprompter, place: [Knowledge Mobilization Suite], photo: eq-teleprompter.jpg, link: equipment }
+used_note: "[Confirm the full equipment list with Nick.]"
+
+started: "[Year]"
+updated: Last updated [Date]

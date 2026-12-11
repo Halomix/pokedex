@@ -9,11 +9,11 @@ This folder is a snapshot of every source the prototype site had before the move
 | Folder | What it is | Where it came from |
 | --- | --- | --- |
 | [`canvas/`](canvas/) | The 12 page drafts (`*.dc.html`) and the board layout (`canvas.json`) from the design canvas | Design canvas artifact, version `1797001587-86fa`, copied 2026-12-11 |
-| [`site/`](site/) | The built single-page prototype (`index.html`) with its images | The live `gh-pages` branch (commit `f69fea6`, including the Knowledge Mobilization Suite page), plus the 8 extra Research Experts, which are **not live yet** |
+| [`site/`](site/) | The built single-page prototype (`index.html`) with its images | The live `gh-pages` branch (commit `4cd95aa`, including the Knowledge Mobilization Suite page and the lab group photo on Home), plus the 8 extra Research Experts, which are **not live yet** |
 
 ### `site/` is one change ahead of the live site
 
-`site/index.html` = live `gh-pages` (`f69fea6`) with the People directory list grown from 37 to 45 people, matching `content/records.csv` from PR #1. That change is still waiting for approval. Putting it in this folder doesn't make it live, because GitHub Pages serves the `gh-pages` branch only.
+`site/index.html` = live `gh-pages` (`4cd95aa`) with the People directory list grown from 37 to 45 people, matching `content/records.csv` from PR #1. That change is still waiting for approval. Putting it in this folder doesn't make it live, because GitHub Pages serves the `gh-pages` branch only.
 
 ### Gaps to know about
 

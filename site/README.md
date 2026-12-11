@@ -25,6 +25,7 @@ npm run build    # writes the finished site to site/dist/
 | `../content/projects.csv` | Projects on the Projects page. `sample` = `yes` marks a design placeholder. |
 | `../content/pages/` | The words on the eight detailed pages, one YAML file each (see rule 12 in the [content README](../content/README.md)). |
 | `src/lib/page-schemas.ts` | What each file in `content/pages/` may contain, one schema per page. An unknown or missing field stops the build. |
+| `src/lib/wordpress.ts` | Reads the same content from WordPress instead, when the build is given `WP_URL` (a trial: see [`wordpress/`](../wordpress/README.md)). |
 | `src/lib/text.ts` | `pageText('page-name')` reads a page's text file; `inline()` turns `*italic*` and `**bold**` into HTML and escapes the rest. |
 | `src/content.config.ts` | Which columns each spreadsheet may have. A column not listed stops the build, so private fields can't reach a page. Links to facilities and pages are checked too. |
 | `src/lib/routes.ts` | Where every page lives. Links use a route name (`pageUrl('nick-brown')`), never a path. |

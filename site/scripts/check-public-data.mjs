@@ -3,6 +3,7 @@
 // `npm run build` does both.
 //
 //   node scripts/check-public-data.mjs          check content/*.csv and content/pages/*.yaml
+//                                               (or, with WP_URL set, the same content in WordPress)
 //   node scripts/check-public-data.mjs dist     check the built site
 //
 // What it looks for:
@@ -30,39 +31,62 @@ const MONEY = /\$\s?\d/;
 const problems = [];
 const flag = (where, what) => problems.push(`${where}: ${what}`);
 
+/** One table of content: its column names and rows, whether from a CSV file or from WordPress. */
+function checkTable(name, cols, rows) {
+  cols.forEach(c => { if (BANNED_COLUMNS.test(c)) flag(name, `column "${c}" is private inventory data and can't be public`); });
+  rows.forEach((r, i) => r.forEach((v, j) => {
+    const at = `${name} row ${i + 2} (${r[0] || '?'}), column "${cols[j]}"`;
+    if (SERIAL.test(v)) flag(at, `looks like a serial number: "${v.match(SERIAL)[0]}"`);
+    if (ASSET_TAG.test(v.trim()) && cols[j] !== 'phone') flag(at, `looks like an inventory asset tag: "${v.trim()}"`);
+    if (MONEY.test(v) && !/^rate_/.test(cols[j])) flag(at, `has a dollar amount. Costs stay internal; only confirmed rates go in the rate_ columns`);
+  }));
+}
+
 function checkContent() {
   const files = fs.readdirSync(CONTENT).filter(f => f.endsWith('.csv'));
   for (const f of files) {
     const [head = [], ...rows] = parseCSV(fs.readFileSync(path.join(CONTENT, f), 'utf8'));
-    const cols = head.map(h => h.trim());
-    cols.forEach(c => { if (BANNED_COLUMNS.test(c)) flag(`content/${f}`, `column "${c}" is private inventory data and can't be public`); });
-    rows.forEach((r, i) => r.forEach((v, j) => {
-      const at = `content/${f} row ${i + 2} (${r[0] || '?'}), column "${cols[j]}"`;
-      if (SERIAL.test(v)) flag(at, `looks like a serial number: "${v.match(SERIAL)[0]}"`);
-      if (ASSET_TAG.test(v.trim()) && cols[j] !== 'phone') flag(at, `looks like an inventory asset tag: "${v.trim()}"`);
-      if (MONEY.test(v) && !/^rate_/.test(cols[j])) flag(at, `has a dollar amount. Costs stay internal; only confirmed rates go in the rate_ columns`);
-    }));
+    checkTable(`content/${f}`, head.map(h => h.trim()), rows);
   }
-  return files.length + checkPages();
+  const dir = path.join(CONTENT, 'pages');
+  const pages = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.yaml')) : [];
+  for (const f of pages) checkPageText(`content/pages/${f}`, fs.readFileSync(path.join(dir, f), 'utf8'));
+  return files.length + pages.length;
 }
 
-/** content/pages/*.yaml, line by line: private key names, serial numbers, values that are only an asset tag. */
-function checkPages() {
-  const dir = path.join(CONTENT, 'pages');
-  if (!fs.existsSync(dir)) return 0;
-  const files = fs.readdirSync(dir).filter(f => f.endsWith('.yaml'));
-  for (const f of files) {
-    fs.readFileSync(path.join(dir, f), 'utf8').split('\n').forEach((line, i) => {
-      if (/^\s*#/.test(line)) return;
-      const at = `content/pages/${f} line ${i + 1}`;
-      for (const [, key] of line.matchAll(/(?:^|[{,]|-)\s*([\w-]+):(?:\s|$)/g))
-        if (BANNED_COLUMNS.test(key)) flag(at, `field "${key}" is private inventory data and can't be public`);
-      if (SERIAL.test(line)) flag(at, `looks like a serial number: "${line.match(SERIAL)[0]}"`);
-      for (const [, v] of line.matchAll(/(?::|^\s*-)\s+["']?([^"',{}\[\]]+?)["']?\s*(?:[,}\]]|$)/g))
-        if (ASSET_TAG.test(v.trim())) flag(at, `looks like an inventory asset tag: "${v.trim()}"`);
-    });
+/** The same checks on the content in WordPress (wordpress/README.md), when the build reads from there. */
+async function checkWordPress(base) {
+  const get = async type => {
+    const rows = [];
+    for (let p = 1; ; p++) {
+      const res = await fetch(`${base}/wp-json/wp/v2/${type}?per_page=100&page=${p}&_fields=research`);
+      if (!res.ok) { console.error(`WordPress ${type}: ${res.status} from ${base}`); process.exit(1); }
+      rows.push(...(await res.json()).map(e => e.research ?? {}));
+      if (p >= Number(res.headers.get('x-wp-totalpages') || 1)) return rows;
+    }
+  };
+  let n = 0;
+  for (const type of ['bur_record', 'bur_facility', 'bur_equipment', 'bur_project']) {
+    const rows = await get(type);
+    const cols = [...new Set(rows.flatMap(r => Object.keys(r)))].filter(c => c !== 'row');
+    checkTable(`WordPress ${type}`, cols, rows.map(r => cols.map(c => String(r[c] ?? ''))));
+    n += rows.length;
   }
-  return files.length;
+  for (const r of await get('bur_page')) { checkPageText(`WordPress page text "${r.id}"`, String(r.page_yaml ?? '')); n++; }
+  return n;
+}
+
+/** Page text (YAML), line by line: private key names, serial numbers, values that are only an asset tag. */
+function checkPageText(name, text) {
+  text.split('\n').forEach((line, i) => {
+    if (/^\s*#/.test(line)) return;
+    const at = `${name} line ${i + 1}`;
+    for (const [, key] of line.matchAll(/(?:^|[{,]|-)\s*([\w-]+):(?:\s|$)/g))
+      if (BANNED_COLUMNS.test(key)) flag(at, `field "${key}" is private inventory data and can't be public`);
+    if (SERIAL.test(line)) flag(at, `looks like a serial number: "${line.match(SERIAL)[0]}"`);
+    for (const [, v] of line.matchAll(/(?::|^\s*-)\s+["']?([^"',{}\[\]]+?)["']?\s*(?:[,}\]]|$)/g))
+      if (ASSET_TAG.test(v.trim())) flag(at, `looks like an inventory asset tag: "${v.trim()}"`);
+  });
 }
 
 function checkDist() {
@@ -82,9 +106,10 @@ function checkDist() {
 }
 
 const mode = process.argv[2] === 'dist' ? 'dist' : 'content';
-const n = mode === 'dist' ? checkDist() : checkContent();
+const WP = process.env.WP_URL?.replace(/\/$/, '');
+const n = mode === 'dist' ? checkDist() : WP ? await checkWordPress(WP) : checkContent();
 if (problems.length) {
   console.error(`Public data check failed (${problems.length}):\n  ` + problems.join('\n  ') + '\nSee docs/PLAN.md §2 for what may be public.');
   process.exit(1);
 }
-console.log(`Public data check passed: ${n} ${mode === 'dist' ? 'built pages' : 'content files'}.`);
+console.log(`Public data check passed: ${n} ${mode === 'dist' ? 'built pages' : WP ? 'WordPress entries' : 'content files'}.`);

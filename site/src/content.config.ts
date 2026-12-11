@@ -1,11 +1,16 @@
 // The site's content: one spreadsheet per kind of thing in content/ (PLAN.md §3).
 // Every schema is an allow-list (.strict()): a column that isn't named here stops the build.
+// With WP_URL set, the same content is read from WordPress instead (wordpress/README.md); the schemas are the same.
 import { defineCollection, reference } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { csvRecords } from './lib/csv';
 import { ROUTES } from './lib/routes';
 import { pageSchema } from './lib/page-schemas';
+import { WP_URL, wpPages, wpTable } from './lib/wordpress';
+
+/** content/<file> from the repo, or its WordPress type when the build is given WP_URL. */
+const source = (csv: string, type: string) => (WP_URL ? wpTable(type) : file(`../content/${csv}`, { parser: csvRecords }));
 
 const url = z.union([z.literal(''), z.url({ protocol: /^https?$/ })]);
 const text = z.string().default('');
@@ -17,7 +22,7 @@ const page = z.union([z.literal(''), z.enum(Object.keys(ROUTES) as [string, ...s
 // Public data only (PLAN.md §2). The schema is an allow-list: a column that isn't named here
 // never reaches a page, so serial numbers, asset tags or costs can't leak in by accident.
 const records = defineCollection({
-  loader: file('../content/records.csv', { parser: csvRecords }),
+  loader: source('records.csv', 'bur_record'),
   schema: z.object({
     id: z.string(),
     row: z.number(),
@@ -45,7 +50,7 @@ const records = defineCollection({
 // Labs, spaces and research centres on the Facilities page (content/facilities.csv).
 // kind: profile = full card with photo; short = listed under a building; centre = research centre row.
 const facilities = defineCollection({
-  loader: file('../content/facilities.csv', { parser: csvRecords }),
+  loader: source('facilities.csv', 'bur_facility'),
   schema: z.object({
     id: z.string(),
     row: z.number(),
@@ -68,7 +73,7 @@ const facilities = defineCollection({
 // Showcase equipment on the Equipment page (content/equipment.csv). Public fields only (PLAN.md §2):
 // never serial numbers, asset tags or costs. `facility` must be an id in facilities.csv.
 const equipment = defineCollection({
-  loader: file('../content/equipment.csv', { parser: csvRecords }),
+  loader: source('equipment.csv', 'bur_equipment'),
   schema: z.object({
     id: z.string(),
     row: z.number(),
@@ -84,7 +89,7 @@ const equipment = defineCollection({
 
 // Projects (content/projects.csv). sample = yes marks a design placeholder, to be replaced by a real project.
 const projects = defineCollection({
-  loader: file('../content/projects.csv', { parser: csvRecords }),
+  loader: source('projects.csv', 'bur_project'),
   schema: z.object({
     id: z.string(),
     row: z.number(),
@@ -100,7 +105,7 @@ const projects = defineCollection({
 // Page text (content/pages/*.yaml): the words of pages that have their own layout, such as profiles.
 // Each file says which page it is (`page:`), and src/lib/page-schemas.ts says what that page may hold.
 const pages = defineCollection({
-  loader: glob({ pattern: '*.yaml', base: '../content/pages' }),
+  loader: WP_URL ? wpPages() : glob({ pattern: '*.yaml', base: '../content/pages' }),
   schema: pageSchema,
 });
 

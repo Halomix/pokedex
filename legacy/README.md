@@ -9,11 +9,11 @@ This folder is a snapshot of every source the prototype site had before the move
 | Folder | What it is | Where it came from |
 | --- | --- | --- |
 | [`canvas/`](canvas/) | The 12 page drafts (`*.dc.html`) and the board layout (`canvas.json`) from the design canvas | Design canvas artifact, version `1797001587-86fa`, copied 2026-12-11 |
-| [`site/`](site/) | The built single-page prototype (`index.html`) with its images | The live `gh-pages` branch (commit `4cd95aa`, including the Knowledge Mobilization Suite page and the lab group photo on Home), plus the 8 extra Research Experts, which are **not live yet** |
+| [`site/`](site/) | The built single-page prototype (`index.html`) with its images | The live `gh-pages` branch, kept in step with it (commit `22c6c4a`: People directory with 45 people, Majumder profile name line with PhD) |
 
-### `site/` is one change ahead of the live site
+### `site/` matches the live site
 
-`site/index.html` = live `gh-pages` (`4cd95aa`) with the People directory list grown from 37 to 45 people, matching `content/records.csv` from PR #1. That change is still waiting for approval. Putting it in this folder doesn't make it live, because GitHub Pages serves the `gh-pages` branch only.
+`site/index.html` is a copy of live `gh-pages` (`22c6c4a`). The People list there was regenerated from `content/records.csv` (45 people), and the Majumder profile hero reads "Mousumi Majumder, PhD" (from the `suffix` column). The canvas draft `canvas/Majumder.dc.html` still shows "Dr. Mousumi Majumder": port the name line from `records.csv`, not from the draft.
 
 ### Gaps to know about
 

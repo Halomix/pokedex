@@ -30,6 +30,7 @@ const records = defineCollection({
     available_for: text,
     fields: text,
     media_formats: text,
+    suffix: text,
   }).strict(),
 });
 

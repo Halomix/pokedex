@@ -19,6 +19,7 @@ body{margin:0;background:#FFFFFF;overflow-x:clip}
 .note{background:#ECECEC;color:#404040;font:13px/1.4 Figtree,Calibri,sans-serif;text-align:center;padding:0 16px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 6px}
 .note a{color:#005283;display:inline-flex;align-items:center;min-height:44px}
 .skip{position:absolute;left:8px;top:8px;z-index:10;transform:translateY(-200%);background:#003057;color:#FFFFFF;font:600 15px/1.4 Figtree,Calibri,sans-serif;padding:12px 18px;text-decoration:none}
+.skip:hover{color:#FFFFFF}
 .skip:focus{transform:none;outline:3px solid #FDBF42;outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){.skip{transition:transform .15s}}
 .note{text-wrap:balance}
@@ -36,6 +37,9 @@ body{margin:0;background:#FFFFFF;overflow-x:clip}
 <div id="toast" role="status" aria-live="polite"></div>
 <template id="p-nick-brown"><style>
 :host{display:block;margin:0;background:#FFFFFF}
+.soc{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:500 15px Figtree,Calibri,sans-serif;text-decoration:none}
+.soc-navy{color:#FFFFFF;border:1px solid #5B7894}.soc-navy:hover{color:#FFFFFF;background:#11426E;border-color:#FFFFFF}
+.soc-white{color:#005283;border:1px solid #005283;background:#FFFFFF}.soc-white:hover{color:#FFFFFF;background:#005283}
 *,*::before,*::after{box-sizing:border-box}
 a{color:#005283}a:hover{color:#003057}
 h1,h2,h3{text-wrap:balance}
@@ -68,6 +72,17 @@ nav[aria-label=Breadcrumb]{padding-top:0 !important;padding-bottom:0 !important}
 .two{grid-template-columns:1fr !important}
 .prof-hero{gap:20px !important;padding-top:20px !important}
 .prof-hero>img{width:120px !important}
+}
+
+/* ---- profile upgrade: sticky side panel, links ---- */
+.paside{display:flex;flex-direction:column;gap:36px}
+.psticky{display:flex;flex-direction:column;gap:20px}
+.plink{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font:500 16px Figtree,Calibri,sans-serif;color:#005283;text-decoration:underline;text-underline-offset:4px}
+.plist{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;border-top:1px solid #E3E3E3}
+.plink:hover{color:#003057}
+@media (min-width:1024px){
+.paside{align-self:stretch}
+.psticky{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto}
 }
 </style><div style="font-family: 'Crimson Text', Georgia, serif; color: #404040; background: #FFFFFF; min-height: 100vh">
 
@@ -113,7 +128,6 @@ nav[aria-label=Breadcrumb]{padding-top:0 !important;padding-bottom:0 !important}
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; margin-top: 8px; font-family: Figtree, Calibri, sans-serif">
 <a href="#contact" style="background: #EAAA00; color: #003057; text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Work with me</a>
-<p style="margin: 0; font-size: 15px; color: #C9D3DF">Researcher's site: <a href="https://www.brandonu.ca/vp-research/our-team/nick-brown-he-him/" style="color: #FFFFFF; text-underline-offset: 4px">Nick Brown</a></p>
 </div>
 </div>
 </div>
@@ -176,7 +190,7 @@ nav[aria-label=Breadcrumb]{padding-top:0 !important;padding-bottom:0 !important}
 </section>
 </div>
 
-<aside style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 36px">
+<aside class="paside" style="flex: 1 1 320px; min-width: 0" aria-label="Equipment, links and contact">
 <section>
 <h2 style="margin: 0 0 12px; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; color: #003057">Equipment I use</h2>
 <div style="border-top: 1px solid #E3E3E3; font-family: Figtree, Calibri, sans-serif">
@@ -188,13 +202,25 @@ nav[aria-label=Breadcrumb]{padding-top:0 !important;padding-bottom:0 !important}
 </div>
 </section>
 
+<div class="psticky">
+
+<section aria-labelledby="links" style="font-family: Figtree, Calibri, sans-serif">
+<h2 id="links" style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; color: #003057">Links</h2>
+<ul class="plist">
+
+<li style="border-bottom: 1px solid #E3E3E3"><a class="plink" href="https://www.brandonu.ca/vp-research/our-team/nick-brown-he-him/" target="_blank" rel="noopener" aria-label="Website of Nick Brown (opens in a new tab)"><span>Website</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li>
+
+</ul>
+</section>
+
+
 <section class="on-gold" id="contact" style="background: #EAAA00; color: #003057; padding: 24px; display: flex; flex-direction: column; gap: 12px">
 <h2 style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 500; font-size: 26px; letter-spacing: -0.005em">work with Nick.</h2>
 <p style="margin: 0; font-size: 17px; line-height: 1.45">Book the Knowledge Mobilization Suite or get help sharing your research. Tell us how long you'd need the space and how much support you'd like. Weekdays only, not evenings or weekends.</p>
 <a href="#" style="background: #003057; color: #FFFFFF; text-decoration: none; font-family: Figtree, Calibri, sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.075em; text-transform: uppercase; padding: 13px 18px; text-align: center; min-height: 46px; box-sizing: border-box">Send an inquiry</a>
 </section>
-
 <p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 13px; color: #5C5C5C">Draft from interview on Dec 8, 2026<span aria-hidden="true" style="display: inline-block; width: 1px; height: 10px; background: #9AA6B2; margin: 0 8px; vertical-align: -1px"></span>Awaiting Nick's approval</p>
+</div>
 </aside>
 </div>
 
@@ -313,7 +339,7 @@ nav[aria-label=Breadcrumb]{padding-top:0 !important;padding-bottom:0 !important}
 <span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; line-height: 1.4; color: #595959"><span style="font-weight: 600; color: #404040">Geology</span></span>
 </a>
 
-<a class="fac" href="#" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: #404040; min-width: 0">
+<a class="fac" href="#breast-cancer-lab" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: #404040; min-width: 0">
 <div class="ph" data-picture-slot="" style="width: 100%; background: #11426E; color: #C9D3DF; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Photo</div>
 <span class="fac-t" style="font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: clamp(23px, 2.4vw, 26px); line-height: 1.3; color: #003057; margin-top: 2px">Breast Cancer Cell &amp; Molecular Research Laboratory</span>
 <span style="font-size: 19px; line-height: 1.4; max-width: 36ch">Breast cancer research led by Mousumi Majumder, Canada Research Chair in Genotoxicology.</span>
@@ -521,6 +547,9 @@ nav[aria-label=Breadcrumb]{padding-top:0 !important;padding-bottom:0 !important}
 </div></template>
 <template id="p-micro-analytical-facility"><style>
 :host{display:block;margin:0;background:#FFFFFF}
+.soc{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:500 15px Figtree,Calibri,sans-serif;text-decoration:none}
+.soc-navy{color:#FFFFFF;border:1px solid #5B7894}.soc-navy:hover{color:#FFFFFF;background:#11426E;border-color:#FFFFFF}
+.soc-white{color:#005283;border:1px solid #005283;background:#FFFFFF}.soc-white:hover{color:#FFFFFF;background:#005283}
 *,*::before,*::after{box-sizing:border-box}
 a{color:#005283}a:hover{color:#003057}
 h1,h2,h3{text-wrap:balance}
@@ -755,6 +784,7 @@ nav[aria-label=Breadcrumb]{padding-top:0 !important;padding-bottom:0 !important}
 <a href="mailto:baiga@brandonu.ca" style="display: inline-flex; align-items: center; min-height: 44px">baiga@brandonu.ca</a>
 </div>
 <p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 17px; line-height: 1.5">Brodie Building, Brandon University campus.<br>Visits by appointment.</p>
+
 </div>
 <div data-picture-slot="" style="flex: 1 1 420px; min-width: 0; aspect-ratio: 2 / 1; background: #ECECEC; color: #404040; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Campus map: Brodie Building</div>
 </section>
@@ -1697,6 +1727,725 @@ nav[aria-label=Breadcrumb]{padding-top:0 !important;padding-bottom:0 !important}
 </div>
 </footer>
 </div></template>
+<template id="p-mousumi-majumder"><style>
+:host{display:block;margin:0;background:#FFFFFF}
+.soc{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:500 15px Figtree,Calibri,sans-serif;text-decoration:none}
+.soc-navy{color:#FFFFFF;border:1px solid #5B7894}.soc-navy:hover{color:#FFFFFF;background:#11426E;border-color:#FFFFFF}
+.soc-white{color:#005283;border:1px solid #005283;background:#FFFFFF}.soc-white:hover{color:#FFFFFF;background:#005283}
+*,*::before,*::after{box-sizing:border-box}
+a{color:#005283}a:hover{color:#003057}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #005283;outline-offset:2px}
+.on-navy a:focus-visible,.on-navy button:focus-visible,.on-navy input:focus-visible{outline-color:#FDBF42}
+.on-gold a:focus-visible,.on-gold button:focus-visible{outline-color:#003057}
+::selection{background:#EAAA00;color:#003057}
+.bu-braid{height:12px;background:url(img/braid.png) repeat-x left center;background-size:auto 12px}
+.card:hover .card-title{text-decoration:underline;text-underline-offset:4px}
+header a,footer a,nav[aria-label=Breadcrumb] a{display:inline-flex;align-items:center;min-height:44px}
+nav[aria-label=Breadcrumb]{padding-top:0 !important;padding-bottom:0 !important}
+.nav-link{display:inline-flex;align-items:center;min-height:44px;padding:0;line-height:1.3}
+.btn-solid:hover{background:#004577}
+@media (max-width: 640px){
+.wrap{padding-left:20px !important;padding-right:20px !important}
+.h1{font-size:40px !important}
+.lead{font-size:21px !important}
+.h2{font-size:28px !important}
+.hero-sec{padding-top:28px !important}
+.search-row{flex-direction:column}
+.search-row button{width:100%}
+.hero-pad{padding-top:36px !important;padding-bottom:36px !important}
+.main-pad{padding-top:36px !important;padding-bottom:48px !important}
+.main-nav{gap:0 22px !important}
+.dl3{grid-template-columns:1fr !important}
+.kick{flex-direction:column;align-items:flex-start !important}
+.kick-sep{display:none !important}
+.tool{flex-direction:column !important;align-items:stretch !important}
+.two{grid-template-columns:1fr !important}
+.prof-hero{gap:20px !important;padding-top:20px !important}
+.prof-hero>img{width:120px !important}
+}
+
+.tl{margin:0;padding:0;list-style:none}
+.tl li{position:relative;padding:0 0 30px 30px;border-left:2px solid #C9D3DF;margin-left:6px}
+.tl li:last-child{padding-bottom:0;border-left-color:transparent}
+.tl li::before{content:"";position:absolute;left:-8px;top:5px;width:14px;height:14px;border-radius:50%;background:#EAAA00;box-shadow:0 0 0 2px #003057}
+.row-a{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 20px;padding:16px 0;border-bottom:1px solid #E3E3E3;align-items:baseline}
+.row-a a.t{display:inline-flex;align-items:center;min-height:44px}
+.strip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 44px}
+.cta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:32px 40px}
+.btn-navy{background:#003057;color:#FFFFFF;text-decoration:none;font-family:Figtree,Calibri,sans-serif;font-weight:600;font-size:14px;letter-spacing:0.075em;text-transform:uppercase;padding:0 18px;min-height:46px;display:inline-flex;align-items:center;gap:8px}
+.btn-navy:hover{background:#11426E;color:#FFFFFF}
+.on-gold a.ul{color:#003057;text-underline-offset:4px}
+.lab-card:hover .card-title{text-decoration:underline;text-underline-offset:4px}
+@media (max-width: 640px){
+.row-a{grid-template-columns:1fr}
+.lab-split{gap:20px !important}
+}
+
+/* ---- profile upgrade: side panel, links, career ---- */
+.pclip{overflow-x:clip}
+.pshell{max-width:1200px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:minmax(0,1fr)}
+.pshell>section{min-width:0}
+.paside{position:relative;z-index:1;min-width:0;display:flex;flex-direction:column;gap:36px;padding:0 0 48px}
+.psticky{display:flex;flex-direction:column;gap:28px;background:#FFFFFF;border:1px solid #D4D4D4;border-top:3px solid #003057;padding:20px 20px 22px}
+.pshell .wrap{max-width:none !important;padding-left:0 !important;padding-right:0 !important}
+.bleed{position:relative;isolation:isolate}
+.bleed::before{content:"";position:absolute;top:0;bottom:0;left:-100vmax;right:-100vmax;background:var(--bg);z-index:-1}
+.bleed-top::after{content:"";position:absolute;top:0;left:-100vmax;right:-100vmax;border-top:1px solid #D4D4D4}
+.plink{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font:500 16px Figtree,Calibri,sans-serif;color:#005283;text-decoration:underline;text-underline-offset:4px}
+.plist{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;border-top:1px solid #E3E3E3}
+.plink:hover{color:#003057}
+.chip-a{display:inline-flex;gap:8px;align-items:center;border:1px solid #8A9AAB;padding:5px 10px;font-size:14px;color:#404040;background:#FFFFFF}
+.chip-a.pending{border-style:dashed}
+.cv-sum{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 16px;border:1px solid #005283;background:#FFFFFF;color:#005283;font:500 16px Figtree,Calibri,sans-serif;cursor:pointer;list-style:none}
+.cv-sum::-webkit-details-marker{display:none}
+.cv-sum:hover{background:#005283;color:#FFFFFF}
+.cv-sum:focus-visible{outline:3px solid #005283;outline-offset:3px}
+.cv-sum svg{transition:transform .15s}
+details[open]>.cv-sum svg{transform:rotate(180deg)}
+.cv-open{display:none}details[open]>.cv-sum .cv-open{display:inline}details[open]>.cv-sum .cv-closed{display:none}
+.cv-list{margin:20px 0 0;padding:0;list-style:none;border-top:1px solid #D4D4D4;max-width:760px}
+.cv-list .row-a{grid-template-columns:150px minmax(0,1fr)}
+.cv-omit{font-style:italic;color:#5C5C5C;font-weight:400}
+@media (prefers-reduced-motion:reduce){.cv-sum svg{transition:none}}
+@media (min-width:1024px){
+.pshell{grid-template-columns:minmax(0,1fr) 340px;column-gap:48px}
+.pshell>section{grid-column:1}
+.pshell>.paside{grid-column:2;grid-row:1 / span 12;padding:64px 0 0}
+.psticky{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto}
+}
+@media (max-width: 640px){
+.pshell{padding-left:20px;padding-right:20px}
+.row-a.cv-row{grid-template-columns:1fr}
+.cv-list .row-a{grid-template-columns:1fr}
+}
+</style><div style="font-family: 'Crimson Text', Georgia, serif; color: #404040; background: #FFFFFF; min-height: 100vh">
+
+
+
+<header style="background: #FFFFFF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif">
+<div style="display: flex; align-items: center; gap: 16px">
+<a href="#home" style="display: block; line-height: 0"><img src="img/logo-navy.png" alt="Brandon University" style="display: block; height: 44px; width: auto"></a>
+<span aria-hidden="true" style="width: 1px; height: 32px; background: #D0D0D0"></span>
+<a href="#home" style="font-size: 14px; font-weight: 500; letter-spacing: 0.075em; text-transform: uppercase; color: #003057; text-decoration: none">Research</a>
+</div>
+<nav class="main-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
+<a class="nav-link" href="#people" aria-current="page" style="color: #003057; text-decoration: none; font-weight: 600; box-shadow: inset 0 -3px 0 #EAAA00">People</a>
+<a class="nav-link" href="#equipment" style="color: #404040; text-decoration: none">Equipment</a>
+<a class="nav-link" href="#facilities" style="color: #404040; text-decoration: none">Facilities</a>
+<a class="nav-link" href="#projects" style="color: #404040; text-decoration: none">Projects</a>
+</nav>
+</div>
+</header><main>
+<div class="bu-braid" aria-hidden="true"></div>
+
+<nav class="wrap" aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040"><a href="#">People</a> / <a href="#">Biology</a> / Dr. Mousumi Majumder</nav>
+
+<section class="on-navy" style="background: #003057; color: #FFFFFF">
+<div class="wrap hero-pad prof-hero" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<img src="img/majumder-portrait.jpg" alt="Dr. Mousumi Majumder, outdoors on the Brandon University campus, in a pale pink jacket with a pink ribbon pin" width="260" height="325" style="display: block; width: 260px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; background: #11426E; flex: 0 0 auto; border-bottom: 6px solid #EAAA00">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 14px; letter-spacing: 0.075em; text-transform: uppercase; color: #FDBF42; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px" class="kick"><span>Canada Research Chair in Genotoxicology</span><span class="kick-sep" aria-hidden="true" style="width: 1px; height: 14px; background: #5B7894"></span><span>Professor, Biology</span></p>
+<h1 class="h1" style="margin: -6px 0 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em">Dr. Mousumi Majumder</h1>
+<p class="lead" style="margin: 0; font-size: 26px; line-height: 1.35; max-width: 640px">I study how breast cancer cells grow, spread and survive treatment, and whether a simple blood test could one day help find the disease earlier.</p>
+<div style="margin-top: 4px; display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; font-family: Figtree, Calibri, sans-serif">
+<span style="font-size: 15px; color: #C9D3DF; margin-right: 4px">This researcher is available for</span>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px">
+<li style="display: inline-flex; gap: 8px; align-items: center; border: 1px solid #5B7894; padding: 6px 12px; font-size: 15px; color: #FFFFFF"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EAAA00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>Public inquiries</li>
+<li style="display: inline-flex; gap: 8px; align-items: center; border: 1px dashed #8FA6BC; padding: 6px 12px; font-size: 15px; color: #FFFFFF"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EAAA00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>Media inquiries (to confirm)</li>
+<li style="display: inline-flex; gap: 8px; align-items: center; border: 1px solid #5B7894; padding: 6px 12px; font-size: 15px; color: #FFFFFF"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EAAA00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>Collaboration</li>
+</ul>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; margin-top: 8px; font-family: Figtree, Calibri, sans-serif">
+<a href="#contact" style="background: #EAAA00; color: #003057; text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Work with me</a>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="backers" style="background: #F5F5F5">
+<div class="wrap band" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 52px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; margin-bottom: 28px">
+<h2 id="backers" class="h2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">Who backs this work</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.4; max-width: 640px">National and provincial research funders, a family foundation, and a team of breast cancer survivors raising money for the lab.</p>
+</div>
+<ul class="strip-grid" style="margin: 0; padding: 0; list-style: none">
+
+<li style="border-top: 3px solid #003057; padding-top: 14px; min-width: 0"><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 19px; font-weight: 500; line-height: 1.3; color: #003057">Canadian Institutes of Health Research</p><p style="margin: 0; font-size: 18px; line-height: 1.45">Renewed her Tier 2 Canada Research Chair: $500,000 from June 2026 to May 2031.</p></li>
+
+<li style="border-top: 3px solid #003057; padding-top: 14px; min-width: 0"><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 19px; font-weight: 500; line-height: 1.3; color: #003057">NSERC Discovery Grant</p><p style="margin: 0; font-size: 18px; line-height: 1.45">$195,000 over five years for work on microRNA and stress responses in the cells that line blood vessels.</p></li>
+
+<li style="border-top: 3px solid #003057; padding-top: 14px; min-width: 0"><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 19px; font-weight: 500; line-height: 1.3; color: #003057">Canada Foundation for Innovation</p><p style="margin: 0; font-size: 18px; line-height: 1.45">John R. Evans Leaders Fund: $457,197 toward the lab's research infrastructure.</p></li>
+
+<li style="border-top: 3px solid #003057; padding-top: 14px; min-width: 0"><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 19px; font-weight: 500; line-height: 1.3; color: #003057">Research Manitoba</p><p style="margin: 0; font-size: 18px; line-height: 1.45">Matched the CFI award with $457,197 for the lab, and funds master's studentships for her trainees.</p></li>
+
+<li style="border-top: 3px solid #003057; padding-top: 14px; min-width: 0"><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 19px; font-weight: 500; line-height: 1.3; color: #003057">Butler Family Foundation</p><p style="margin: 0; font-size: 18px; line-height: 1.45">Gerald and Carmen Butler, BU alumni, pledged $25,000 a year for trainee stipends and lab supplies.</p></li>
+
+<li style="border-top: 3px solid #003057; padding-top: 14px; min-width: 0"><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 19px; font-weight: 500; line-height: 1.3; color: #003057">Waves of Hope dragon boat team</p><p style="margin: 0; font-size: 18px; line-height: 1.45">A team of breast cancer survivors raising money for the lab through its Hope In Our Backyard campaign, which began with a $25,000 gift in April 2026.</p></li>
+
+</ul>
+</div>
+</section>
+
+<div class="pclip"><div class="pshell"><section class="main-pad" aria-labelledby="about" style="padding: 64px 0 72px"><div>
+<h2 class="h2" id="about" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">About</h2>
+<div style="font-size: 19px; line-height: 1.6; display: flex; flex-direction: column; gap: 12px; max-width: 700px">
+<p style="margin: 0">Dr. Mousumi Majumder is a Professor in Brandon University's Department of Biology and holds a Tier 2 Canada Research Chair in Genotoxicology. She founded the Breast Cancer Cell &amp; Molecular Research Laboratory at BU, where her team studies how breast cancer cells grow, spread and survive treatment.</p>
+<p style="margin: 0">She joined BU in 2016 after postdoctoral research at Western University in London, Ontario, in a breast cancer lab. Her PhD, completed in India, was in cancer genetics and epidemiology. Students take part in her lab's research from their second year of undergraduate study through to the master's level.</p>
+</div>
+<ul style="margin: 20px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; font-family: Figtree, Calibri, sans-serif">
+<li style="background: #ECECEC; padding: 6px 12px; font-size: 14px">MicroRNA</li>
+<li style="background: #ECECEC; padding: 6px 12px; font-size: 14px">Breast cancer biomarkers</li>
+<li style="background: #ECECEC; padding: 6px 12px; font-size: 14px">Chemotherapy resistance</li>
+<li style="background: #ECECEC; padding: 6px 12px; font-size: 14px">Tumour microenvironment</li>
+<li style="background: #ECECEC; padding: 6px 12px; font-size: 14px">Genotoxicology</li>
+</ul>
+<figure style="margin: 28px 0 0; background: #F5F5F5; padding: 24px 28px; max-width: 680px">
+<blockquote style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 21px; line-height: 1.4; color: #003057">“Our goal isn't to replace mammograms but to support them. If we can identify cancer signatures in blood, we can alert doctors earlier and help patients — including younger women who might not yet qualify for routine screening.”</blockquote>
+<figcaption style="margin-top: 12px; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">Dr. Majumder, in the Brandon Sun, reprinted by <a href="https://news.brandonu.ca/2025/11/17/bu-researcher-recognized-in-manitoba-legislature/" target="_blank" rel="noopener" aria-label="BU News, November 2025 (opens in a new tab)">BU News, November 2025</a></figcaption>
+</figure>
+</div></section><aside class="paside" aria-label="Profile summary">
+<nav aria-label="On this page" style="font-family: Figtree, Calibri, sans-serif">
+<p style="margin: 0 0 12px; font-weight: 400; font-size: 22px; color: #003057">On this page</p>
+<ul style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #E3E3E3; font-size: 16px">
+<li style="border-bottom: 1px solid #E3E3E3"><a href="#research" style="display: flex; align-items: center; min-height: 44px">What her research is about</a></li>
+<li style="border-bottom: 1px solid #E3E3E3"><a href="#milestones" style="display: flex; align-items: center; min-height: 44px">Milestones</a></li>
+<li style="border-bottom: 1px solid #E3E3E3"><a href="#pubs" style="display: flex; align-items: center; min-height: 44px">Selected publications</a></li>
+<li style="border-bottom: 1px solid #E3E3E3"><a href="#partners" style="display: flex; align-items: center; min-height: 44px">Partners</a></li>
+<li style="border-bottom: 1px solid #E3E3E3"><a href="#news" style="display: flex; align-items: center; min-height: 44px">In the news</a></li>
+<li style="border-bottom: 1px solid #E3E3E3"><a href="#career" style="display: flex; align-items: center; min-height: 44px">Career and education</a></li>
+<li style="border-bottom: 1px solid #E3E3E3"><a href="#contact" style="display: flex; align-items: center; min-height: 44px">Work with Dr. Majumder</a></li>
+</ul>
+</nav>
+<div class="psticky" style="font-family: Figtree, Calibri, sans-serif">
+<section aria-labelledby="glance">
+<h2 id="glance" style="margin: 0 0 12px; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; color: #003057">At a glance</h2>
+<dl style="margin: 0; border-top: 1px solid #E3E3E3; font-size: 16px">
+
+<div style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E3E3E3"><dt style="width: 84px; flex: 0 0 auto; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C; padding-top: 3px">Position</dt><dd style="margin: 0; min-width: 0; overflow-wrap: anywhere">Professor, Department of Biology</dd></div>
+
+<div style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E3E3E3"><dt style="width: 84px; flex: 0 0 auto; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C; padding-top: 3px">Chair</dt><dd style="margin: 0; min-width: 0; overflow-wrap: anywhere">Tier 2 Canada Research Chair in Genotoxicology, renewed to 2031</dd></div>
+
+<div style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E3E3E3"><dt style="width: 84px; flex: 0 0 auto; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C; padding-top: 3px">At BU since</dt><dd style="margin: 0; min-width: 0; overflow-wrap: anywhere">2016</dd></div>
+
+<div style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E3E3E3"><dt style="width: 84px; flex: 0 0 auto; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C; padding-top: 3px">Leads</dt><dd style="margin: 0; min-width: 0; overflow-wrap: anywhere">Breast Cancer Cell &amp; Molecular Research Laboratory</dd></div>
+
+<div style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E3E3E3"><dt style="width: 84px; flex: 0 0 auto; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C; padding-top: 3px">Based in</dt><dd style="margin: 0; min-width: 0; overflow-wrap: anywhere">Brodie Science Centre, Brandon University</dd></div>
+
+<div style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E3E3E3"><dt style="width: 84px; flex: 0 0 auto; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C; padding-top: 3px">Email</dt><dd style="margin: 0; min-width: 0; overflow-wrap: anywhere">majumderm@brandonu.ca</dd></div>
+
+<div style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E3E3E3"><dt style="width: 84px; flex: 0 0 auto; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C; padding-top: 7px">Open to</dt><dd style="margin: 0; min-width: 0"><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px">
+
+<li class="chip-a"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>Public inquiries</li>
+
+<li class="chip-a pending"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>Media inquiries (to confirm)</li>
+
+<li class="chip-a"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>Collaboration</li>
+
+</ul></dd></div>
+</dl>
+
+</section>
+
+<section aria-labelledby="links">
+<h2 id="links" style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; color: #003057">Links</h2>
+<ul class="plist">
+
+<li style="border-bottom: 1px solid #E3E3E3"><a class="plink" href="https://people.brandonu.ca/majumderm/" target="_blank" rel="noopener" aria-label="Website of Dr. Mousumi Majumder (opens in a new tab)"><span>Website</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li>
+
+<li style="border-bottom: 1px solid #E3E3E3"><a class="plink" href="https://scholar.google.ca/citations?user=sZfwjU4AAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Dr. Mousumi Majumder on Google Scholar (opens in a new tab)"><span>Google Scholar</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li>
+
+</ul>
+</section>
+
+</div>
+</aside><section class="bleed" style="--bg: #F5F5F5"><div class="wrap band" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 72px; box-sizing: border-box"><section aria-labelledby="research">
+<h2 class="h2" id="research" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">What her research is about</h2>
+<p style="margin: 0 0 36px; font-size: 21px; line-height: 1.5; max-width: 760px">Breast cancer is the most common cancer in women worldwide. Dr. Majumder's lab works on two problems: finding it earlier, and treating it better when treatment stops working.</p>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 48px 64px; align-items: start">
+<div>
+<h3 style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 500; font-size: 24px; color: #003057; padding-bottom: 10px; border-bottom: 3px solid #EAAA00; display: inline-block; max-width: 100%">Finding it earlier</h3>
+<div style="margin-top: 18px; font-size: 19px; line-height: 1.6; display: flex; flex-direction: column; gap: 12px; max-width: 700px">
+<p style="margin: 0">Cells use microRNAs, tiny pieces of RNA, to switch genes on and off. Her team found two, called miR-526b and miR-655, that are high in breast tumours and help tumours grow and spread.</p>
+<p style="margin: 0">MicroRNAs can also be detected in blood. So the team is testing whether measuring these two in a blood sample could point to breast cancer early. Blood samples come from clinical partners, including CancerCare Manitoba and the London Regional Cancer Program in Ontario.</p>
+</div>
+<figure style="margin: 28px 0 0; max-width: 700px; font-family: Figtree, Calibri, sans-serif">
+<div role="img" aria-label="Progress bar: about 300 of around 3,000 samples analysed, roughly one tenth" style="height: 16px; background: #DADADA"><div style="width: 10%; height: 100%; background: #003057"></div></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin-top: 8px; font-size: 16px; color: #003057"><span><b style="font-weight: 600">About 300</b> samples analysed so far</span><span><b style="font-weight: 600">Around 3,000</b> needed to fully validate</span></div>
+<figcaption style="margin-top: 10px; font-size: 14px; line-height: 1.45; color: #5C5C5C">As Dr. Majumder described it in November 2025. The results are still being validated, and this is not yet a clinical test.</figcaption>
+</figure>
+<figure style="margin: 28px 0 0; background: #FFFFFF; padding: 24px 28px">
+<blockquote style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 21px; line-height: 1.4; color: #003057">“MicroRNAs are small in size, but they are master regulators of cancer. They are also detectable in blood, and now the question is can we use them as a biomarker? Finding biomarkers for cancer detection is one of the top priorities of breast cancer research in Canada.”</blockquote>
+<figcaption style="margin-top: 12px; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">Dr. Majumder, <a href="https://news.brandonu.ca/2020/12/16/canada-research-chairs-program-supports-bu-professors-study-of-breast-cancer/" target="_blank" rel="noopener" aria-label="BU News, December 2020 (opens in a new tab)">BU News, December 2020</a></figcaption>
+</figure>
+</div>
+
+<div>
+<h3 style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 500; font-size: 24px; color: #003057; padding-bottom: 10px; border-bottom: 3px solid #EAAA00; display: inline-block; max-width: 100%">Treating it better when it comes back</h3>
+<div style="margin-top: 18px; font-size: 19px; line-height: 1.6; display: flex; flex-direction: column; gap: 12px; max-width: 700px">
+<p style="margin: 0">Some breast cancers shrink with chemotherapy and then return. BU reports that about 30 per cent of triple-negative breast cancers become resistant to chemotherapy. In the first term of her Chair, the team showed that the harmful effects of the two microRNAs can be blocked by targeting a pathway called COX-2/EP4.</p>
+<p style="margin: 0">From 2026 to 2031, the team will study how these microRNAs help cancer cells survive stress and the drug doxorubicin. They will read thousands of genes at once to look for the molecular switch behind resistance, test whether doxorubicin works better with a COX-2/EP4 blocker against triple-negative breast cancer, and ask whether the same molecules can be measured in blood to predict who will not respond to chemotherapy.</p>
+</div>
+<figure style="margin: 28px 0 0; background: #FFFFFF; padding: 24px 28px">
+<blockquote style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 21px; line-height: 1.4; color: #003057">“Too many patients do well at first and then find that the cancer has returned. We want to understand how cancer cells survive treatment, if we can find biomarkers to predict treatment outcome, so we can help doctors stay one step ahead.”</blockquote>
+<figcaption style="margin-top: 12px; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">Dr. Majumder, <a href="https://news.brandonu.ca/2026/10/29/brandon-university-researcher-renewed-as-canada-research-chair-in-genotoxicology-to-tackle-treatment-resistant-breast-cancer/" target="_blank" rel="noopener" aria-label="BU News, October 2026 (opens in a new tab)">BU News, October 2026</a></figcaption>
+</figure>
+</div>
+</div>
+</section></div></section><section><div class="wrap band" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 64px; box-sizing: border-box"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 56px 72px; align-items: start"><section aria-labelledby="milestones">
+<h2 class="h2" id="milestones" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">Milestones</h2>
+<ol class="tl">
+
+<li><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 17px; font-weight: 600; color: #003057">2016</p><p style="margin: 0; font-size: 19px; line-height: 1.5; max-width: 640px">Joins Brandon University as an assistant professor.</p></li>
+
+<li><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 17px; font-weight: 600; color: #003057">December 2020</p><p style="margin: 0; font-size: 19px; line-height: 1.5; max-width: 640px">Named a Tier 2 Canada Research Chair in Genotoxicology, with $600,000 over five years.</p></li>
+
+<li><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 17px; font-weight: 600; color: #003057">April 2021</p><p style="margin: 0; font-size: 19px; line-height: 1.5; max-width: 640px">Federal and provincial funding, plus contributions from suppliers, brings more than $1.2 million to her lab.</p></li>
+
+<li><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 17px; font-weight: 600; color: #003057">October 2023</p><p style="margin: 0; font-size: 19px; line-height: 1.5; max-width: 640px">The Breast Cancer Cell &amp; Molecular Research Laboratory holds its grand opening in the Brodie Science Centre.</p></li>
+
+<li><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 17px; font-weight: 600; color: #003057">October 2025</p><p style="margin: 0; font-size: 19px; line-height: 1.5; max-width: 640px">Recognized in the Manitoba Legislature during Breast Cancer Awareness Month.</p></li>
+
+<li><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 17px; font-weight: 600; color: #003057">January 2026</p><p style="margin: 0; font-size: 19px; line-height: 1.5; max-width: 640px">Awarded an NSERC Discovery Grant of $195,000 over five years.</p></li>
+
+<li><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 17px; font-weight: 600; color: #003057">October 2026</p><p style="margin: 0; font-size: 19px; line-height: 1.5; max-width: 640px">Renewed as Canada Research Chair through 2031, with $500,000 from CIHR.</p></li>
+
+</ol>
+</section><section aria-labelledby="where">
+<h2 class="h2" id="where" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">Where I work</h2>
+<div class="lab-split" style="display: flex; flex-direction: column; gap: 24px; align-items: stretch">
+<img src="img/majumder-lab.jpg" alt="Dr. Majumder in a white lab coat, leaning on a lab bench with research equipment behind her" width="640" height="437" style="display: block; flex: 1 1 300px; min-width: 0; max-width: 100%; width: 100%; max-width: 560px; height: auto; background: #ECECEC">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 19px; line-height: 1.55">The Breast Cancer Cell &amp; Molecular Research Laboratory opened in October 2023 in the Brodie Science Centre. It has 1,000 square feet of research space for up to 20 researchers and students.</p>
+<a class="lab-card" href="#breast-cancer-lab" style="display: flex; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid #E3E3E3; border-bottom: 1px solid #E3E3E3; text-decoration: none; color: #404040; font-family: Figtree, Calibri, sans-serif">
+<img src="img/bccmrl-ribbon.jpg" alt="" style="display: block; width: 72px; height: 72px; flex: 0 0 auto; object-fit: cover; object-position: 78% 60%; background: #ECECEC">
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #005283">Lab I lead</span><span class="card-title" style="font-size: 19px; line-height: 1.3; color: #003057">Breast Cancer Cell &amp; Molecular Research Laboratory</span></span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>
+</a>
+</div>
+</div>
+</section></div></div></section><section class="bleed bleed-top" style="--bg: #FFFFFF"><div class="wrap band" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 72px; box-sizing: border-box"><section aria-labelledby="pubs">
+<h2 class="h2" id="pubs" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">Selected publications</h2>
+<p style="margin: 0 0 20px; font-size: 19px; line-height: 1.5; max-width: 700px">Dr. Majumder's lab site lists 39 publications. Five of the six below have a lab trainee as first author.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 0 56px; border-top: 1px solid #E3E3E3">
+
+<li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; font-weight: 600; color: #003057">2026</span>
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><a class="t" href="https://doi.org/10.1177/11769351251408670" target="_blank" rel="noopener" aria-label="Prospective Breast Cancer Biomarkers Identified Using miR-526b-Driven Metabolic Alterations (Cancer Informatics, 2026) (opens in a new tab)" style="font-family: Figtree, Calibri, sans-serif; font-size: 18px; line-height: 1.35">Prospective Breast Cancer Biomarkers Identified Using miR-526b-Driven Metabolic Alterations ↗</a>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C"><i>Cancer Informatics</i></span>
+<span style="font-size: 18px; line-height: 1.45; margin-top: 4px">Looks for possible breast cancer biomarkers among the metabolic changes that miR-526b causes in cancer cells.</span></span></li>
+
+<li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; font-weight: 600; color: #003057">2025</span>
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><a class="t" href="https://doi.org/10.1038/s41598-025-18719-y" target="_blank" rel="noopener" aria-label="Investigating the effects of miR-526b and miR-655 on doxorubicin sensitivity in breast cancer (Scientific Reports, 2025) (opens in a new tab)" style="font-family: Figtree, Calibri, sans-serif; font-size: 18px; line-height: 1.35">Investigating the effects of miR-526b and miR-655 on doxorubicin sensitivity in breast cancer ↗</a>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C"><i>Scientific Reports</i></span>
+<span style="font-size: 18px; line-height: 1.45; margin-top: 4px">Asks how the two microRNAs change breast cancer cells' response to the chemotherapy drug doxorubicin.</span></span></li>
+
+<li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; font-weight: 600; color: #003057">2025</span>
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><a class="t" href="https://doi.org/10.1007/s11033-025-10430-5" target="_blank" rel="noopener" aria-label="miR-526b enhances glucose metabolism in breast cancer cells, an effect reversed by targeting the COX-2/EP4 pathway (Molecular Biology Reports, 2025) (opens in a new tab)" style="font-family: Figtree, Calibri, sans-serif; font-size: 18px; line-height: 1.35">miR-526b enhances glucose metabolism in breast cancer cells, an effect reversed by targeting the COX-2/EP4 pathway ↗</a>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C"><i>Molecular Biology Reports</i></span>
+<span style="font-size: 18px; line-height: 1.45; margin-top: 4px">Shows that miR-526b changes how cancer cells use sugar, and that blocking the COX-2/EP4 pathway reverses it.</span></span></li>
+
+<li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; font-weight: 600; color: #003057">2024</span>
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><a class="t" href="https://doi.org/10.2147/BCTT.S479384" target="_blank" rel="noopener" aria-label="A Prospective Tumour Marker for Breast Cancer: YWHAB and Its Role in Promoting Oncogenic Phenotypes (Breast Cancer: Targets and Therapy, 2024) (opens in a new tab)" style="font-family: Figtree, Calibri, sans-serif; font-size: 18px; line-height: 1.35">A Prospective Tumour Marker for Breast Cancer: YWHAB and Its Role in Promoting Oncogenic Phenotypes ↗</a>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C"><i>Breast Cancer: Targets and Therapy</i></span>
+<span style="font-size: 18px; line-height: 1.45; margin-top: 4px">Examines YWHAB as a possible marker of breast cancer and how it drives cancer-like behaviour in cells.</span></span></li>
+
+<li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; font-weight: 600; color: #003057">2023</span>
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><a class="t" href="https://doi.org/10.1016/j.heliyon.2023.e15421" target="_blank" rel="noopener" aria-label="Breast cancer cell secretome analysis to decipher miRNA regulating the tumor microenvironment and discover potential biomarkers (Heliyon, 2023) (opens in a new tab)" style="font-family: Figtree, Calibri, sans-serif; font-size: 18px; line-height: 1.35">Breast cancer cell secretome analysis to decipher miRNA regulating the tumor microenvironment and discover potential biomarkers ↗</a>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C"><i>Heliyon</i></span>
+<span style="font-size: 18px; line-height: 1.45; margin-top: 4px">Studies the proteins breast cancer cells release, to find microRNAs that shape the tumour's surroundings and possible biomarkers.</span></span></li>
+
+<li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; font-weight: 600; color: #003057">2021</span>
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><a class="t" href="https://doi.org/10.3390/cancers13153838" target="_blank" rel="noopener" aria-label="Pri-miR526b and Pri-miR655 Are Potential Blood Biomarkers for Breast Cancer (Cancers, 2021) (opens in a new tab)" style="font-family: Figtree, Calibri, sans-serif; font-size: 18px; line-height: 1.35">Pri-miR526b and Pri-miR655 Are Potential Blood Biomarkers for Breast Cancer ↗</a>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C"><i>Cancers</i></span>
+<span style="font-size: 18px; line-height: 1.45; margin-top: 4px">The blood-biomarker study: reports that two microRNA precursors are potential markers of breast cancer in blood.</span></span></li>
+
+</ul>
+<p style="margin: 16px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 16px; display: flex; flex-wrap: wrap; gap: 0 32px"><a href="https://people.brandonu.ca/majumderm/peer-reviewed-publications/" target="_blank" rel="noopener" aria-label="Full publication list on Dr. Majumder's lab site (opens in a new tab)" style="display: inline-flex; align-items: center; min-height: 44px">Full publication list ↗</a></p>
+</section></div></section><section class="bleed" style="--bg: #F5F5F5"><div class="wrap band" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 72px; box-sizing: border-box"><section aria-labelledby="partners">
+<h2 class="h2" id="partners" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">Partners</h2>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px 40px">
+
+<li style="min-width: 0; border-top: 1px solid #D4D4D4; padding-top: 12px"><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; line-height: 1.3; color: #003057">CancerCare Manitoba</p><p style="margin: 0; font-size: 18px; line-height: 1.45">Collaborates on patient samples. Students from the lab have presented at its Research Day.</p></li>
+
+<li style="min-width: 0; border-top: 1px solid #D4D4D4; padding-top: 12px"><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; line-height: 1.3; color: #003057">London Regional Cancer Program and London Tumor Bank</p><p style="margin: 0; font-size: 18px; line-height: 1.45">Lawson Health Research Institute, Ontario. Source of blood plasma and breast tissue samples for the biomarker work.</p></li>
+
+<li style="min-width: 0; border-top: 1px solid #D4D4D4; padding-top: 12px"><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; line-height: 1.3; color: #003057">Western University</p><p style="margin: 0; font-size: 18px; line-height: 1.45">Where Dr. Majumder did her postdoctoral research. Colleagues there co-authored the blood-biomarker paper.</p></li>
+
+<li style="min-width: 0; border-top: 1px solid #D4D4D4; padding-top: 12px"><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; line-height: 1.3; color: #003057">BU Department of Chemistry</p><p style="margin: 0; font-size: 18px; line-height: 1.45">Mass spectrometry to identify the proteins breast cancer cells release.</p></li>
+
+<li style="min-width: 0; border-top: 1px solid #D4D4D4; padding-top: 12px"><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; line-height: 1.3; color: #003057">BU Department of Biology</p><p style="margin: 0; font-size: 18px; line-height: 1.45">A zebrafish model for studying how new blood vessels grow.</p></li>
+
+<li style="min-width: 0; border-top: 1px solid #D4D4D4; padding-top: 12px"><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; line-height: 1.3; color: #003057">Waves of Hope dragon boat team</p><p style="margin: 0; font-size: 18px; line-height: 1.45">Breast cancer survivors who are community partners and fundraisers for the lab.</p></li>
+
+</ul>
+</section></div></section><section><div class="wrap band" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 72px; box-sizing: border-box"><section aria-labelledby="news">
+<h2 class="h2" id="news" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">In the news</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 36px 56px; align-items: start"><div><h3 style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; color: #003057">Brandon University News</h3>
+<ul style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #E3E3E3; margin-top: 12px">
+
+<li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">Nov 12, 2026</span><a class="t" href="https://news.brandonu.ca/2026/11/12/new-plaque-recognizes-waves-of-hope-fundraising-for-bu-breast-cancer-research-lab/" target="_blank" rel="noopener" aria-label="New plaque recognizes “Waves of Hope” fundraising for BU breast cancer research lab (BU News) (opens in a new tab)" style="font-size: 18px; line-height: 1.4">New plaque recognizes “Waves of Hope” fundraising for BU breast cancer research lab ↗</a></li>
+
+<li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">Oct 29, 2026</span><a class="t" href="https://news.brandonu.ca/2026/10/29/brandon-university-researcher-renewed-as-canada-research-chair-in-genotoxicology-to-tackle-treatment-resistant-breast-cancer/" target="_blank" rel="noopener" aria-label="Brandon University researcher renewed as Canada Research Chair in Genotoxicology to tackle treatment-resistant breast cancer (BU News) (opens in a new tab)" style="font-size: 18px; line-height: 1.4">Brandon University researcher renewed as Canada Research Chair in Genotoxicology to tackle treatment-resistant breast cancer ↗</a></li>
+
+<li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">Jan 29, 2026</span><a class="t" href="https://news.brandonu.ca/2026/01/29/bu-researchers-awarded-nserc-discovery-grants/" target="_blank" rel="noopener" aria-label="BU researchers awarded NSERC Discovery Grants (BU News) (opens in a new tab)" style="font-size: 18px; line-height: 1.4">BU researchers awarded NSERC Discovery Grants ↗</a></li>
+
+<li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">Oct 31, 2025</span><a class="t" href="https://news.brandonu.ca/2025/10/31/bu-breast-cancer-researcher-celebrated-in-manitoba-legislature/" target="_blank" rel="noopener" aria-label="BU breast cancer researcher celebrated in Manitoba Legislature (BU News) (opens in a new tab)" style="font-size: 18px; line-height: 1.4">BU breast cancer researcher celebrated in Manitoba Legislature ↗</a></li>
+
+<li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">Oct 30, 2024</span><a class="t" href="https://news.brandonu.ca/2024/10/30/annual-donation-by-butler-family-foundation-supports-cancer-research-at-bu/" target="_blank" rel="noopener" aria-label="Annual donation by Butler Family Foundation supports cancer research at BU (BU News) (opens in a new tab)" style="font-size: 18px; line-height: 1.4">Annual donation by Butler Family Foundation supports cancer research at BU ↗</a></li>
+
+<li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">Oct 11, 2023</span><a class="t" href="https://news.brandonu.ca/2023/10/11/new-lab-at-brandon-university-aids-fight-against-breast-cancer/" target="_blank" rel="noopener" aria-label="New lab at Brandon University aids fight against breast cancer (BU News) (opens in a new tab)" style="font-size: 18px; line-height: 1.4">New lab at Brandon University aids fight against breast cancer ↗</a></li>
+
+</ul>
+</div><div><h3 style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; color: #003057">Other outlets</h3>
+<ul style="margin: 12px 0 0; padding: 0; list-style: none; border-top: 1px solid #E3E3E3">
+
+<li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">May 2022</span><span style="min-width: 0; display: flex; flex-direction: column"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C">CBC Radio</span><a class="t" href="https://www.cbc.ca/listen/live-radio/1-111/clip/15915051" target="_blank" rel="noopener" aria-label="Brandon University researcher getting funding boost for her work detecting breast cancer (CBC Radio) (opens in a new tab)" style="font-size: 18px; line-height: 1.4">Brandon University researcher getting funding boost for her work detecting breast cancer ↗</a></span></li>
+
+<li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">Aug 2021</span><span style="min-width: 0; display: flex; flex-direction: column"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C">Research Manitoba</span><a class="t" href="https://researchmanitoba.ca/a-brandon-university-researcher-is-working-to-devise-a-blood-test-for-breast-cancer-a-move-that-would-effectively-revolutionize-diagnosis-and-treatment-of-the-disease/" target="_blank" rel="noopener" aria-label="A Brandon University researcher is working to devise a blood test for breast cancer (Research Manitoba) (opens in a new tab)" style="font-size: 18px; line-height: 1.4">A Brandon University researcher is working to devise a blood test for breast cancer ↗</a></span></li>
+
+<li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">Dec 2020</span><span style="min-width: 0; display: flex; flex-direction: column"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C">Brandon Sun</span><a class="t" href="https://www.brandonsun.com/local/bu-prof-receives-600k-grant-to-study-breast-cancer-573423781.html" target="_blank" rel="noopener" aria-label="BU prof receives $600K grant to study breast cancer (Brandon Sun) (opens in a new tab)" style="font-size: 18px; line-height: 1.4">BU prof receives $600K grant to study breast cancer ↗</a></span></li>
+
+</ul></div></div>
+</section></div></section>
+<section class="bleed" style="--bg: #F5F5F5" aria-labelledby="career"><div class="wrap band" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 64px; box-sizing: border-box">
+<h2 class="h2" id="career" style="margin: 0 0 12px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">Career and education</h2>
+<p style="margin: 0 0 20px; font-size: 19px; line-height: 1.5; max-width: 700px">Where Dr. Majumder trained and the posts she has held. Where a year or institution is not published, it is marked as omitted rather than guessed.</p>
+<details>
+<summary class="cv-sum"><span class="cv-closed">Show degrees and positions</span><span class="cv-open">Hide degrees and positions</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></summary>
+<ol class="cv-list">
+
+<li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; font-weight: 600; color: #003057" class="">2026 to 2031</span><span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 18px; line-height: 1.35; color: #003057">Tier 2 Canada Research Chair in Genotoxicology, renewed</span><span style="font-size: 18px; line-height: 1.45">Five-year renewal from CIHR, June 2026 to May 2031.</span></span></li>
+
+<li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; font-weight: 600; color: #003057" class="cv-omit">Year omitted</span><span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 18px; line-height: 1.35; color: #003057">Professor, Department of Biology, Brandon University</span><span style="font-size: 18px; line-height: 1.45">The year of promotion is not published. She was Associate Professor by April 2023.</span></span></li>
+
+<li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; font-weight: 600; color: #003057" class="">2020 to 2026</span><span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 18px; line-height: 1.35; color: #003057">Tier 2 Canada Research Chair in Genotoxicology, first term</span><span style="font-size: 18px; line-height: 1.45">Announced December 2020. The exact start date is not published, so it is omitted.</span></span></li>
+
+<li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; font-weight: 600; color: #003057" class="">2016</span><span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 18px; line-height: 1.35; color: #003057">Joined Brandon University as Assistant Professor</span><span style="font-size: 18px; line-height: 1.45">Department of Biology.</span></span></li>
+
+<li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; font-weight: 600; color: #003057" class="">From 2009</span><span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 18px; line-height: 1.35; color: #003057">Postdoctoral research, Western University, London, Ontario</span><span style="font-size: 18px; line-height: 1.45">In the breast cancer lab of Dr. Peeyush Lala, Anatomy and Cell Biology. The end year is omitted.</span></span></li>
+
+<li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; font-weight: 600; color: #003057" class="cv-omit">Year omitted</span><span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 18px; line-height: 1.35; color: #003057">PhD in Cancer Genetics and Epidemiology</span><span style="font-size: 18px; line-height: 1.45">Completed in India. The university is not named in the sources used, so it is omitted.</span></span></li>
+
+</ol>
+</details>
+</div></section>
+</div></div>
+<section id="contact" class="on-gold" aria-labelledby="work" style="background: #EAAA00; color: #003057">
+<div class="wrap band" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; margin-bottom: 40px">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 640px">
+<h2 id="work" class="h2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.1; letter-spacing: -0.005em">Work with Dr. Majumder</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.4">Write to her at <a class="ul" href="mailto:majumderm@brandonu.ca">majumderm@brandonu.ca</a> and say which of these fits.</p>
+</div>
+<a class="btn-navy" href="mailto:majumderm@brandonu.ca">Email Dr. Majumder</a>
+</div>
+<div class="cta-grid">
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
+<h3 style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 600; font-size: 20px">Research partners</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.5">Hospitals, sample banks and other research groups. The lab is building partnerships to validate its blood-biomarker work and to study why treatment stops working.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
+<h3 style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 600; font-size: 20px">Prospective students</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.5">Her site lists openings for a master's student and a postdoctoral fellow, preferably with a PhD in the past three years. Undergraduates can join the lab from second year.</p>
+<a class="ul" href="https://people.brandonu.ca/majumderm/opening/" target="_blank" rel="noopener" aria-label="See positions open in the lab (opens in a new tab)" style="display: inline-flex; align-items: center; min-height: 44px; font-family: Figtree, Calibri, sans-serif; font-size: 16px">See positions open ↗</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
+<h3 style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 600; font-size: 20px">Donors and community</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.5">Gifts go directly to the lab. Give at BrandonU.ca/Give and choose “BU Breast Cancer Cell &amp; Molecular Research Laboratory,” or contact BU's Office of Advancement &amp; Alumni Affairs.</p>
+<a class="ul" href="https://people.brandonu.ca/majumderm/donate/" target="_blank" rel="noopener" aria-label="How to give to the lab (opens in a new tab)" style="display: inline-flex; align-items: center; min-height: 44px; font-family: Figtree, Calibri, sans-serif; font-size: 16px">How to give ↗</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
+<h3 style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 600; font-size: 20px">Media</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.5">Interviews about breast cancer research and how a university lab works. Media requests will go through BU Research Services (route to be confirmed).</p>
+</div>
+</div>
+</div>
+</section>
+
+<div style="background: #FFFFFF"><div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 40px; box-sizing: border-box"><section style="font-family: Figtree, Calibri, sans-serif; background: #F5F5F5; padding: 20px 24px; max-width: 720px" aria-labelledby="note">
+<h2 id="note" style="margin: 0 0 8px; font-weight: 500; font-size: 15px; color: #003057">Awaiting Dr. Majumder's confirmation</h2>
+<ul style="margin: 0; padding: 0 0 0 18px; font-size: 13px; line-height: 1.5; color: #404040; display: flex; flex-direction: column; gap: 4px">
+<li>Who should handle media and partner requests (her entry in BU's Research Experts directory is not public yet)</li>
+<li>Which services and partnerships the lab wants to offer to outsiders</li>
+<li>Photo credits, and permission to show everyone pictured</li>
+<li>Publication links (DOIs not yet checked) and the other-outlet links, which come from her media page</li>
+<li>The sample count, which is from November 2025</li>
+<li>Her PhD institution and year, the year she became Professor, and the years of her postdoctoral work (omitted from Career and education)</li>
+</ul>
+<p style="margin: 10px 0 0; font-size: 13px; color: #5C5C5C">Draft from public sources, Dec 11, 2026</p>
+</section></div></div>
+<div class="wrap" aria-hidden="true" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 56px; box-sizing: border-box"><img src="img/wheat-navy.webp" alt="" style="display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto"></div>
+
+</main><footer class="on-navy" style="background: #003057; color: #C9D3DF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 0; display: flex; flex-wrap: wrap-reverse; gap: 24px 48px; align-items: flex-end">
+<img src="img/chevron.png" alt="" aria-hidden="true" style="display: block; width: 212px; height: auto; flex: 0 0 auto">
+<div style="flex: 1 1 400px; padding-bottom: 48px; display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 14px"><img src="img/research-white.webp" alt="Brandon University Research" style="display: block; height: 40px; width: auto; align-self: flex-start"><p style="margin: 0; letter-spacing: 0.075em; text-transform: uppercase; color: #FFFFFF">Brandon, Manitoba</p></div>
+<p style="margin: 0">Questions about this site? <a href="#" style="color: #FDBF42">Contact BU Communications</a></p>
+</div>
+</div>
+</footer>
+</div></template>
+<template id="p-breast-cancer-lab"><style>
+:host{display:block;margin:0;background:#FFFFFF}
+.soc{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:500 15px Figtree,Calibri,sans-serif;text-decoration:none}
+.soc-navy{color:#FFFFFF;border:1px solid #5B7894}.soc-navy:hover{color:#FFFFFF;background:#11426E;border-color:#FFFFFF}
+.soc-white{color:#005283;border:1px solid #005283;background:#FFFFFF}.soc-white:hover{color:#FFFFFF;background:#005283}
+*,*::before,*::after{box-sizing:border-box}
+a{color:#005283}a:hover{color:#003057}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #005283;outline-offset:2px}
+.on-navy a:focus-visible,.on-navy button:focus-visible,.on-navy input:focus-visible{outline-color:#FDBF42}
+.on-gold a:focus-visible,.on-gold button:focus-visible{outline-color:#003057}
+::selection{background:#EAAA00;color:#003057}
+.bu-braid{height:12px;background:url(img/braid.png) repeat-x left center;background-size:auto 12px}
+.card:hover .card-title{text-decoration:underline;text-underline-offset:4px}
+header a,footer a,nav[aria-label=Breadcrumb] a{display:inline-flex;align-items:center;min-height:44px}
+nav[aria-label=Breadcrumb]{padding-top:0 !important;padding-bottom:0 !important}
+.nav-link{display:inline-flex;align-items:center;min-height:44px;padding:0;line-height:1.3}
+.btn-solid:hover{background:#004577}
+@media (max-width: 640px){
+.wrap{padding-left:20px !important;padding-right:20px !important}
+.h1{font-size:40px !important}
+.lead{font-size:21px !important}
+.h2{font-size:28px !important}
+.hero-sec{padding-top:28px !important}
+.search-row{flex-direction:column}
+.search-row button{width:100%}
+.hero-pad{padding-top:36px !important;padding-bottom:36px !important}
+.main-pad{padding-top:36px !important;padding-bottom:48px !important}
+.main-nav{gap:0 22px !important}
+.dl3{grid-template-columns:1fr !important}
+.tool{flex-direction:column !important;align-items:stretch !important}
+.two{grid-template-columns:1fr !important}
+}
+@media (max-width:640px){
+.hero-wrap{gap:28px !important}
+.band{padding-top:44px !important;padding-bottom:44px !important}
+.facts{grid-template-columns:1fr !important;gap:12px !important;padding-top:20px !important}
+}
+
+.step{display:flex;gap:20px;align-items:baseline}
+.step-n{flex:0 0 auto;width:36px;font-family:Figtree,Calibri,sans-serif;font-weight:300;font-size:40px;line-height:1;color:#003057}
+.empty-box{border:1px dashed #8A8A8A;background:#FFFFFF;padding:28px 32px}
+.job{display:flex;flex-direction:column;gap:4px;padding:16px 0;border-top:1px solid #D4D4D4}
+.btn-navy{background:#003057;color:#FFFFFF;text-decoration:none;font-family:Figtree,Calibri,sans-serif;font-weight:600;font-size:15px;letter-spacing:0.075em;text-transform:uppercase;padding:14px 28px;min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center}
+.btn-navy:hover{background:#11426E;color:#FFFFFF}
+.on-gold a.ul{color:#003057;text-underline-offset:4px}
+.person:hover .card-title{text-decoration-color:#003057}
+@media (max-width: 640px){
+.empty-box{padding:20px}
+.step-n{width:28px;font-size:32px}
+.h1-lab{font-size:36px !important}
+}
+</style><div style="font-family: 'Crimson Text', Georgia, serif; color: #404040; background: #FFFFFF; min-height: 100vh">
+
+
+
+<header style="background: #FFFFFF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif">
+<div style="display: flex; align-items: center; gap: 16px">
+<a href="#home" style="display: block; line-height: 0"><img src="img/logo-navy.png" alt="Brandon University" style="display: block; height: 44px; width: auto"></a>
+<span aria-hidden="true" style="width: 1px; height: 32px; background: #D0D0D0"></span>
+<a href="#home" style="font-size: 14px; font-weight: 500; letter-spacing: 0.075em; text-transform: uppercase; color: #003057; text-decoration: none">Research</a>
+</div>
+<nav class="main-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
+<a class="nav-link" href="#people" style="color: #404040; text-decoration: none">People</a>
+<a class="nav-link" href="#equipment" style="color: #404040; text-decoration: none">Equipment</a>
+<a class="nav-link" href="#facilities" aria-current="page" style="color: #003057; text-decoration: none; font-weight: 600; box-shadow: inset 0 -3px 0 #EAAA00">Facilities</a>
+<a class="nav-link" href="#projects" style="color: #404040; text-decoration: none">Projects</a>
+</nav>
+</div>
+</header><main>
+<div class="bu-braid" aria-hidden="true"></div>
+
+<nav aria-label="Breadcrumb" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040"><a href="#facilities">Facilities</a> / <a href="#">Biology</a> / Breast Cancer Cell &amp; Molecular Research Laboratory</nav>
+
+<section class="on-navy" style="background: #003057; color: #FFFFFF">
+<div class="wrap hero-pad hero-wrap" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h1 class="h1 h1-lab" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 52px; line-height: 1.06; letter-spacing: -0.005em">Breast Cancer Cell &amp; Molecular Research Laboratory</h1>
+<p style="margin: -8px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 17px; font-weight: 500; color: #FDBF42">Department of Biology</p>
+<p class="lead" style="margin: 0; font-size: 26px; line-height: 1.35; max-width: 560px">Where Brandon University researchers study how breast cancer grows, spreads and resists treatment, and work toward a simpler blood test to find it earlier.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; margin-top: 4px; font-family: Figtree, Calibri, sans-serif">
+<a href="#access" style="background: #EAAA00; color: #003057; text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Ask about working together</a>
+<a href="#work-in-lab" style="color: #FFFFFF; font-size: 16px; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px">See what happens in the lab</a>
+</div>
+<dl class="facts" style="margin: 20px 0 0; padding-top: 24px; border-top: 1px solid #2F5B85; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px 32px; font-family: Figtree, Calibri, sans-serif">
+<div><dt style="font-size: 14px; font-weight: 500; color: #FDBF42">Where</dt><dd style="margin: 2px 0 0; font-size: 17px">Brodie Science Centre</dd></div>
+<div><dt style="font-size: 14px; font-weight: 500; color: #FDBF42">Outside access</dt><dd style="margin: 2px 0 0; font-size: 17px">Partnerships. Services to be confirmed</dd></div>
+<div><dt style="font-size: 14px; font-weight: 500; color: #FDBF42">Works with</dt><dd style="margin: 2px 0 0; font-size: 17px">Cancer centres, sample banks, university labs</dd></div>
+</dl>
+</div>
+<img src="img/bccmrl-ribbon.jpg" alt="Dr. Majumder cutting the ribbon with oversized scissors at the lab's opening in October 2023, in front of the lab's pink door" width="1024" height="683" style="display: block; flex: 1 1 400px; min-width: 0; max-width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: 8% 50%; background: #11426E; border-bottom: 6px solid #EAAA00">
+</div>
+</section>
+
+<div>
+
+<section class="band wrap" aria-labelledby="about" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 0; box-sizing: border-box">
+<h2 class="h2" id="about" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">About the facility</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 20px 56px; align-items: flex-start">
+<p style="flex: 1 1 420px; min-width: 0; margin: 0; font-size: 23px; line-height: 1.45">The Breast Cancer Cell &amp; Molecular Research Laboratory, or BCCMRL, is led by Dr. Mousumi Majumder. Its mission, in BU's words, is to develop a highly sensitive blood test capable of spotting breast cancer early. The work is still at the research stage.</p>
+<p style="flex: 1 1 420px; min-width: 0; margin: 0; font-size: 19px; line-height: 1.55">The lab opened in October 2023, with 1,000 square feet of research space for up to 20 researchers and students. It was funded by the Canada Foundation for Innovation, Research Manitoba and VWR International. It also tests new treatment targets and studies why some breast cancers stop responding to chemotherapy.</p>
+</div>
+</section>
+
+<section id="work-in-lab" class="band wrap" aria-labelledby="inlab" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 72px; box-sizing: border-box">
+<h2 class="h2" id="inlab" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">What happens in the lab</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 36px 56px; align-items: flex-start">
+<figure style="flex: 1 1 340px; min-width: 0; margin: 0; position: sticky; top: 24px">
+<img src="img/majumder-lab.jpg" alt="Dr. Majumder in a white lab coat, leaning on a lab bench with research equipment behind her" width="640" height="437" style="display: block; width: 100%; height: auto; aspect-ratio: 640 / 437; background: #ECECEC">
+<figcaption style="margin-top: 10px; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">Dr. Majumder in the lab, 2026</figcaption>
+</figure>
+<div style="flex: 1.4 1 440px; min-width: 0">
+<p style="margin: 0 0 28px; font-size: 20px; line-height: 1.55; max-width: 620px">The lab studies breast cancer cells grown in culture and, with clinical partners, blood samples from patients and healthy volunteers. A question moves through four stages.</p>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 22px; max-width: 640px">
+<li class="step"><span aria-hidden="true" class="step-n">1</span><span style="min-width: 0; font-size: 19px; line-height: 1.5"><span style="display: block; font-family: Figtree, Calibri, sans-serif; font-size: 19px; font-weight: 500; color: #003057">Samples come in.</span>Breast cancer cells are grown in culture. Blood plasma arrives from clinical partners.</span></li>
+<li class="step"><span aria-hidden="true" class="step-n">2</span><span style="min-width: 0; font-size: 19px; line-height: 1.5"><span style="display: block; font-family: Figtree, Calibri, sans-serif; font-size: 19px; font-weight: 500; color: #003057">Molecules are pulled out and measured.</span>RNA and protein are extracted. PCR and qPCR, and Western blots, measure specific molecules.</span></li>
+<li class="step"><span aria-hidden="true" class="step-n">3</span><span style="min-width: 0; font-size: 19px; line-height: 1.5"><span style="display: block; font-family: Figtree, Calibri, sans-serif; font-size: 19px; font-weight: 500; color: #003057">The whole picture comes into view.</span>RNA sequencing reads thousands of genes at once. Mass spectrometry, done with BU Chemistry, identifies the proteins cells release.</span></li>
+<li class="step"><span aria-hidden="true" class="step-n">4</span><span style="min-width: 0; font-size: 19px; line-height: 1.5"><span style="display: block; font-family: Figtree, Calibri, sans-serif; font-size: 19px; font-weight: 500; color: #003057">Data become answers.</span>Imaging and bioinformatics turn the data into results. Assays test how cells respond to stress and drugs, and how new blood vessels grow.</span></li>
+</ol>
+<p style="margin: 22px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">Techniques named on the lab's public pages. The instrument list is below.</p>
+</div>
+</div>
+</section>
+
+<section id="services" aria-labelledby="svc" style="background: #F5F5F5">
+<div class="band wrap" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 40px; margin-bottom: 36px">
+<h2 id="svc" class="h2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.1; color: #003057; letter-spacing: -0.005em">Working with the lab</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.4; max-width: 520px">Dr. Majumder's lab is built around research partnerships and training. Services and fees are still being confirmed.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 44px 56px; align-items: flex-start">
+<div style="flex: 2 1 440px; min-width: 0">
+<h3 style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 500; font-size: 22px; color: #003057; padding-bottom: 10px; border-bottom: 3px solid #EAAA00; display: inline-block; max-width: 100%">Research collaboration</h3>
+<p style="margin: 12px 0 22px; font-size: 18px">Longer projects, worked on together with the lab's researchers.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 24px 40px">
+<li style="min-width: 0"><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; line-height: 1.3; color: #003057">Blood-biomarker validation</p><p style="margin: 0; font-size: 18px; line-height: 1.45">The team has analysed about 300 samples and needs around 3,000 to validate its results. Partners who can contribute samples or clinical expertise can ask about taking part.</p></li>
+<li style="min-width: 0"><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; line-height: 1.3; color: #003057">Treatment-resistance research</p><p style="margin: 0; font-size: 18px; line-height: 1.45">Studies of why some breast cancers stop responding to chemotherapy, and whether a blood test could predict who will not respond.</p></li>
+</ul>
+</div>
+<div style="flex: 1 1 240px; min-width: 0">
+<h3 style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 500; font-size: 22px; color: #003057; padding-bottom: 10px; border-bottom: 3px solid #EAAA00; display: inline-block; max-width: 100%">Training</h3>
+<p style="margin: 12px 0 22px; font-size: 18px">Students from second-year undergraduates to master's level work in the lab.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 24px">
+<li style="min-width: 0"><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; line-height: 1.3; color: #003057">Positions open</p><p style="margin: 0; font-size: 18px; line-height: 1.45">Dr. Majumder's site lists a master's position and a postdoctoral fellowship.</p></li>
+</ul>
+</div>
+<div style="flex: 1 1 240px; min-width: 0">
+<h3 style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 500; font-size: 22px; color: #003057; padding-bottom: 10px; border-bottom: 3px solid #EAAA00; display: inline-block; max-width: 100%">Services and fees</h3>
+<div class="empty-box" style="margin-top: 22px; font-size: 17px; line-height: 1.5"><p style="margin: 0 0 8px; font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; color: #003057">To be confirmed with the lab</p><p style="margin: 0">The lab has not said whether it offers sample analysis, shared instrument access or work for a fee. Ask Dr. Majumder what is possible.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="equipment" class="band wrap" aria-labelledby="eq" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; box-sizing: border-box">
+<h2 class="h2" id="eq" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">Equipment</h2>
+<div class="empty-box" style="background: #FFFFFF; display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 420px; min-width: 0"><p style="margin: 0 0 8px; font-family: Figtree, Calibri, sans-serif; font-size: 24px; font-weight: 400; color: #003057">Equipment list coming after our lab visit</p><p style="margin: 0; font-size: 19px; line-height: 1.5; max-width: 620px">No instruments are named in public sources, so none are listed here yet. After visiting the lab we will add what each one does and whether outside researchers can use it.</p></div>
+<a href="#work-in-lab" style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; display: inline-flex; align-items: center; min-height: 44px">See the techniques the lab uses</a>
+</div>
+</section>
+
+<section style="background: #F5F5F5" aria-labelledby="people">
+<div class="band wrap" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 44px 64px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0">
+<h2 class="h2" id="people" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">People</h2>
+<a class="person" href="#mousumi-majumder" style="display: flex; gap: 20px; align-items: center; text-decoration: none; color: #404040; font-family: Figtree, Calibri, sans-serif; min-height: 44px">
+<img src="img/majumder-portrait.jpg" alt="" style="display: block; width: 104px; height: 104px; border-radius: 50%; flex: 0 0 auto; object-fit: cover; object-position: 50% 18%; background: #ECECEC">
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span class="card-title" style="font-size: 24px; color: #003057; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #9DB2C5">Dr. Mousumi Majumder</span><span style="font-size: 16px">Founder and principal investigator</span><span style="font-size: 15px; color: #5C5C5C">Canada Research Chair in Genotoxicology</span></span>
+</a>
+<div style="margin-top: 20px; font-family: Figtree, Calibri, sans-serif; padding-top: 16px; border-top: 1px solid #D4D4D4"><p style="margin: 0; font-size: 20px; color: #003057">Sujit Maiti</p><p style="margin: 2px 0 0; font-size: 16px">Research assistant and lab manager</p><p style="margin: 0; font-size: 15px; color: #5C5C5C">Bioinformatics and data analysis</p></div>
+<p style="margin: 20px 0 0; font-size: 18px; line-height: 1.5">Graduate students, honours and summer research undergraduates, and research assistants make up the rest of the team.</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0">
+<h2 id="underway" class="h2" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">Research under way</h2>
+<ul style="margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #D4D4D4">
+
+<li class="job"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C">Canada Research Chair program, 2026 to 2031</span><span style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; line-height: 1.3; color: #003057">Why breast cancer cells survive treatment</span><span style="font-size: 18px; line-height: 1.45">How microRNAs help cells withstand stress and chemotherapy, and whether molecules in blood can predict who will not respond.</span></li>
+
+<li class="job"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C">NSERC Discovery Grant, 2025 to 2030</span><span style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; line-height: 1.3; color: #003057">MicroRNA and stress in blood-vessel cells</span><span style="font-size: 18px; line-height: 1.45">How microRNA and the EP4 receptor work together when cells that line blood vessels are under oxidative stress.</span></li>
+
+<li class="job"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C">Blood biomarkers</span><span style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; line-height: 1.3; color: #003057">Two microRNAs in blood plasma</span><span style="font-size: 18px; line-height: 1.45">Testing whether pri-miR-526b and pri-miR-655 in blood can point to breast cancer. About 300 samples are analysed, and around 3,000 are needed.</span></li>
+
+</ul>
+</div>
+</div>
+<figure style="margin: 52px 0 0">
+<img src="img/bccmrl-group.jpg" alt="Twelve members of the lab group standing together outdoors on campus in autumn light, in front of a brick wall" width="1400" height="801" style="display: block; width: 100%; height: auto; aspect-ratio: 2.1 / 1; object-fit: cover; object-position: 50% 42%; background: #ECECEC">
+<figcaption style="margin-top: 10px; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">The lab group, 2025–26: graduate students, undergraduates and research staff.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band wrap" aria-labelledby="backed" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center">
+<img src="img/bccmrl-plaque.jpg" alt="Dr. Majumder smiling beside the lab's entrance plaque, which reads: Breast Cancer Cell and Molecular Research Laboratory, funded through the generous support of the Canada Foundation for Innovation, Research Manitoba, and VWR, part of Avantor" width="744" height="583" style="display: block; flex: 1 1 360px; min-width: 0; max-width: 100%; height: auto; aspect-ratio: 744 / 583; background: #ECECEC">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
+<h2 id="backed" class="h2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">Built with public and community support</h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.55">The lab was funded by the Canada Foundation for Innovation, Research Manitoba and VWR International, part of Avantor. Since it opened, the Butler Family Foundation has pledged $25,000 a year for student stipends and supplies. The Waves of Hope dragon boat team, made up of breast cancer survivors, is raising money for the lab through its Hope In Our Backyard campaign.</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.55">The lab also welcomes tours, and Dr. Majumder organizes BU's Breast Cancer Awareness Walk.</p>
+<a href="https://news.brandonu.ca/2026/11/12/new-plaque-recognizes-waves-of-hope-fundraising-for-bu-breast-cancer-research-lab/" target="_blank" rel="noopener" aria-label="Read about the Waves of Hope plaque on BU News (opens in a new tab)" style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; font-weight: 500; display: inline-flex; align-items: center; min-height: 44px">Read about the Waves of Hope plaque ↗</a>
+</div>
+</section>
+
+<section id="access" class="on-gold" aria-labelledby="how" style="background: #EAAA00; color: #003057">
+<div class="band wrap" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
+<h2 id="how" class="h2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.1; letter-spacing: -0.005em">How to work with the facility</h2>
+<a class="btn-navy" href="mailto:majumderm@brandonu.ca">Send an inquiry</a>
+</div>
+<ol style="flex: 2 1 480px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 22px">
+<li style="display: flex; gap: 20px; align-items: baseline"><span aria-hidden="true" style="flex: 0 0 auto; width: 36px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 40px; line-height: 1">1</span><span style="font-size: 21px; line-height: 1.45; min-width: 0">Tell us who you are and what you hope to do: a joint project, samples, a student placement or a visit.</span></li>
+<li style="display: flex; gap: 20px; align-items: baseline"><span aria-hidden="true" style="flex: 0 0 auto; width: 36px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 40px; line-height: 1">2</span><span style="font-size: 21px; line-height: 1.45; min-width: 0">We talk through what is possible. Services, access and any fees are still being confirmed with the lab.</span></li>
+<li style="display: flex; gap: 20px; align-items: baseline"><span aria-hidden="true" style="flex: 0 0 auto; width: 36px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 40px; line-height: 1">3</span><span style="font-size: 21px; line-height: 1.45; min-width: 0">If it fits, we agree a plan together.</span></li>
+</ol>
+</div>
+</section>
+
+<section class="band wrap" aria-labelledby="contact" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<h2 id="contact" class="h2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">Contact and location</h2>
+<div style="font-family: Figtree, Calibri, sans-serif; font-size: 17px; line-height: 1.5">
+<p style="margin: 0; font-size: 20px; color: #003057; font-weight: 500">Dr. Mousumi Majumder</p>
+<p style="margin: 0">Principal investigator</p>
+<a href="mailto:majumderm@brandonu.ca" style="display: inline-flex; align-items: center; min-height: 44px">majumderm@brandonu.ca</a>
+</div>
+<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 17px; line-height: 1.5">Brodie Science Centre, Brandon University<br>270 18th Street, Brandon, Manitoba<br>Visits by arrangement.</p>
+<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 17px"><a href="https://people.brandonu.ca/majumderm/" target="_blank" rel="noopener" aria-label="Lab website at people.brandonu.ca (opens in a new tab)" style="display: inline-flex; align-items: center; min-height: 44px">Lab website ↗</a></p>
+</div>
+<section style="flex: 1 1 420px; min-width: 0; font-family: Figtree, Calibri, sans-serif; background: #F5F5F5; padding: 20px 24px" aria-labelledby="note">
+<h2 id="note" style="margin: 0 0 8px; font-weight: 500; font-size: 16px; color: #003057">Awaiting Dr. Majumder's confirmation</h2>
+<ul style="margin: 0; padding: 0 0 0 18px; font-size: 14px; line-height: 1.5; color: #404040; display: flex; flex-direction: column; gap: 4px">
+<li>The equipment list, and what outsiders can use</li>
+<li>Services, fees and how to book, if any</li>
+<li>Whether and how visitors can tour the lab</li>
+<li>Photo credits, and permission to show everyone pictured</li>
+<li>Which partners and sample types the lab is looking for</li>
+</ul>
+<p style="margin: 10px 0 0; font-size: 13px; color: #5C5C5C">Draft from public sources, Dec 11, 2026</p>
+</section>
+</section>
+</div>
+
+<div aria-hidden="true" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 56px; box-sizing: border-box"><img src="img/wheat-navy.webp" alt="" style="display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto"></div>
+
+</main><footer class="on-navy" style="background: #003057; color: #C9D3DF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 0; display: flex; flex-wrap: wrap-reverse; gap: 24px 48px; align-items: flex-end">
+<img src="img/chevron.png" alt="" aria-hidden="true" style="display: block; width: 212px; height: auto; flex: 0 0 auto">
+<div style="flex: 1 1 400px; padding-bottom: 48px; display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 14px"><img src="img/research-white.webp" alt="Brandon University Research" style="display: block; height: 40px; width: auto; align-self: flex-start"><p style="margin: 0; letter-spacing: 0.075em; text-transform: uppercase; color: #FFFFFF">Brandon, Manitoba</p></div>
+<p style="margin: 0">Questions about this site? <a href="#" style="color: #FDBF42">Contact BU Communications</a></p>
+</div>
+</div>
+</footer>
+</div></template>
 <template id="p-home"><style>
 :host{display:block;margin:0;background:#FFFFFF}
 *,*::before,*::after{box-sizing:border-box}
@@ -1804,6 +2553,101 @@ nav[aria-label=Breadcrumb]{padding-top:0 !important;padding-bottom:0 !important}
 .tool{flex-direction:column !important;align-items:stretch !important}
 .two{grid-template-columns:1fr !important}
 }
+
+[hidden]{display:none !important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+input{caret-color:#003057}
+.pd-main{padding:0 32px 72px}
+.pd{display:grid;grid-template-columns:280px minmax(0,1fr);grid-template-areas:"f bar" "f list" "f pg";grid-template-rows:auto 1fr auto;gap:0 56px;align-items:start;font-family:Figtree,Calibri,sans-serif;color:#404040}
+.pd-ftoggle{grid-area:tg;display:none;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:0 16px;background:#FFFFFF;color:#003057;border:2px solid #003057;font:600 14px Figtree,Calibri,sans-serif;letter-spacing:.075em;text-transform:uppercase;cursor:pointer}
+.pd-ftoggle:hover{background:#ECECEC}
+.pd-ftoggle svg{transition:transform .2s}
+.pd-ftoggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.pd-filters{grid-area:f}
+.pd-h2{margin:0 0 20px;font:300 28px/1.1 Figtree,Calibri,sans-serif;color:#003057}
+.pd-group{margin:0 0 28px;border-top:3px solid #003057;padding-top:12px}
+.pd-gh{margin:0 0 4px;font:600 17px/1.3 Figtree,Calibri,sans-serif;color:#003057}
+.pd-opts{list-style:none;margin:0;padding:0}
+.pd-opt{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font-size:15px;line-height:1.3}
+.pd-opt input{flex:0 0 auto;width:20px;height:20px;margin:0;accent-color:#003057;cursor:pointer}
+.pd-opt .l{flex:1 1 auto}
+.pd-opt .n{flex:0 0 auto;font-size:14px;color:#5C5C5C;font-variant-numeric:tabular-nums}
+.pd-opt:hover .l{text-decoration:underline;text-underline-offset:3px}
+.pd-opt.zero{color:#6B6B6B;cursor:default}.pd-opt.zero input{cursor:default}.pd-opt.zero:hover .l{text-decoration:none}
+.pd-link{display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;border:0;color:#005283;font:600 15px Figtree,Calibri,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.pd-link:hover{color:#003057}
+.pd-hint{margin:0;font-size:14px;line-height:1.4;color:#5C5C5C}
+.pd-done{display:none;width:100%;min-height:48px;background:#003057;color:#FFFFFF;border:0;font:600 14px Figtree,Calibri,sans-serif;letter-spacing:.075em;text-transform:uppercase;cursor:pointer}
+.pd-done:hover{background:#004577}
+.pd-bar{grid-area:bar;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding-bottom:10px;border-bottom:1px solid #D0D0D0}
+.pd-count{margin:0;font-size:16px;font-variant-numeric:tabular-nums}
+.pd-bar-r{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
+.pd-sort{display:flex;align-items:center;gap:8px;font-size:15px}
+.pd-sort select{font:15px Figtree,Calibri,sans-serif;padding:8px 10px;border:1px solid #8A8A8A;background:#FFFFFF;color:#404040;min-height:44px}
+.pd-list{grid-area:list;list-style:none;margin:0;padding:0;min-width:0}
+.pd-item{border-bottom:1px solid #D0D0D0;padding:28px 0}
+.pd-row{display:grid;grid-template-columns:72px minmax(0,1fr) 210px;grid-template-areas:"av id ct" "av body ct";gap:0 24px;align-items:start}
+.pd-av{grid-area:av;width:72px;height:72px;border-radius:50%;background:#003057;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font:500 25px/1 Figtree,Calibri,sans-serif;letter-spacing:.04em;object-fit:cover;object-position:50% 18%}
+.pd-id{grid-area:id;min-width:0}
+.pd-name{margin:0;font:400 25px/1.15 Figtree,Calibri,sans-serif}
+.pd-name a{color:#003057;text-decoration:none}
+.pd-name a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.pd-unit{margin:4px 0 0;font-size:15px;line-height:1.4}
+.pd-body{grid-area:body;min-width:0;display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.pd-bio{margin:0;max-width:64ch;font-family:"Crimson Text",Georgia,serif;font-size:18px;line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.pd-bio .f{display:none}
+.pd-row.open .pd-bio{display:block;overflow:visible}
+.pd-row.open .pd-bio .f{display:inline}.pd-row.open .pd-bio .s{display:none}
+.pd-more{align-self:flex-start;margin:-6px 0 -6px}
+.pd-more[hidden]{display:none}
+.pd-avail{margin:0;font-size:14px;line-height:1.4}
+.pd-avail b{font-weight:600;color:#003057}
+.pd-tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.pd-tags li{border:1px solid #9AA6B2;background:#FFFFFF;padding:3px 10px;font-size:13px;line-height:1.4}
+.pd-row:not(.open) .pd-tags li.x{display:none}
+.pd-match{margin:0;font-size:13px;line-height:1.4;color:#5C5C5C}
+mark{background:#FBE7B0;color:inherit;padding:0 1px}
+.pd-contact{grid-area:ct;list-style:none;margin:0;padding:0;display:flex;flex-direction:column;font-size:15px}
+.pd-contact a{display:inline-flex;align-items:center;gap:6px;min-height:44px;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
+.pd-contact a.prof{font-weight:600}
+.pd-contact svg,.pd-name svg{flex:0 0 auto}
+.pd-name svg{margin-left:6px;vertical-align:-1px}
+.pd-empty{padding:48px 0 24px;max-width:56ch}
+.pd-empty h3{margin:0 0 12px;font:300 30px/1.15 Figtree,Calibri,sans-serif;color:#003057}
+.pd-empty p{margin:0 0 16px;font-size:18px;line-height:1.45}
+.pd-sugg{display:flex;flex-wrap:wrap;gap:8px}
+.pd-sugg button,.pd-empty .pd-clear{min-height:44px;padding:0 16px;background:#FFFFFF;color:#003057;border:1.5px solid #003057;font:600 15px Figtree,Calibri,sans-serif;cursor:pointer}
+.pd-sugg button:hover,.pd-empty .pd-clear:hover{background:#ECECEC}
+.pd-empty .pd-clear{margin-top:16px}
+.pd-pager{grid-area:pg;margin-top:32px}
+.pd-pager ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pd-pager button{min-width:44px;min-height:44px;padding:0 14px;background:#FFFFFF;color:#003057;border:1.5px solid #003057;font:600 15px Figtree,Calibri,sans-serif;cursor:pointer}
+.pd-pager button:hover{background:#ECECEC}
+.pd-pager button[aria-current="page"]{background:#003057;color:#FFFFFF;cursor:default}
+.pd-pager button:focus-visible{outline:3px solid #005283;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.pd-ftoggle svg{transition:none}}
+@media (max-width:1180px){
+.pd-row{grid-template-columns:72px minmax(0,1fr);grid-template-areas:"av id" "av body" "av ct"}
+.pd-contact{flex-direction:row;flex-wrap:wrap;gap:0 24px}
+}
+@media (max-width:900px){
+.pd{grid-template-columns:minmax(0,1fr);grid-template-areas:"tg" "f" "bar" "list" "pg";gap:0}
+.pd-ftoggle{display:flex}
+.pd-filters{display:none;margin:12px 0 0;padding:20px 20px 20px;background:#ECECEC}
+.pd-filters.open{display:block}
+.pd-h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+.pd-done{display:block}
+.pd-bar{margin-top:20px}
+}
+@media (max-width:640px){
+.pd-main{padding-top:4px !important;padding-bottom:48px !important}
+.pd-item{padding:24px 0}
+.pd-row{grid-template-columns:56px minmax(0,1fr);grid-template-areas:"av id" "body body" "ct ct";gap:0 16px}
+.pd-av{width:56px;height:56px;font-size:20px}
+.pd-name{font-size:22px}
+.pd-bar-r{width:100%;justify-content:space-between}
+.pd-contact{gap:0 20px}
+}
 </style><div style="font-family: 'Crimson Text', Georgia, serif; color: #404040; background: #FFFFFF; min-height: 100vh">
 
 
@@ -1826,43 +2670,28 @@ nav[aria-label=Breadcrumb]{padding-top:0 !important;padding-bottom:0 !important}
 <section class="wrap hero-sec" style="max-width:1200px;margin:0 auto;padding:48px 32px 32px;display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;justify-content:space-between">
 <div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:14px">
 <h1 class="h1" style="margin:0;font-family:Figtree,Calibri,sans-serif;font-weight:300;font-size:60px;line-height:1.02;letter-spacing:-0.005em;color:#003057">People</h1>
-<p class="lead" style="margin:0;font-size:24px;line-height:1.4;max-width:680px">Brandon University researchers and staff you can contact about their work.</p>
+<p class="lead" style="margin:0;font-size:24px;line-height:1.4;max-width:680px">Brandon University researchers you can contact about their work.</p>
 </div>
-<form role="search" style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:8px;font-family:Figtree,Calibri,sans-serif">
+<form role="search" data-live="1" style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:8px;font-family:Figtree,Calibri,sans-serif">
 <label for="pp-search" style="font-size:14px;font-weight:600;color:#003057">Search people</label>
 <div class="search-row" style="display:flex;gap:8px">
-<input id="pp-search" type="search" placeholder="Try a name or a topic, like &quot;video&quot;" style="flex:1 1 auto;min-width:0;font:16px Figtree,Calibri,sans-serif;padding:12px 14px;border:1px solid #8A8A8A;color:#404040;background:#FFFFFF">
+<input id="pp-search" type="search" autocomplete="off" enterkeyhint="search" placeholder="Try a name or a topic, like &quot;cancer&quot;" style="flex:1 1 auto;min-width:0;font:16px Figtree,Calibri,sans-serif;padding:12px 14px;border:1px solid #8A8A8A;color:#404040;background:#FFFFFF">
 <button type="submit" style="flex:0 0 auto;background:#003057;color:#FFFFFF;border:0;font:600 14px Figtree,Calibri,sans-serif;letter-spacing:0.075em;text-transform:uppercase;padding:0 20px;min-height:48px;cursor:pointer">Search</button>
 </div>
 </form>
 </section>
-<div class="wrap main-pad" style="max-width:1200px;margin:0 auto;padding:0 32px 64px;display:flex;flex-direction:column;gap:32px">
-<div class="tool" style="display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;border-bottom:1px solid #D0D0D0;font-family:Figtree,Calibri,sans-serif">
-<p style="margin:0;font-size:15px;padding-bottom:8px">Showing 3 people</p>
-<label style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;padding-bottom:8px">Department
-<select style="font:15px Figtree,Calibri,sans-serif;padding:8px 10px;border:1px solid #8A8A8A;background:#FFFFFF;color:#404040;min-height:44px;min-width:0;max-width:100%">
-<option>All departments</option><option>Anthropology</option><option>Biology</option><option>Environmental Science</option><option>Geology</option><option>Physics &amp; Astronomy</option><option>Research &amp; Graduate Studies</option>
-</select></label>
+<div class="wrap pd-main" style="max-width:1200px;margin:0 auto">
+<div class="pd" data-live="1">
+<button type="button" class="pd-ftoggle" id="pd-ftoggle" aria-expanded="false" aria-controls="pd-filters"><span id="pd-ftoggle-t">Filters</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5l5 5 5-5"/></svg></button>
+<div class="pd-filters" id="pd-filters"><h2 class="pd-h2">Filters</h2><div id="pd-facets"></div><button type="button" class="pd-done" id="pd-done">Show people</button></div>
+<div class="pd-bar" id="pd-bar">
+<p class="pd-count" id="pd-count" role="status" aria-live="polite" aria-atomic="true"></p>
+<div class="pd-bar-r"><button type="button" class="pd-link" id="pd-clear" hidden>Clear all filters</button>
+<label class="pd-sort">Sort by <select id="pd-sort"><option value="rel">Relevance</option><option value="name">Name A&#8211;Z</option></select></label></div>
 </div>
-<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:44px 32px;align-items:start"><article style="background: #ECECEC; display: flex; flex-direction: column">
-<div style="position: relative">
-<img src="img/nick.jpg" alt="Nick Brown" style="display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 10%; background: #D6D6D6; border-bottom: 5px solid #EAAA00">
-
+<h2 class="sr">Results</h2>
+<ul class="pd-list" id="pd-list"></ul>
 </div>
-<div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 10px">
-<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 12px; letter-spacing: 0.075em; text-transform: uppercase; color: #003057"><span style="display: block">Knowledge Mobilization</span><span style="display: block; margin-top: 3px">Research &amp; Graduate Studies</span></p>
-<div>
-<h2 style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 30px; line-height: 1.1; letter-spacing: -0.005em; color: #003057">Nick Brown</h2>
-<p style="margin: 4px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Pronouns: </span>he/him</p>
-</div>
-<p style="margin: 0; font-size: 17px; line-height: 1.45">Helps BU researchers share their work with the public through broadcast, audio, video and social media.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 6px; font-family: Figtree, Calibri, sans-serif">
-<span style="border: 1px solid #9AA6B2; background: #FFFFFF; padding: 4px 10px; font-size: 13px">Audio mixing</span>
-<span style="border: 1px solid #9AA6B2; background: #FFFFFF; padding: 4px 10px; font-size: 13px">Video editing</span>
-</div>
-<a href="#nick-brown" style="margin-top: 4px; background: #003057; color: #FFFFFF; text-decoration: none; font-family: Figtree, Calibri, sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.075em; text-transform: uppercase; padding: 13px 16px; text-align: center; min-height: 46px; box-sizing: border-box">View profile</a>
-</div>
-</article><article style="background:#ECECEC;display:flex;flex-direction:column"><div style="aspect-ratio:5/4;background:#D6D6D6;border-bottom:5px solid #EAAA00"></div><div style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;font-family:Figtree,Calibri,sans-serif"><span style="font-size:22px;color:#003057">Researcher 2</span><span style="font-size:15px">Profile coming soon</span></div></article><article style="background:#ECECEC;display:flex;flex-direction:column"><div style="aspect-ratio:5/4;background:#D6D6D6;border-bottom:5px solid #EAAA00"></div><div style="padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;font-family:Figtree,Calibri,sans-serif"><span style="font-size:22px;color:#003057">Researcher 3</span><span style="font-size:15px">Profile coming soon</span></div></article></div>
 </div></main><footer class="on-navy" style="background: #003057; color: #C9D3DF">
 <div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 0; display: flex; flex-wrap: wrap-reverse; gap: 24px 48px; align-items: flex-end">
 <img src="img/chevron.png" alt="" aria-hidden="true" style="display: block; width: 212px; height: auto; flex: 0 0 auto">
@@ -1873,14 +2702,244 @@ nav[aria-label=Breadcrumb]{padding-top:0 !important;padding-bottom:0 !important}
 </div>
 </footer>
 </div></template>
+<script type="application/json" id="people-data">[{"id":"nick-brown","name":"Nick Brown","role":"Knowledge Mobilization Officer","units":["Research & Graduate Studies"],"area":"","kw":["Audio mixing","Video editing"],"bio":"I help Brandon University researchers share their work with the public, using everything from live broadcast and audio to video and social media.","bioLabel":"bio","avail":[],"email":"","site":"https://www.brandonu.ca/vp-research/our-team/nick-brown-he-him/","orcid":"","photo":"img/nick.jpg","route":"nick-brown","sort":"brown nick","initials":"NB"},{"id":"mousumi-majumder","name":"Dr. Mousumi Majumder","role":"Canada Research Chair in Genotoxicology","units":["Biology"],"area":"Cancer","kw":["Breast Cancer","Biomarker","Micro RNA (miRNA)","Tumor Microenvironment","Oxidative Stress","EP4 Antagonist","Secretome","Angiogenesis"],"bio":"I study how breast cancer cells grow, spread and survive treatment, and whether a simple blood test could one day help find the disease earlier.","bioLabel":"bio","avail":[],"email":"majumderm@brandonu.ca","site":"https://people.brandonu.ca/majumderm/","orcid":"","photo":"img/majumder-portrait.jpg","route":"mousumi-majumder","sort":"majumder mousumi","initials":"MM"},{"id":"paul-alexandre","name":"Paul Alexandre","role":"","units":["Geology","Geography & Environment"],"area":"Geology","kw":["Geology","Geochemistry","Mineralogy","Geochronology","Economic Geology","Mineral Exploration"],"bio":"My research is positioned at the intersection of geochemistry, mineralogy, geochronology, and economic geology. I do both fundamental and applied research in each of these fields.","bioLabel":"research interests","avail":["Media enquiries","Collaboration"],"email":"alexandrep@brandonu.ca","site":"https://people.brandonu.ca/alexandrep/","orcid":"https://orcid.org/0000-0003-1456-3886","photo":"","route":"","sort":"alexandre paul","initials":"PA"},{"id":"aloysius-anyichie","name":"Aloysius Anyichie","role":"","units":["Educational Psychology & Student Services"],"area":"Educational Psychology","kw":["Self-Regulated Learning (SRL)","Culturally Responsive Pedagogy (CRP)","Student Engagement and Motivation","Culturally Diverse and International Learners","Educator Professional Development","Instructional Design for Diverse Leraning Environments","Researcher - Practitioner Partnerships","Case Study and Mixed Methods Research"],"bio":"Dr. Anyichie’s research focuses on understanding and enhancing how culturally diverse learners engage, regulate their learning, and remain motivated in educational contexts. His work integrates culturally responsive pedagogy and self-regulated learning to design inclusive, evidence-informed instructional practices that support meaningful learning across K–12 and higher education settings. Through researcher–practitioner partnerships, he collaborates with educators to co-design and study learning environments that are responsive to students’ cultural backgrounds and lived experiences. His research employs case study and mixed-methods approaches to examine both teaching practices and students’ engagement and motivation in real classroom contexts. This research program is anchored in the Culturally Responsive Self-Regulated Learning (CR-SRL) Framework and aims to inform educator professional development, instructional design, and educational practices that promote equity, engagement, and academic success across diverse learning environments.","bioLabel":"research interests","avail":["Media enquiries","Collaboration"],"email":"anyichiea@brandonu.ca","site":"https://people.brandonu.ca/anyichiea/","orcid":"https://orcid.org/0000-0002-2046-7287","photo":"","route":"","sort":"anyichie aloysius","initials":"AA"},{"id":"matteo-di-muro","name":"Matteo Di Muro","role":"","units":["Education","Curriculum & Pedagogy"],"area":"","kw":[],"bio":"Technology integration in classroom instruction, barriers to technology integration in teaching; Artificial intelligence in education; Digital literacy & Digital Wellbeing in educational settings; Rural education challenges and solutions; Teacher education and professional development; Community-Based Research in education; Computer Science and Coding education; Pedagogical practices as they relate to technologically mediated instruction, mathematics, and computer coding; Innovative approaches to teaching coding and computer science","bioLabel":"research interests","avail":["Media enquiries","Collaboration"],"email":"","site":"https://people.brandonu.ca/dimurom/","orcid":"","photo":"","route":"","sort":"di muro matteo","initials":"MD"},{"id":"kerry-duwors","name":"Prof. Kerry DuWors","role":"","units":["Music","Music Research","Applied Music"],"area":"Music","kw":["Music Performance","Violin","Chamber Music","Strings","Music Research","Contemporary Music","Classical Music","Applied Music","Collaboration","String Pedagogy","String Literature"],"bio":"","bioLabel":"bio","avail":["Media enquiries","Collaboration"],"email":"duworsk@brandonu.ca","site":"https://people.brandonu.ca/duworsk/","orcid":"","photo":"","route":"","sort":"duwors kerry","initials":"KD"},{"id":"scott-forbes","name":"Scott Forbes","role":"","units":["Physical Education"],"area":"Exercise Physiology and Sport Nutrition","kw":["exercise","nutrition","physiology","creatine"],"bio":"Dr. Scott Forbes is a full professor in the department of Physical Education at Brandon University. Dr. Forbes has completed the International Olympic Committee diploma in Sports Nutrition and is a Clinical Exercise Physiologist (CSEP) and holds a Performance Specialization (CSEP). Dr. Forbes completed his B.Sc. (Kinesiology) and M.Sc. (Kinesiology) at the University of Saskatchewan, as well as a Ph.D. (Physical Education and Recreation) at the University of Alberta. Dr. Forbes also completed a post-doctoral fellowship in the Faculty of Medicine at the University of Calgary. His primary research examines various nutritional and exercise interventions to enhance performance in a variety of populations. Dr. Forbes has published over 150 peer-reviewed publications, 5 book chapters, and has been an invited speaker at several international conferences. Dr. Forbes has worked as a personal trainer as well as an athlete consultant for several professional and varsity level sport teams. Recently he was provided a fellowship award by the International Society of Sports Nutrition.","bioLabel":"research interests","avail":["Media enquiries","Collaboration"],"email":"forbess@brandonu.ca","site":"https://people.brandonu.ca/forbess/","orcid":"https://orcid.org/0000-0001-6896-5552","photo":"","route":"","sort":"forbes scott","initials":"SF"},{"id":"domenique-gadsden","name":"Domenique Gadsden","role":"","units":["Educational Psychology & Student Services"],"area":"","kw":["Inclusion","Learning Disabilities","Disabilities","Higher Education","Universal Design for Learning","Pedagogy and Practice"],"bio":"I hold a PhD in Educational Psychology, focused in Special Education from the University of Alberta. My research focuses on the experiences of students with learning disabilities (SLD), particularly within higher education contexts. I aim to deepen the understanding of how SLD navigate academic environments and the impact of various elements such as pedagogical practices on their success. A portion of my work also explores intersectional diversity, with a special focus on how these elements influence student outcomes, identity development and meaning-making. A key area of my research is the experiences of SLD in postsecondary education, where I investigate the academic, social, developmental and emotional challenges they encounter. For instance, in my upcoming paper, School as Traumatic: Perspectives of Students with Learning Disabilities in Higher Education (in press), I explore how institutional structures and teaching practices (among other elements) can contribute to feelings of trauma and exclusion. This aligns with my other work, such as Wayfinding: Students with Learning Disabilities in Postsecondary (2021), which examines the barriers these students face in accessing educational resources and adapting to academic environments. I also consider the concept of “hidden scholars” and the underrepresentation of SLD in academic discourse, as presented in my research on graduate students (e.g., Graduate Students with Learning Disabilities: Exploring Identified Issues ). I am a longtime advocate for SLD. I consistently advocate for inclusive teaching practices that promote the success of diverse learners. Through collaborative projects, such as Inclusive Practice: Perspectives of Post-Secondary Instructors with Learning Disabilities (2022), I explore how educators perceive and address the needs of SLD, and the impact of pedagogical frameworks like Universal Design for Learning (UDL) in fostering inclusive environments. I have also examined how postsecondary instructors can adapt their teaching practices to accommodate students’ needs, emphasizing the importance of teacher beliefs about student capabilities. Another important strand of my research focuses on the social and emotional dimensions of higher education for SLD. I delve into the development of self-efficacy and social identity, and how these concepts interact with students’ academic experiences. For example, my upcoming presentations at the Canadian Psychological Association Annual Convention (2024-2025) will explore self-efficacy development and identity formation among graduate students with learning disabilities. This area of research aims to contribute to a more nuanced understanding of how students’ perceptions of themselves affect their academic journey, well-being and outcomes. In addition to the academic and social challenges, my research also highlights the trauma and discrimination that students with learning disabilities often face in educational settings. For example, my paper Feeling Unsafe at School: Perceptions of Students with Learning Disabilities in Higher Education (2024) will investigate how these students experience feelings of exclusion and discrimination, and the implications for their academic and personal well-being. Through my scholarly work, I strive to create a more inclusive, supportive, and equitable educational landscape for students with learning disabilities. By addressing these critical issues through both theoretical exploration and empirical research, my aim is to influence policy, pedagogy, and practice in higher education to better serve the needs of these students, and to advocate for systemic change that enhances their educational experiences and outcomes.","bioLabel":"research interests","avail":["Media enquiries","Collaboration"],"email":"gadsdend@brandonu.ca","site":"https://people.brandonu.ca/gadsdend/","orcid":"","photo":"","route":"","sort":"gadsden domenique","initials":"DG"},{"id":"marika-galea","name":"Marika Galea","role":"","units":["Music","Applied Music"],"area":"Music - Jazz and Contemporary Popular Music","kw":["Jazz","Popular Music","Inclusive Music Notation","Interdisciplinary Collaboration","Recording","Contemporary Music","Music Entrepreneurship","Composition","Music Performance","Music Composition","Leadership"],"bio":"I am a versatile performer, composer and recording artist. A sampling of my work can be heard on:; Nuance; Marika plays bass on…; Marika sings/speaks on…; My work as an artist spans jazz, pop, folk, indie, alternative, rock, rap, hip hop, “new music” (i.e. contemporary classical), “world” (i.e. non-western) and experimental genres. Recognized in Downbeat Magazine’s 2025 Critics’ Poll as a Rising Star on electric bass , and as one of CBC Music’s 35 best Canadian jazz artists under 35 , I have worked with major artists such as U.S. Girls, Jake Clemons (Springsteen’s E Street Band), Tim Kingsbury (Arcade Fire), Basia Bulat, Cyrus Chestnut and Ralph Peterson Jr. Click here for upcoming shows. In addition to my creative practices, I research inclusive methods of music notation, which I presented on at the Jazz Education Network in Atlanta, GA in 2025. I also curate concerts, panels and masterclasses, providing platforms for collaboration between artists, art forms and generations. Stay in touch by signing up for my e-newsletter.","bioLabel":"research interests","avail":["Media enquiries","Collaboration"],"email":"galeam@brandonu.ca","site":"https://people.brandonu.ca/galeam/","orcid":"","photo":"","route":"","sort":"galea marika","initials":"MG"},{"id":"joan-garbutt","name":"Joan Garbutt","role":"","units":["Native Studies","Non-Departmental","Education"],"area":"Ally Development and Decolonizing Writing Centres","kw":["allyship","ally develop","decolonization","writing centres","academic writing","scholarly writing","open educational resources (OER)"],"bio":"In research for my doctoral dissertation, I used the arts-based methodology of poetic inquiry. Grounded in critical realism and in Indigenous philosophies of teaching, learning, knowledge, and social justice, I explored the actions, emotions, and interpersonal relationships of people identified to me as allies of Indigenous Peoples. Using transcripts from one-on-one interviews with allies, I constructed found poems that reflected the participants' experiences. The creative writing environment also allowed me to challenge and disrupt colonial writing conventions and to attempt, in my own way, to decolonize the dissertation form. Dissertation; After learning so much from this project, I wanted to turn my skills to assisting with projects identified by the Indigenous Education Subcommittee of Senate at Brandon University as requiring attention. During my sabbatical year I was privileged to be able to work on a community-led project to adapt Pulling Together: Foundations (Wilson, 2018) originally published by BCcampus as an open educational resource (OER). As a result of countless hours of dedicated work by a mostly Brandon-based community of contributors, the Pulling Together: Manitoba Foundations Guide (Brandon Ed.) (Brandon Foundations Group, 2021) was published as an OER by CampusManitoba. Since its publication, this guide has become the resource guide for Knowledge Keeper led learning circles, where participants learn about the history of Indigenous Peoples locally and more distantly, colonization, and decolonization. https://pressbooks.openedmb.ca/pullingtogethermanitoba/","bioLabel":"research interests","avail":["Media enquiries","Collaboration"],"email":"garbuttj@brandonu.ca","site":"https://people.brandonu.ca/garbuttj/","orcid":"","photo":"","route":"","sort":"garbutt joan","initials":"JG"},{"id":"rachel-herron","name":"Rachel Herron","role":"","units":["Geography & Environment"],"area":"","kw":["Rural","Mental Health","Aging","Care and Caregiving","Community-Based Research","Health Geography"],"bio":"Dr. Rachel Herron is an Associate Professor in the Department of Geography and Environment at Brandon University, a Tier II CRC in Rural and Remote Mental Health, and founding Director of the Centre for Critical Studies of Rural Mental Health . Rachel works with researchers, students and community partners to develop solutions to rural mental health, aging, and care needs. Her research examines safety in settings of care, social inclusion, the diversity of experiences living with mental health problems. Rachel’s research is collaborative and community based. It involves using a range of different methods such as analyzing documents, interviews, focus groups, diaries, and surveys to understand rural mental health and well-being as well as what systematic changes can be made to improve care and quality of life in rural places.","bioLabel":"research interests","avail":["Media enquiries","Collaboration"],"email":"herronr@brandonu.ca","site":"https://people.brandonu.ca/herronr/","orcid":"https://orcid.org/0000-0003-4836-878X","photo":"","route":"","sort":"herron rachel","initials":"RH"},{"id":"emily-holland","name":"Dr. Emily Holland","role":"","units":["Anthropology"],"area":"Forensic Anthropology","kw":["search and recovery of human remains","residential schools and unmarked graves","taphonomy and time since death","methods of skeletal analysis","juvenile skeletal remains","growth and development"],"bio":"","bioLabel":"bio","avail":["Media enquiries","Collaboration"],"email":"hollande@brandonu.ca","site":"https://people.brandonu.ca/hollande/","orcid":"","photo":"","route":"","sort":"holland emily","initials":"EH"},{"id":"chris-hunt","name":"Chris Hunt","role":"","units":["Political Science"],"area":"International Relations and Strategic Studies","kw":["international relations","strategic studies","war","military operations","hybrid warfare","grey zone conflict"],"bio":"","bioLabel":"bio","avail":["Media enquiries","Collaboration"],"email":"huntc@brandonu.ca","site":"https://people.brandonu.ca/huntc/","orcid":"https://orcid.org/0009-0005-6553-311X","photo":"","route":"","sort":"hunt chris","initials":"CH"},{"id":"dominique-hetu","name":"Dr. Dominique Hétu","role":"","units":["Arts: Francophone Studies and Languages"],"area":"French and Francophone studies ; Comparative literature ; Contemporary literature","kw":["Women's writing","Ethics of care","Ordinary ethics","Narratives of vulnerability"],"bio":"Dr. Dominique Hétu (she/her) is a bilingual Canadian (French-English) scholar trained in Canadian literatures who has been with the Department of Francophone Studies and Languages since August 2020. Promoted to Associate Professor in January 2025, Dr. Hétu is a specialist in comparative literary and cultural studies, offering a unique perspective that aligns with the concept of culture from below. This approach, which she has refined over years of research and teaching, enables her to explore the functions and responses of contemporary literary and cultural production in Quebec and Canada. Her focus is on how these productions reflect interpersonal and sociopolitical struggles, with a particular interest in vulnerability narratives, poetics of care, and representations of belonging, responsibility, and relationality. These critical notions are essential for understanding the experiences of minoritized and vulnerable populations, as well as for teaching a language like French in a minority setting. Dr. Hétu has shared her insights on these topics through numerous articles and book chapters published in English and French. Before coming to BU, Dr. Hétu completed a postdoctoral fellowship (SSHRC) at the Canadian Literature Centre of the University of Alberta (2017-2020), where she also worked as an Assistant Teaching Professor at Faculty Saint-Jean (Francophone campus). She has been teaching undergraduate courses in literary and cultural studies, French language, and second-language acquisition in a minority setting since 2008. She has taught these topics, including advanced research skills, comparative literature, and comparative stylistics. Her pedagogical approach focuses on student-centred, inclusive, and accessible teaching, learning, and assessment practices that foster good relationships. As such, she is committed to teaching transcultural and transnational content that highlights the necessity of considering diverse gender, race, and class-based perspectives across historical periods, spaces, and forms. Dr. Hétu is currently revising her first monograph, which explores the transformative and damaging manifestations of care in contemporary literature in Québec (to be published by Presses de l’Université de Montréal in 2026). She was also the lead editor for the edited collection Living and Learning with Feminist Ethics, Literature, and Art , (U of Alberta Press, Nov. 2024). In addition to these projects, she published her first poetry collection, Il n’y aura pas de safety word (Hurlantes, March 2025), which received significant critical acclaim . This creative work delves into fat phobia and fat-shaming issues. Looking ahead, Dr. Hétu’s research and creative work shift from a politics of care to a politics of the ordinary. This transition will enable her to continue examining the critical and literary manifestations and configurations of vulnerability and precarity, a topic with which she has been deeply engaged throughout her academic career. She is also a co-researcher on a successful SSHRC Insight grant (2024-2029, 340K) titled \"L'Âge du milieu: une réinvention féministe et littéraire de la 'midlife crisis' au 21e siècle\" with colleagues from U of Alberta (PI), U de Montréal, and U of Guelph.","bioLabel":"research interests","avail":["Media enquiries","Collaboration"],"email":"hetud@brandonu.ca","site":"https://people.brandonu.ca/hetud/","orcid":"","photo":"","route":"","sort":"hétu dominique","initials":"DH"},{"id":"candy-jones","name":"Candy Jones","role":"","units":["Curriculum & Pedagogy"],"area":"rural education","kw":["rural education","mathematics education","self-study of teacher education practices","teacher identity","menopause and leadership","recruitment and retention of rural teachers","community-based teacher education programs","rural identity","climate change education"],"bio":"Dr. Candy Jones is currently a Professor in the Faculty of Education (Department of Curriculum and Pedagogy) at Brandon University. She is passionate about teacher education as well as the provision of effective and meaningful teacher professional development, particularly for teachers in rural contexts. As an educator who taught in three different rural Manitoba communities over her 20-year teaching career, Candy both advocated for equity for rural teachers, and worked towards the improvement of professional development opportunities available to educators. Her Ph.D. research, which built on her previous work as a PD committee chair and part-time Numeracy Coach, examined possibilities for developing contextually responsive PD models that mitigate challenges divisions and teachers face with regards to providing and accessing meaningful PD. Candy's research agenda at BU includes research projects focused on teacher identity development, rural teacher identity, recruitment and retention of rural teachers, incorporating rural and Indigenous ways of knowing in mathematics, community-based teacher education programs, rural homelessness, climate change education, self-study of teacher educator practice (S-STEP) research, and the impact of menopause on women academic leaders.","bioLabel":"research interests","avail":["Media enquiries","Collaboration"],"email":"jonesc@brandonu.ca","site":"https://people.brandonu.ca/jonesc/","orcid":"https://orcid.org/0000-0001-5204-6930","photo":"","route":"","sort":"jones candy","initials":"CJ"},{"id":"jacqueline-kirk","name":"Dr. Jacqueline Kirk","role":"","units":["Leadership & Educational Administration"],"area":"Leadership in Education, Caring and Empathetic Leadership, School Division Amalgamation, Duo-Ethnography Methodology","kw":["Educational Leadership","Building Inclusive Communities","Caring and Empathetic Leadership","Duo-Ethnography","Caring and Empathetic Communities","Teacher Education","Technology in Education","School Division Amalgamation","Professional Development in Education","Roles of the School Principal","Leaders' Transitions","Rural Education","Rural Education Leadership"],"bio":"My research is grounded in Educational Leadership within the school and within the community. Experience working both as a school principal and as part of a school division administrative team has motivated me to have a general curiosity of developing different ways to bring people together and encouraged me to think deeply about positive leadership strategies that build community, especially within communities that struggle to grow as a result of their diverse demographic elements. Emerging from my work as a school principal, I am interested in developing both the recognition for school administrators in their role as the first point of contact for members of the school community, who find themselves in crisis for a variety of reasons. I believe that the intensity and frequency of these discussions necessitates the need for school principals to be trained to know how to respond to those in crisis. Although we train principals to have a variety of skills to \"fix\" problems, make decisions, or address issues within the school, when individuals in crisis share their pain with the school principal, the leader needs to be skilled in listening and responding in a way that is more reflective of individuals that work in the helping professions. Recently, I have had several opportunities to explore Duo-Ethnographic methodology and I have become very excited about how the process changes the way that I consider difficult and divisive issues, like social justice or racism, for example. In collaboration with a research partner, I have started to explore how the foundational discussion strategy from Duo-Ethnography research can be used as a way to build more caring and empathetic communities. In the past, my work has had strong connections to leaders' transitions during change (school division amalgamation, for example) and to technology in education (both technology integration and the use of social media for learning). I continue to work in these areas of interest when I have an opportunity. Additionally, I completed a study during the pandemic that renewed my interest in the work of the classroom teacher and our role as teacher educators.","bioLabel":"research interests","avail":["Media enquiries","Collaboration"],"email":"kirkj@brandonu.ca","site":"https://people.brandonu.ca/kirkj/","orcid":"","photo":"","route":"","sort":"kirk jacqueline","initials":"JK"},{"id":"alexander-koiter","name":"Alexander Koiter","role":"","units":["Biology","Environmental Science","Geography & Environment"],"area":"Watershed science","kw":["Soil science","Water quality","Agriculture","Soil erosion","Water management","Sediment","Nutrients","Flooding","Soil management"],"bio":"Issues surrounding the impairment of soil and water quality are widespread and exist not only here in Canada, but it is also a problem facing many other countries. I believe that these are issues that need to be urgently addressed as every one’s well-being relies on access to clean water and healthy soils. As the global population continues to increase the pressures placed on our water and soil resources will also rise to meet the demand. The security and integrity of these resources and the ecosystem in which they exist are being threatened by human activity. It is imperative that all land and water be managed in a manner that does not compromise the environment or the people who live in it while still providing the water, food, fibre and fuel that is needed. This is not an easy task to accomplish and there is much discussion as to the best way to achieve our goals. I am glad to be part of the discussion.","bioLabel":"research interests","avail":["Media enquiries","Collaboration"],"email":"koitera@brandonu.ca","site":"https://people.brandonu.ca/koitera/","orcid":"https://orcid.org/0000-0002-9355-9561","photo":"","route":"","sort":"koiter alexander","initials":"AK"},{"id":"michelle-lam","name":"Dr. Michelle Lam","role":"","units":["Curriculum & Pedagogy"],"area":"community education, rural migration, identity, anti-racism, and social justice","kw":["Qualitative","Equity","Rural","Anti-Racism"],"bio":"Michelle Lam, PhD, is the director of BU CARES Research Centre, an applied research centre in the Faculty of Education at Brandon University. She lives and works on Treaty 2 territory, which is traditional shared land between the Dakota and Ojibway, and home to the Métis peoples. Dr. Lam is a co-host on the Leaning in and Speaking Out podcast, the creator of the Refugee Journeys Board Game, and the producer and lead researcher for four anti-racism education films based on experiences of racism in Manitoba. She is interested in anti-racist educational interventions, human migration, newcomer integration, and education's role in promoting equity in rural areas.","bioLabel":"research interests","avail":["Media enquiries","Collaboration"],"email":"lamm@brandonu.ca","site":"https://people.brandonu.ca/lamm/","orcid":"https://orcid.org/0000-0003-3414-0936","photo":"","route":"","sort":"lam michelle","initials":"ML"},{"id":"christophe-lemoine","name":"Dr. Christophe LeMoine","role":"","units":["Biology"],"area":"Comparative Metabolic Physiology","kw":["Microplastics","Mitochondria","Plastivores","Plastic biodegradation","Metabolic plasticity","Fish physiology","Waxworm"],"bio":"We are interested in studying how various animals are able to deal with diverse metabolic challenges. In particular, we aim to better understand the various regulatory pathways involved in metabolic regulation, and the consequences of these regulatory cascades on metabolic homeostasis. The general approach is integrative as we are using different animals models, different stressors, as well as different tools to look at metabolism from the cellular level all the way to the scale of the whole animal. Currently, we are mostly interested in three main axes of research:; 1- Evolution of metabolic regulators in animals; Using zebrafish as a model, we are manipulating gene expression (CRISPR, morpholinos) to better understand the roles of various regulators in metabolic control. We also use bioinformatics and phylogenetic approaches to look at the evolution of regulatory networks in animals. 2- Environmental constraints and metabolism; Among other models, we are interested in the unique life cycle and locomotory style of the climbing gobies. After spending their larval stage in the ocean, they migrate back to the freshwater, and to reach their adult habitat they must climb upstream through obstacles, including several meters high waterfalls. This strategy entails a variety of metabolic adjustments, particularly in muscles, that we are studying in several species of the Reunion and Guadeloupe islands. 3- (Micro)Plastics and metabolism; A few years back, we started looking at the effects of microplastics exposure on zebrafish physiology. More recently, we've been very interested in the plastic eating waxworms (Galleria mellonella), and how these little caterpillars manage to eat and biodegrade various plastic polymers. These two model species present an interesting contrast between two animals that handle plastics very differently, and gives us some insights on the effects of plastics in animals.","bioLabel":"research interests","avail":["Media enquiries","Collaboration"],"email":"lemoinec@brandonu.ca","site":"https://people.brandonu.ca/lemoinec/","orcid":"https://orcid.org/0000-0003-3536-5897","photo":"","route":"","sort":"lemoine christophe","initials":"CL"},{"id":"roberto-limongi","name":"Roberto Limongi","role":"","units":["Psychology","Biology","Mathematics & Computer Science","Curriculum & Pedagogy","Educational Psychology & Student Services"],"area":"Neuro-computational Signatures of the Effect of Writing on Conceptual Organization","kw":["Neuroscience and Education","Precision Education","Cognitive Neuroscience","Computational Cognitive Neuroscience","Theoretical Neurobiology"],"bio":"My laboratory pursues the description, at the formal (or mathematical), cognitive, and neurophysiological levels, the mechanisms through which language production changes the mind and the brain. To achieve this goal, I combine functional magnetic resonance imaging and spectroscopy, mathematical formalisms (active inference under the free energy principle), and natural language processing. The program has revealed observable spoken linguistic cues, model parameters, and neural signatures associated with conceptual organization in healthy subjects and schizophrenia patients. Currently, my trainees and I are identifying the neural signatures and relevant computational parameters (computational phenotype components) of the effect of writing on the brain, targeting academic learning and developmental disorders (e.g., ADHD and autism). In general, our research area falls into the broader field of computational phenotyping in precision psychiatry (computational psychiatry) and precision education. Metrics: Google Scholar Citations","bioLabel":"research interests","avail":["Media enquiries","Collaboration"],"email":"limongir@brandonu.ca","site":"https://people.brandonu.ca/limongir/","orcid":"https://orcid.org/0000-0002-4838-9567","photo":"","route":"","sort":"limongi roberto","initials":"RL"},{"id":"mark-macdougall","name":"Mark MacDougall","role":"","units":["Biology"],"area":"Vertebrate Palaeontology","kw":["Palaeontology","Evolution","Palaeozoic","Carboniferous","Permian","early tetrapod","early amniote","early reptile"],"bio":"My research focuses on the anatomy, taxonomy, evolution, and ecology of early tetrapods (vertebrates with 4 limbs). I utilize traditional palaeontological approaches in combination with modern techniques, such as computed tomography (CT) scanning to study tetrapods from the Carboniferous and Permian periods.","bioLabel":"research interests","avail":["Media enquiries","Collaboration"],"email":"macdougallm@brandonu.ca","site":"https://people.brandonu.ca/macdougallm/","orcid":"","photo":"","route":"","sort":"macdougall mark","initials":"MM"},{"id":"barry-madison","name":"Dr. Barry Madison","role":"","units":["Biology","Environmental Science"],"area":"Environmental Animal Physiology & Toxicology","kw":["Ecotoxicology","Animal Physiology","Stress Physiology","Aquatic Ecosystem Health","Contaminants","Water Quality","eDNA","Aquaculture & Fisheries","Scientific Policy"],"bio":"Broadly my research focuses on understanding how animals perceive and function in their (changing) environments, using central research themes from comparative physiology and endocrinology, as well as ecotoxicology, molecular biology, and ecology. My research program aims to provide scientific data and analysis to inform local & regional public policy on environmental and human health.","bioLabel":"research interests","avail":["Media enquiries","Collaboration"],"email":"madisonb@brandonu.ca","site":"https://people.brandonu.ca/madisonb/","orcid":"","photo":"","route":"","sort":"madison barry","initials":"BM"},{"id":"christopher-malcolm","name":"Dr. Christopher Malcolm","role":"","units":["Geography & Environment"],"area":"human dimensions of wildlife and recreation","kw":["wildlife","wildlife management","human dimensions of wildlife","recreation","protected areas","national parks","ecotourism","tourism","wildlife viewing"],"bio":"My main area of research is human dimensions of wildlife, which is the study of how people value wildlife, how they want wildlife to be managed and how they are affected by or affect wildlife management decisions. For example, I have worked on development of whale-watching in BC and Churchill, MB, black bear-human interaction in Riding Mountain National Park, bird watching in Douglas Marsh, MB, as well as whale-watching, small-scale fisheries, protected areas, military macaws, jaguars, and crocodiles in and around Puerto Vallarta. I also do work on recreation and tourism, usually following the human dimensions approach I use above. For example, I have worked on the impact of COVID-19 restrictions on youth hockey in southwestern Manitoba and the role of rural community museums in small town Manitoba tourism.","bioLabel":"research interests","avail":["Media enquiries","Collaboration"],"email":"malcolmc@brandonu.ca","site":"https://people.brandonu.ca/malcolmc/","orcid":"","photo":"","route":"","sort":"malcolm christopher","initials":"CM"},{"id":"alison-marshall","name":"Dr. Alison Marshall","role":"","units":["Religion","Anthropology","History","Sociology"],"area":"Religion and Migration, Chinatown, Chinese Canadian History, Asian Religion, Spiritual and religious experience","kw":["Religion and migration","Chinatown","Chinese Canadian History","Filipino Canadian History","The KMT (Guomindang) in Canada","Dr. Sun Yatsen in Canada","Chinese religion","Filipino religion","Popular or everyday religion","Islam on the Canadian Prairies","Religion and the Built Environment","Ecstatic religious experience","Drug-induced spirituality/religion","Spirit mediumship and healing"],"bio":"Dr. Alison R. Marshall teaches and researches Asian religion, migration and history at Brandon University. Marshall studied Mandarin Chinese at Middlebury College, at Taiwan’s Fu Jen University, and also for her doctorate which she earned from University of Toronto’s East Asian Studies Department under the supervision of Dr. Julia Ching (Qín Jiāyì 秦家懿) (1934 –2001). Dr. Marshall is former president of the Canadian Society for the Study of Religion , former chairperson of the City of Winnipeg Mayor's Multi-faith and Cultural Liaison Circle , and the recipient of multiple local, national and international grants and awards. Dr. Marshall is the author of three monographs in the field of Asian religion and history and two anthologies with Bloomsbury Press:; The Way of the Bachelor: Early Chinese Settlement in Manitoba (UBC Press, 2011) Winner of the 2015 Canadian Society for the Study of Religion Book Prize and the Manitoba Day Award; Cultivating Connections: The Making of Chinese Prairie Canada (UBC Press, 2014) Bayanihan and Belonging: Filipinos and Religion in Canada (University of Toronto Press, 2018). Rubina Ramji and Alison Marshall, eds. The Bloomsbury Handbook of Religion and Migration (Bloomsbury, 2022) https://www.brandonu.ca/research-connection/article/handbook-of-religion-and-migration/ . Alison Marshall, Rubina Ramji, and Michael Wilkinson, The Bloomsbury Handbook of Religious Ecstasy (Bloomsbury 2025). https://youtu.be/3Gced_vsGzw?si=HWSc_r8fK_53xrde; Dr. Marshall is currently working on a new book on KMT culture. During Marshall’s 25 years of research and through multiple national and international SSHRC, CCK, Heritage Canada, and other externally funded projects as principal investigator at BU, she has trained, supervised and provided employment to dozens of research assistants. Marshall received the provincial William Norrie Arts and Culture Award in 2021 in recognition of her longstanding volunteer and academic work with the Chinese and other newcomer communities in the Province of Manitoba. https://www.winnipegfreepress.com/local/2021/08/03/brandon-prof-wins-william-norrie-prize; Marshall has also worked as cultural consultant for Disney and Pixar Animation Studios Oscar nominated film Turning Red . https://pixar.fandom.com/wiki/Turning_Red_Credits","bioLabel":"research interests","avail":["Media enquiries","Collaboration"],"email":"marshalla@brandonu.ca","site":"https://people.brandonu.ca/marshalla/","orcid":"https://orcid.org/0000-0003-4848-6073","photo":"","route":"","sort":"marshall alison","initials":"AM"},{"id":"eftihia-mihelakis","name":"Dr. Eftihia Mihelakis","role":"","units":["Arts: Francophone Studies and Languages"],"area":"Literary Studies ; Health Humanities ; Research-Creation ; Feminist Theory","kw":["Narratives of Rural Mental Health","Mad Women/Mad Girl Studies","Embodiment","History of Women's Health and Sexuality","Comtemporary Literature","Desertification Narrratives and Marginalized Experiences","Politics of Language (intersection of cultural and political issues)"],"bio":"","bioLabel":"bio","avail":["Media enquiries","Collaboration"],"email":"mihelakise@brandonu.ca","site":"https://people.brandonu.ca/mihelakise/","orcid":"","photo":"","route":"","sort":"mihelakis eftihia","initials":"EM"},{"id":"tom-mitchell","name":"Tom Mitchell","role":"","units":[],"area":"Canadian Social, Labour, Legal, Security and Intelligence History","kw":["archives","Winnipeg General Strike","labour history","commissions of inquiry","social history, immigration crime, class, gender","Soviet espionage in Canada","history of education","historical geography eastern prairies"],"bio":"These days, I am working on projects concerned with the history, legal character, and historical impact of Canadian public inquiries. One study – Strike or Revolution – Hugh Robson’s Inquiry into the Winnipeg General Strike – has appeared ( Manitoba Law Journal ) . The results of a second probe dealing with the origins of Canada’s first Inquiries Act (1846) resulted in a paper published in the Journal of Canadian Studies (53.3.2021) setting out the unusual historical circumstances that prompted the beginning of a unique Canadian tradition in public inquiries. An examination of the place of the Mathers (1915) inquiry – Manitoba Legislative Building corruption and the fall of the Roblin government – in the history of Canadian executive inquiries was also published in the Manitoba Law Journal . Research into the probe of Russian espionage in Canada c. 1946 triggered by the defection of Soviet military intelligence officer Igor Gouzenko turned into a book length project. P.S. Burn After Reading – The Kellock-Taschereau Commission and Soviet Espionage in Canada , written with Reinhold Kramer, will be published by the University of Toronto Press in 2026. We were invited to contribute to another publication concerning security and intelligence. Watch for “McClung’s Guide to Canadian Moles: a K-Branch Commentary on Cold War Ideological Spies,” in Michel S. Beaulieu, David Ratz, Kari Alenius, & Tyler Wentzell, eds. Active Measures: Historical and Contemporary Perspectives of Foreign Interference, Espionage, and National Security (working title) UBC Press. (forthcoming) Prompted by British-Australian historian Christopher Clark’s fine Revolutionary Spring – Europe Aflame and the Fight for a New World, 1848-1849 , his history of the 1848-49 Europe-wide revolt, some unfinished business concerning the Canadian distemper of 1919 has presented itself. In Revolutionary Spring , Clark rejects any limited national focus on the troubles of 1848-49. “These revolutions were experienced as European upheavals – the evidence for this is superabundant; but they were nationalized in retrospect. The historians and memory managers of the European nations absorbed them into specific national stories.” Clark places this distortion at the center of the contemporary memory of 1848-49. “These connected upheavals and their fragmentation in modern memory [demonstrates] the immense power of the nation-state as a way of framing the historical record – we are still feeling that power today.” Is Clark’s observation applicable to the current historical memory of the Canadian labour strife of 1919? Have Canadian memory managers (historians – public and academic – fiction writers, documentarians, among others) domesticated the labour revolt of 1919 when Canadian strikers and their supporters may have experienced it as a transnational rising, something more than a local or national moment? Did those who opposed the strikers also sense that they were part of something that defied political and geographical boundaries? The manufacture of historical memory is a complicated process with often surprising and unstable outcomes. Soviet joke: “Only the future is certain: the past is unpredictable.” (TLS 27 June 2025) Is it possible to reveal the provenance of our current historical accounting (memory) of 1919? What is the fate (so far) of the Winnipeg General Strike in public memory? Is our current historical memory of 1919 false, skewed in some way by “the immense power of the nation-state as a way of framing the historical record?” A question worth exploring.","bioLabel":"research interests","avail":["Media enquiries"],"email":"mitchellt@brandonu.ca","site":"https://people.brandonu.ca/mitchellt/","orcid":"","photo":"","route":"","sort":"mitchell tom","initials":"TM"},{"id":"nancy-newall","name":"Nancy Newall","role":"","units":["Psychology"],"area":"Gerontology ; Developmental Psychology","kw":["gerontology","older adults","social connection","loneliness","social isolation","age-friendly"],"bio":"See Faculty Member webpage Dr. Nancy E. G. Newall | Psychology (brandonu.ca)","bioLabel":"research interests","avail":["Media enquiries","Collaboration"],"email":"newalln@brandonu.ca","site":"https://people.brandonu.ca/newalln/","orcid":"","photo":"","route":"","sort":"newall nancy","initials":"NN"},{"id":"sheila-novek","name":"Sheila Novek","role":"","units":["Health Studies: Psychiatric Nursing"],"area":"Gerontology","kw":["Dementia studies","Long-term care","Family Caregiving","Inclusive approaches to dementia research","Critical qualitative health research"],"bio":"","bioLabel":"bio","avail":["Media enquiries","Collaboration"],"email":"noveks@brandonu.ca","site":"https://people.brandonu.ca/noveks/","orcid":"","photo":"","route":"","sort":"novek sheila","initials":"SN"},{"id":"doug-ramsey","name":"Dr. Doug Ramsey","role":"","units":[],"area":"Rural and Community Development","kw":["rural tourism","agricultural diversification","community well-being"],"bio":"I am interested in better understanding the condition of communities and how they respond to change. In recent years, I have been engaged in research related to rural and small town tourism, and rural community well-being.","bioLabel":"research interests","avail":["Media enquiries","Collaboration"],"email":"ramsey@brandonu.ca","site":"https://people.brandonu.ca/ramsey/","orcid":"https://orcid.org/0000-0002-0087-407X","photo":"","route":"","sort":"ramsey doug","initials":"DR"},{"id":"pamela-rutherford","name":"Pamela Rutherford","role":"","units":["Biology","Environmental Science"],"area":"conservation biology of amphibians and reptiles","kw":["conservation biology","amphibian","reptile","animal behaviour"],"bio":"Currently, I am studying the importance of peripheral and disjunct populations to the conservation of species. The objectives of this research are two-fold: 1) determine the genetic diversity and differentiation of peripheral and disjunct populations, and the conservation consequences of these patterns, and 2) examine the combined effects of habitat fragmentation and biogeography as mechanisms of genetic differentiation.","bioLabel":"research interests","avail":["Media enquiries","Collaboration"],"email":"rutherfordp@brandonu.ca","site":"https://people.brandonu.ca/rutherfordp/","orcid":"https://orcid.org/0009-0006-8614-4225","photo":"","route":"","sort":"rutherford pamela","initials":"PR"},{"id":"javad-sadeghi","name":"Javad Sadeghi","role":"","units":["Biology"],"area":"Microbial Ecology & Evolution","kw":["Microbiome","Experimental evolution","Plant-microbiome interactions"],"bio":"","bioLabel":"bio","avail":["Media enquiries","Collaboration"],"email":"sadeghij@brandonu.ca","site":"https://people.brandonu.ca/sadeghij/","orcid":"https://orcid.org/0000-0002-2002-462X","photo":"","route":"","sort":"sadeghi javad","initials":"JS"},{"id":"joe-stouffer","name":"Joe Stouffer","role":"","units":["Curriculum & Pedagogy"],"area":"early literacy","kw":["early literacy","Reading Recovery","literacy intervention","English Language Arts","reading wars"],"bio":"Dr. Joe Stouffer holds a PhD in Language and Literacy Education from the University of British Columbia and is an associate professor in the Department of Curriculum and Pedagogy in the Brandon University Faculty of Education. His teaching and research interests include early literacy development, literacy interventions, and teachers' use of formative assessment in reading and writing instruction. A former classroom teacher and Reading Recovery Teacher Leader, he has also supported K-8 literacy instruction as a consultant in schools across Canada. Dr. Stouffer is the recipient of the 2022 Brandon University Senate Award for Excellence in Teaching. Featured publications:; Stouffer, J., Sutherland, K., & Matczuk, A. (accepted). Broadening the conversation: Critical questions amidst narrowing views of classroom reading instruction. Language & Literacy. Foord, D., & Stouffer, J. (2025). Navigating polarizing discourse: An instructional coach’s steering through the reading wars. Journal of Classroom Research in Literacy, 25 , 17-38. https://jcrl.library.utoronto.ca/index.php/jcrl/article/view/44655/33980; Stouffer, J. (2023). Write it out: A teaching response to foster complete word analysis. The Reading Teacher, 44 (7), 414-417. https://ila.onlinelibrary.wiley.com/doi/10.1002/trtr.2242; Stouffer, J., & Van Dyke, J. (2023). Stones from a glass house: The paradoxical condemnation of Reading Recovery in the Ontario Human Rights Commission Right to Read Report. Journal of Teaching and Learning, 17 (1), 52-71. https://doi.org/10.22329/JTL.V17I1.7426; Stouffer, J., Kasamali, Z., Di Muro, M., Lam, M., & Watson, E., (2023). Transactions of online literacy: Ethical relationality, ICT, and critical reading skills in the post-truth era. In L. Parker (Ed.), Education in the Age of Misinformation (pp. 163-186) . Palgrave. https://doi.org/10.1007/978-3-031-25871-8; Stouffer, J. (2021). Seeking middle ground: Analyzing running records from the top and bottom. The Reading Teacher, 74 (6), 769-784. https://doi.org/10.1002/trtr.2012; PAWs - P roficiency A ssessment of W riting: A s ystem to enhance the assessment of daily K-6 classroom writing. www.joestoufferliteracy.com/styled-2/index.html/; Purcell-Gates, V., Duke, N., Stouffer, J. (2016). Teaching literacy: Reading. In Drew H. Gitomer & Courtney A. Bell (Eds.), The Handbook of Research on Teaching 5 th Ed. (1217-1268). American Educational Research Association. Stouffer, J. (2016). A palette of excellence: Contextualizing the reported benefits of Reading Recovery training to Canadian primary classroom teachers. The Journal of Reading Recovery, 15 (2), 31-48. Stouffer, J. (2011). Listening to yourself reading: Exploring the role of auditory input to literacy processing. The Journal of Reading Recovery , 11 (2), 15-28","bioLabel":"research interests","avail":["Media enquiries","Collaboration"],"email":"stoufferj@brandonu.ca","site":"https://people.brandonu.ca/stoufferj/","orcid":"https://orcid.org/0000-0003-2652-3953","photo":"","route":"","sort":"stouffer joe","initials":"JS"},{"id":"mostafa-torabi","name":"Mostafa Torabi","role":"","units":["Business Administration"],"area":"","kw":["Social media monitoring","Consumer behavior","Online reviews","Customer satisfaction","Business strategy"],"bio":"","bioLabel":"bio","avail":["Media enquiries","Collaboration"],"email":"torabim@brandonu.ca","site":"https://people.brandonu.ca/torabim/","orcid":"","photo":"","route":"","sort":"torabi mostafa","initials":"MT"},{"id":"angela-voutier","name":"Angela Voutier","role":"","units":["Educational Psychology & Student Services"],"area":"Inclusive School Leadership","kw":["inclusive education","school leadership","social justice leadership","diversity education","mentorship programs","school development planning"],"bio":"My research interests have focused on the effect of Response to Intervention, Multi-Tiered Systems of Support, and collaborative teacher teams on improving student achievement for all learners. By engaging in collaborative qualitative research to assess the impact of policies and initiatives, I hope to educate others about the value of public education and how our schools are working collaboratively to address the diverse realities of our communities. The current challenges surrounding creative, innovative ways to implement policies and legislative changes are issues that require strong leadership and are areas that I would like to explore. I believe that it is important to model for others the prevailing attitude that we can all continue to improve in some professional aspect. By communicating current trends in research and sharing my own professional learning path, I hope to inspire other educators to want to identify challenges in their professional practices, and to help assume our collective responsibility for students through self-improvement and continued professional learning.","bioLabel":"research interests","avail":["Media enquiries","Collaboration"],"email":"voutiera@brandonu.ca","site":"https://people.brandonu.ca/voutiera/","orcid":"https://orcid.org/0009-0005-4245-307X","photo":"","route":"","sort":"voutier angela","initials":"AV"},{"id":"candice-waddell-henowitch","name":"Dr. Candice Waddell-Henowitch","role":"","units":["Health Studies: Psychiatric Nursing"],"area":"Qualitative Research ; Feminist Research ; Trauma-informed Research ; Mental Health ; Sexual Violence ; Trauma","kw":["Mental Illness","Mental Health","Trauma","Intergenerational Trauma","Sexual Violence","Psychiatric Nursing Practice","Educating Psychiatric Nurses","Indigenous Men Wellness","Rural Mental Health","Rural Mental Health Practitioners"],"bio":"Dr. Candice Waddell- Henowitch is an Associate Professor in the Department of Psychiatric Nursing at Brandon University and a founding member of the Centre for Critical Studies of Rural Mental Health. She holds a PhD in Community Health Science from the University of Manitoba and a Master’s degree in Psychiatric Nursing from Brandon University. Her research includes improving health care practice and systems through the lens of feminist, anti-racist, anti-homophobic and decolonizing approaches; and understanding the perspectives of individuals living with histories of mental illness and trauma.","bioLabel":"research interests","avail":["Media enquiries","Collaboration"],"email":"waddellc@brandonu.ca","site":"https://people.brandonu.ca/waddellc/","orcid":"https://orcid.org/0000-0002-3013-4638","photo":"","route":"","sort":"waddell-henowitch candice","initials":"CW"},{"id":"ellen-watson","name":"Dr. Ellen Watson","role":"","units":["Curriculum & Pedagogy"],"area":"Science Education","kw":["epistemic beliefs","science education","physics education"],"bio":"","bioLabel":"bio","avail":["Media enquiries","Collaboration"],"email":"watsone@brandonu.ca","site":"https://people.brandonu.ca/watsone/","orcid":"https://orcid.org/0000-0002-0052-1725","photo":"","route":"","sort":"watson ellen","initials":"EW"},{"id":"wendy-zander","name":"Wendy Zander","role":"","units":["Applied Music","Music Education"],"area":"Music Education","kw":["Conducting","Curriculum","Repertoire","Instrumental","Music Education","Techniques","Methods","Corporon","Recording"],"bio":"Zander investigates areas related to rehearsing and learning, conducting, and instrumental literature as a meaningful source for doing, knowing, and understanding in the music classroom. She is presently engaged in research related to the Wind Recording projects of her mentor, Eugene Migliaro Corporon.","bioLabel":"research interests","avail":["Media enquiries","Collaboration"],"email":"","site":"https://people.brandonu.ca/zanderw/","orcid":"","photo":"","route":"","sort":"zander wendy","initials":"WZ"}]</script>
+<script>// People directory behaviour: search, filters, sort, rendering. Loaded as a classic script; pages live in shadow roots, so
+// init(root) is called by the router each time the People page is shown.
+const BUPeople = (() => {
+  const PEOPLE = JSON.parse(document.getElementById('people-data').textContent);
+  const ARROW = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2h6v6M10 2 3 9"/></svg>';
+  const fold = s => [...s].map(ch => { const f = ch.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase(); return f.length === ch.length ? f : ch.toLowerCase().slice(0, ch.length); }).join('');
+  const isW = c => c !== undefined && /[\p{L}\p{N}]/u.test(c);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  const collator = new Intl.Collator('en', {sensitivity: 'base'});
+  const tokens = q => fold(q).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const wordAt = (f, t) => { for (let i = f.indexOf(t); i > -1; i = f.indexOf(t, i + 1)) if (!isW(f[i - 1])) return i; return -1; };
+
+  for (const p of PEOPLE) {
+    p.f = {name: fold(p.name), unit: fold([p.role, ...p.units, p.area].filter(Boolean).join(' | ')), bio: fold(p.bio), kw: fold(p.kw.join(' | '))};
+    p.tagKeys = p.kw.map(k => k.toLowerCase());
+  }
+  const WEIGHT = {name: 100, kw: 30, unit: 40, bio: 10}, LABEL = {name: 'name', unit: 'department', kw: 'keywords'};
+
+  // null when the person does not match every word of the query
+  function search(p, toks) {
+    const fields = new Set(); let score = 0, bioAt = -1;
+    for (const t of toks) {
+      let hit = false;
+      for (const k of ['name', 'unit', 'kw', 'bio']) {
+        const i = wordAt(p.f[k], t); if (i < 0) continue;
+        hit = true; fields.add(k); score += WEIGHT[k] + (i === 0 ? 5 : 0);
+        if (k === 'bio' && (bioAt < 0 || i < bioAt)) bioAt = i;
+      }
+      if (!hit) return null;
+    }
+    return {score, fields, bioAt};
+  }
+  function mark(text, toks) {
+    if (!toks.length) return esc(text);
+    const f = fold(text), r = [];
+    for (const t of toks) for (let i = f.indexOf(t); i > -1; i = f.indexOf(t, i + 1)) if (!isW(f[i - 1])) r.push([i, i + t.length]);
+    r.sort((a, b) => a[0] - b[0]);
+    let out = '', at = 0;
+    for (const [s, e] of r) { if (e <= at) continue; const s2 = Math.max(s, at); out += esc(text.slice(at, s2)) + '<mark>' + esc(text.slice(s2, e)) + '</mark>'; at = e; }
+    return out + esc(text.slice(at));
+  }
+  const cut = (t, n) => { if (t.length <= n) return t; const i = t.lastIndexOf(' ', n); return t.slice(0, i > n * .6 ? i : n); };
+
+  // Used by the home page: how many people does this text find?
+  const count = q => { const t = tokens(q); return t.length ? PEOPLE.filter(p => search(p, t)).length : 0; };
+
+  let curFit = null, w = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; curFit && curFit(); } });
+  function init(root, q0 = '') {
+    const $ = id => root.getElementById(id);
+    const S = {q: '', sort: 'rel', f: {dept: new Set(), avail: new Set(), tag: new Set()}, open: new Set(), more: {dept: false, tag: false}, page: 1};
+    const PER = 25;
+    const input = $('pp-search'), list = $('pd-list'), countEl = $('pd-count'), sortEl = $('pd-sort'), clearEl = $('pd-clear');
+    const FACETS = {
+      dept: {title: 'Department or area', get: p => p.units, limit: 8, cap: 99, noun: 'departments', hide0: false},
+      avail: {title: 'Available for', get: p => p.avail, limit: 99, cap: 99, noun: '', hide0: false},
+      tag: {title: 'Topics', get: p => p.tagKeys, limit: 12, cap: 40, noun: 'topics', hide0: true},
+    };
+    // options: label + global count, ordered
+    const labels = {}, tally = {dept: {}, avail: {}, tag: {}};
+    for (const p of PEOPLE) {
+      for (const u of p.units) tally.dept[u] = (tally.dept[u] || 0) + 1;
+      for (const a of p.avail) tally.avail[a] = (tally.avail[a] || 0) + 1;
+      p.kw.forEach((k, i) => { const key = p.tagKeys[i]; labels[key] = labels[key] || k; tally.tag[key] = (tally.tag[key] || 0) + 1; });
+    }
+    const AVAIL_ORDER = ['Media enquiries', 'Collaboration'];
+    const opts = {
+      dept: Object.keys(tally.dept).sort((a, b) => tally.dept[b] - tally.dept[a] || collator.compare(a, b)),
+      avail: Object.keys(tally.avail).sort((a, b) => AVAIL_ORDER.indexOf(a) - AVAIL_ORDER.indexOf(b)),
+      tag: Object.keys(tally.tag).sort((a, b) => tally.tag[b] - tally.tag[a] || collator.compare(labels[a], labels[b])),
+    };
+    const label = (k, o) => k === 'tag' ? labels[o][0].toUpperCase() + labels[o].slice(1) : o;
+
+    $('pd-facets').innerHTML = Object.entries(FACETS).map(([k, F]) => `<div class="pd-group" role="group" aria-labelledby="gh-${k}"><h3 class="pd-gh" id="gh-${k}">${F.title}</h3>
+<ul class="pd-opts" id="ol-${k}">${opts[k].map((o, i) => `<li data-o="${i}"><label class="pd-opt"><input type="checkbox" data-f="${k}" value="${esc(o)}"><span class="l">${esc(label(k, o))}</span><span class="n"></span></label></li>`).join('')}</ul>
+${F.noun ? `<button type="button" class="pd-link" id="more-${k}" aria-expanded="false" hidden></button>` : ''}${k === 'tag' ? '<p class="pd-hint">Not listed? Search for any topic above.</p>' : ''}</div>`).join('');
+
+    const matchRes = skip => {
+      const toks = tokens(S.q), out = [];
+      for (const p of PEOPLE) {
+        let info = {score: 0, fields: new Set(), bioAt: -1};
+        if (toks.length) { info = search(p, toks); if (!info) continue; }
+        let ok = true;
+        for (const [k, F] of Object.entries(FACETS)) {
+          if (k === skip || !S.f[k].size) continue;
+          const have = F.get(p); if (![...S.f[k]].some(v => have.includes(v))) { ok = false; break; }
+        }
+        if (ok) out.push({p, info});
+      }
+      return out;
+    };
+
+    function updateFacets() {
+      for (const [k, F] of Object.entries(FACETS)) {
+        const c = {};
+        for (const {p} of matchRes(k)) for (const o of new Set(F.get(p))) c[o] = (c[o] || 0) + 1;
+        if (k === 'tag') { // topics: most common among the people currently shown first
+          const ul = $('ol-tag'), act = root.activeElement, rank = li => c[opts.tag[li.dataset.o]] || 0;
+          [...ul.children].sort((a, b) => rank(b) - rank(a) || a.dataset.o - b.dataset.o).forEach(li => ul.append(li));
+          if (act && act.tagName === 'INPUT') act.focus({preventScroll: true});
+        }
+        let shown = 0, extra = 0;
+        const max = S.more[k] ? F.cap : F.limit;
+        for (const li of $('ol-' + k).children) {
+          const o = opts[k][li.dataset.o], n = c[o] || 0, cb = li.querySelector('input'), lab = li.firstChild;
+          li.querySelector('.n').textContent = n;
+          lab.classList.toggle('zero', n === 0 && !cb.checked); cb.disabled = n === 0 && !cb.checked;
+          const live = !(F.hide0 && n === 0 && !cb.checked);
+          const vis = live && (cb.checked || shown < max);
+          if (live && !vis) extra++;
+          if (live && !cb.checked) shown++;
+          li.hidden = !vis;
+        }
+        const btn = F.noun && $('more-' + k);
+        if (btn) {
+          const total = shown + extra, capped = Math.min(total, F.cap);
+          btn.hidden = !(S.more[k] || extra > 0);
+          btn.textContent = S.more[k] ? 'Show fewer ' + F.noun : `Show ${Math.min(extra, F.cap - F.limit)} more ${F.noun}`;
+          btn.setAttribute('aria-expanded', S.more[k]);
+        }
+      }
+    }
+
+    function personHTML({p, info}, toks) {
+      const open = S.open.has(p.id);
+      const units = p.units.slice(0, 3).join(' · ') + (p.units.length > 3 ? ` +${p.units.length - 3} more` : '');
+      const unitLine = [p.role, units].filter(Boolean).join(' · ') || p.area;
+      const ext = !p.route;
+      const href = p.route ? '#' + p.route : p.site;
+      const nameInner = `<span id="n-${p.id}">${mark(p.name, toks)}</span>`;
+      const sr = ext ? '<span class="sr"> (opens in a new tab)</span>' : '';
+      const name = href ? `<a href="${esc(href)}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ''}>${nameInner}${sr}${ext ? ARROW : ''}</a>` : nameInner;
+      const av = p.photo ? `<img class="pd-av" src="${esc(p.photo)}" alt="" width="72" height="72" loading="lazy">` : `<div class="pd-av" aria-hidden="true">${esc(p.initials)}</div>`;
+      // collapsed bio: the start, or a window around the first match when it falls further in
+      let from = 0;
+      if (toks.length && info.bioAt > 200) { const i = p.bio.lastIndexOf(' ', info.bioAt - 70); from = i < 0 ? 0 : i + 1; }
+      const seg = cut(p.bio.slice(from), 260), trimmed = from > 0 || from + seg.length < p.bio.length;
+      const bio = p.bio ? `<p class="pd-bio" id="b-${p.id}">${trimmed ? `<span class="s">${from ? '… ' : ''}${mark(seg, toks)}${from + seg.length < p.bio.length ? '…' : ''}</span><span class="f">${mark(p.bio, toks)}</span>` : mark(p.bio, toks)}</p>` : '';
+      const kws = toks.length ? [...p.kw].sort((a, b) => toks.some(t => wordAt(fold(b), t) > -1) - toks.some(t => wordAt(fold(a), t) > -1)) : p.kw;
+      const tags = p.kw.length ? `<ul class="pd-tags" aria-label="Topics">${kws.map((k, i) => `<li${i >= 4 ? ' class="x"' : ''}>${mark(k, toks)}</li>`).join('')}</ul>` : '';
+      const avail = p.avail.length ? `<p class="pd-avail"><b>Availability:</b> ${p.avail.map(esc).join(' <span aria-hidden="true">•</span> ')}</p>` : '';
+      const where = [...info.fields].map(f => f === 'bio' ? p.bioLabel : LABEL[f]);
+      const match = toks.length && where.length ? `<p class="pd-match">Matched in: ${where.join(', ')}</p>` : '';
+      const lk = [];
+      if (p.route) lk.push(`<a class="prof" href="#${esc(p.route)}">View profile</a>`);
+      if (p.email) lk.push(`<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`);
+      const out = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t}<span class="sr"> for ${esc(p.name)} (opens in a new tab)</span>${ARROW}</a>`;
+      if (p.site) lk.push(out(p.site, 'Website'));
+      if (p.orcid) lk.push(out(p.orcid, 'ORCID'));
+      return `<li class="pd-item"><article class="pd-row${open ? ' open' : ''}" data-id="${esc(p.id)}" aria-labelledby="n-${p.id}">${av}
+<div class="pd-id"><h3 class="pd-name">${name}</h3>${unitLine ? `<p class="pd-unit">${mark(unitLine, toks)}</p>` : ''}</div>
+<div class="pd-body">${bio}<button type="button" class="pd-link pd-more" hidden aria-expanded="${open}" aria-controls="b-${p.id}"><span class="t">${open ? 'Show less' : 'Show more'}</span><span class="sr"> about ${esc(p.name)}</span></button>${avail}${tags}${match}</div>
+${lk.length ? `<ul class="pd-contact" aria-label="Contact ${esc(p.name)}">${lk.map(x => `<li>${x}</li>`).join('')}</ul>` : ''}</article></li>`;
+    }
+
+    function fit() {
+      for (const row of list.querySelectorAll('.pd-row')) {
+        const b = row.querySelector('.pd-more'), bio = row.querySelector('.pd-bio');
+        const need = row.classList.contains('open') || (bio && (bio.querySelector('.f') || bio.scrollHeight > bio.clientHeight + 1)) || row.querySelector('.pd-tags li.x');
+        b.hidden = !need;
+      }
+    }
+
+    const active = () => S.q.trim() !== '' || Object.values(S.f).some(s => s.size);
+    function update(keepPage) {
+      if (keepPage !== true) S.page = 1;
+      const toks = tokens(S.q);
+      const res = matchRes(null);
+      const byName = (a, b) => a.p.sort < b.p.sort ? -1 : a.p.sort > b.p.sort ? 1 : 0;
+      const mode = toks.length ? S.sort : 'name';
+      res.sort(mode === 'rel' ? (a, b) => b.info.score - a.info.score || byName(a, b) : byName);
+      const total = PEOPLE.length;
+      const pages = Math.max(1, Math.ceil(res.length / PER)); S.page = Math.min(S.page, pages);
+      const a = (S.page - 1) * PER, shown = res.slice(a, a + PER);
+      countEl.textContent = pages > 1 ? `Showing ${a + 1}–${a + shown.length} of ${res.length} people` + (res.length < total ? ` (${total} in all)` : '') : `Showing ${res.length} of ${total} people`;
+      $('pd-done').textContent = res.length === 1 ? 'Show 1 person' : `Show ${res.length} people`;
+      sortEl.value = mode; sortEl.options[0].disabled = !toks.length;
+      clearEl.hidden = !active();
+      const n = Object.values(S.f).reduce((a, s) => a + s.size, 0);
+      $('pd-ftoggle-t').textContent = n ? `Filters (${n})` : 'Filters';
+      let pager = $('pd-pager');
+      if (!pager) { pager = document.createElement('nav'); pager.id = 'pd-pager'; pager.className = 'pd-pager'; pager.setAttribute('aria-label', 'Result pages'); list.after(pager); }
+      pager.hidden = pages < 2;
+      pager.innerHTML = pages < 2 ? '' : `<ul>${S.page > 1 ? `<li><button type="button" data-page="${S.page - 1}">Previous<span class="sr"> page</span></button></li>` : ''}${Array.from({length: pages}, (_, i) => i + 1).map(n => `<li><button type="button" data-page="${n}"${n === S.page ? ' aria-current="page"' : ''}><span class="sr">Page </span>${n}</button></li>`).join('')}${S.page < pages ? `<li><button type="button" data-page="${S.page + 1}">Next<span class="sr"> page</span></button></li>` : ''}</ul>`;
+      if (res.length) list.innerHTML = shown.map(r => personHTML(r, toks)).join('');
+      else {
+        const q = S.q.trim(), narrowed = Object.values(S.f).some(s => s.size);
+        list.innerHTML = `<li class="pd-empty"><h3>${q ? `No one matches &#8220;${esc(q)}&#8221;` : 'No one matches these filters'}</h3>
+<p>${narrowed ? 'Try removing a filter, or search ' : 'Check the spelling, or try '}a broader word, such as a subject or a department.</p>
+<div class="pd-sugg" role="group" aria-label="Searches to try">${['biology', 'music', 'rural', 'education'].map(s => `<button type="button" data-try="${s}">${s}</button>`).join('')}</div>
+${active() ? '<button type="button" class="pd-clear" data-clear="1">Clear all filters</button>' : ''}</li>`;
+      }
+      updateFacets();
+      requestAnimationFrame(fit);
+    }
+
+    let timer;
+    const setQ = (v, now) => { S.q = v; clearTimeout(timer); now ? update() : timer = setTimeout(update, 140); };
+    input.addEventListener('input', () => setQ(input.value));
+    input.addEventListener('search', () => setQ(input.value, true));
+    input.closest('form').addEventListener('submit', () => { setQ(input.value, true); const b = $('pd-bar'); b.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); });
+    sortEl.addEventListener('change', () => { S.sort = sortEl.value; update(); });
+    $('pd-facets').addEventListener('change', e => {
+      const cb = e.target; if (!cb.dataset.f) return;
+      cb.checked ? S.f[cb.dataset.f].add(cb.value) : S.f[cb.dataset.f].delete(cb.value); update();
+    });
+    const clearAll = () => { S.q = ''; input.value = ''; for (const s of Object.values(S.f)) s.clear(); for (const cb of root.querySelectorAll('input[data-f]')) cb.checked = false; update(); };
+    root.addEventListener('click', e => {
+      const t = e.composedPath().find(n => n.tagName === 'BUTTON'); if (!t) return;
+      if (t === clearEl) { clearAll(); input.focus(); }
+      else if (t.dataset.clear) { clearAll(); input.focus(); }
+      else if (t.dataset.page) { S.page = +t.dataset.page; update(true); $('pd-bar').scrollIntoView(); countEl.setAttribute('tabindex', '-1'); countEl.focus({preventScroll: true}); }
+      else if (t.dataset.try) { input.value = t.dataset.try; setQ(t.dataset.try, true); input.focus(); }
+      else if (t.id === 'pd-ftoggle') { const o = $('pd-filters').classList.toggle('open'); t.setAttribute('aria-expanded', o); }
+      else if (t.id === 'pd-done') { $('pd-filters').classList.remove('open'); $('pd-ftoggle').setAttribute('aria-expanded', 'false'); $('pd-ftoggle').focus(); $('pd-bar').scrollIntoView(); }
+      else if (t.id.startsWith('more-')) { const k = t.id.slice(5); S.more[k] = !S.more[k]; updateFacets(); }
+      else if (t.classList.contains('pd-more')) {
+        const row = t.closest('.pd-row'), id = row.dataset.id, o = row.classList.toggle('open');
+        o ? S.open.add(id) : S.open.delete(id);
+        t.setAttribute('aria-expanded', o); t.querySelector('.t').textContent = o ? 'Show less' : 'Show more';
+        if (!o) requestAnimationFrame(fit);
+      }
+    });
+    curFit = fit;
+    input.value = q0; S.q = q0; update();
+  }
+  return {init, count};
+})();
+</script>
 <script>
 {
   const SECTION = {people: 'People', 'nick-brown': 'People', equipment: 'Equipment', facilities: 'Facilities',
-    'micro-analytical-facility': 'Facilities', 'chemistry-labs': 'Facilities', projects: 'Projects', 'what-were-you-wearing': 'Projects'};
+    'micro-analytical-facility': 'Facilities', 'breast-cancer-lab': 'Facilities', 'mousumi-majumder': 'People', 'chemistry-labs': 'Facilities', projects: 'Projects', 'what-were-you-wearing': 'Projects'};
   const ON = 'color:#003057;text-decoration:none;font-weight:600;box-shadow:inset 0 -3px 0 #EAAA00';
   const OFF = 'color:#404040;text-decoration:none';
   const toast = document.getElementById('toast');
-  let timer, pending = null, root = null, first = true;
+  let timer, pending = null, root = null, first = true, peopleQuery = '';
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
   function focusEl(el, scroll) {
     el.setAttribute('tabindex', '-1'); el.focus({preventScroll: true});
@@ -1912,6 +2971,8 @@ nav[aria-label=Breadcrumb]{padding-top:0 !important;padding-bottom:0 !important}
     const target = pending && root.getElementById(pending); pending = null;
     if (target) { target.scrollIntoView(); focusEl(target); }
     else { window.scrollTo(0, 0); if (!first && h1) { h1.setAttribute('tabindex', '-1'); h1.focus({preventScroll: true}); } }
+    if (id === 'people') BUPeople.init(root, peopleQuery);
+    peopleQuery = '';
     first = false;
   }
 
@@ -1923,7 +2984,7 @@ nav[aria-label=Breadcrumb]{padding-top:0 !important;padding-bottom:0 !important}
     const a = e.composedPath().find(n => n.tagName === 'A');
     if (!a) {
       const b = e.composedPath().find(n => n.tagName === 'BUTTON');
-      if (b && !b.closest('form')) say("That control isn't wired up in this prototype.");
+      if (b && !b.closest('form') && !b.closest('[data-live]')) say("That control isn't wired up in this prototype.");
       return;
     }
     const href = a.getAttribute('href') || '';
@@ -1941,7 +3002,11 @@ nav[aria-label=Breadcrumb]{padding-top:0 !important;padding-bottom:0 !important}
 
   function onSubmit(e) {
     e.preventDefault();
+    if (e.target.closest('[data-live]')) return;
     const go = e.target.dataset.go;
+    // The home search finds researchers too: a name or topic that matches people opens People with the search filled in.
+    const q = go === 'equipment' ? (e.target.querySelector('input')?.value || '').trim() : '';
+    if (q && BUPeople.count(q)) { peopleQuery = q; location.hash = 'people'; return; }
     go ? (location.hash = go) : say("Search and filters aren't wired up in this prototype.");
   }
 

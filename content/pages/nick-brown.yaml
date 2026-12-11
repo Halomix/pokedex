@@ -1,0 +1,61 @@
+# Nick Brown's profile page (/people/nick-brown/).
+# His name, intro line, website and keywords come from content/records.csv (row nick-brown).
+# Formatting inside text: *italic* and **bold** only.
+page: nick-brown
+
+breadcrumb: [People, Research & Graduate Studies, Knowledge Mobilization]
+kicker: [Knowledge Mobilization Officer, Research & Graduate Studies]
+pronouns: he/him
+photo:
+  file: nick.jpg
+  alt: Nick Brown
+available_for:
+  - label: Public inquiries
+  - label: Media inquiries
+  - label: Collaboration
+
+about:
+  - "Nick Brown is Brandon University's Knowledge Mobilization Officer. He helps researchers take their work beyond campus: he runs BU Research's social media and manages the Knowledge Mobilization Suite, where he produces video, audio and live broadcasts that give faculty a media presence with the general public."
+  - "Nick grew up in Pinawa, Manitoba, and Deep River, Ontario, and came to BU in 2011. He spent four years on the Brandon University Students' Union executive, including as president, and later worked in Advancement and Alumni Affairs. His background is in music, including a music degree and work as a DJ, and he has taught with the Cadets."
+skills: [Audio mixing, Video editing, Broadcast engineering, Media communication]
+quote: '"I help faculty build a media presence, so their research reaches the general public and does some good there."'
+
+where_i_work:
+  - label: Primary space
+    facility: knowledge-mobilization-suite
+    name: Knowledge Mobilization Suite
+    building: Education Building
+    thumb: kms-thumb.jpg
+gallery:
+  title: Inside the suite
+  photos:
+    - { file: kms-control-desk.jpg, caption: Control desk, alt: "Control desk with the TriCaster control surface, camera controller and audio mixer" }
+    - { file: kms-cameras.jpg, caption: Cameras and teleprompter, alt: "PTZ camera and a camcorder on a teleprompter rig, in front of a black backdrop" }
+    - { file: kms-edit-station.jpg, caption: Editing station, alt: "Editing station with two monitors and studio speakers" }
+    - { file: suite-podcast-group.jpg, caption: Podcast set, alt: "Four podcast guests on the blue sofas under the BU crest" }
+    - { file: suite-live-music.jpg, caption: Live session, alt: "A jazz quartet performing in the studio" }
+
+# Projects come from content/projects.csv by id; `with` is the line under the card on this page.
+projects:
+  - id: what-were-you-wearing
+    with: With Candice Waddell-Henowitch
+
+highlights:
+  - kind: Media
+    text: "Video producer and editor for the YouTube adaptation of *It Happened to Me & It's Not Okay*, BU's graphic novella about sexual violence (2026)"
+    url: https://news.brandonu.ca/2026/02/11/brandon-university-announces-video-adaptation-of-it-happened-to-me-its-not-okay/
+
+equipment:
+  - { name: TriCaster multi-camera production system, place: Knowledge Mobilization Suite, photo: eq-tricaster.jpg }
+  - { name: PTZ (pan-tilt-zoom) cameras, place: Knowledge Mobilization Suite, photo: eq-ptz-camera.jpg }
+  - { name: Audio mixer, place: Knowledge Mobilization Suite, photo: eq-audio-mixer.jpg }
+  - { name: Teleprompter, place: Knowledge Mobilization Suite, photo: eq-teleprompter.jpg }
+
+contact:
+  heading: work with Nick.
+  text: "Book the Knowledge Mobilization Suite or get help sharing your research. Tell us how long you'd need the space and how much support you'd like. Weekdays only, not evenings or weekends."
+  button: Send an inquiry
+
+status:
+  - Draft from interview on Dec 8, 2026
+  - Awaiting Nick's approval

@@ -1,10 +1,11 @@
 // The site's content: one spreadsheet per kind of thing in content/ (PLAN.md §3).
 // Every schema is an allow-list (.strict()): a column that isn't named here stops the build.
 import { defineCollection, reference } from 'astro:content';
-import { file } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { csvRecords } from './lib/csv';
 import { ROUTES } from './lib/routes';
+import { pageSchema } from './lib/page-schemas';
 
 const url = z.union([z.literal(''), z.url({ protocol: /^https?$/ })]);
 const text = z.string().default('');
@@ -96,4 +97,11 @@ const projects = defineCollection({
   }).strict(),
 });
 
-export const collections = { records, facilities, equipment, projects };
+// Page text (content/pages/*.yaml): the words of pages that have their own layout, such as profiles.
+// Each file says which page it is (`page:`), and src/lib/page-schemas.ts says what that page may hold.
+const pages = defineCollection({
+  loader: glob({ pattern: '*.yaml', base: '../content/pages' }),
+  schema: pageSchema,
+});
+
+export const collections = { records, facilities, equipment, projects, pages };

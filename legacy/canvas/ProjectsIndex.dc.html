@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Projects</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&amp;family=Crimson+Text:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+*,*::before,*::after{box-sizing:border-box}
+a{color:#005283}a:hover{color:#003057}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #005283;outline-offset:2px}
+.on-navy a:focus-visible,.on-navy button:focus-visible,.on-navy input:focus-visible{outline-color:#FDBF42}
+.on-gold a:focus-visible,.on-gold button:focus-visible{outline-color:#003057}
+::selection{background:#EAAA00;color:#003057}
+.bu-braid{height:12px;background:url(/_blob/e7129e974733f2de00becc875c223a03) repeat-x left center;background-size:auto 12px}
+.card:hover .card-title{text-decoration:underline;text-underline-offset:4px}
+header a,footer a,nav[aria-label=Breadcrumb] a{display:inline-flex;align-items:center;min-height:44px}
+nav[aria-label=Breadcrumb]{padding-top:0 !important;padding-bottom:0 !important}
+.nav-link{display:inline-flex;align-items:center;min-height:44px;padding:0;line-height:1.3}
+.btn-solid:hover{background:#004577}
+@media (max-width: 640px){
+.wrap{padding-left:20px !important;padding-right:20px !important}
+.h1{font-size:40px !important}
+.lead{font-size:21px !important}
+.h2{font-size:28px !important}
+.hero-sec{padding-top:28px !important}
+.search-row{flex-direction:column}
+.search-row button{width:100%}
+.search-row input#q{flex:0 0 auto !important;width:100%;min-height:48px}
+.hero-pad{padding-top:36px !important;padding-bottom:36px !important}
+.main-pad{padding-top:36px !important;padding-bottom:48px !important}
+.main-nav{gap:0 22px !important}
+.dl3{grid-template-columns:1fr !important}
+.tool{flex-direction:column !important;align-items:stretch !important}
+.two{grid-template-columns:1fr !important}
+}
+</style>
+</helmet>
+<div style="font-family: 'Crimson Text', Georgia, serif; color: #404040; background: #FFFFFF; min-height: 100vh">
+<div style="background: #ECECEC; color: #404040; font-family: Figtree, Calibri, sans-serif; font-size: 13px; text-align: center; padding: 8px 16px">Design sample: the Projects page. Only “What Were You Wearing?” is a real project; the others are placeholders.</div>
+
+<header style="background: #FFFFFF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif">
+<div style="display: flex; align-items: center; gap: 16px">
+<a href="#" style="display: block; line-height: 0"><img src="/_blob/65259958a4dbf99cacfbac67673254eb" alt="Brandon University" style="display: block; height: 44px; width: auto"></a>
+<span aria-hidden="true" style="width: 1px; height: 32px; background: #D0D0D0"></span>
+<a href="#" style="font-size: 14px; font-weight: 500; letter-spacing: 0.075em; text-transform: uppercase; color: #003057; text-decoration: none">[Site name]</a>
+</div>
+<nav class="main-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
+<a class="nav-link" href="Main.dc.html" style="color: #404040; text-decoration: none">People</a>
+<a class="nav-link" href="EquipmentList.dc.html" style="color: #404040; text-decoration: none">Equipment</a>
+<a class="nav-link" href="FacilitiesIndex.dc.html" style="color: #404040; text-decoration: none">Facilities</a>
+<a class="nav-link" href="ProjectsIndex.dc.html" aria-current="page" style="color: #003057; text-decoration: none; font-weight: 600; box-shadow: inset 0 -3px 0 #EAAA00">Projects</a>
+</nav>
+</div>
+</header>
+<div class="bu-braid" aria-hidden="true"></div>
+
+<section class="wrap hero-sec" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 32px; display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h1 class="h1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em; color: #003057">Projects</h1>
+<p class="lead" style="margin: 0; font-size: 24px; line-height: 1.4; max-width: 680px">Research under way and recently finished at Brandon University, with the people and equipment behind it.</p>
+</div>
+<form role="search" style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 8px; font-family: Figtree, Calibri, sans-serif">
+<label for="pj-search" style="font-size: 14px; font-weight: 600; color: #003057">Search projects</label>
+<div class="search-row" style="display: flex; gap: 8px">
+<input id="pj-search" type="search" placeholder="Try &quot;gallery&quot; or a researcher's name" style="flex: 1 1 auto; min-width: 0; font: 16px Figtree, Calibri, sans-serif; padding: 12px 14px; border: 1px solid #8A8A8A; color: #404040; background: #FFFFFF">
+<button type="submit" style="flex: 0 0 auto; background: #003057; color: #FFFFFF; border: 0; font: 600 14px Figtree, Calibri, sans-serif; letter-spacing: 0.075em; text-transform: uppercase; padding: 0 20px; min-height: 48px; cursor: pointer">Search</button>
+</div>
+</form>
+</section>
+
+<main class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
+
+<div class="tool" style="display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between; border-bottom: 1px solid #D0D0D0; font-family: Figtree, Calibri, sans-serif">
+<p style="margin: 0; font-size: 15px; padding-bottom: 8px">Showing 9 projects</p>
+<label style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 15px; padding-bottom: 8px">Department
+<select style="font: 15px Figtree, Calibri, sans-serif; padding: 8px 10px; border: 1px solid #8A8A8A; background: #FFFFFF; color: #404040; min-height: 44px; min-width: 0; max-width: 100%">
+<option>All departments</option><option>Anthropology</option><option>Biology</option><option>Environmental Science</option><option>Geology</option><option>Physics &amp; Astronomy</option><option>Research &amp; Graduate Studies</option>
+</select></label>
+</div>
+
+<section aria-label="Results" style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 44px 32px">
+<sc-for list="{{projects}}" as="p" hint-placeholder-count="9">
+<a class="card" href="{{p.href}}" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #404040; min-width: 0">
+<div style="width: 100%; aspect-ratio: 16 / 9; background: #ECECEC; color: #404040; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px">{{p.photo}}</div>
+<span style="margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-family: Figtree, Calibri, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: {{p.tone}}">{{p.statusLine}}</span>
+<span class="card-title" style="font-family: Figtree, Calibri, sans-serif; font-size: 22px; line-height: 1.25; color: #003057">{{p.title}}</span>
+<span style="font-size: 18px; line-height: 1.45">{{p.summary}}</span>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040">{{p.people}}</span>
+</a>
+</sc-for>
+</div>
+<a href="#" style="align-self: center; margin-top: 12px; border: 1px solid #003057; color: #003057; text-decoration: none; font-family: Figtree, Calibri, sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.075em; text-transform: uppercase; padding: 13px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Show more</a>
+</section>
+
+<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 14px; max-width: 720px">Working on a project that isn't listed? Tell BU Communications and we'll add it. <a href="#">Contact BU Communications</a></p>
+</main>
+
+<div aria-hidden="true" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 56px; box-sizing: border-box"><img src="/_blob/7d8fa9405f1bd3929994499141538921" alt="" style="display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto"></div>
+
+<footer class="on-navy" style="background: #003057; color: #C9D3DF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 0; display: flex; flex-wrap: wrap-reverse; gap: 24px 48px; align-items: flex-end">
+<img src="/_blob/8399c93fa1d96523e2257982abe27ea2" alt="" aria-hidden="true" style="display: block; width: 212px; height: auto; flex: 0 0 auto">
+<div style="flex: 1 1 400px; padding-bottom: 48px; display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 14px"><img src="/_blob/ed2cc25b5869dca29dd1016d0bed2e8f" alt="Brandon University Research" style="display: block; height: 40px; width: auto; align-self: flex-start"><p style="margin: 0; letter-spacing: 0.075em; text-transform: uppercase; color: #FFFFFF">Brandon, Manitoba</p></div>
+<p style="margin: 0">Questions about this site? <a href="#" style="color: #FDBF42">Contact BU Communications</a></p>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2098}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ph = '[One or two sentences in plain language about what the project is and why it matters.]';
+    const mk = (status, dept, title, summary, lead, href, photo) => {
+      const active = status === 'Active';
+      return {
+        href, title, summary, photo,
+        statusLine: dept,
+        tone: '#005283',
+        dot: active
+          ? 'display:inline-block;width:9px;height:9px;border-radius:50%;background:#EAAA00;border:1px solid #003057;box-sizing:border-box'
+          : 'display:inline-block;width:9px;height:9px;border-radius:50%;border:1.5px solid #5C5C5C;box-sizing:border-box',
+        people: lead
+      };
+    };
+    const projects = [
+      mk('Active', 'Research & Graduate Studies', 'What Were You Wearing?', 'A virtual gallery built from interviews with survivors of sexual assault about the clothing they were wearing at the time.', 'Nick Brown, with Candice Waddell-Henowitch', 'Project.dc.html', 'Project photo'),
+      mk('Active', 'Geology', '[Project title]', ph, '[Lead researcher]', '#', 'Project photo'),
+      mk('Completed', 'Biology', '[Project title]', ph, '[Lead researcher]', '#', 'Project photo'),
+      mk('Active', 'Environmental Science', '[Project title]', ph, '[Lead researcher], with [Name]', '#', 'Project photo'),
+      mk('Completed', 'Anthropology', '[Project title]', ph, '[Lead researcher]', '#', 'Project photo'),
+      mk('Active', 'Physics & Astronomy', '[Project title]', ph, '[Lead researcher]', '#', 'Project photo'),
+      mk('Active', 'Biology', '[Project title]', ph, '[Lead researcher], with [Name]', '#', 'Project photo'),
+      mk('Completed', 'Geology', '[Project title]', ph, '[Lead researcher]', '#', 'Project photo'),
+      mk('Active', 'Anthropology', '[Project title]', ph, '[Lead researcher]', '#', 'Project photo')
+    ];
+    return { projects };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+# The Partner with BU page (/partner/).
+# The form's error messages, and the thank-you line once a name is given, live in its script:
+# site/src/scripts/partner-form.js.
+# Formatting inside text: *italic* and **bold** only.
+page: partner
+
+title: Partner with BU
+lead: Bring a problem or a question to Brandon University. We will help you find the researcher, lab or student team that can work on it with you.
+buttons: { primary: Describe your challenge, secondary: See how it works }
+
+help:
+  intro: You do not need to know who to ask. Start with what you are trying to do.
+  # `to` is a page name from site/src/lib/routes.ts, or #describe for the form on this page.
+  list:
+    - title: Expertise
+      text: Researchers in fields from biology and geology to education and rural health can advise on a problem, look at the evidence, or run a study with you.
+      links: [{ label: Find a researcher, to: people }]
+    - title: Equipment and labs
+      text: Some BU labs take outside work, such as sample analysis, imaging, and audio and video production. Each lab page lists what it offers.
+      links: [{ label: See facilities, to: facilities }, { label: Search equipment, to: equipment }]
+    - title: Student projects and talent
+      text: Students can take on real problems through projects and research placements. Tell us what you have in mind and we will look at what fits.
+      links: [{ label: Describe a student project, to: "#describe" }]
+
+steps:
+  - { title: Tell us what you need, text: Describe your challenge in the form below. Plain words are fine. }
+  - { title: We connect you, text: Research Services finds the right researcher or lab and puts you in touch. }
+  - { title: Agree the details, text: "You and the researcher settle the scope, the costs and any agreements before work starts." }
+  - { title: Work together, text: The project begins. Outside funding can sometimes cover part of the cost. }
+
+describe:
+  intro: Tell us what you are trying to solve. A few sentences is enough to start.
+  talk_first: Prefer to talk first?
+  contact: "[Named contact at Research Services — to confirm]"
+
+form:
+  required_note: Fields marked required must be filled in.
+  error_title: There is a problem
+  name: Your name
+  org: Organization
+  email: Email
+  what: What are you trying to solve?
+  what_hint: Say what the problem is, who it affects and what a good result would look like.
+  help: What kind of help are you looking for?
+  help_options:
+    - { value: expertise, label: Expertise from a researcher }
+    - { value: equipment, label: Equipment or lab use }
+    - { value: student, label: A student project }
+    - { value: unsure, label: Not sure yet }
+  when: When do you need this?
+  when_placeholder: Choose one
+  when_options: [As soon as possible, In the next 3 months, In 3 to 6 months, Later than 6 months, No fixed date]
+  submit: Send to Research Services
+  prototype_note: This is a prototype. Pressing the button does not send or save anything.
+  done_title: Thanks. Nothing has been sent.
+  done_text: This prototype does not send or save anything. On the live site, what you wrote would go to BU Research Services, who would reply to the email address you gave.
+  edit: Edit my answers
+  reset: Clear the form
+
+funding:
+  intro: Some Canadian programmes pay part of the cost of working with a university. Each sets its own rules, so check its site or ask us.
+  # `site` names the website for screen readers: "(Mitacs website, opens in a new tab)".
+  list:
+    - title: Mitacs Accelerate
+      text: Research internships that pair a company or non-profit with a graduate student or postdoctoral researcher, supervised by a university professor.
+      link: { label: Mitacs Accelerate, url: "https://www.mitacs.ca/en/programs/accelerate", site: Mitacs }
+    - title: NSERC Alliance grants
+      text: Grants for university researchers who carry out research projects with partners in business, government or the not-for-profit sector.
+      link: { label: NSERC Alliance, url: "https://nserc-crsng.canada.ca/en/funding-opportunity/alliance-society", site: NSERC }
+    - title: NRC IRAP
+      text: "The National Research Council's Industrial Research Assistance Program gives advice, connections and funding to help small and medium-sized Canadian businesses innovate."
+      link: { label: NRC IRAP, url: "https://nrc.canada.ca/en/support-technology-innovation/about-nrc-industrial-research-assistance-program", site: National Research Council }
+  navigator:
+    title: Looking for a lab?
+    text: "The Canada Foundation for Innovation's Research Facilities Navigator is a searchable directory of Canadian research facilities that work with industry, universities and government."
+    link: { label: Search the Navigator, url: "https://navigator.innovation.ca/en/", site: CFI }
+
+awaiting:
+  title: To confirm before this page goes live
+  items:
+    - The named contact at Research Services, with email and phone
+    - Where the form goes, who replies, and how quickly
+    - The four steps, and whether BU charges for coordination
+    - Which student project options exist
+    - Funding programme descriptions and links, checked against each official site
+    - Whether BU labs are listed on the CFI Navigator
+  note: Draft from public sources, Dec 11, 2026

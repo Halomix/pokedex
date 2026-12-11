@@ -188,9 +188,38 @@ const whatWereYouWearing = obj({
   updated: str,
 });
 
+/** An outside link with the site named for screen readers: "(Mitacs website, opens in a new tab)". */
+const siteLink = obj({ label: str, url, site: str });
+
+const partner = obj({
+  page: z.literal('partner'),
+  title: str,
+  lead: str,
+  buttons: obj({ primary: str, secondary: str }),
+  help: obj({
+    intro: str,
+    list: z.array(obj({ title: str, text: str, links: z.array(obj({ label: str, to: z.union([route, z.string().regex(/^#[\w-]+$/)]) })) })),
+  }),
+  steps: z.array(obj({ title: str, text: str })),
+  describe: obj({ intro: str, talk_first: str, contact: str }),
+  form: obj({
+    required_note: str, error_title: str,
+    name: str, org: str, email: str, what: str, what_hint: str,
+    help: str, help_options: z.array(obj({ value: z.string().regex(/^[a-z]+$/), label: str })),
+    when: str, when_placeholder: str, when_options: strs,
+    submit: str, prototype_note: str, done_title: str, done_text: str, edit: str, reset: str,
+  }),
+  funding: obj({
+    intro: str,
+    list: z.array(obj({ title: str, text: str, link: siteLink })),
+    navigator: obj({ title: str, text: str, link: siteLink }),
+  }),
+  awaiting,
+});
+
 export const pageSchema = z.discriminatedUnion('page', [
   nickBrown, mousumiMajumder, breastCancerLab, microAnalyticalFacility, chemistryLabs, knowledgeMobilizationSuite,
-  whatWereYouWearing,
+  whatWereYouWearing, partner,
 ]);
 export type PageText = z.infer<typeof pageSchema>;
 export { photo, chip, link, quote, named, awaiting, labeled, obj, strs, file, route, url };

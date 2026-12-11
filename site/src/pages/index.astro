@@ -1,5 +1,85 @@
 ---
-// The home page isn't built here yet. Until it is, send visitors to the People page.
-import { pageUrl } from '../lib/routes';
-return Astro.redirect(pageUrl('people'));
+// Ported from the prototype page <template id="p-home"> in legacy/site/index.html.
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { asset, pageUrl } from '../lib/routes';
+import { directoryEntry } from '../lib/people';
+
+// Counts on the audience cards and field chips come from content/records.csv at build time.
+const people = (await getCollection('records', r => r.data.type === 'researcher')).map(r => directoryEntry(r.data));
+const nAvail = (v: string) => people.filter(p => p.avail.includes(v)).length;
+const tally = new Map<string, number>();
+for (const p of people) for (const u of p.units) tally.set(u, (tally.get(u) || 0) + 1);
+const fields = [...tally].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8);
+const q = (k: string, v: string) => `?${k}=${encodeURIComponent(v)}`;
+const AUDIENCES = [
+  { title: 'Business and industry', href: pageUrl('partner'), go: 'Partner with BU', text: 'Bring us a problem. We will connect you with the right researcher, lab or student team.' },
+  { title: 'Media', href: pageUrl('people', q('avail', 'Media enquiries')), go: 'See available researchers', text: `Find researchers who take media enquiries. ${nAvail('Media enquiries')} are listed.` },
+  { title: 'Students', href: pageUrl('people'), go: 'Browse researchers', text: 'Find researchers in your field.' },
+  { title: 'Researchers and collaborators', href: pageUrl('people', q('avail', 'Collaboration')), go: 'See open collaborators', text: `Find colleagues who are open to collaboration. ${nAvail('Collaboration')} are listed.` },
+];
+// Search box: only the matching words are needed here, so send a small copy of the people list.
+const searchJson = JSON.stringify(people).replace(/</g, '\\u003c');
 ---
+<Base title={'Home'} braid={false}>
+<section class="on-navy" style="background:#003057;color:#FFFFFF">
+<div class="wrap hero-pad" style="max-width:1200px;margin:0 auto;padding:72px 32px 80px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px 56px;align-items:center"><div style="display:flex;flex-direction:column;gap:22px">
+<h1 class="h1" style="margin:0;font-family:Figtree,Calibri,sans-serif;font-weight:300;font-size:60px;line-height:1.05;max-width:16ch">Work with Brandon University researchers</h1>
+<p class="lead" style="margin:0;font-size:24px;line-height:1.4;max-width:40ch;color:#E4E9EF">Find the people, equipment and spaces behind research at BU, and get in touch with them directly.</p>
+<form data-go="equipment" class="search-row" style="display:flex;flex-wrap:wrap;gap:8px;max-width:640px;font-family:Figtree,Calibri,sans-serif">
+<label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search</label>
+<input id="q" type="search" placeholder="Try &quot;microscope&quot; or a researcher's name" style="flex:1 1 280px;font:16px Figtree,Calibri,sans-serif;padding:12px 14px;border:0;min-height:48px">
+<button style="background:#EAAA00;color:#003057;border:0;font:600 15px Figtree,Calibri,sans-serif;letter-spacing:.075em;text-transform:uppercase;padding:0 26px;min-height:48px;cursor:pointer">Search</button>
+</form></div><figure style="margin:0"><a href={pageUrl('breast-cancer-lab')} style="display:block;line-height:0"><img src={asset('img/bccmrl-group.jpg')} alt="Members of the Breast Cancer Cell and Molecular Research Laboratory standing together outdoors on campus in autumn light" style="display:block;width:100%;aspect-ratio:1400/801;object-fit:cover;border-bottom:6px solid #EAAA00"></a><figcaption style="margin-top:10px;font:14px Figtree,Calibri,sans-serif;color:#C9D3DF">Dr. Majumder&#39;s breast cancer research lab</figcaption></figure></div></section>
+<div class="bu-braid"></div>
+<div class="wrap main-pad" style="max-width:1200px;margin:0 auto;padding:64px 32px 88px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:8px 40px">
+<a class="card" href={pageUrl('people')} style="display:flex;flex-direction:column;gap:8px;padding:24px 0;border-top:3px solid #003057;text-decoration:none;color:#404040"><span class="card-title" style="font-family:Figtree,Calibri,sans-serif;font-size:24px;color:#003057">People &#8250;</span><span style="font-size:18px;line-height:1.45">Researchers and staff, what they work on and how to reach them.</span></a>
+<a class="card" href={pageUrl('equipment')} style="display:flex;flex-direction:column;gap:8px;padding:24px 0;border-top:3px solid #003057;text-decoration:none;color:#404040"><span class="card-title" style="font-family:Figtree,Calibri,sans-serif;font-size:24px;color:#003057">Equipment &#8250;</span><span style="font-size:18px;line-height:1.45">Search instruments and tools across campus, from microscopes to recording gear.</span></a>
+<a class="card" href={pageUrl('facilities')} style="display:flex;flex-direction:column;gap:8px;padding:24px 0;border-top:3px solid #003057;text-decoration:none;color:#404040"><span class="card-title" style="font-family:Figtree,Calibri,sans-serif;font-size:24px;color:#003057">Facilities &#8250;</span><span style="font-size:18px;line-height:1.45">Labs and spaces, with the services they offer to partners and the public.</span></a>
+<a class="card" href={pageUrl('projects')} style="display:flex;flex-direction:column;gap:8px;padding:24px 0;border-top:3px solid #003057;text-decoration:none;color:#404040"><span class="card-title" style="font-family:Figtree,Calibri,sans-serif;font-size:24px;color:#003057">Projects &#8250;</span><span style="font-size:18px;line-height:1.45">Research under way and recently finished, with the people behind it.</span></a>
+</div>
+<section class="who" aria-labelledby="who-h" style="background:#F5F5F5">
+<div class="wrap main-pad" style="max-width:1200px;margin:0 auto;padding:64px 32px 72px;font-family:Figtree,Calibri,sans-serif">
+<h2 id="who-h" class="h2" style="margin:0 0 8px;font-weight:300;font-size:32px;line-height:1.1;color:#003057;letter-spacing:-0.005em">Who are you?</h2>
+<p style="margin:0 0 32px;font-family:'Crimson Text',Georgia,serif;font-size:20px;line-height:1.45;color:#404040">Pick the one closest to you and we will take you to the right place.</p>
+<ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px">
+{AUDIENCES.map(a => (
+<li style="display:flex"><a class="card aud" href={a.href} style="flex:1;display:flex;flex-direction:column;gap:10px;padding:22px 24px 12px;background:#FFFFFF;border-top:3px solid #EAAA00;text-decoration:none;color:#404040"><span class="card-title" style="font-size:22px;line-height:1.25;color:#003057">{a.title}</span><span style="font-family:'Crimson Text',Georgia,serif;font-size:18px;line-height:1.45">{a.text}</span><span class="aud-go" style="margin-top:auto;display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:#005283">{a.go} &#8250;</span></a></li>
+))}
+</ul>
+<h2 id="field-h" class="h2" style="margin:56px 0 16px;font-weight:300;font-size:32px;line-height:1.1;color:#003057;letter-spacing:-0.005em">Browse by field</h2>
+<ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 10px" aria-labelledby="field-h">
+{fields.map(([name, n]) => (
+<li><a class="chip" href={pageUrl('people', q('dept', name))}>{name} <span class="chip-n">{n}<span class="sr"> researchers</span></span></a></li>
+))}
+<li><a class="chip chip-all" href={pageUrl('people')}>All departments</a></li>
+</ul>
+</div></section>
+<script type="application/json" id="people-data" set:html={searchJson}></script>
+</Base>
+
+<script>
+  import { BUPeople } from '../scripts/people-directory.js';
+  import { pageUrl } from '../lib/routes';
+  // Old prototype links (…/pokedex/#nick-brown) were shared before the site moved to real pages: send them on.
+  const old = location.hash.slice(1).split('?');
+  if (old[0]) { try { location.replace(pageUrl(old[0], old[1] ? '?' + old[1] : '')); } catch {} }
+  // The home search finds researchers: a name or topic that matches people opens People with the search filled in.
+  // Anything else goes to Equipment, as in the prototype.
+  const form = document.querySelector<HTMLFormElement>('form[data-go]')!;
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const q = (form.querySelector('input')!.value || '').trim();
+    location.href = q && BUPeople.count(q) ? pageUrl('people', '?q=' + encodeURIComponent(q)) : pageUrl('equipment');
+  });
+</script>
+
+<style is:global>
+.aud:hover .card-title{text-decoration:underline;text-underline-offset:4px}
+.aud:hover .aud-go{text-decoration:underline;text-underline-offset:3px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;background:#FFFFFF;color:#003057;border:1.5px solid #003057;font:600 15px Figtree,Calibri,sans-serif;text-decoration:none}
+.chip:hover{background:#ECECEC}
+.chip-n{font-weight:400;color:#5C5C5C;font-variant-numeric:tabular-nums}
+.chip-all{padding:0 8px;background:transparent;border-color:transparent;color:#005283;text-decoration:underline;text-underline-offset:3px}
+.chip-all:hover{background:transparent;color:#003057}
+</style>

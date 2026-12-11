@@ -28,7 +28,7 @@ const json = JSON.stringify(people).replace(/</g, '\\u003c');
 <button type="button" class="pd-ftoggle" id="pd-ftoggle" aria-expanded="false" aria-controls="pd-filters"><span id="pd-ftoggle-t">Filters</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5l5 5 5-5"/></svg></button>
 <div class="pd-filters" id="pd-filters"><h2 class="pd-h2">Filters</h2><div id="pd-facets"></div><button type="button" class="pd-done" id="pd-done">Show people</button></div>
 <div class="pd-bar" id="pd-bar">
-<p class="pd-count" id="pd-count" role="status" aria-live="polite" aria-atomic="true"></p>
+<div class="pd-bar-l"><p class="pd-count" id="pd-count" role="status" aria-live="polite" aria-atomic="true"></p><p class="pd-applied" id="pd-applied" hidden></p></div>
 <div class="pd-bar-r"><button type="button" class="pd-link" id="pd-clear" hidden>Clear all filters</button>
 <label class="pd-sort">Sort by <select id="pd-sort"><option value="rel">Relevance</option><option value="name">Name A&#8211;Z</option></select></label></div>
 </div>

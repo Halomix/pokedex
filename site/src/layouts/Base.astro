@@ -6,9 +6,11 @@ import SiteFooter from '../components/SiteFooter.astro';
 import { pageUrl } from '../lib/routes';
 interface Props {
   title: string;
-  current?: 'People' | 'Equipment' | 'Facilities' | 'Projects';
+  current?: 'People' | 'Equipment' | 'Facilities' | 'Projects' | 'Partner with BU';
+  /** Gold braid under the header. Pages that open with a navy hero put their own braid under it. */
+  braid?: boolean;
 }
-const { title, current } = Astro.props;
+const { title, current, braid = true } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -28,7 +30,7 @@ const { title, current } = Astro.props;
 <div style="font-family: 'Crimson Text', Georgia, serif; color: #404040; background: #FFFFFF; min-height: 100vh">
 <SiteHeader current={current} />
 <main id="main-content" tabindex="-1">
-<div class="bu-braid" aria-hidden="true"></div>
+{braid && <div class="bu-braid" aria-hidden="true"></div>}
 <slot />
 </main>
 <SiteFooter />
@@ -46,6 +48,12 @@ const { title, current } = Astro.props;
     const el = (e.target as Element).closest('a, button');
     if (el?.tagName === 'A' && el.getAttribute('href') === '#') { e.preventDefault(); say("That page isn't part of this prototype yet."); }
     else if (el?.tagName === 'BUTTON' && !el.closest('form, [data-live]')) say("That control isn't wired up in this prototype.");
+  });
+  // Forms that aren't wired up yet say so too. Live forms carry data-live (People, Partner) or data-go (Home).
+  document.addEventListener('submit', e => {
+    const form = e.target as HTMLFormElement;
+    if (form.closest('[data-live], [data-go]')) return;
+    e.preventDefault(); say("Search and filters aren't wired up in this prototype.");
   });
 </script>
 </body>

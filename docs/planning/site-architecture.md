@@ -26,8 +26,8 @@ Every change meant patching a built file, and a pivot meant starting over.
 ## Phases
 
 1. **Rescue** ✅ Every existing source copied into [`legacy/`](../../legacy/README.md), frozen.
-2. **Rebuild** (in progress: Astro set up in [`site/`](../../site/README.md), People directory ported). Scaffold Astro and port pages one at a time, People directory first (already fed by `records.csv`). Compare each page with the legacy one. Switch to the Actions deploy only when all pages are ported. Real URLs replace `#` links, with redirects for old links that were shared.
-3. **Content model.** Split data into the collections above. Flyers build from the same data.
+2. **Rebuild** ✅ All 13 pages ported to [`site/`](../../site/README.md) on 2026-12-11, including the Partner page, home audience cards and facility costs from the `claude/partner-handoff` branch. Each page was checked against the legacy one at 1440 px and 390 px (same layout, no console errors, axe 0 violations). Real URLs replace `#` links; the home page sends old `/#route` links on. The Actions deploy is ready and runs by hand, so the switch from the prototype is a deliberate step.
+3. **Content model** (started). `facilities.csv`, `equipment.csv` and `projects.csv` join `records.csv`, each with a strict schema, and equipment links to facilities by id. The build-time public data check is in place (`site/scripts/check-public-data.mjs`). Still to do: long profile and facility page text into data (today it is in the page files), and flyers built from the same data.
 4. **Editing for non-coders.** Git-based editor, or a headless CMS if hosting goes that way.
 
 ## Rules from now on

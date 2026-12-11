@@ -1,0 +1,231 @@
+# Dr. Mousumi Majumder's profile page (/people/mousumi-majumder/).
+# Her intro line, email and links come from content/records.csv (row mousumi-majumder).
+# Formatting inside text: *italic* and **bold** only.
+page: mousumi-majumder
+
+breadcrumb: [People, Biology, Dr. Mousumi Majumder]
+name: Mousumi Majumder
+name_suffix: ", PhD"
+kicker: [Canada Research Chair in Genotoxicology, "Professor, Biology"]
+photo:
+  file: majumder-portrait.jpg
+  alt: Dr. Mousumi Majumder, outdoors on the Brandon University campus, in a pale pink jacket with a pink ribbon pin
+available_for:
+  - label: Public inquiries
+  - label: Media inquiries
+    pending: true
+  - label: Collaboration
+
+backers:
+  intro: National and provincial research funders, a family foundation, and a team of breast cancer survivors raising money for the lab.
+  list:
+    - name: Canadian Institutes of Health Research
+      text: "Renewed her Tier 2 Canada Research Chair: $500,000 from June 2026 to May 2031."
+    - name: NSERC Discovery Grant
+      text: $195,000 over five years for work on microRNA and stress responses in the cells that line blood vessels.
+    - name: Canada Foundation for Innovation
+      text: "John R. Evans Leaders Fund: $457,197 toward the lab's research infrastructure."
+    - name: Research Manitoba
+      text: Matched the CFI award with $457,197 for the lab, and funds master's studentships for her trainees.
+    - name: Butler Family Foundation
+      text: Gerald and Carmen Butler, BU alumni, pledged $25,000 a year for trainee stipends and lab supplies.
+    - name: Waves of Hope dragon boat team
+      text: A team of breast cancer survivors raising money for the lab through its Hope In Our Backyard campaign, which began with a $25,000 gift in April 2026.
+
+about:
+  - Dr. Mousumi Majumder is a Professor in Brandon University's Department of Biology and holds a Tier 2 Canada Research Chair in Genotoxicology. She founded the Breast Cancer Cell & Molecular Research Laboratory at BU, where her team studies how breast cancer cells grow, spread and survive treatment.
+  - She joined BU in 2016 after postdoctoral research at Western University in London, Ontario, in a breast cancer lab. Her PhD, completed in India, was in cancer genetics and epidemiology. Students take part in her lab's research from their second year of undergraduate study through to the master's level.
+topics: [MicroRNA, Breast cancer biomarkers, Chemotherapy resistance, Tumour microenvironment, Genotoxicology]
+quote:
+  text: "“Our goal isn't to replace mammograms but to support them. If we can identify cancer signatures in blood, we can alert doctors earlier and help patients — including younger women who might not yet qualify for routine screening.”"
+  source: Dr. Majumder, in the Brandon Sun, reprinted by
+  link: { label: "BU News, November 2025", url: "https://news.brandonu.ca/2025/11/17/bu-researcher-recognized-in-manitoba-legislature/" }
+
+# "At a glance" box. Her email (from records.csv) and the available_for chips follow these rows.
+at_a_glance:
+  - { label: Position, value: "Professor, Department of Biology" }
+  - { label: Chair, value: "Tier 2 Canada Research Chair in Genotoxicology, renewed to 2031" }
+  - { label: At BU since, value: "2016" }
+  - { label: Leads, value: Breast Cancer Cell & Molecular Research Laboratory }
+  - { label: Based in, value: "Brodie Science Centre, Brandon University" }
+
+research:
+  intro: "Breast cancer is the most common cancer in women worldwide. Dr. Majumder's lab works on two problems: finding it earlier, and treating it better when treatment stops working."
+  themes:
+    - title: Finding it earlier
+      text:
+        - Cells use microRNAs, tiny pieces of RNA, to switch genes on and off. Her team found two, called miR-526b and miR-655, that are high in breast tumours and help tumours grow and spread.
+        - MicroRNAs can also be detected in blood. So the team is testing whether measuring these two in a blood sample could point to breast cancer early. Blood samples come from clinical partners, including CancerCare Manitoba and the London Regional Cancer Program in Ontario.
+      # Progress bar. percent sets the bar; the rest is the words around it.
+      progress:
+        percent: 10
+        label: "Progress bar: about 300 of around 3,000 samples analysed, roughly one tenth"
+        done: About 300
+        done_text: samples analysed so far
+        goal: Around 3,000
+        goal_text: needed to fully validate
+        caption: As Dr. Majumder described it in November 2025. The results are still being validated, and this is not yet a clinical test.
+      quote:
+        text: "“MicroRNAs are small in size, but they are master regulators of cancer. They are also detectable in blood, and now the question is can we use them as a biomarker? Finding biomarkers for cancer detection is one of the top priorities of breast cancer research in Canada.”"
+        source: Dr. Majumder,
+        link: { label: "BU News, December 2020", url: "https://news.brandonu.ca/2020/12/16/canada-research-chairs-program-supports-bu-professors-study-of-breast-cancer/" }
+    - title: Treating it better when it comes back
+      text:
+        - Some breast cancers shrink with chemotherapy and then return. BU reports that about 30 per cent of triple-negative breast cancers become resistant to chemotherapy. In the first term of her Chair, the team showed that the harmful effects of the two microRNAs can be blocked by targeting a pathway called COX-2/EP4.
+        - From 2026 to 2031, the team will study how these microRNAs help cancer cells survive stress and the drug doxorubicin. They will read thousands of genes at once to look for the molecular switch behind resistance, test whether doxorubicin works better with a COX-2/EP4 blocker against triple-negative breast cancer, and ask whether the same molecules can be measured in blood to predict who will not respond to chemotherapy.
+      quote:
+        text: "“Too many patients do well at first and then find that the cancer has returned. We want to understand how cancer cells survive treatment, if we can find biomarkers to predict treatment outcome, so we can help doctors stay one step ahead.”"
+        source: Dr. Majumder,
+        link: { label: "BU News, October 2026", url: "https://news.brandonu.ca/2026/10/29/brandon-university-researcher-renewed-as-canada-research-chair-in-genotoxicology-to-tackle-treatment-resistant-breast-cancer/" }
+
+milestones:
+  - { date: "2016", text: Joins Brandon University as an assistant professor. }
+  - { date: December 2020, text: "Named a Tier 2 Canada Research Chair in Genotoxicology, with $600,000 over five years." }
+  - { date: April 2021, text: "Federal and provincial funding, plus contributions from suppliers, brings more than $1.2 million to her lab." }
+  - { date: October 2023, text: The Breast Cancer Cell & Molecular Research Laboratory holds its grand opening in the Brodie Science Centre. }
+  - { date: October 2025, text: Recognized in the Manitoba Legislature during Breast Cancer Awareness Month. }
+  - { date: January 2026, text: "Awarded an NSERC Discovery Grant of $195,000 over five years." }
+  - { date: October 2026, text: "Renewed as Canada Research Chair through 2031, with $500,000 from CIHR." }
+
+where_i_work:
+  photo:
+    file: majumder-lab.jpg
+    alt: Dr. Majumder in a white lab coat, leaning on a lab bench with research equipment behind her
+  text: The Breast Cancer Cell & Molecular Research Laboratory opened in October 2023 in the Brodie Science Centre. It has 1,000 square feet of research space for up to 20 researchers and students.
+  label: Lab I lead
+  facility: breast-cancer-lab
+  name: Breast Cancer Cell & Molecular Research Laboratory
+  thumb: bccmrl-ribbon.jpg
+
+publications:
+  intro: Dr. Majumder's lab site lists 39 publications. Five of the six below have a lab trainee as first author.
+  list:
+    - year: 2026
+      title: Prospective Breast Cancer Biomarkers Identified Using miR-526b-Driven Metabolic Alterations
+      journal: Cancer Informatics
+      url: https://doi.org/10.1177/11769351251408670
+      summary: Looks for possible breast cancer biomarkers among the metabolic changes that miR-526b causes in cancer cells.
+    - year: 2025
+      title: Investigating the effects of miR-526b and miR-655 on doxorubicin sensitivity in breast cancer
+      journal: Scientific Reports
+      url: https://doi.org/10.1038/s41598-025-18719-y
+      summary: Asks how the two microRNAs change breast cancer cells' response to the chemotherapy drug doxorubicin.
+    - year: 2025
+      title: miR-526b enhances glucose metabolism in breast cancer cells, an effect reversed by targeting the COX-2/EP4 pathway
+      journal: Molecular Biology Reports
+      url: https://doi.org/10.1007/s11033-025-10430-5
+      summary: Shows that miR-526b changes how cancer cells use sugar, and that blocking the COX-2/EP4 pathway reverses it.
+    - year: 2024
+      title: "A Prospective Tumour Marker for Breast Cancer: YWHAB and Its Role in Promoting Oncogenic Phenotypes"
+      journal: "Breast Cancer: Targets and Therapy"
+      url: https://doi.org/10.2147/BCTT.S479384
+      summary: Examines YWHAB as a possible marker of breast cancer and how it drives cancer-like behaviour in cells.
+    - year: 2023
+      title: Breast cancer cell secretome analysis to decipher miRNA regulating the tumor microenvironment and discover potential biomarkers
+      journal: Heliyon
+      url: https://doi.org/10.1016/j.heliyon.2023.e15421
+      summary: Studies the proteins breast cancer cells release, to find microRNAs that shape the tumour's surroundings and possible biomarkers.
+    - year: 2021
+      title: Pri-miR526b and Pri-miR655 Are Potential Blood Biomarkers for Breast Cancer
+      journal: Cancers
+      url: https://doi.org/10.3390/cancers13153838
+      summary: "The blood-biomarker study: reports that two microRNA precursors are potential markers of breast cancer in blood."
+  more: { label: Full publication list, url: "https://people.brandonu.ca/majumderm/peer-reviewed-publications/", aria: "Full publication list on Dr. Majumder's lab site" }
+
+partners:
+  - name: CancerCare Manitoba
+    text: Collaborates on patient samples. Students from the lab have presented at its Research Day.
+  - name: London Regional Cancer Program and London Tumor Bank
+    text: Lawson Health Research Institute, Ontario. Source of blood plasma and breast tissue samples for the biomarker work.
+  - name: Western University
+    text: Where Dr. Majumder did her postdoctoral research. Colleagues there co-authored the blood-biomarker paper.
+  - name: BU Department of Chemistry
+    text: Mass spectrometry to identify the proteins breast cancer cells release.
+  - name: BU Department of Biology
+    text: A zebrafish model for studying how new blood vessels grow.
+  - name: Waves of Hope dragon boat team
+    text: Breast cancer survivors who are community partners and fundraisers for the lab.
+
+news:
+  bu:
+    - date: Nov 12, 2026
+      title: New plaque recognizes “Waves of Hope” fundraising for BU breast cancer research lab
+      url: https://news.brandonu.ca/2026/11/12/new-plaque-recognizes-waves-of-hope-fundraising-for-bu-breast-cancer-research-lab/
+    - date: Oct 29, 2026
+      title: Brandon University researcher renewed as Canada Research Chair in Genotoxicology to tackle treatment-resistant breast cancer
+      url: https://news.brandonu.ca/2026/10/29/brandon-university-researcher-renewed-as-canada-research-chair-in-genotoxicology-to-tackle-treatment-resistant-breast-cancer/
+    - date: Jan 29, 2026
+      title: BU researchers awarded NSERC Discovery Grants
+      url: https://news.brandonu.ca/2026/01/29/bu-researchers-awarded-nserc-discovery-grants/
+    - date: Oct 31, 2025
+      title: BU breast cancer researcher celebrated in Manitoba Legislature
+      url: https://news.brandonu.ca/2025/10/31/bu-breast-cancer-researcher-celebrated-in-manitoba-legislature/
+    - date: Oct 30, 2024
+      title: Annual donation by Butler Family Foundation supports cancer research at BU
+      url: https://news.brandonu.ca/2024/10/30/annual-donation-by-butler-family-foundation-supports-cancer-research-at-bu/
+    - date: Oct 11, 2023
+      title: New lab at Brandon University aids fight against breast cancer
+      url: https://news.brandonu.ca/2023/10/11/new-lab-at-brandon-university-aids-fight-against-breast-cancer/
+  other:
+    - date: May 2022
+      outlet: CBC Radio
+      title: Brandon University researcher getting funding boost for her work detecting breast cancer
+      url: https://www.cbc.ca/listen/live-radio/1-111/clip/15915051
+    - date: Aug 2021
+      outlet: Research Manitoba
+      title: A Brandon University researcher is working to devise a blood test for breast cancer
+      url: https://researchmanitoba.ca/a-brandon-university-researcher-is-working-to-devise-a-blood-test-for-breast-cancer-a-move-that-would-effectively-revolutionize-diagnosis-and-treatment-of-the-disease/
+    - date: Dec 2020
+      outlet: Brandon Sun
+      title: BU prof receives $600K grant to study breast cancer
+      url: https://www.brandonsun.com/local/bu-prof-receives-600k-grant-to-study-breast-cancer-573423781.html
+
+# Leave out `years` when it is not published: the page then says "Year omitted".
+career:
+  intro: Where Dr. Majumder trained and the posts she has held. Where a year or institution is not published, it is marked as omitted rather than guessed.
+  list:
+    - years: 2026 to 2031
+      title: Tier 2 Canada Research Chair in Genotoxicology, renewed
+      text: Five-year renewal from CIHR, June 2026 to May 2031.
+    - title: Professor, Department of Biology, Brandon University
+      text: The year of promotion is not published. She was Associate Professor by April 2023.
+    - years: 2020 to 2026
+      title: Tier 2 Canada Research Chair in Genotoxicology, first term
+      text: Announced December 2020. The exact start date is not published, so it is omitted.
+    - years: "2016"
+      title: Joined Brandon University as Assistant Professor
+      text: Department of Biology.
+    - years: From 2009
+      title: Postdoctoral research, Western University, London, Ontario
+      text: In the breast cancer lab of Dr. Peeyush Lala, Anatomy and Cell Biology. The end year is omitted.
+    - title: PhD in Cancer Genetics and Epidemiology
+      text: Completed in India. The university is not named in the sources used, so it is omitted.
+
+# The gold "Work with" band. Her email comes from records.csv and sits between before and after.
+contact:
+  heading: Work with Dr. Majumder
+  before: Write to her at
+  after: and say which of these fits.
+  button: Email Dr. Majumder
+  cards:
+    - title: Research partners
+      text: Hospitals, sample banks and other research groups. The lab is building partnerships to validate its blood-biomarker work and to study why treatment stops working.
+    - title: Prospective students
+      text: Her site lists openings for a master's student and a postdoctoral fellow, preferably with a PhD in the past three years. Undergraduates can join the lab from second year.
+      link: { label: See positions open, url: "https://people.brandonu.ca/majumderm/opening/", aria: See positions open in the lab }
+    - title: Donors and community
+      text: Gifts go directly to the lab. Give at BrandonU.ca/Give and choose “BU Breast Cancer Cell & Molecular Research Laboratory,” or contact BU's Office of Advancement & Alumni Affairs.
+      link: { label: How to give, url: "https://people.brandonu.ca/majumderm/donate/", aria: How to give to the lab }
+    - title: Media
+      text: Interviews about breast cancer research and how a university lab works. Media requests will go through BU Research Services (route to be confirmed).
+
+awaiting:
+  title: Awaiting Dr. Majumder's confirmation
+  items:
+    - Who should handle media and partner requests (her entry in BU's Research Experts directory is not public yet)
+    - Which services and partnerships the lab wants to offer to outsiders
+    - Photo credits, and permission to show everyone pictured
+    - Publication links (DOIs not yet checked) and the other-outlet links, which come from her media page
+    - The sample count, which is from November 2025
+    - Her PhD institution and year, the year she became Professor, and the years of her postdoctoral work (omitted from Career and education)
+  note: Draft from public sources, Dec 11, 2026

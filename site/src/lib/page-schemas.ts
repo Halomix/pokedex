@@ -36,6 +36,50 @@ const nickBrown = obj({
   status: strs,
 });
 
-export const pageSchema = z.discriminatedUnion('page', [nickBrown]);
+/** A name with a line of text under it: funders, partners. */
+const named = obj({ name: str, text: str });
+/** The grey "Awaiting confirmation" box at the foot of draft pages. */
+const awaiting = obj({ title: str, items: strs, note: str });
+
+const mousumiMajumder = obj({
+  page: z.literal('mousumi-majumder'),
+  breadcrumb: strs,
+  name: str,
+  name_suffix: z.string().default(''),
+  kicker: strs,
+  photo,
+  available_for: z.array(chip),
+  backers: obj({ intro: str, list: z.array(named) }),
+  about: strs,
+  topics: strs,
+  quote,
+  at_a_glance: z.array(obj({ label: str, value: str })),
+  research: obj({
+    intro: str,
+    themes: z.array(obj({
+      title: str,
+      text: strs,
+      progress: obj({ percent: z.number().min(0).max(100), label: str, done: str, done_text: str, goal: str, goal_text: str, caption: str }).optional(),
+      quote,
+    })),
+  }),
+  milestones: z.array(obj({ date: str, text: str })),
+  where_i_work: obj({ photo, text: str, label: str, facility: route, name: str, thumb: file }),
+  publications: obj({
+    intro: str,
+    list: z.array(obj({ year: z.number().int(), title: str, journal: str, url, summary: str })),
+    more: link,
+  }),
+  partners: z.array(named),
+  news: obj({
+    bu: z.array(obj({ date: str, title: str, url })),
+    other: z.array(obj({ date: str, outlet: str, title: str, url })),
+  }),
+  career: obj({ intro: str, list: z.array(obj({ years: str.optional(), title: str, text: str })) }),
+  contact: obj({ heading: str, before: str, after: str, button: str, cards: z.array(obj({ title: str, text: str, link: link.optional() })) }),
+  awaiting,
+});
+
+export const pageSchema = z.discriminatedUnion('page', [nickBrown, mousumiMajumder]);
 export type PageText = z.infer<typeof pageSchema>;
-export { photo, chip, link, quote, obj, strs, file, route, url };
+export { photo, chip, link, quote, named, awaiting, obj, strs, file, route, url };

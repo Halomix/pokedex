@@ -16,3 +16,6 @@ export async function pageText<P extends PageText['page']>(page: P): Promise<Ext
   if (entry.data.page !== page) throw new Error(`content/pages/${page}.yaml says page: ${entry.data.page}`);
   return entry.data as Extract<PageText, { page: P }>;
 }
+
+/** Screen-reader label for a link that opens a new tab. */
+export const newTab = (label: string) => `${label} (opens in a new tab)`;

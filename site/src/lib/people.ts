@@ -1,6 +1,6 @@
 // Turns a researcher row from records.csv into what the People directory needs.
 import type { CollectionEntry } from 'astro:content';
-import { asset, pageUrl } from './routes';
+import { asset, pageUrl, routeOf } from './routes';
 
 const list = (s: string) => s.split(';').map(x => x.trim()).filter(Boolean);
 const TITLES = /^(dr|prof|professor)\.?\s+/i;
@@ -16,7 +16,7 @@ export function splitName(name: string) {
 
 export function directoryEntry(r: CollectionEntry<'records'>['data']) {
   const { first, last } = splitName(r.name);
-  const route = (r.page_url.match(/#([\w-]+)$/) || [])[1] || '';
+  const route = routeOf(r.page_url);
   // "Other" is BU's catch-all, not a department, so it isn't shown or offered as a filter.
   const fields = list(r.fields).filter(f => f !== 'Other');
   return {

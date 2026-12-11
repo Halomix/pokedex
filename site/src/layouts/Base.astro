@@ -6,9 +6,11 @@ import SiteFooter from '../components/SiteFooter.astro';
 import { pageUrl } from '../lib/routes';
 interface Props {
   title: string;
-  current?: 'People' | 'Equipment' | 'Facilities' | 'Projects';
+  current?: 'People' | 'Equipment' | 'Facilities' | 'Projects' | 'Partner with BU';
+  /** Gold braid under the header. Pages that open with a navy hero put their own braid under it. */
+  braid?: boolean;
 }
-const { title, current } = Astro.props;
+const { title, current, braid = true } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -28,7 +30,7 @@ const { title, current } = Astro.props;
 <div style="font-family: 'Crimson Text', Georgia, serif; color: #404040; background: #FFFFFF; min-height: 100vh">
 <SiteHeader current={current} />
 <main id="main-content" tabindex="-1">
-<div class="bu-braid" aria-hidden="true"></div>
+{braid && <div class="bu-braid" aria-hidden="true"></div>}
 <slot />
 </main>
 <SiteFooter />

@@ -1,0 +1,151 @@
+---
+// Ported from the prototype page <template id="p-nick-brown"> in legacy/site/index.html.
+import Base from '../../layouts/Base.astro';
+import { asset, pageUrl } from '../../lib/routes';
+---
+<Base title={'Nick Brown'} current="People">
+<nav class="wrap" aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040"><a href="#">People</a> / <a href="#">Research &amp; Graduate Studies</a> / Knowledge Mobilization</nav>
+
+<section class="on-navy" style="background: #003057; color: #FFFFFF">
+<div class="wrap hero-pad prof-hero" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<img src={asset('img/nick.jpg')} alt="Nick Brown" style="display: block; width: 260px; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 40%; background: #11426E; flex: 0 0 auto; border-bottom: 6px solid #EAAA00">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 14px; letter-spacing: 0.075em; text-transform: uppercase; color: #FDBF42; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px" class="kick"><span>Knowledge Mobilization Officer</span><span class="kick-sep" aria-hidden="true" style="width: 1px; height: 14px; background: #5B7894"></span><span>Research &amp; Graduate Studies</span></p>
+<div style="margin: -6px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px">
+<h1 class="h1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em">Nick Brown</h1>
+<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #C9D3DF"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Pronouns: </span>he/him</p>
+</div>
+
+<p class="lead" style="margin: 0; font-size: 26px; line-height: 1.35; max-width: 640px">I help Brandon University researchers share their work with the public, using everything from live broadcast and audio to video and social media.</p>
+<div style="margin-top: 4px; display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; font-family: Figtree, Calibri, sans-serif">
+<span style="font-size: 15px; color: #C9D3DF; margin-right: 4px">This researcher is available for</span>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px">
+<li style="display: inline-flex; gap: 8px; align-items: center; border: 1px solid #5B7894; padding: 6px 12px; font-size: 15px; color: #FFFFFF"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EAAA00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>Public inquiries</li>
+<li style="display: inline-flex; gap: 8px; align-items: center; border: 1px solid #5B7894; padding: 6px 12px; font-size: 15px; color: #FFFFFF"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EAAA00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>Media inquiries</li>
+<li style="display: inline-flex; gap: 8px; align-items: center; border: 1px solid #5B7894; padding: 6px 12px; font-size: 15px; color: #FFFFFF"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#EAAA00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>Collaboration</li>
+</ul>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; margin-top: 8px; font-family: Figtree, Calibri, sans-serif">
+<a href="#contact" style="background: #EAAA00; color: #003057; text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Work with me</a>
+</div>
+</div>
+</div>
+</section>
+
+<div class="wrap main-pad" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 72px; display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start">
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 56px">
+
+<section>
+<h2 class="h2" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; color: #003057; letter-spacing: -0.005em">About</h2>
+<div style="font-size: 19px; line-height: 1.6; display: flex; flex-direction: column; gap: 12px; max-width: 700px">
+<p style="margin: 0">Nick Brown is Brandon University's Knowledge Mobilization Officer. He helps researchers take their work beyond campus: he runs BU Research's social media and manages the Knowledge Mobilization Suite, where he produces video, audio and live broadcasts that give faculty a media presence with the general public.</p>
+<p style="margin: 0">Nick grew up in Pinawa, Manitoba, and Deep River, Ontario, and came to BU in 2011. He spent four years on the Brandon University Students' Union executive, including as president, and later worked in Advancement and Alumni Affairs. His background is in music, including a music degree and work as a DJ, and he has taught with the Cadets.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; font-family: Figtree, Calibri, sans-serif">
+<span style="background: #ECECEC; padding: 6px 12px; font-size: 14px">Audio mixing</span>
+<span style="background: #ECECEC; padding: 6px 12px; font-size: 14px">Video editing</span>
+<span style="background: #ECECEC; padding: 6px 12px; font-size: 14px">Broadcast engineering</span>
+<span style="background: #ECECEC; padding: 6px 12px; font-size: 14px">Media communication</span>
+</div>
+<blockquote style="margin: 28px 0 0; padding: 2px 0 2px 18px; border-left: 4px solid #EAAA00; font-family: Figtree, Calibri, sans-serif; font-size: 21px; line-height: 1.4; color: #003057; max-width: 620px">"I help faculty build a media presence, so their research reaches the general public and does some good there."</blockquote>
+</section>
+
+<section>
+<h2 class="h2" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; color: #003057; letter-spacing: -0.005em">Where I work</h2>
+<div style="border-top: 1px solid #E3E3E3; font-family: Figtree, Calibri, sans-serif">
+<a href={pageUrl('knowledge-mobilization-suite')} style="display: flex; gap: 18px; align-items: center; padding: 14px 0; border-bottom: 1px solid #E3E3E3; text-decoration: none; color: #404040">
+<img src={asset('img/kms-thumb.jpg')} alt="" style="display: block; width: 72px; height: 72px; flex: 0 0 auto; object-fit: cover; background: #ECECEC">
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #005283">Primary space</span>
+<span style="font-size: 19px; color: #003057">Knowledge Mobilization Suite</span>
+<span style="font-size: 14px; display: flex; gap: 6px; align-items: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#5C5C5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>Education Building</span>
+</div>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>
+</a>
+
+</div>
+<div style="margin-top: 20px; font-family: Figtree, Calibri, sans-serif"><p style="margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C">Inside the suite</p><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img src={asset('img/kms-control-desk.jpg')} alt="Control desk with the TriCaster control surface, camera controller and audio mixer" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #ECECEC"><figcaption style="font-size: 13px; color: #5C5C5C">Control desk</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img src={asset('img/kms-cameras.jpg')} alt="PTZ camera and a camcorder on a teleprompter rig, in front of a black backdrop" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #ECECEC"><figcaption style="font-size: 13px; color: #5C5C5C">Cameras and teleprompter</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img src={asset('img/kms-edit-station.jpg')} alt="Editing station with two monitors and studio speakers" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #ECECEC"><figcaption style="font-size: 13px; color: #5C5C5C">Editing station</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img src={asset('img/suite-podcast-group.jpg')} alt="Four podcast guests on the blue sofas under the BU crest" loading="lazy" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #ECECEC"><figcaption style="font-size: 13px; color: #5C5C5C">Podcast set</figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 6px"><img src={asset('img/suite-live-music.jpg')} alt="A jazz quartet performing in the studio" loading="lazy" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #ECECEC"><figcaption style="font-size: 13px; color: #5C5C5C">Live session</figcaption></figure></div></div>
+</section>
+
+<section>
+<h2 class="h2" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; color: #003057; letter-spacing: -0.005em">What I'm working on</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px">
+<a class="card" href={pageUrl('what-were-you-wearing')} style="display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #404040">
+<div data-picture-slot="" style="width: 100%; aspect-ratio: 16 / 9; background: #ECECEC; color: #404040; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Project photo</div>
+<span style="margin-top: 4px; font-family: Figtree, Calibri, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #005283">Research &amp; Graduate Studies</span>
+<h3 class="card-title" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; line-height: 1.25; color: #003057">What Were You Wearing?</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.45">A virtual gallery built from interviews with survivors of sexual assault about the clothing they were wearing at the time.</p>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px">With Candice Waddell-Henowitch</span>
+</a>
+
+</div>
+</section>
+
+<section>
+<h2 class="h2" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; color: #003057; letter-spacing: -0.005em">Highlights</h2>
+<ul style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #E3E3E3">
+<li style="padding: 12px 0; border-bottom: 1px solid #E3E3E3; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C; width: 110px">Media</span><a href="https://news.brandonu.ca/2026/02/11/brandon-university-announces-video-adaptation-of-it-happened-to-me-its-not-okay/" style="font-size: 18px; line-height: 1.45; flex: 1 1 300px">Video producer and editor for the YouTube adaptation of <i>It Happened to Me &amp; It's Not Okay</i>, BU's graphic novella about sexual violence (2026)</a></li></ul>
+</section>
+</div>
+
+<aside class="paside" style="flex: 1 1 320px; min-width: 0" aria-label="Equipment, links and contact">
+<section>
+<h2 style="margin: 0 0 12px; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; color: #003057">Equipment I use</h2>
+<div style="border-top: 1px solid #E3E3E3; font-family: Figtree, Calibri, sans-serif">
+<a href="#" style="display: flex; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid #E3E3E3; text-decoration: none; color: #404040"><img src={asset('img/eq-tricaster.jpg')} alt="" style="display: block; width: 56px; height: 56px; flex: 0 0 auto; object-fit: cover; background: #ECECEC"><div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 16px; color: #003057">TriCaster multi-camera production system</span><span style="font-size: 13px">Knowledge Mobilization Suite</span></div><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a>
+<a href="#" style="display: flex; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid #E3E3E3; text-decoration: none; color: #404040"><img src={asset('img/eq-ptz-camera.jpg')} alt="" style="display: block; width: 56px; height: 56px; flex: 0 0 auto; object-fit: cover; background: #ECECEC"><div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 16px; color: #003057">PTZ (pan-tilt-zoom) cameras</span><span style="font-size: 13px">Knowledge Mobilization Suite</span></div><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a>
+<a href="#" style="display: flex; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid #E3E3E3; text-decoration: none; color: #404040"><img src={asset('img/eq-audio-mixer.jpg')} alt="" style="display: block; width: 56px; height: 56px; flex: 0 0 auto; object-fit: cover; background: #ECECEC"><div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 16px; color: #003057">Audio mixer</span><span style="font-size: 13px">Knowledge Mobilization Suite</span></div><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a>
+<a href="#" style="display: flex; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid #E3E3E3; text-decoration: none; color: #404040"><img src={asset('img/eq-teleprompter.jpg')} alt="" style="display: block; width: 56px; height: 56px; flex: 0 0 auto; object-fit: cover; background: #ECECEC"><div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 16px; color: #003057">Teleprompter</span><span style="font-size: 13px">Knowledge Mobilization Suite</span></div><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg></a>
+
+</div>
+</section>
+
+<div class="psticky">
+
+<section aria-labelledby="links" style="font-family: Figtree, Calibri, sans-serif">
+<h2 id="links" style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; color: #003057">Links</h2>
+<ul class="plist">
+
+<li style="border-bottom: 1px solid #E3E3E3"><a class="plink" href="https://www.brandonu.ca/vp-research/our-team/nick-brown-he-him/" target="_blank" rel="noopener" aria-label="Website of Nick Brown (opens in a new tab)"><span>Website</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li>
+
+</ul>
+</section>
+
+
+<section class="on-gold" id="contact" style="background: #EAAA00; color: #003057; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 500; font-size: 26px; letter-spacing: -0.005em">work with Nick.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.45">Book the Knowledge Mobilization Suite or get help sharing your research. Tell us how long you'd need the space and how much support you'd like. Weekdays only, not evenings or weekends.</p>
+<a href="#" style="background: #003057; color: #FFFFFF; text-decoration: none; font-family: Figtree, Calibri, sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.075em; text-transform: uppercase; padding: 13px 18px; text-align: center; min-height: 46px; box-sizing: border-box">Send an inquiry</a>
+</section>
+<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 13px; color: #5C5C5C">Draft from interview on Dec 8, 2026<span aria-hidden="true" style="display: inline-block; width: 1px; height: 10px; background: #9AA6B2; margin: 0 8px; vertical-align: -1px"></span>Awaiting Nick's approval</p>
+</div>
+</aside>
+</div>
+
+<div class="wrap" aria-hidden="true" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 56px; box-sizing: border-box"><img src={asset('img/wheat-navy.webp')} alt="" style="display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto"></div>
+</Base>
+
+<style is:global>
+.soc{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:500 15px Figtree,Calibri,sans-serif;text-decoration:none}
+.soc-navy{color:#FFFFFF;border:1px solid #5B7894}
+.soc-navy:hover{color:#FFFFFF;background:#11426E;border-color:#FFFFFF}
+.soc-white{color:#005283;border:1px solid #005283;background:#FFFFFF}
+.soc-white:hover{color:#FFFFFF;background:#005283}
+@media (max-width: 640px){
+.kick{flex-direction:column;align-items:flex-start !important}
+.kick-sep{display:none !important}
+.prof-hero{gap:20px !important;padding-top:20px !important}
+.prof-hero>img{width:120px !important}
+}
+/* ---- profile upgrade: sticky side panel, links ---- */
+.paside{display:flex;flex-direction:column;gap:36px}
+.psticky{display:flex;flex-direction:column;gap:20px}
+.plink{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font:500 16px Figtree,Calibri,sans-serif;color:#005283;text-decoration:underline;text-underline-offset:4px}
+.plist{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;border-top:1px solid #E3E3E3}
+.plink:hover{color:#003057}
+@media (min-width:1024px){
+.paside{align-self:stretch}
+.psticky{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto}
+}
+</style>

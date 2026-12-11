@@ -53,9 +53,9 @@ to be reconciled.
 | 5 | Environmental Science Laboratories | Alex Koiter, Terence McGonigle | Env. Science / Biology / Geography | 12 |
 | 6 | Gulliver Astronomical Observatory, absorbing the Astronomy Laboratory | Tyler Foster (to confirm) | Physics & Astronomy | 14 |
 | 7 | Ribosome Assembly and Ribosomopathy Lab (new) | Michael Charette | Chemistry | 12 |
-| 8 | Lorne Watson Recital Hall | School of Music office | Music | 13 |
+| 8 | Lorne Watson Recital Hall | School of Music office | School of Music | 13 |
 | 9 | Knowledge Mobilization Suite | Nick Brown | Research & Graduate Studies | 11 |
-| 10 | Nursing skills and simulation lab (**pending: contact to confirm**) | Unconfirmed | Nursing | 10 |
+| 10 | Nursing skills and simulation lab (**pending: contact to confirm**) | Unconfirmed | Health Studies (to confirm) | 10 |
 
 Order follows the audit: usefulness to outsiders first, then distinctiveness, breadth and
 story. The Recital Hall adds arts breadth and is bookable by outside groups. Slot 10 is

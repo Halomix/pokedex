@@ -5,7 +5,8 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { pageUrl } from '../lib/routes';
 interface Props {
-  title: string;
+  /** The page name, shown before "| Research" in the browser tab. Leave out on the home page. */
+  title?: string;
   current?: 'People' | 'Equipment' | 'Facilities' | 'Projects';
 }
 const { title, current } = Astro.props;
@@ -16,7 +17,7 @@ const { title, current } = Astro.props;
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>{title} | Research</title>
+<title>{title ? `${title} | Research` : 'Research'}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
 </head>
@@ -28,7 +29,6 @@ const { title, current } = Astro.props;
 <div style="font-family: 'Crimson Text', Georgia, serif; color: #404040; background: #FFFFFF; min-height: 100vh">
 <SiteHeader current={current} />
 <main id="main-content" tabindex="-1">
-<div class="bu-braid" aria-hidden="true"></div>
 <slot />
 </main>
 <SiteFooter />

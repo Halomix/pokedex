@@ -2,7 +2,10 @@
 // While pages are being moved over from the prototype, a page that isn't built here yet links to the
 // live prototype instead. Add a page's route to PORTED once its Astro page exists.
 const PORTED: Record<string, string> = {
+  home: '',
   people: 'people/',
+  'nick-brown': 'people/nick-brown/',
+  'mousumi-majumder': 'people/mousumi-majumder/',
 };
 const PROTOTYPE = 'https://halomix.github.io/pokedex/#';
 

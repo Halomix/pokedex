@@ -1,5 +1,5 @@
 // Turns a researcher row from records.csv into what the People directory needs.
-import type { CollectionEntry } from 'astro:content';
+import { getCollection, type CollectionEntry } from 'astro:content';
 import { asset, pageUrl } from './routes';
 
 const list = (s: string) => s.split(';').map(x => x.trim()).filter(Boolean);
@@ -37,4 +37,22 @@ export function directoryEntry(r: CollectionEntry<'records'>['data']) {
     sort: `${last} ${first}`.toLowerCase(),
     initials: (first[0] + last[0]).toUpperCase(),
   };
+}
+
+/** Every researcher, ready for the directory, as JSON that is safe inside a <script> tag. */
+export async function directoryJSON() {
+  const people = (await getCollection('records', r => r.data.type === 'researcher'))
+    .map(r => directoryEntry(r.data))
+    .sort((a, b) => a.sort.localeCompare(b.sort));
+  return JSON.stringify(people).replace(/</g, '\\u003c');
+}
+
+/**
+ * The name as a profile page shows it. A suffix such as "PhD" comes after the name, and replaces a
+ * leading "Dr." (Dr. or PhD, not both). Directory cards keep the plain `name`.
+ */
+export function profileName(r: CollectionEntry<'records'>['data']) {
+  const suffix = r.suffix.trim();
+  const name = suffix ? r.name.replace(/^Dr\.?\s+/i, '') : r.name;
+  return { name, suffix, full: suffix ? `${name}, ${suffix}` : name };
 }

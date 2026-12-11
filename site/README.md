@@ -31,10 +31,19 @@ npm run build    # writes the finished site to site/dist/
 ## Pages built so far
 
 - [x] People directory (`/people/`)
-- [ ] Home (until it's built, `/` sends visitors to People)
-- [ ] Nick Brown and Dr. Majumder profiles
+- [x] Home (`/`)
+- [x] Nick Brown and Dr. Majumder profiles (`/people/nick-brown/`, `/people/mousumi-majumder/`)
 - [ ] Facilities, Micro-Analytical Facility, Chemistry labs, Breast Cancer lab, Knowledge Mobilization Suite
 - [ ] Equipment
 - [ ] Projects, What Were You Wearing?
 
-To port a page, copy its markup from the matching `<template id="p-…">` in `legacy/site/index.html`, use `Base.astro` for the shell, move its facts into `content/`, then add its route to `PORTED` in `src/lib/routes.ts`.
+To port a page:
+
+1. `python3 site/scripts/port-legacy-page.py <route> <page path> [Section]`, for example
+   `python3 site/scripts/port-legacy-page.py equipment equipment/index.astro Equipment`. It copies the page's markup and styles
+   from `legacy/site/index.html` and rewrites its links and images.
+2. Add the route to `PORTED` in `src/lib/routes.ts`.
+3. Build and compare it with the prototype page at desktop and phone width.
+
+The generated page is the new source: edit it from then on. Moving its facts out of the markup and into `content/`
+comes after all pages are ported.

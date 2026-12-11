@@ -1,15 +1,13 @@
 ---
 // People directory: every `type = researcher` row in content/records.csv.
-import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { directoryEntry } from '../../lib/people';
+import { directoryJSON } from '../../lib/people';
 import '../../styles/people.css';
 
-const people = (await getCollection('records', r => r.data.type === 'researcher')).map(r => directoryEntry(r.data))
-  .sort((a, b) => a.sort.localeCompare(b.sort));
-const json = JSON.stringify(people).replace(/</g, '\\u003c');
+const json = await directoryJSON();
 ---
 <Base title="People" current="People">
+<div class="bu-braid" aria-hidden="true"></div>
 <section class="wrap hero-sec" style="max-width:1200px;margin:0 auto;padding:48px 32px 32px;display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;justify-content:space-between">
 <div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:14px">
 <h1 class="h1" style="margin:0;font-family:Figtree,Calibri,sans-serif;font-weight:300;font-size:60px;line-height:1.02;letter-spacing:-0.005em;color:#003057">People</h1>
@@ -39,5 +37,7 @@ const json = JSON.stringify(people).replace(/</g, '\\u003c');
 <script type="application/json" id="people-data" set:html={json}></script>
 </Base>
 <script>
-  import '../../scripts/people-directory.js';
+  import { BUPeople } from '../../scripts/people-directory.js';
+  // The home page search sends people here as /people/?q=<words>.
+  BUPeople.init(document, new URLSearchParams(location.search).get('q') || '');
 </script>

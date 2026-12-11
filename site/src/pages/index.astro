@@ -1,7 +1,25 @@
 ---
 // Ported from the prototype page <template id="p-home"> in legacy/site/index.html.
 import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
 import { asset, pageUrl } from '../lib/routes';
+import { directoryEntry } from '../lib/people';
+
+// Counts on the audience cards and field chips come from content/records.csv at build time.
+const people = (await getCollection('records', r => r.data.type === 'researcher')).map(r => directoryEntry(r.data));
+const nAvail = (v: string) => people.filter(p => p.avail.includes(v)).length;
+const tally = new Map<string, number>();
+for (const p of people) for (const u of p.units) tally.set(u, (tally.get(u) || 0) + 1);
+const fields = [...tally].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8);
+const q = (k: string, v: string) => `?${k}=${encodeURIComponent(v)}`;
+const AUDIENCES = [
+  { title: 'Business and industry', href: pageUrl('partner'), go: 'Partner with BU', text: 'Bring us a problem. We will connect you with the right researcher, lab or student team.' },
+  { title: 'Media', href: pageUrl('people', q('avail', 'Media enquiries')), go: 'See available researchers', text: `Find researchers who take media enquiries. ${nAvail('Media enquiries')} are listed.` },
+  { title: 'Students', href: pageUrl('people'), go: 'Browse researchers', text: 'Find researchers in your field.' },
+  { title: 'Researchers and collaborators', href: pageUrl('people', q('avail', 'Collaboration')), go: 'See open collaborators', text: `Find colleagues who are open to collaboration. ${nAvail('Collaboration')} are listed.` },
+];
+// Search box: only the matching words are needed here, so send a small copy of the people list.
+const searchJson = JSON.stringify(people).replace(/</g, '\\u003c');
 ---
 <Base title={'Home'} braid={false}>
 <section class="on-navy" style="background:#003057;color:#FFFFFF">
@@ -25,14 +43,36 @@ import { asset, pageUrl } from '../lib/routes';
 <h2 id="who-h" class="h2" style="margin:0 0 8px;font-weight:300;font-size:32px;line-height:1.1;color:#003057;letter-spacing:-0.005em">Who are you?</h2>
 <p style="margin:0 0 32px;font-family:'Crimson Text',Georgia,serif;font-size:20px;line-height:1.45;color:#404040">Pick the one closest to you and we will take you to the right place.</p>
 <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px">
-<li style="display:flex"><a class="card aud" href={pageUrl('partner')} style="flex:1;display:flex;flex-direction:column;gap:10px;padding:22px 24px 12px;background:#FFFFFF;border-top:3px solid #EAAA00;text-decoration:none;color:#404040"><span class="card-title" style="font-size:22px;line-height:1.25;color:#003057">Business and industry</span><span style="font-family:'Crimson Text',Georgia,serif;font-size:18px;line-height:1.45">Bring us a problem. We will connect you with the right researcher, lab or student team.</span><span class="aud-go" style="margin-top:auto;display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:#005283">Partner with BU &#8250;</span></a></li><li style="display:flex"><a class="card aud" href={pageUrl('people', '?avail=Media%20enquiries')} style="flex:1;display:flex;flex-direction:column;gap:10px;padding:22px 24px 12px;background:#FFFFFF;border-top:3px solid #EAAA00;text-decoration:none;color:#404040"><span class="card-title" style="font-size:22px;line-height:1.25;color:#003057">Media</span><span style="font-family:'Crimson Text',Georgia,serif;font-size:18px;line-height:1.45">Find researchers who take media enquiries. 39 are listed.</span><span class="aud-go" style="margin-top:auto;display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:#005283">See available researchers &#8250;</span></a></li><li style="display:flex"><a class="card aud" href={pageUrl('people')} style="flex:1;display:flex;flex-direction:column;gap:10px;padding:22px 24px 12px;background:#FFFFFF;border-top:3px solid #EAAA00;text-decoration:none;color:#404040"><span class="card-title" style="font-size:22px;line-height:1.25;color:#003057">Students</span><span style="font-family:'Crimson Text',Georgia,serif;font-size:18px;line-height:1.45">Find researchers in your field.</span><span class="aud-go" style="margin-top:auto;display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:#005283">Browse researchers &#8250;</span></a></li><li style="display:flex"><a class="card aud" href={pageUrl('people', '?avail=Collaboration')} style="flex:1;display:flex;flex-direction:column;gap:10px;padding:22px 24px 12px;background:#FFFFFF;border-top:3px solid #EAAA00;text-decoration:none;color:#404040"><span class="card-title" style="font-size:22px;line-height:1.25;color:#003057">Researchers and collaborators</span><span style="font-family:'Crimson Text',Georgia,serif;font-size:18px;line-height:1.45">Find colleagues who are open to collaboration. 39 are listed.</span><span class="aud-go" style="margin-top:auto;display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:#005283">See open collaborators &#8250;</span></a></li>
+{AUDIENCES.map(a => (
+<li style="display:flex"><a class="card aud" href={a.href} style="flex:1;display:flex;flex-direction:column;gap:10px;padding:22px 24px 12px;background:#FFFFFF;border-top:3px solid #EAAA00;text-decoration:none;color:#404040"><span class="card-title" style="font-size:22px;line-height:1.25;color:#003057">{a.title}</span><span style="font-family:'Crimson Text',Georgia,serif;font-size:18px;line-height:1.45">{a.text}</span><span class="aud-go" style="margin-top:auto;display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:#005283">{a.go} &#8250;</span></a></li>
+))}
 </ul>
 <h2 id="field-h" class="h2" style="margin:56px 0 16px;font-weight:300;font-size:32px;line-height:1.1;color:#003057;letter-spacing:-0.005em">Browse by field</h2>
 <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 10px" aria-labelledby="field-h">
-<li><a class="chip" href={pageUrl('people', '?dept=Biology')}>Biology <span class="chip-n">8<span class="sr"> researchers</span></span></a></li><li><a class="chip" href={pageUrl('people', '?dept=Curriculum%20%26%20Pedagogy')}>Curriculum &amp; Pedagogy <span class="chip-n">6<span class="sr"> researchers</span></span></a></li><li><a class="chip" href={pageUrl('people', '?dept=Geography%20%26%20Environment')}>Geography &amp; Environment <span class="chip-n">5<span class="sr"> researchers</span></span></a></li><li><a class="chip" href={pageUrl('people', '?dept=Applied%20Music')}>Applied Music <span class="chip-n">4<span class="sr"> researchers</span></span></a></li><li><a class="chip" href={pageUrl('people', '?dept=Educational%20Psychology%20%26%20Student%20Services')}>Educational Psychology &amp; Student Services <span class="chip-n">4<span class="sr"> researchers</span></span></a></li><li><a class="chip" href={pageUrl('people', '?dept=Environmental%20Science')}>Environmental Science <span class="chip-n">3<span class="sr"> researchers</span></span></a></li><li><a class="chip" href={pageUrl('people', '?dept=Anthropology')}>Anthropology <span class="chip-n">2<span class="sr"> researchers</span></span></a></li><li><a class="chip" href={pageUrl('people', '?dept=Arts%3A%20Francophone%20Studies%20and%20Languages')}>Arts: Francophone Studies and Languages <span class="chip-n">2<span class="sr"> researchers</span></span></a></li><li><a class="chip chip-all" href={pageUrl('people')}>All departments</a></li>
+{fields.map(([name, n]) => (
+<li><a class="chip" href={pageUrl('people', q('dept', name))}>{name} <span class="chip-n">{n}<span class="sr"> researchers</span></span></a></li>
+))}
+<li><a class="chip chip-all" href={pageUrl('people')}>All departments</a></li>
 </ul>
 </div></section>
+<script type="application/json" id="people-data" set:html={searchJson}></script>
 </Base>
+
+<script>
+  import { BUPeople } from '../scripts/people-directory.js';
+  import { pageUrl } from '../lib/routes';
+  // Old prototype links (…/pokedex/#nick-brown) were shared before the site moved to real pages: send them on.
+  const old = location.hash.slice(1).split('?');
+  if (old[0]) { try { location.replace(pageUrl(old[0], old[1] ? '?' + old[1] : '')); } catch {} }
+  // The home search finds researchers: a name or topic that matches people opens People with the search filled in.
+  // Anything else goes to Equipment, as in the prototype.
+  const form = document.querySelector<HTMLFormElement>('form[data-go]')!;
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const q = (form.querySelector('input')!.value || '').trim();
+    location.href = q && BUPeople.count(q) ? pageUrl('people', '?q=' + encodeURIComponent(q)) : pageUrl('equipment');
+  });
+</script>
 
 <style is:global>
 .aud:hover .card-title{text-decoration:underline;text-underline-offset:4px}

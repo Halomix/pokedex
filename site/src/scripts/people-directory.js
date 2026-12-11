@@ -1,8 +1,9 @@
 // People directory: search, filters, sort and rendering.
 // Ported unchanged from the prototype (legacy/site/index.html), except that it now runs on a real page
-// (not inside a shadow root) and profile links come ready-made from the data as `profile`.
+// (not inside a shadow root), profile links come ready-made from the data as `profile`, and filters
+// live in a real query string: /people/?avail=Collaboration&dept=Biology&q=cancer.
 export const BUPeople = (() => {
-  const PEOPLE = JSON.parse(document.getElementById('people-data').textContent);
+  const PEOPLE = JSON.parse(document.getElementById('people-data')?.textContent || '[]');
   const ARROW = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2h6v6M10 2 3 9"/></svg>';
   const fold = s => [...s].map(ch => { const f = ch.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase(); return f.length === ch.length ? f : ch.toLowerCase().slice(0, ch.length); }).join('');
   const isW = c => c !== undefined && /[\p{L}\p{N}]/u.test(c);
@@ -47,7 +48,7 @@ export const BUPeople = (() => {
 
   let curFit = null, w = innerWidth;
   addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; curFit && curFit(); } });
-  function init(root, q0 = '') {
+  function init(root, q0 = '', params = new URLSearchParams()) {
     const $ = id => root.getElementById(id);
     const S = {q: '', sort: 'rel', f: {dept: new Set(), avail: new Set(), tag: new Set()}, open: new Set(), more: {dept: false, tag: false}, page: 1};
     const PER = 25;
@@ -174,6 +175,9 @@ ${lk.length ? `<ul class="pd-contact" aria-label="Contact ${esc(p.name)}">${lk.m
       const pages = Math.max(1, Math.ceil(res.length / PER)); S.page = Math.min(S.page, pages);
       const a = (S.page - 1) * PER, shown = res.slice(a, a + PER);
       countEl.textContent = pages > 1 ? `Showing ${a + 1}–${a + shown.length} of ${res.length} people` + (res.length < total ? ` (${total} in all)` : '') : `Showing ${res.length} of ${total} people`;
+      const applied = Object.keys(FACETS).flatMap(k => [...S.f[k]].map(v => label(k, v)));
+      $('pd-applied').textContent = applied.length ? 'Filtered by: ' + applied.join(', ') : '';
+      $('pd-applied').hidden = !applied.length;
       $('pd-done').textContent = res.length === 1 ? 'Show 1 person' : `Show ${res.length} people`;
       sortEl.value = mode; sortEl.options[0].disabled = !toks.length;
       clearEl.hidden = !active();
@@ -203,9 +207,17 @@ ${active() ? '<button type="button" class="pd-clear" data-clear="1">Clear all fi
     sortEl.addEventListener('change', () => { S.sort = sortEl.value; update(); });
     $('pd-facets').addEventListener('change', e => {
       const cb = e.target; if (!cb.dataset.f) return;
-      cb.checked ? S.f[cb.dataset.f].add(cb.value) : S.f[cb.dataset.f].delete(cb.value); update();
+      cb.checked ? S.f[cb.dataset.f].add(cb.value) : S.f[cb.dataset.f].delete(cb.value); update(); syncUrl();
     });
-    const clearAll = () => { S.q = ''; input.value = ''; for (const s of Object.values(S.f)) s.clear(); for (const cb of root.querySelectorAll('input[data-f]')) cb.checked = false; update(); };
+    // Keep the address in step with the filters, so a reload or a shared link shows the same view.
+    function syncUrl() {
+      const p = new URLSearchParams();
+      if (S.q.trim()) p.set('q', S.q.trim());
+      for (const k of Object.keys(FACETS)) for (const v of S.f[k]) p.append(k, v);
+      const q = p.toString(), url = location.pathname + (q ? '?' + q : '');
+      if (location.pathname + location.search !== url) history.replaceState(null, '', url);
+    }
+    const clearAll = () => { S.q = ''; input.value = ''; for (const s of Object.values(S.f)) s.clear(); for (const cb of root.querySelectorAll('input[data-f]')) cb.checked = false; update(); syncUrl(); };
     root.addEventListener('click', e => {
       const t = e.composedPath().find(n => n.tagName === 'BUTTON'); if (!t) return;
       if (t === clearEl) { clearAll(); input.focus(); }
@@ -223,10 +235,19 @@ ${active() ? '<button type="button" class="pd-clear" data-clear="1">Clear all fi
       }
     });
     curFit = fit;
-    input.value = q0; S.q = q0; update();
+    // Bios are measured to decide on "Show more"; measure again once the web fonts have replaced the narrower fallback.
+    document.fonts?.ready.then(fit);
+    // Filters handed over by a link such as /people/?avail=Collaboration&dept=Biology (unknown values are ignored)
+    for (const k of Object.keys(FACETS)) for (const v of params.getAll(k)) if (opts[k].includes(v)) S.f[k].add(v);
+    for (const cb of root.querySelectorAll('input[data-f]')) cb.checked = S.f[cb.dataset.f].has(cb.value);
+    if (Object.values(S.f).some(s => s.size)) $('pd-filters').classList.remove('open');
+    input.value = q0; S.q = q0; update(); if (params.toString()) syncUrl();
   }
   return {init, count};
 })();
 
-// The home page search sends people here as /people/?q=<words>.
-BUPeople.init(document, new URLSearchParams(location.search).get('q') || '');
+// The home page search sends people here as /people/?q=<words>. Other pages only use BUPeople.count().
+if (document.getElementById('pd-list')) {
+  const params = new URLSearchParams(location.search);
+  BUPeople.init(document, params.get('q') || '', params);
+}

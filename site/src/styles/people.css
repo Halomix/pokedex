@@ -90,3 +90,5 @@ mark{background:#FBE7B0;color:inherit;padding:0 1px}
 .pd-bar-r{width:100%;justify-content:space-between}
 .pd-contact{gap:0 20px}
 }
+.pd-bar-l{min-width:0}
+.pd-applied{margin:2px 0 0;font-size:14px;line-height:1.4;color:#5C5C5C}

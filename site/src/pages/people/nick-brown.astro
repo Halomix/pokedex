@@ -2,9 +2,14 @@
 // Ported from the prototype page "#nick-brown" (legacy/site/index.html).
 import Base from '../../layouts/Base.astro';
 import { asset, pageUrl } from '../../lib/routes';
+import ProfileName from '../../components/ProfileName.astro';
+import { getEntry } from 'astro:content';
+import { profileName } from '../../lib/people';
 import '../../styles/nick-brown.css';
+
+const heading = profileName((await getEntry('records', 'nick-brown'))!.data).full;
 ---
-<Base title="Nick Brown" current="People">
+<Base title={heading} current="People">
 <div class="bu-braid" aria-hidden="true"></div>
 
 <nav class="wrap" aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040"><a href="#">People</a> / <a href="#">Research &amp; Graduate Studies</a> / Knowledge Mobilization</nav>
@@ -15,7 +20,7 @@ import '../../styles/nick-brown.css';
 <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 14px; letter-spacing: 0.075em; text-transform: uppercase; color: #FDBF42; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px" class="kick"><span>Knowledge Mobilization Officer</span><span class="kick-sep" aria-hidden="true" style="width: 1px; height: 14px; background: #5B7894"></span><span>Research &amp; Graduate Studies</span></p>
 <div style="margin: -6px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px">
-<h1 class="h1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em">Nick Brown</h1>
+<ProfileName id="nick-brown" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em" />
 <p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #C9D3DF"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Pronouns: </span>he/him</p>
 </div>
 

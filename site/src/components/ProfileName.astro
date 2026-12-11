@@ -1,0 +1,10 @@
+---
+// A researcher's name in the profile hero, with any suffix (for example ", PhD") in smaller, lighter type.
+import { getEntry } from 'astro:content';
+import { profileName } from '../lib/people';
+interface Props { id: string; style: string }
+const entry = await getEntry('records', Astro.props.id);
+if (!entry) throw new Error(`content/records.csv has no row "${Astro.props.id}"`);
+const { name, suffix } = profileName(entry.data);
+---
+<h1 class="h1" style={Astro.props.style}>{name}{suffix && <span style="font-size: 30px; font-weight: 400; color: #C9D3DF; letter-spacing: 0">, {suffix}</span>}</h1>

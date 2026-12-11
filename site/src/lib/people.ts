@@ -46,3 +46,13 @@ export async function directoryJSON() {
     .sort((a, b) => a.sort.localeCompare(b.sort));
   return JSON.stringify(people).replace(/</g, '\\u003c');
 }
+
+/**
+ * The name as a profile page shows it. A suffix such as "PhD" comes after the name, and replaces a
+ * leading "Dr." (Dr. or PhD, not both). Directory cards keep the plain `name`.
+ */
+export function profileName(r: CollectionEntry<'records'>['data']) {
+  const suffix = r.suffix.trim();
+  const name = suffix ? r.name.replace(/^Dr\.?\s+/i, '') : r.name;
+  return { name, suffix, full: suffix ? `${name}, ${suffix}` : name };
+}

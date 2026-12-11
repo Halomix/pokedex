@@ -228,5 +228,3 @@ ${active() ? '<button type="button" class="pd-clear" data-clear="1">Clear all fi
   return {init, count};
 })();
 
-// The home page search sends people here as /people/?q=<words>.
-BUPeople.init(document, new URLSearchParams(location.search).get('q') || '');

@@ -1,0 +1,48 @@
+/* nick-brown: styles from the prototype page. */
+.soc{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:500 15px Figtree,Calibri,sans-serif;text-decoration:none}
+.soc-navy{color:#FFFFFF;border:1px solid #5B7894}.soc-navy:hover{color:#FFFFFF;background:#11426E;border-color:#FFFFFF}
+.soc-white{color:#005283;border:1px solid #005283;background:#FFFFFF}.soc-white:hover{color:#FFFFFF;background:#005283}
+*,*::before,*::after{box-sizing:border-box}
+a{color:#005283}a:hover{color:#003057}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #005283;outline-offset:2px}
+.on-navy a:focus-visible,.on-navy button:focus-visible,.on-navy input:focus-visible{outline-color:#FDBF42}
+.on-gold a:focus-visible,.on-gold button:focus-visible{outline-color:#003057}
+::selection{background:#EAAA00;color:#003057}
+.bu-braid{height:12px;background:url(../assets/braid.png) repeat-x left center;background-size:auto 12px}
+.card:hover .card-title{text-decoration:underline;text-underline-offset:4px}
+header a,footer a,nav[aria-label=Breadcrumb] a{display:inline-flex;align-items:center;min-height:44px}
+nav[aria-label=Breadcrumb]{padding-top:0 !important;padding-bottom:0 !important}
+.nav-link{display:inline-flex;align-items:center;min-height:44px;padding:0;line-height:1.3}
+.btn-solid:hover{background:#004577}
+@media (max-width: 640px){
+.wrap{padding-left:20px !important;padding-right:20px !important}
+.h1{font-size:40px !important}
+.lead{font-size:21px !important}
+.h2{font-size:28px !important}
+.hero-sec{padding-top:28px !important}
+.search-row{flex-direction:column}
+.search-row button{width:100%}
+.hero-pad{padding-top:36px !important;padding-bottom:36px !important}
+.main-pad{padding-top:36px !important;padding-bottom:48px !important}
+.main-nav{gap:0 22px !important}
+.dl3{grid-template-columns:1fr !important}
+.kick{flex-direction:column;align-items:flex-start !important}
+.kick-sep{display:none !important}
+.tool{flex-direction:column !important;align-items:stretch !important}
+.two{grid-template-columns:1fr !important}
+.prof-hero{gap:20px !important;padding-top:20px !important}
+.prof-hero>img{width:120px !important}
+}
+
+/* ---- profile upgrade: sticky side panel, links ---- */
+.paside{display:flex;flex-direction:column;gap:36px}
+.psticky{display:flex;flex-direction:column;gap:20px}
+.plink{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font:500 16px Figtree,Calibri,sans-serif;color:#005283;text-decoration:underline;text-underline-offset:4px}
+.plist{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;border-top:1px solid #E3E3E3}
+.plink:hover{color:#003057}
+@media (min-width:1024px){
+.paside{align-self:stretch}
+.psticky{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto}
+}

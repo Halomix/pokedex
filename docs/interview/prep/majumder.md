@@ -75,4 +75,15 @@ These are on her own site but not confirmed elsewhere, so they are **not** on ou
 
 ## After the visit
 
-Update `content/records.csv` (her two rows), then rerun the pipeline: pages and flyers update together. Remove answered items from the "Awaiting confirmation" boxes on both pages.
+Her pages are now built by the Astro site in `site/` ([site README](../../../site/README.md)). Each answer goes in one of these places; then open a pull request, and the build checks the data.
+
+| Answer | Edit | Notes |
+|---|---|---|
+| Email, website, ORCID, LinkedIn, ResearchGate, Instagram, `media_formats`, keywords, "available for", People listing | `content/records.csv`, row `mousumi-majumder` | Directory card and profile side panel. Flyers refill with `node pipeline/records.js`. |
+| Who can use the lab, rates, how to book | `content/records.csv`, row `breast-cancer-lab`, columns `access_who`, `rate_internal`, `rate_academic`, `rate_industry`, `booking` | Fills "Access and costs" on the lab page. Leave empty if she says "ask for a quote". |
+| Lab summary on the Facilities page | `content/facilities.csv`, row `breast-cancer-lab` | |
+| Equipment (by type, no serials or models needed) | Lab page Equipment section; showcase items in `content/equipment.csv` with `facility` = `breast-cancer-lab` | The build rejects serial numbers, asset tags and costs. |
+| Career, PhD, postdoc, first Chair term, milestones, awards | `site/src/pages/people/mousumi-majumder.astro` | |
+| Samples analysed (now "about 300 of about 3,000"), lab size, team size, opening date, Chair renewal to 2031 | **Both** `site/src/pages/people/mousumi-majumder.astro` and `site/src/pages/facilities/breast-cancer-lab.astro` | These are written on both pages: change both. |
+| Answered "Awaiting confirmation" items | Same two page files | Remove the item from the box. |
+| New photos | Add to `site/public/img/`, then point the page or the `photo` column at the file name | Only photos with a release (section 5). |

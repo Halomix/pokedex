@@ -13,28 +13,46 @@ npm run dev      # live preview at http://localhost:4321/pokedex/
 npm run build    # writes the finished site to site/dist/
 ```
 
+`npm run build` also runs the public data check before and after the build (`scripts/check-public-data.mjs`). It stops the build if a serial number, asset tag, finance code, cost or room-number column reaches `content/` or a built page (PLAN.md §2). Run it on its own with `npm run check:data`.
+
 ## Where things are
 
 | Path | What it does |
 | --- | --- |
-| `../content/records.csv` | The content: one row per person or facility. Edit this, not the pages. |
-| `src/content.config.ts` | Which columns the site may use. A column not listed here stops the build, so private fields can't reach a page. |
-| `src/lib/routes.ts` | Where every page lives. Pages not built here yet link to the live prototype. |
+| `../content/records.csv` | People and facility contacts: one row per person or facility. Also the facility "Access and costs" columns. |
+| `../content/facilities.csv` | Everything on the Facilities page: full-profile cards, "More labs and spaces", research centres. |
+| `../content/equipment.csv` | Showcase items on the Equipment page. `facility` links an item to a row in `facilities.csv`. |
+| `../content/projects.csv` | Projects on the Projects page. `sample` = `yes` marks a design placeholder. |
+| `src/content.config.ts` | Which columns each spreadsheet may have. A column not listed stops the build, so private fields can't reach a page. Links to facilities and pages are checked too. |
+| `src/lib/routes.ts` | Where every page lives. Links use a route name (`pageUrl('nick-brown')`), never a path. |
 | `src/lib/people.ts` | Turns a spreadsheet row into a People directory entry. |
-| `src/layouts/Base.astro` | The shell for every page: head, prototype note, header, footer. |
-| `src/components/` | Shared pieces (header, footer). |
-| `src/pages/` | One file per page. `people/index.astro` is the People directory. |
-| `src/scripts/` | Browser code, such as People search and filters. |
-| `src/styles/` | Shared BU styles, plus one file per page. |
+| `src/lib/csv.ts` | Reads the spreadsheets. Use `inFileOrder()` to list rows in spreadsheet order. |
+| `src/layouts/Base.astro` | The shell for every page: head, prototype note, header, footer, "not wired up yet" messages. |
+| `src/components/` | Shared pieces: header, footer, facility "Access and costs". |
+| `src/pages/` | One file per page, at the same path as its address. |
+| `src/scripts/` | Browser code: People search and filters, the Partner form. |
+| `src/styles/` | Shared BU styles, plus one file per page that needs more. |
 | `public/img/` | Photos and logos, served as they are. |
+| `scripts/` | Build checks (public data). |
 
-## Pages built so far
+## Pages
 
-- [x] People directory (`/people/`)
-- [ ] Home (until it's built, `/` sends visitors to People)
-- [ ] Nick Brown and Dr. Majumder profiles
-- [ ] Facilities, Micro-Analytical Facility, Chemistry labs, Breast Cancer lab, Knowledge Mobilization Suite
-- [ ] Equipment
-- [ ] Projects, What Were You Wearing?
+All the prototype's pages are ported and match it at desktop and phone widths.
 
-To port a page, copy its markup from the matching `<template id="p-…">` in `legacy/site/index.html`, use `Base.astro` for the shell, move its facts into `content/`, then add its route to `PORTED` in `src/lib/routes.ts`.
+| Address | Page | Content from |
+| --- | --- | --- |
+| `/` | Home | People counts from `records.csv`; old prototype links (`/#nick-brown`) are sent on to the new address |
+| `/people/` | People directory. Filters can be set by link: `?avail=Collaboration`, `?dept=Biology`, `?tag=…`, `?q=…` | `records.csv` |
+| `/people/nick-brown/`, `/people/mousumi-majumder/` | Researcher profiles | Page files |
+| `/equipment/` | Equipment | `equipment.csv` (filter counts are from the full inventory triage) |
+| `/facilities/` | Facilities | `facilities.csv` |
+| `/facilities/micro-analytical-facility/`, `/facilities/breast-cancer-lab/` | Tier 1 facilities | Page files; "Access and costs" from `records.csv` |
+| `/facilities/chemistry-labs/`, `/facilities/knowledge-mobilization-suite/` | Facility pages | Page files |
+| `/projects/`, `/projects/what-were-you-wearing/` | Projects | `projects.csv`; project page file |
+| `/partner/` | Partner with BU, with the "Describe your challenge" form (checks the entries, sends nothing) | Page file |
+
+To add a page: create it under `src/pages/`, add its route to `ROUTES` in `src/lib/routes.ts`, and link to it with `pageUrl()`.
+
+## Publishing
+
+The **Site build** workflow builds every pull request. Publishing replaces the live prototype on GitHub Pages, so it only runs by hand: Actions → Site build → Run workflow on `main`, with "deploy" ticked. Once it has run, set Settings → Pages to deploy from the `gh-pages` branch (it already does today).

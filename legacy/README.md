@@ -2,7 +2,7 @@
 
 This folder is a snapshot of every source the prototype site had before the move to a proper build in this repo. See the [site architecture plan](../docs/planning/site-architecture.md) for the move itself.
 
-**Don't edit these files.** They are the reference for porting each page, so they stay as they were. Pages are rebuilt from them, then this folder can be deleted.
+**Don't edit these files.** They are the reference the Astro pages were ported from. Every page is now ported (see [`site/README.md`](../site/README.md)); this folder can be deleted once the new site is published and checked.
 
 ## What's here
 

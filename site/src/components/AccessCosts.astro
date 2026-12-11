@@ -1,0 +1,52 @@
+---
+// "Access and costs" on Tier 1 facility pages. Filled from five records.csv columns
+// (access_who, rate_internal, rate_academic, rate_industry, booking). While all five are empty,
+// which is every row until the lab confirms them, it shows one line instead.
+import { getEntry } from 'astro:content';
+interface Props { record: string; email: string }
+const { record, email } = Astro.props;
+const entry = await getEntry('records', record);
+if (!entry) throw new Error(`AccessCosts: no row "${record}" in content/records.csv`);
+const r = entry.data;
+const rates = [['BU researchers', r.rate_internal], ['Other universities', r.rate_academic], ['Industry and community', r.rate_industry]] as const;
+const anyRate = rates.some(([, v]) => v);
+const filled = anyRate || r.access_who || r.booking;
+const ask = `mailto:${email}`;
+const LABEL = 'margin: 0 0 6px; font-family: Figtree, Calibri, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #005283';
+const BODY = 'margin: 0; font-size: 20px; line-height: 1.5';
+---
+<section id="costs" class="band wrap" aria-labelledby="costs-h" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; box-sizing: border-box">
+<div style="border-top: 1px solid #D4D4D4; padding-top: 48px">
+<h2 id="costs-h" class="h2" style="margin: 0 0 20px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.1; color: #003057; letter-spacing: -0.005em">Access and costs</h2>
+{!filled && (
+<p style="margin: 0; font-size: 21px; line-height: 1.5; max-width: 640px">Costs and booking are being confirmed with the lab. <a href={ask} style="font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; display: inline-flex; align-items: center; min-height: 44px">Ask about access</a>.</p>
+)}
+{filled && (
+<div class="ac" style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px 64px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 420px">
+{r.access_who && <div><h3 style={LABEL}>Who can use it</h3><p style={BODY}>{r.access_who}</p></div>}
+{r.booking && <div><h3 style={LABEL}>How to book</h3><p style={BODY}>{r.booking}</p></div>}
+<p style="margin: 8px 0 0"><a href={ask} style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; display: inline-flex; align-items: center; min-height: 44px">Ask about access</a></p>
+</div>
+{anyRate && (
+<div>
+<h3 style={LABEL}>Rates</h3>
+<table class="ac-rates" style="width: 100%; border-collapse: collapse; font-family: Figtree, Calibri, sans-serif">
+<thead><tr>{rates.map(([who]) => <th scope="col" style="text-align: left; padding: 14px 16px; background: #F5F5F5; border-bottom: 3px solid #EAAA00; font-size: 15px; font-weight: 500; color: #003057">{who}</th>)}</tr></thead>
+<tbody><tr>{rates.map(([who, v]) => <td data-who={who} style="padding: 18px 16px; border-bottom: 1px solid #D4D4D4; font-size: 20px; line-height: 1.35; color: #003057; vertical-align: top">{v || 'Ask'}</td>)}</tr></tbody>
+</table>
+</div>
+)}
+</div>
+)}
+</div>
+</section>
+
+<style is:global>
+@media (max-width: 800px) {
+  .ac { grid-template-columns: 1fr !important }
+  .ac-rates thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0) }
+  .ac-rates tr, .ac-rates td { display: block }
+  .ac-rates td::before { content: attr(data-who); display: block; font-size: 14px; color: #5C5C5C }
+}
+</style>

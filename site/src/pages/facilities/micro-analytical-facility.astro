@@ -2,6 +2,7 @@
 // Ported from the prototype page <template id="p-micro-analytical-facility"> in legacy/site/index.html.
 import Base from '../../layouts/Base.astro';
 import { asset, pageUrl } from '../../lib/routes';
+import AccessCosts from '../../components/AccessCosts.astro';
 ---
 <Base title={'Micro-Analytical Facility'} current="Facilities">
 <nav aria-label="Breadcrumb" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040"><a href={pageUrl('facilities')}>Facilities</a> / <a href="#">Brodie Building</a> / Micro-Analytical Facility</nav>
@@ -160,13 +161,7 @@ import { asset, pageUrl } from '../../lib/routes';
 </div>
 </section>
 
-<section id="costs" class="band wrap" aria-labelledby="costs-h" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; box-sizing: border-box">
-<div style="border-top: 1px solid #D4D4D4; padding-top: 48px">
-<h2 id="costs-h" class="h2" style="margin: 0 0 20px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.1; color: #003057; letter-spacing: -0.005em">Access and costs</h2>
-<p style="margin: 0; font-size: 21px; line-height: 1.5; max-width: 640px">Costs and booking are being confirmed with the lab. <a href="mailto:baiga@brandonu.ca" style="font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; display: inline-flex; align-items: center; min-height: 44px">Ask about access</a>.</p>
-
-</div>
-</section>
+<AccessCosts record="maf" email="baiga@brandonu.ca" />
 
 <section id="access" style="background: #EAAA00; color: #003057">
 <div class="band wrap" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">

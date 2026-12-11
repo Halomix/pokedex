@@ -1,12 +1,17 @@
-// The site's content. Today it is one spreadsheet (content/records.csv); more collections
-// (equipment, projects, services) join here as the content model grows (PLAN.md §3).
-import { defineCollection } from 'astro:content';
+// The site's content: one spreadsheet per kind of thing in content/ (PLAN.md §3).
+// Every schema is an allow-list (.strict()): a column that isn't named here stops the build.
+import { defineCollection, reference } from 'astro:content';
 import { file } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { csvRecords } from './lib/csv';
+import { ROUTES } from './lib/routes';
 
 const url = z.union([z.literal(''), z.url({ protocol: /^https?$/ })]);
 const text = z.string().default('');
+const yes = z.enum(['', 'yes']).transform(v => v === 'yes');
+const photo = z.string().regex(/^[\w.-]*$/, 'a file name from site/public/img, no folders').default('');
+// A page on this site, by route name (src/lib/routes.ts). Empty when the page isn't built yet.
+const page = z.union([z.literal(''), z.enum(Object.keys(ROUTES) as [string, ...string[]])]).default('');
 
 // Public data only (PLAN.md §2). The schema is an allow-list: a column that isn't named here
 // never reaches a page, so serial numbers, asset tags or costs can't leak in by accident.
@@ -14,6 +19,7 @@ const records = defineCollection({
   loader: file('../content/records.csv', { parser: csvRecords }),
   schema: z.object({
     id: z.string(),
+    row: z.number(),
     type: z.enum(['researcher', 'facility']),
     name: z.string().min(1),
     role_or_location: text,
@@ -23,14 +29,71 @@ const records = defineCollection({
     email: z.union([z.literal(''), z.email()]),
     website: url, instagram: url, linkedin: url, x: url, youtube: url, orcid: url,
     google_scholar: url, researchgate: url, page_url: url,
-    photo: z.string().regex(/^[\w.-]*$/, 'a file name from site/public/img, no folders').default(''),
+    photo,
     research_interests: text,
     research_area: text,
     keywords: text,
     available_for: text,
     fields: text,
     media_formats: text,
+    // Facility access and costs (Tier 1 pages). Leave empty until the lab confirms them.
+    access_who: text, rate_internal: text, rate_academic: text, rate_industry: text, booking: text,
   }).strict(),
 });
 
-export const collections = { records };
+// Labs, spaces and research centres on the Facilities page (content/facilities.csv).
+// kind: profile = full card with photo; short = listed under a building; centre = research centre row.
+const facilities = defineCollection({
+  loader: file('../content/facilities.csv', { parser: csvRecords }),
+  schema: z.object({
+    id: z.string(),
+    row: z.number(),
+    name: z.string().min(1),
+    kind: z.enum(['profile', 'short', 'centre']),
+    department: text,
+    summary: text,
+    page,
+    photo,
+    photo_alt: text,
+    photo_note: text,          // shown in the grey box while there is no photo
+    wide: yes,                 // card spans two columns
+    group: text,               // short: the building heading it sits under
+    column: z.enum(['', '1', '2']).default(''),
+    short_name: text,          // centre: name used in the link's label
+    website: url,
+  }).strict(),
+});
+
+// Showcase equipment on the Equipment page (content/equipment.csv). Public fields only (PLAN.md §2):
+// never serial numbers, asset tags or costs. `facility` must be an id in facilities.csv.
+const equipment = defineCollection({
+  loader: file('../content/equipment.csv', { parser: csvRecords }),
+  schema: z.object({
+    id: z.string(),
+    row: z.number(),
+    name: z.string().min(1),
+    summary: text,
+    make_model: text,
+    facility: z.union([z.literal('').transform(() => undefined), reference('facilities')]).optional(),
+    building: text,
+    unit: text,
+    access: z.enum(['Paid service', 'Collaboration', 'Bookable', 'Teaching use only', 'On display', 'Ask the department']),
+  }).strict(),
+});
+
+// Projects (content/projects.csv). sample = yes marks a design placeholder, to be replaced by a real project.
+const projects = defineCollection({
+  loader: file('../content/projects.csv', { parser: csvRecords }),
+  schema: z.object({
+    id: z.string(),
+    row: z.number(),
+    title: z.string().min(1),
+    department: text,
+    summary: text,
+    people: text,
+    page,
+    sample: yes,
+  }).strict(),
+});
+
+export const collections = { records, facilities, equipment, projects };

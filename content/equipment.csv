@@ -1,0 +1,13 @@
+id,name,summary,make_model,facility,building,unit,access
+scanning-electron-microscope,Scanning electron microscope,Images surfaces at very high magnification and maps the elements in them.,JEOL JSM-6390LV,micro-analytical-facility,,,Paid service
+nmr-spectrometer-60-mhz,NMR spectrometer (60 MHz),Works out the structure of organic molecules.,Varian EM-360L,chemistry-labs,,,Ask the department
+virtual-dissection-table,Virtual dissection table,A life-size touchscreen for exploring human anatomy in 3D.,Anatomage,,Brodie Building,Faculty of Science,Teaching use only
+x-ray-diffractometer,X-ray diffractometer,Identifies the minerals and crystals in a powdered sample.,Rigaku MiniFlex,,Brodie Building,Department of Geology,Ask the department
+gravity-meter,Gravity meter,Measures tiny changes in gravity to map what lies underground.,LaCoste & Romberg,,Brodie Building,Department of Geology,Ask the department
+eye-tracker,Eye tracker,"Records where people look on a screen, for reading and attention studies.",Tobii Pro Fusion,,Brodie Building,Physics and Astronomy,Ask the department
+bioreactor-7-5-litre,Bioreactor (7.5 litre),Grows cells and microbes under tightly controlled conditions.,BioFlo 310,,Brodie Building,Department of Biology,Ask the department
+swimming-respirometer,Swimming respirometer,Measures how much oxygen fish use as they swim.,,,Brodie Building,Department of Biology,Ask the department
+mass-spectrometer,Mass spectrometer,Identifies molecules by their mass.,Bruker HCT Ultra,,Brodie Building,Environmental and Life Sciences,Ask the department
+patient-simulator,Patient simulator,A full-size manikin for practising nursing care.,Laerdal Nursing Anne,,Clark Hall,Faculty of Health Studies,Teaching use only
+concert-grand-piano,Concert grand piano,A nine-foot concert grand used for performance and teaching.,Steinway & Sons Model D,,QE II Music Building,School of Music,Ask the department
+polar-bear,Polar bear,A mounted polar bear from the natural history collection.,Natural history display,,Brodie Building,Natural history collection,On display

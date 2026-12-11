@@ -16,11 +16,18 @@ export function parseCSV(text: string): string[][] {
   return rows.filter(r => r.some(x => x.trim() !== ''));
 }
 
-/** CSV text -> one object per row, keyed by the header row, values trimmed. Rows without an id are skipped. */
-export function csvRecords(text: string): Record<string, string>[] {
+/** CSV text -> one object per row, keyed by the header row, values trimmed. Rows without an id are skipped.
+ *  `row` is the row's place in the file (1 = first), because collections come back sorted by id: use inFileOrder(). */
+export function csvRecords(text: string): Record<string, string | number>[] {
   const [head, ...body] = parseCSV(text);
   const cols = head.map(h => h.trim());
   return body
     .map(r => Object.fromEntries(cols.map((c, i) => [c, (r[i] || '').trim()])))
-    .filter(r => r.id);
+    .filter(r => r.id)
+    .map((r, i) => ({ ...r, row: i + 1 }));
+}
+
+/** Entries in the order their rows appear in the spreadsheet. */
+export function inFileOrder<T extends { data: { row: number } }>(entries: T[]): T['data'][] {
+  return [...entries].sort((a, b) => a.data.row - b.data.row).map(e => e.data);
 }

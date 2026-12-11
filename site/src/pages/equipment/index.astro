@@ -1,7 +1,16 @@
 ---
 // Ported from the prototype page <template id="p-equipment"> in legacy/site/index.html.
 import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
 import { asset, pageUrl } from '../../lib/routes';
+import { inFileOrder } from '../../lib/csv';
+
+// Showcase items from content/equipment.csv, in file order.
+const items = inFileOrder(await getCollection('equipment'));
+const facilities = new Map((await getCollection('facilities')).map(f => [f.id, f.data.name]));
+const facilityName = (id: string) => facilities.get(id) ?? id;
+// The filter counts and "of 376" are from the full inventory triage (PLAN.md §1), not from equipment.csv.
+// They stay as written until the triaged list is imported.
 ---
 <Base title={'Equipment'} current="Equipment">
 <section class="wrap hero-sec" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
@@ -83,225 +92,27 @@ import { asset, pageUrl } from '../../lib/routes';
 
 <section aria-label="Results" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
 <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 2px solid #003057; font-family: Figtree, Calibri, sans-serif">
-<p style="margin: 0; font-size: 17px">Showing 12 of 376 items</p>
+<p style="margin: 0; font-size: 17px">Showing {items.length} of 376 items</p>
 <label style="display: flex; gap: 10px; align-items: center; font-size: 16px">Sort by <select style="font: 16px Figtree, Calibri, sans-serif; padding: 8px 10px; border: 1px solid #6B6B6B; background: #FFFFFF; color: #404040; min-height: 44px"><option>Most relevant</option><option>Name A to Z</option><option>Building</option></select></label>
 </div>
 <ul style="margin: 0; padding: 0; list-style: none">
 
+{items.map(e => (
 <li class="eq-row" style="padding: 22px 0; border-bottom: 1px solid #D4D4D4; display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px 32px; align-items: start">
 <div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<a class="eq-name" href={pageUrl('micro-analytical-facility')} style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #003057; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start">Scanning electron microscope</a>
-<span style="font-size: 18px; line-height: 1.45">Images surfaces at very high magnification and maps the elements in them.</span>
-
-<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">JEOL JSM-6390LV</span>
-
-
-<span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 16px; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap"><span>In the</span><a href={pageUrl('micro-analytical-facility')} style="display: inline-flex; align-items: center; gap: 4px; min-height: 44px">Micro-Analytical Facility<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a></span>
-
-
+<a class="eq-name" href={e.facility ? pageUrl(e.facility.id) : '#'} style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #003057; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start">{e.name}</a>
+<span style="font-size: 18px; line-height: 1.45">{e.summary}</span>
+{e.make_model && <span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">{e.make_model}</span>}
+{e.facility
+  ? <span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 16px; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap"><span>In the</span><a href={pageUrl(e.facility.id)} style="display: inline-flex; align-items: center; gap: 4px; min-height: 44px">{facilityName(e.facility.id)}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a></span>
+  : <span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">{e.building}<span aria-hidden="true" style="display:inline-block;width:1px;height:11px;background:#9AA6B2;margin:0 8px;vertical-align:-1px"></span>{e.unit}</span>}
 </div>
 <div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
-<span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">Paid service</span>
+<span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">{e.access}</span>
 <a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
 </div>
 </li>
-
-<li class="eq-row" style="padding: 22px 0; border-bottom: 1px solid #D4D4D4; display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px 32px; align-items: start">
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<a class="eq-name" href={pageUrl('chemistry-labs')} style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #003057; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start">NMR spectrometer (60 MHz)</a>
-<span style="font-size: 18px; line-height: 1.45">Works out the structure of organic molecules.</span>
-
-<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Varian EM-360L</span>
-
-
-<span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 16px; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap"><span>In the</span><a href={pageUrl('chemistry-labs')} style="display: inline-flex; align-items: center; gap: 4px; min-height: 44px">Chemistry instrument labs<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg></a></span>
-
-
-</div>
-<div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
-<span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">Ask the department</span>
-<a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
-</div>
-</li>
-
-<li class="eq-row" style="padding: 22px 0; border-bottom: 1px solid #D4D4D4; display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px 32px; align-items: start">
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<a class="eq-name" href="#" style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #003057; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start">Virtual dissection table</a>
-<span style="font-size: 18px; line-height: 1.45">A life-size touchscreen for exploring human anatomy in 3D.</span>
-
-<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Anatomage</span>
-
-
-
-<span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Brodie Building<span aria-hidden="true" style="display:inline-block;width:1px;height:11px;background:#9AA6B2;margin:0 8px;vertical-align:-1px"></span>Faculty of Science</span>
-
-</div>
-<div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
-<span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">Teaching use only</span>
-<a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
-</div>
-</li>
-
-<li class="eq-row" style="padding: 22px 0; border-bottom: 1px solid #D4D4D4; display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px 32px; align-items: start">
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<a class="eq-name" href="#" style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #003057; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start">X-ray diffractometer</a>
-<span style="font-size: 18px; line-height: 1.45">Identifies the minerals and crystals in a powdered sample.</span>
-
-<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Rigaku MiniFlex</span>
-
-
-
-<span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Brodie Building<span aria-hidden="true" style="display:inline-block;width:1px;height:11px;background:#9AA6B2;margin:0 8px;vertical-align:-1px"></span>Department of Geology</span>
-
-</div>
-<div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
-<span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">Ask the department</span>
-<a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
-</div>
-</li>
-
-<li class="eq-row" style="padding: 22px 0; border-bottom: 1px solid #D4D4D4; display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px 32px; align-items: start">
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<a class="eq-name" href="#" style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #003057; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start">Gravity meter</a>
-<span style="font-size: 18px; line-height: 1.45">Measures tiny changes in gravity to map what lies underground.</span>
-
-<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">LaCoste &amp; Romberg</span>
-
-
-
-<span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Brodie Building<span aria-hidden="true" style="display:inline-block;width:1px;height:11px;background:#9AA6B2;margin:0 8px;vertical-align:-1px"></span>Department of Geology</span>
-
-</div>
-<div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
-<span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">Ask the department</span>
-<a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
-</div>
-</li>
-
-<li class="eq-row" style="padding: 22px 0; border-bottom: 1px solid #D4D4D4; display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px 32px; align-items: start">
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<a class="eq-name" href="#" style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #003057; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start">Eye tracker</a>
-<span style="font-size: 18px; line-height: 1.45">Records where people look on a screen, for reading and attention studies.</span>
-
-<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Tobii Pro Fusion</span>
-
-
-
-<span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Brodie Building<span aria-hidden="true" style="display:inline-block;width:1px;height:11px;background:#9AA6B2;margin:0 8px;vertical-align:-1px"></span>Physics and Astronomy</span>
-
-</div>
-<div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
-<span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">Ask the department</span>
-<a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
-</div>
-</li>
-
-<li class="eq-row" style="padding: 22px 0; border-bottom: 1px solid #D4D4D4; display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px 32px; align-items: start">
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<a class="eq-name" href="#" style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #003057; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start">Bioreactor (7.5 litre)</a>
-<span style="font-size: 18px; line-height: 1.45">Grows cells and microbes under tightly controlled conditions.</span>
-
-<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">BioFlo 310</span>
-
-
-
-<span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Brodie Building<span aria-hidden="true" style="display:inline-block;width:1px;height:11px;background:#9AA6B2;margin:0 8px;vertical-align:-1px"></span>Department of Biology</span>
-
-</div>
-<div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
-<span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">Ask the department</span>
-<a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
-</div>
-</li>
-
-<li class="eq-row" style="padding: 22px 0; border-bottom: 1px solid #D4D4D4; display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px 32px; align-items: start">
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<a class="eq-name" href="#" style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #003057; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start">Swimming respirometer</a>
-<span style="font-size: 18px; line-height: 1.45">Measures how much oxygen fish use as they swim.</span>
-
-
-
-<span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Brodie Building<span aria-hidden="true" style="display:inline-block;width:1px;height:11px;background:#9AA6B2;margin:0 8px;vertical-align:-1px"></span>Department of Biology</span>
-
-</div>
-<div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
-<span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">Ask the department</span>
-<a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
-</div>
-</li>
-
-<li class="eq-row" style="padding: 22px 0; border-bottom: 1px solid #D4D4D4; display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px 32px; align-items: start">
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<a class="eq-name" href="#" style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #003057; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start">Mass spectrometer</a>
-<span style="font-size: 18px; line-height: 1.45">Identifies molecules by their mass.</span>
-
-<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Bruker HCT Ultra</span>
-
-
-
-<span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Brodie Building<span aria-hidden="true" style="display:inline-block;width:1px;height:11px;background:#9AA6B2;margin:0 8px;vertical-align:-1px"></span>Environmental and Life Sciences</span>
-
-</div>
-<div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
-<span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">Ask the department</span>
-<a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
-</div>
-</li>
-
-<li class="eq-row" style="padding: 22px 0; border-bottom: 1px solid #D4D4D4; display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px 32px; align-items: start">
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<a class="eq-name" href="#" style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #003057; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start">Patient simulator</a>
-<span style="font-size: 18px; line-height: 1.45">A full-size manikin for practising nursing care.</span>
-
-<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Laerdal Nursing Anne</span>
-
-
-
-<span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Clark Hall<span aria-hidden="true" style="display:inline-block;width:1px;height:11px;background:#9AA6B2;margin:0 8px;vertical-align:-1px"></span>Faculty of Health Studies</span>
-
-</div>
-<div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
-<span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">Teaching use only</span>
-<a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
-</div>
-</li>
-
-<li class="eq-row" style="padding: 22px 0; border-bottom: 1px solid #D4D4D4; display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px 32px; align-items: start">
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<a class="eq-name" href="#" style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #003057; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start">Concert grand piano</a>
-<span style="font-size: 18px; line-height: 1.45">A nine-foot concert grand used for performance and teaching.</span>
-
-<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Steinway &amp; Sons Model D</span>
-
-
-
-<span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">QE II Music Building<span aria-hidden="true" style="display:inline-block;width:1px;height:11px;background:#9AA6B2;margin:0 8px;vertical-align:-1px"></span>School of Music</span>
-
-</div>
-<div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
-<span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">Ask the department</span>
-<a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
-</div>
-</li>
-
-<li class="eq-row" style="padding: 22px 0; border-bottom: 1px solid #D4D4D4; display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px 32px; align-items: start">
-<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
-<a class="eq-name" href="#" style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #003057; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start">Polar bear</a>
-<span style="font-size: 18px; line-height: 1.45">A mounted polar bear from the natural history collection.</span>
-
-<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Natural history display</span>
-
-
-
-<span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">Brodie Building<span aria-hidden="true" style="display:inline-block;width:1px;height:11px;background:#9AA6B2;margin:0 8px;vertical-align:-1px"></span>Natural history collection</span>
-
-</div>
-<div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
-<span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">On display</span>
-<a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
-</div>
-</li>
-
+))}
 </ul>
 <a class="btn-ghost" href="#" style="align-self: center; margin-top: 32px; border: 1px solid #003057; color: #003057; text-decoration: none; font-family: Figtree, Calibri, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Show more</a>
 </section>

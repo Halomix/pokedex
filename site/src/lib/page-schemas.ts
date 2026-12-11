@@ -134,6 +134,23 @@ const microAnalyticalFacility = obj({
   updated: str,
 });
 
-export const pageSchema = z.discriminatedUnion('page', [nickBrown, mousumiMajumder, breastCancerLab, microAnalyticalFacility]);
+const chemistryLabs = obj({
+  page: z.literal('chemistry-labs'),
+  breadcrumb: strs,
+  kind: str,
+  department: str,
+  lead: str,
+  facts: z.array(labeled),
+  button: str,
+  about: str,
+  equipment: z.array(obj({ name: str, text: str, make: str })),
+  coming_soon: obj({ text: str, link: str }),
+  ask: obj({ heading: str, text: str, button: str }),
+  find_it: obj({ heading: str, text: str }),
+  nearby: obj({ heading: str, list: z.array(obj({ name: str, facility: route.optional() })) }),
+  updated: str,
+});
+
+export const pageSchema = z.discriminatedUnion('page', [nickBrown, mousumiMajumder, breastCancerLab, microAnalyticalFacility, chemistryLabs]);
 export type PageText = z.infer<typeof pageSchema>;
 export { photo, chip, link, quote, named, awaiting, labeled, obj, strs, file, route, url };

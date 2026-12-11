@@ -1,9 +1,11 @@
 #!/usr/bin/env node
 // "Fill it in once, use it everywhere": reads content/records.csv and
 //   1. writes each person/facility into the website page sources (between /*records:start*/ ... /*records:end*/)
-//   2. writes a one-page printable flyer for every row: docs/flyers/<id>.html and <id>.pdf
+//   2. writes a one-page printable flyer for every row that has a page_url: docs/flyers/<id>.html and <id>.pdf
+//      (rows without a page_url, such as the researcher directory, only get a flyer with --all-flyers)
+//   3. exports loadRecords() so the website build can feed the People directory from the same list
 //
-// Usage: node pipeline/records.js [--pages <folder of .dc.html pages>] [--csv <file>] [--out <flyer folder>] [--no-flyers]
+// Usage: node pipeline/records.js [--pages <folder of .dc.html pages>] [--csv <file>] [--out <flyer folder>] [--no-flyers] [--all-flyers]
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > -1 ? process.argv[i + 1] : d; };
@@ -36,8 +38,11 @@ function parseCSV(text) {
   if (f !== '' || row.length) { row.push(f); rows.push(row); }
   return rows.filter(r => r.some(x => x.trim() !== ''));
 }
-function loadRecords() {
-  const [head, ...body] = parseCSV(fs.readFileSync(CSV, 'utf8'));
+// Columns that only the People directory uses. They are kept out of the JSON written into the website pages
+// (so those pages stay exactly as before) and out of the flyers.
+const DIRECTORY_COLS = ['research_interests', 'research_area', 'keywords', 'available_for', 'fields'];
+function loadRecords(csvFile = CSV) {
+  const [head, ...body] = parseCSV(fs.readFileSync(csvFile, 'utf8'));
   const cols = head.map(h => h.trim());
   const out = {};
   for (const r of body) {
@@ -58,7 +63,9 @@ function writePages(recs) {
     const re = /\/\*records:start\*\/[\s\S]*?\/\*records:end\*\//;
     if (!re.test(s)) { console.warn(`! ${file}: no records markers, skipped`); continue; }
     for (const id of m.ids) if (!recs[id]) throw new Error(`${file} needs row "${id}" in records.csv`);
-    const val = m.single ? recs[m.ids[0]] : Object.fromEntries(m.ids.map(id => [id, recs[id]]));
+    // photo is only used by the directory (the pages have their own pictures), so it is blanked here too
+    const slim = r => Object.fromEntries(Object.entries(r).filter(([k]) => !DIRECTORY_COLS.includes(k)).map(([k, v]) => [k, k === 'photo' ? '' : v]));
+    const val = m.single ? slim(recs[m.ids[0]]) : Object.fromEntries(m.ids.map(id => [id, slim(recs[id])]));
     const json = JSON.stringify(val, null, 2).replace(/<\//g, '<\\/').replace(/\n/g, '\n    ');
     s = s.replace(re, () => `/*records:start*/ ${json} /*records:end*/`);
     fs.writeFileSync(p, s);
@@ -140,6 +147,7 @@ async function writeFlyers(recs) {
   const { chromium } = require('/opt/node22/lib/node_modules/playwright');
   const b = await chromium.launch();
   for (const r of Object.values(recs)) {
+    if (!r.page_url && !process.argv.includes('--all-flyers')) continue;
     const html = path.join(OUT, r.id + '.html');
     fs.writeFileSync(html, flyerHTML(r));
     const pg = await b.newPage();
@@ -151,7 +159,8 @@ async function writeFlyers(recs) {
   await b.close();
 }
 
-(async () => {
+module.exports = { loadRecords, parseCSV };
+if (require.main === module) (async () => {
   const recs = loadRecords();
   writePages(recs);
   if (!process.argv.includes('--no-flyers')) await writeFlyers(recs);

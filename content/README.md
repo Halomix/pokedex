@@ -3,7 +3,8 @@
 1. Open `content/records.csv` in Excel or Google Sheets. One row per person or facility, one column per fact.
 2. Edit a cell (or paste a full web address into a social column such as `linkedin`). Empty cells are fine.
 3. Save as CSV (keep the same file name), then run `node pipeline/records.js` from the project folder.
-4. A one-page printable flyer per row (`docs/flyers/<id>.pdf`) refills. To refill the website pages too, add `--pages <the site pages folder>` to the command.
+4. A one-page printable flyer per row that has a `page_url` (`docs/flyers/<id>.pdf`) refills. Rows without one, such as the directory researchers, only get a flyer if you add `--all-flyers`. To refill the website pages too, add `--pages <the site pages folder>` to the command.
 5. `short_description` feeds cards and flyers; `intro` is the opening line on a facility page.
 6. Only public work information belongs here: no room numbers, serial numbers, prices or personal phone numbers.
 7. `content/site.csv` holds BU-wide accounts (Instagram, etc.), for later use.
+8. The website's People directory lists every row with `type` = `researcher`. Extra columns for it (all optional): `research_interests` (the bio, as published by BU), `research_area`, `keywords` (separated by `;`), `available_for` (separated by `;`, for example `Media enquiries;Collaboration`), `fields` (departments, separated by `;`) and `photo` (a file name from the site's `img` folder; empty shows the person's initials). Leave `available_for` empty if it is not known. A `page_url` ending in `#some-page` links the row to that profile page; otherwise the name links to `website`.

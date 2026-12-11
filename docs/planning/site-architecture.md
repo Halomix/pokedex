@@ -26,7 +26,7 @@ Every change meant patching a built file, and a pivot meant starting over.
 ## Phases
 
 1. **Rescue** ✅ Every existing source copied into [`legacy/`](../../legacy/README.md), frozen.
-2. **Rebuild.** Scaffold Astro and port pages one at a time, People directory first (already fed by `records.csv`). Compare each page with the legacy one. Switch to the Actions deploy only when all pages are ported. Real URLs replace `#` links, with redirects for old links that were shared.
+2. **Rebuild** (in progress: Astro set up in [`site/`](../../site/README.md), People directory ported). Scaffold Astro and port pages one at a time, People directory first (already fed by `records.csv`). Compare each page with the legacy one. Switch to the Actions deploy only when all pages are ported. Real URLs replace `#` links, with redirects for old links that were shared.
 3. **Content model.** Split data into the collections above. Flyers build from the same data.
 4. **Editing for non-coders.** Git-based editor, or a headless CMS if hosting goes that way.
 

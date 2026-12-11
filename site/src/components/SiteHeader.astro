@@ -1,0 +1,28 @@
+---
+// Top bar on every page. `current` underlines one menu item.
+import { asset, pageUrl } from '../lib/routes';
+interface Props { current?: 'People' | 'Equipment' | 'Facilities' | 'Projects' }
+const { current } = Astro.props;
+const NAV = [
+  ['People', 'people'],
+  ['Equipment', 'equipment'],
+  ['Facilities', 'facilities'],
+  ['Projects', 'projects'],
+] as const;
+const ON = 'color: #003057; text-decoration: none; font-weight: 600; box-shadow: inset 0 -3px 0 #EAAA00';
+const OFF = 'color: #404040; text-decoration: none';
+---
+<header style="background: #FFFFFF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif">
+<div style="display: flex; align-items: center; gap: 16px">
+<a href={pageUrl('home')} style="display: block; line-height: 0"><img src={asset('img/logo-navy.png')} alt="Brandon University" style="display: block; height: 44px; width: auto"></a>
+<span aria-hidden="true" style="width: 1px; height: 32px; background: #D0D0D0"></span>
+<a href={pageUrl('home')} style="font-size: 14px; font-weight: 500; letter-spacing: 0.075em; text-transform: uppercase; color: #003057; text-decoration: none">Research</a>
+</div>
+<nav class="main-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
+{NAV.map(([label, route]) => (
+  <a class="nav-link" href={pageUrl(route)} aria-current={current === label ? 'page' : undefined} style={current === label ? ON : OFF}>{label}</a>
+))}
+</nav>
+</div>
+</header>

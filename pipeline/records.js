@@ -15,14 +15,14 @@ const PAGES = arg('--pages', process.env.RECORDS_PAGES || '');
 
 // Which page gets which row. "rec" = one row; "recs" = several rows keyed by id.
 const PAGE_MAP = {
-  'Main.dc.html': { ids: ['nick-brown'], single: true },
+  'Main.dc.html': { ids: ['nick-brown'], single: true, profile: true },
   'FacilityTier1.dc.html': { ids: ['maf'], single: true },
-  'Majumder.dc.html': { ids: ['mousumi-majumder'], single: true },
+  'Majumder.dc.html': { ids: ['mousumi-majumder'], single: true, profile: true },
   'MajumderLab.dc.html': { ids: ['breast-cancer-lab'], single: true },
   'FacilitiesIndex.dc.html': { ids: ['kms', 'maf'], single: false },
 };
 const SOCIAL = [['linkedin', 'LinkedIn'], ['instagram', 'Instagram'], ['x', 'X'], ['youtube', 'YouTube'], ['orcid', 'ORCID']];
-const URL_COLS = ['website', 'instagram', 'linkedin', 'x', 'youtube', 'orcid', 'page_url'];
+const URL_COLS = ['website', 'instagram', 'linkedin', 'x', 'youtube', 'orcid', 'google_scholar', 'researchgate', 'page_url'];
 
 function parseCSV(text) {
   text = text.replace(/^﻿/, '');
@@ -41,6 +41,9 @@ function parseCSV(text) {
 // Columns that only the People directory uses. They are kept out of the JSON written into the website pages
 // (so those pages stay exactly as before) and out of the flyers.
 const DIRECTORY_COLS = ['research_interests', 'research_area', 'keywords', 'available_for', 'fields'];
+// Columns only the two researcher profile pages use (Links and Media in the side panel). Other pages and the
+// flyers do not get them, so their output is unchanged.
+const PROFILE_COLS = ['google_scholar', 'researchgate', 'media_formats'];
 function loadRecords(csvFile = CSV) {
   const [head, ...body] = parseCSV(fs.readFileSync(csvFile, 'utf8'));
   const cols = head.map(h => h.trim());
@@ -64,7 +67,7 @@ function writePages(recs) {
     if (!re.test(s)) { console.warn(`! ${file}: no records markers, skipped`); continue; }
     for (const id of m.ids) if (!recs[id]) throw new Error(`${file} needs row "${id}" in records.csv`);
     // photo is only used by the directory (the pages have their own pictures), so it is blanked here too
-    const slim = r => Object.fromEntries(Object.entries(r).filter(([k]) => !DIRECTORY_COLS.includes(k)).map(([k, v]) => [k, k === 'photo' ? '' : v]));
+    const slim = r => Object.fromEntries(Object.entries(r).filter(([k]) => !DIRECTORY_COLS.includes(k) && (m.profile || !PROFILE_COLS.includes(k))).map(([k, v]) => [k, k === 'photo' ? '' : v]));
     const val = m.single ? slim(recs[m.ids[0]]) : Object.fromEntries(m.ids.map(id => [id, slim(recs[id])]));
     const json = JSON.stringify(val, null, 2).replace(/<\//g, '<\\/').replace(/\n/g, '\n    ');
     s = s.replace(re, () => `/*records:start*/ ${json} /*records:end*/`);

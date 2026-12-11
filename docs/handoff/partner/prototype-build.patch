@@ -1,0 +1,208 @@
+--- /tmp/claude-0/s/454355460746/scratchpad/backups/before-partner/build/build.js	2026-12-11 16:06:48.362624399 +0000
++++ build.js	2026-12-11 16:14:30.422688606 +0000
+@@ -15,6 +15,16 @@
+   '955fe569c5741ab95a055932e71806ec': 'bccmrl-plaque.jpg', '4adcc721f4f7fb53311ba4fc67d3d3ec': 'bccmrl-group.jpg',
+   'b2764d04086f7d468e3f3fc66f93450f': 'majumder-lab.jpg',
+ };
++const HOME_CSS = `
++.aud:hover .card-title{text-decoration:underline;text-underline-offset:4px}
++.aud:hover .aud-go{text-decoration:underline;text-underline-offset:3px}
++.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;background:#FFFFFF;color:#003057;border:1.5px solid #003057;font:600 15px Figtree,Calibri,sans-serif;text-decoration:none}
++.chip:hover{background:#ECECEC}
++.chip-n{font-weight:400;color:#5C5C5C;font-variant-numeric:tabular-nums}
++.chip-all{padding:0 8px;background:transparent;border-color:transparent;color:#005283;text-decoration:underline;text-underline-offset:3px}
++.chip-all:hover{background:transparent;color:#003057}
++.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
++`;
+ const ROUTES = {
+   'Main.dc.html': 'nick-brown', 'FacilitiesIndex.dc.html': 'facilities', 'FacilityTier1.dc.html': 'micro-analytical-facility',
+   'FacilityTier2.dc.html': 'chemistry-labs', 'EquipmentList.dc.html': 'equipment', 'ProjectsIndex.dc.html': 'projects',
+@@ -60,6 +70,13 @@
+     const site = [...h.querySelectorAll('a')].find(a => /site name/i.test(a.textContent));
+     if (site) { site.textContent = 'Research'; site.setAttribute('href', '#home'); }
+     for (const a of h.querySelectorAll('nav a')) a.setAttribute('href', '#' + a.textContent.trim().toLowerCase());
++    // Partner with BU: one extra item at the end of the main menu on every page (the router marks the current one)
++    const nav = h.querySelector('nav');
++    if (nav) {
++      const p = nav.querySelector('a:last-of-type').cloneNode(true);
++      p.textContent = 'Partner with BU'; p.setAttribute('href', '#partner'); p.removeAttribute('aria-current');
++      p.setAttribute('style', 'color: #404040; text-decoration: none'); nav.append(p);
++    }
+   }
+   return {css, html: root.innerHTML.trim()};
+ }
+@@ -85,7 +102,19 @@
+   const tail = pj.slice(pj.indexOf('<footer'));
+   const frame = mid => pj.slice(0, pj.indexOf('<header')) + header + mid + tail;
+   const tile = (href, title, text) => `<a class="card" href="#${href}" style="display:flex;flex-direction:column;gap:8px;padding:24px 0;border-top:3px solid #003057;text-decoration:none;color:#404040"><span class="card-title" style="font-family:Figtree,Calibri,sans-serif;font-size:24px;color:#003057">${title} &#8250;</span><span style="font-size:18px;line-height:1.45">${text}</span></a>`;
+-  pages.home = {css: pages.projects.css, html: frame(`
++  const PEOPLE = require('./people.js').loadPeople();
++  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
++  const tally = {};
++  for (const p of PEOPLE) for (const u of p.units) tally[u] = (tally[u] || 0) + 1;
++  const fields = Object.entries(tally).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8).map(([name, n]) => ({name, n}));
++  const nAvail = v => PEOPLE.filter(p => p.avail.includes(v)).length;
++  const aud = [
++    {title: 'Business and industry', href: '#partner', go: 'Partner with BU', text: 'Bring us a problem. We will connect you with the right researcher, lab or student team.'},
++    {title: 'Media', href: '#people?avail=' + encodeURIComponent('Media enquiries'), go: 'See available researchers', text: `Find researchers who take media enquiries. ${nAvail('Media enquiries')} are listed.`},
++    {title: 'Students', href: '#people', go: 'Browse researchers', text: 'Find researchers in your field.'},
++    {title: 'Researchers and collaborators', href: '#people?avail=Collaboration', go: 'See open collaborators', text: `Find colleagues who are open to collaboration. ${nAvail('Collaboration')} are listed.`},
++  ];
++  pages.home = {css: pages.projects.css + HOME_CSS, html: frame(`
+ <section class="on-navy" style="background:#003057;color:#FFFFFF">
+ <div class="wrap hero-pad" style="max-width:1200px;margin:0 auto;padding:72px 32px 80px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px 56px;align-items:center"><div style="display:flex;flex-direction:column;gap:22px">
+ <h1 class="h1" style="margin:0;font-family:Figtree,Calibri,sans-serif;font-weight:300;font-size:60px;line-height:1.05;max-width:16ch">Work with Brandon University researchers</h1>
+@@ -101,9 +130,24 @@
+ ${tile('equipment', 'Equipment', 'Search instruments and tools across campus, from microscopes to recording gear.')}
+ ${tile('facilities', 'Facilities', 'Labs and spaces, with the services they offer to partners and the public.')}
+ ${tile('projects', 'Projects', 'Research under way and recently finished, with the people behind it.')}
+-</main>`)};
++</main>
++<section class="who" aria-labelledby="who-h" style="background:#F5F5F5">
++<div class="wrap main-pad" style="max-width:1200px;margin:0 auto;padding:64px 32px 72px;font-family:Figtree,Calibri,sans-serif">
++<h2 id="who-h" class="h2" style="margin:0 0 8px;font-weight:300;font-size:32px;line-height:1.1;color:#003057;letter-spacing:-0.005em">Who are you?</h2>
++<p style="margin:0 0 32px;font-family:'Crimson Text',Georgia,serif;font-size:20px;line-height:1.45;color:#404040">Pick the one closest to you and we will take you to the right place.</p>
++<ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px">
++${aud.map(a => `<li style="display:flex"><a class="card aud" href="${a.href}" style="flex:1;display:flex;flex-direction:column;gap:10px;padding:22px 24px 12px;background:#FFFFFF;border-top:3px solid #EAAA00;text-decoration:none;color:#404040"><span class="card-title" style="font-size:22px;line-height:1.25;color:#003057">${a.title}</span><span style="font-family:'Crimson Text',Georgia,serif;font-size:18px;line-height:1.45">${a.text}</span><span class="aud-go" style="margin-top:auto;display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:#005283">${a.go} &#8250;</span></a></li>`).join('')}
++</ul>
++<h2 id="field-h" class="h2" style="margin:56px 0 16px;font-weight:300;font-size:32px;line-height:1.1;color:#003057;letter-spacing:-0.005em">Browse by field</h2>
++<ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 10px" aria-labelledby="field-h">
++${fields.map(f => `<li><a class="chip" href="#people?dept=${encodeURIComponent(f.name)}">${esc(f.name)} <span class="chip-n">${f.n}<span class="sr"> researchers</span></span></a></li>`).join('')}
++<li><a class="chip chip-all" href="#people">All departments</a></li>
++</ul>
++</div></section>`)};
+   const PP = require('./people.js').page(frame);
+   pages.people = {css: pages.projects.css + PP.css, html: PP.html};
++  const PT = require('./partner.js').page(frame);
++  pages.partner = {css: pages.projects.css + PP.css.split('\n').filter(l => l.startsWith('.sr{') || l.startsWith('[hidden]')).join('\n') + PT.css, html: PT.html};
+   delete pages.card;
+   // One <main> per route: wraps hero and content (skip link target); the old content wrapper becomes a div.
+   for (const p of Object.values(pages))
+@@ -114,6 +158,7 @@
+   const tpl = Object.entries(pages).map(([id, p]) => `<template id="p-${id}"><style>${p.css}</style>${p.html}</template>`).join('\n');
+   const people = JSON.stringify(PP.people).replace(/</g, '\\u003c');
+   const client = fs.readFileSync(path.join(__dirname, 'people.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
+-  fs.writeFileSync(path.join(OUT, 'index.html'), shell.replace('<!--PAGES-->', () => tpl).replace('<!--PEOPLE-DATA-->', () => people).replace('<!--PEOPLE-JS-->', () => client));
++  const pclient = fs.readFileSync(path.join(__dirname, 'partner.client.js'), 'utf8').replace(/<\/script/gi, '<\\/script');
++  fs.writeFileSync(path.join(OUT, 'index.html'), shell.replace('<!--PAGES-->', () => tpl).replace('<!--PARTNER-JS-->', () => pclient).replace('<!--PEOPLE-DATA-->', () => people).replace('<!--PEOPLE-JS-->', () => client));
+   console.log(Object.keys(pages).join(' '), fs.statSync(path.join(OUT, 'index.html')).size);
+ })();
+--- /tmp/claude-0/s/454355460746/scratchpad/backups/before-partner/build/shell.html	2026-12-11 16:06:48.362592808 +0000
++++ shell.html	2026-12-11 16:10:39.572637356 +0000
+@@ -37,10 +37,11 @@
+ <!--PAGES-->
+ <script type="application/json" id="people-data"><!--PEOPLE-DATA--></script>
+ <script><!--PEOPLE-JS--></script>
++<script><!--PARTNER-JS--></script>
+ <script>
+ {
+   const SECTION = {people: 'People', 'nick-brown': 'People', equipment: 'Equipment', facilities: 'Facilities',
+-    'micro-analytical-facility': 'Facilities', 'breast-cancer-lab': 'Facilities', 'mousumi-majumder': 'People', 'chemistry-labs': 'Facilities', projects: 'Projects', 'what-were-you-wearing': 'Projects'};
++    'micro-analytical-facility': 'Facilities', 'breast-cancer-lab': 'Facilities', 'mousumi-majumder': 'People', 'chemistry-labs': 'Facilities', projects: 'Projects', 'what-were-you-wearing': 'Projects', partner: 'Partner with BU'};
+   const ON = 'color:#003057;text-decoration:none;font-weight:600;box-shadow:inset 0 -3px 0 #EAAA00';
+   const OFF = 'color:#404040;text-decoration:none';
+   const toast = document.getElementById('toast');
+@@ -57,7 +58,8 @@
+   }
+ 
+   function show() {
+-    const id = location.hash.slice(1);
++    // "#people?avail=Collaboration": the part after ? is a filter handoff for People
++    const [id, qs = ''] = location.hash.slice(1).split('?');
+     const tpl = document.getElementById('p-' + id) || document.getElementById('p-home');
+     const host = document.createElement('div');
+     document.getElementById('app').replaceWith(host); host.id = 'app';
+@@ -76,7 +78,8 @@
+     const target = pending && root.getElementById(pending); pending = null;
+     if (target) { target.scrollIntoView(); focusEl(target); }
+     else { window.scrollTo(0, 0); if (!first && h1) { h1.setAttribute('tabindex', '-1'); h1.focus({preventScroll: true}); } }
+-    if (id === 'people') BUPeople.init(root, peopleQuery);
++    if (id === 'people') BUPeople.init(root, peopleQuery, new URLSearchParams(qs));
++    if (id === 'partner') BUPartner.init(root);
+     peopleQuery = '';
+     first = false;
+   }
+@@ -94,8 +97,8 @@
+     }
+     const href = a.getAttribute('href') || '';
+     if (!href.startsWith('#')) return;
+-    const name = href.slice(1);
+-    if (document.getElementById('p-' + name)) {
++    const name = href.slice(1), route = name.split('?')[0];
++    if (document.getElementById('p-' + route)) {
+       pending = a.dataset.anchor || null;
+       if (location.hash === href) { e.preventDefault(); show(); }
+       return;
+--- /tmp/claude-0/s/454355460746/scratchpad/backups/before-partner/build/people.client.js	2026-12-11 16:06:48.362272167 +0000
++++ people.client.js	2026-12-11 16:13:04.495153926 +0000
+@@ -46,7 +46,7 @@
+ 
+   let curFit = null, w = innerWidth;
+   addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; curFit && curFit(); } });
+-  function init(root, q0 = '') {
++  function init(root, q0 = '', params = new URLSearchParams()) {
+     const $ = id => root.getElementById(id);
+     const S = {q: '', sort: 'rel', f: {dept: new Set(), avail: new Set(), tag: new Set()}, open: new Set(), more: {dept: false, tag: false}, page: 1};
+     const PER = 25;
+@@ -176,6 +176,9 @@
+       $('pd-done').textContent = res.length === 1 ? 'Show 1 person' : `Show ${res.length} people`;
+       sortEl.value = mode; sortEl.options[0].disabled = !toks.length;
+       clearEl.hidden = !active();
++      const applied = Object.keys(FACETS).flatMap(k => [...S.f[k]].map(v => label(k, v)));
++      $('pd-applied').textContent = applied.length ? 'Filtered by: ' + applied.join(', ') : '';
++      $('pd-applied').hidden = !applied.length;
+       const n = Object.values(S.f).reduce((a, s) => a + s.size, 0);
+       $('pd-ftoggle-t').textContent = n ? `Filters (${n})` : 'Filters';
+       let pager = $('pd-pager');
+@@ -202,9 +205,16 @@
+     sortEl.addEventListener('change', () => { S.sort = sortEl.value; update(); });
+     $('pd-facets').addEventListener('change', e => {
+       const cb = e.target; if (!cb.dataset.f) return;
+-      cb.checked ? S.f[cb.dataset.f].add(cb.value) : S.f[cb.dataset.f].delete(cb.value); update();
++      cb.checked ? S.f[cb.dataset.f].add(cb.value) : S.f[cb.dataset.f].delete(cb.value); update(); syncUrl();
+     });
+-    const clearAll = () => { S.q = ''; input.value = ''; for (const s of Object.values(S.f)) s.clear(); for (const cb of root.querySelectorAll('input[data-f]')) cb.checked = false; update(); };
++    // Keep the address in step with the facets, so a reload or a shared link shows the same view (no hashchange, no re-render).
++    function syncUrl() {
++      const p = new URLSearchParams();
++      for (const k of Object.keys(FACETS)) for (const v of S.f[k]) p.append(k, v);
++      const q = p.toString(), h = '#people' + (q ? '?' + q : '');
++      if (location.hash !== h) history.replaceState(null, '', h);
++    }
++    const clearAll = () => { S.q = ''; input.value = ''; for (const s of Object.values(S.f)) s.clear(); for (const cb of root.querySelectorAll('input[data-f]')) cb.checked = false; update(); syncUrl(); };
+     root.addEventListener('click', e => {
+       const t = e.composedPath().find(n => n.tagName === 'BUTTON'); if (!t) return;
+       if (t === clearEl) { clearAll(); input.focus(); }
+@@ -222,7 +232,11 @@
+       }
+     });
+     curFit = fit;
+-    input.value = q0; S.q = q0; update();
++    // Pre-set filters handed over by a link such as #people?avail=Collaboration&dept=Biology (unknown values are ignored)
++    for (const k of Object.keys(FACETS)) for (const v of params.getAll(k)) if (opts[k].includes(v)) S.f[k].add(v);
++    for (const cb of root.querySelectorAll('input[data-f]')) cb.checked = S.f[cb.dataset.f].has(cb.value);
++    if (Object.values(S.f).some(s => s.size)) $('pd-filters').classList.remove('open');
++    input.value = q0; S.q = q0; update(); if (params.toString()) syncUrl();
+   }
+   return {init, count};
+ })();
+--- /tmp/claude-0/s/454355460746/scratchpad/backups/before-partner/build/people.js	2026-12-11 16:06:48.362756336 +0000
++++ people.js	2026-12-11 16:10:47.869547096 +0000
+@@ -53,6 +53,8 @@
+ .pd-done{display:none;width:100%;min-height:48px;background:#003057;color:#FFFFFF;border:0;font:600 14px Figtree,Calibri,sans-serif;letter-spacing:.075em;text-transform:uppercase;cursor:pointer}
+ .pd-done:hover{background:#004577}
+ .pd-bar{grid-area:bar;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 24px;padding-bottom:10px;border-bottom:1px solid #D0D0D0}
++.pd-bar-l{min-width:0}
++.pd-applied{margin:2px 0 0;font-size:14px;line-height:1.4;color:#5C5C5C}
+ .pd-count{margin:0;font-size:16px;font-variant-numeric:tabular-nums}
+ .pd-bar-r{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px}
+ .pd-sort{display:flex;align-items:center;gap:8px;font-size:15px}
+@@ -146,7 +148,7 @@
+ <button type="button" class="pd-ftoggle" id="pd-ftoggle" aria-expanded="false" aria-controls="pd-filters"><span id="pd-ftoggle-t">Filters</span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5l5 5 5-5"/></svg></button>
+ <div class="pd-filters" id="pd-filters"><h2 class="pd-h2">Filters</h2><div id="pd-facets"></div><button type="button" class="pd-done" id="pd-done">Show people</button></div>
+ <div class="pd-bar" id="pd-bar">
+-<p class="pd-count" id="pd-count" role="status" aria-live="polite" aria-atomic="true"></p>
++<div class="pd-bar-l"><p class="pd-count" id="pd-count" role="status" aria-live="polite" aria-atomic="true"></p><p class="pd-applied" id="pd-applied" hidden></p></div>
+ <div class="pd-bar-r"><button type="button" class="pd-link" id="pd-clear" hidden>Clear all filters</button>
+ <label class="pd-sort">Sort by <select id="pd-sort"><option value="rel">Relevance</option><option value="name">Name A&#8211;Z</option></select></label></div>
+ </div>

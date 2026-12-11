@@ -80,6 +80,37 @@ const mousumiMajumder = obj({
   awaiting,
 });
 
-export const pageSchema = z.discriminatedUnion('page', [nickBrown, mousumiMajumder]);
+const labeled = obj({ label: str, value: str });
+
+const breastCancerLab = obj({
+  page: z.literal('breast-cancer-lab'),
+  breadcrumb: strs,
+  department: str,
+  buttons: obj({ primary: str, secondary: str }),
+  facts: z.array(labeled),
+  hero_photo: photo,
+  about: obj({ lead: str, text: str }),
+  in_the_lab: obj({ photo, intro: str, steps: z.array(obj({ title: str, text: str })), note: str }),
+  working_with: obj({
+    intro: str,
+    collaboration: obj({ title: str, intro: str, items: z.array(named) }),
+    training: obj({ title: str, intro: str, items: z.array(named) }),
+    services: obj({ title: str, heading: str, text: str }),
+  }),
+  equipment: obj({ heading: str, text: str, link: str }),
+  people: obj({
+    lead: obj({ page: route, name: str, role: str, note: str, photo: file }),
+    others: z.array(obj({ name: str, role: str, note: str })),
+    rest: str,
+    group_photo: photo,
+  }),
+  underway: z.array(obj({ kind: str, title: str, text: str })),
+  support: obj({ photo, heading: str, text: strs, link }),
+  how_to: obj({ heading: str, button: str, partner_link: str, steps: strs }),
+  contact: obj({ name: str, role: str, address: strs, website: obj({ label: str, aria: str }) }),
+  awaiting,
+});
+
+export const pageSchema = z.discriminatedUnion('page', [nickBrown, mousumiMajumder, breastCancerLab]);
 export type PageText = z.infer<typeof pageSchema>;
-export { photo, chip, link, quote, named, awaiting, obj, strs, file, route, url };
+export { photo, chip, link, quote, named, awaiting, labeled, obj, strs, file, route, url };

@@ -1,0 +1,123 @@
+# Breast Cancer Cell & Molecular Research Laboratory (/facilities/breast-cancer-lab/).
+# Its name, intro line, email and website come from content/records.csv (row breast-cancer-lab).
+# Access, rates and booking come from the access_ and rate_ columns of the same row.
+# Formatting inside text: *italic* and **bold** only.
+page: breast-cancer-lab
+
+breadcrumb: [Facilities, Biology, Breast Cancer Cell & Molecular Research Laboratory]
+department: Department of Biology
+buttons: { primary: Ask about working together, secondary: See what happens in the lab }
+facts:
+  - { label: Where, value: Brodie Science Centre }
+  - { label: Outside access, value: Partnerships. Services to be confirmed }
+  - { label: Works with, value: "Cancer centres, sample banks, university labs" }
+hero_photo:
+  file: bccmrl-ribbon.jpg
+  alt: Dr. Majumder cutting the ribbon with oversized scissors at the lab's opening in October 2023, in front of the lab's pink door
+
+about:
+  lead: The Breast Cancer Cell & Molecular Research Laboratory, or BCCMRL, is led by Dr. Mousumi Majumder. Its mission, in BU's words, is to develop a highly sensitive blood test capable of spotting breast cancer early. The work is still at the research stage.
+  text: The lab opened in October 2023, with 1,000 square feet of research space for up to 20 researchers and students. It was funded by the Canada Foundation for Innovation, Research Manitoba and VWR International. It also tests new treatment targets and studies why some breast cancers stop responding to chemotherapy.
+
+in_the_lab:
+  photo:
+    file: majumder-lab.jpg
+    alt: Dr. Majumder in a white lab coat, leaning on a lab bench with research equipment behind her
+    caption: Dr. Majumder in the lab, 2026
+  intro: The lab studies breast cancer cells grown in culture and, with clinical partners, blood samples from patients and healthy volunteers. A question moves through four stages.
+  steps:
+    - { title: Samples come in., text: Breast cancer cells are grown in culture. Blood plasma arrives from clinical partners. }
+    - { title: Molecules are pulled out and measured., text: "RNA and protein are extracted. PCR and qPCR, and Western blots, measure specific molecules." }
+    - { title: The whole picture comes into view., text: "RNA sequencing reads thousands of genes at once. Mass spectrometry, done with BU Chemistry, identifies the proteins cells release." }
+    - { title: Data become answers., text: "Imaging and bioinformatics turn the data into results. Assays test how cells respond to stress and drugs, and how new blood vessels grow." }
+  note: Techniques named on the lab's public pages. The instrument list is below.
+
+working_with:
+  intro: Dr. Majumder's lab is built around research partnerships and training. Services and fees are still being confirmed.
+  collaboration:
+    title: Research collaboration
+    intro: Longer projects, worked on together with the lab's researchers.
+    items:
+      - name: Blood-biomarker validation
+        text: The team has analysed about 300 samples and needs around 3,000 to validate its results. Partners who can contribute samples or clinical expertise can ask about taking part.
+      - name: Treatment-resistance research
+        text: Studies of why some breast cancers stop responding to chemotherapy, and whether a blood test could predict who will not respond.
+  training:
+    title: Training
+    intro: Students from second-year undergraduates to master's level work in the lab.
+    items:
+      - name: Positions open
+        text: Dr. Majumder's site lists a master's position and a postdoctoral fellowship.
+  services:
+    title: Services and fees
+    heading: To be confirmed with the lab
+    text: The lab has not said whether it offers sample analysis, shared instrument access or work for a fee. Ask Dr. Majumder what is possible.
+
+equipment:
+  heading: Equipment list coming after our lab visit
+  text: No instruments are named in public sources, so none are listed here yet. After visiting the lab we will add what each one does and whether outside researchers can use it.
+  link: See the techniques the lab uses
+
+people:
+  lead:
+    page: mousumi-majumder
+    name: Dr. Mousumi Majumder
+    role: Founder and principal investigator
+    note: Canada Research Chair in Genotoxicology
+    photo: majumder-portrait.jpg
+  others:
+    - { name: Sujit Maiti, role: Research assistant and lab manager, note: Bioinformatics and data analysis }
+  rest: Graduate students, honours and summer research undergraduates, and research assistants make up the rest of the team.
+  group_photo:
+    file: bccmrl-group.jpg
+    alt: Twelve members of the lab group standing together outdoors on campus in autumn light, in front of a brick wall
+    caption: "The lab group, 2025–26: graduate students, undergraduates and research staff."
+
+underway:
+  - kind: Canada Research Chair program, 2026 to 2031
+    title: Why breast cancer cells survive treatment
+    text: How microRNAs help cells withstand stress and chemotherapy, and whether molecules in blood can predict who will not respond.
+  - kind: NSERC Discovery Grant, 2025 to 2030
+    title: MicroRNA and stress in blood-vessel cells
+    text: How microRNA and the EP4 receptor work together when cells that line blood vessels are under oxidative stress.
+  - kind: Blood biomarkers
+    title: Two microRNAs in blood plasma
+    text: Testing whether pri-miR-526b and pri-miR-655 in blood can point to breast cancer. About 300 samples are analysed, and around 3,000 are needed.
+
+support:
+  photo:
+    file: bccmrl-plaque.jpg
+    alt: "Dr. Majumder smiling beside the lab's entrance plaque, which reads: Breast Cancer Cell and Molecular Research Laboratory, funded through the generous support of the Canada Foundation for Innovation, Research Manitoba, and VWR, part of Avantor"
+  heading: Built with public and community support
+  text:
+    - The lab was funded by the Canada Foundation for Innovation, Research Manitoba and VWR International, part of Avantor. Since it opened, the Butler Family Foundation has pledged $25,000 a year for student stipends and supplies. The Waves of Hope dragon boat team, made up of breast cancer survivors, is raising money for the lab through its Hope In Our Backyard campaign.
+    - The lab also welcomes tours, and Dr. Majumder organizes BU's Breast Cancer Awareness Walk.
+  link: { label: Read about the Waves of Hope plaque, url: "https://news.brandonu.ca/2026/11/12/new-plaque-recognizes-waves-of-hope-fundraising-for-bu-breast-cancer-research-lab/", aria: Read about the Waves of Hope plaque on BU News }
+
+how_to:
+  heading: How to work with the facility
+  button: Send an inquiry
+  partner_link: "Funding and student help: Partner with BU"
+  steps:
+    - "Tell us who you are and what you hope to do: a joint project, samples, a student placement or a visit."
+    - We talk through what is possible. Services, access and any fees are still being confirmed with the lab.
+    - If it fits, we agree a plan together.
+
+contact:
+  name: Dr. Mousumi Majumder
+  role: Principal investigator
+  address:
+    - Brodie Science Centre, Brandon University
+    - 270 18th Street, Brandon, Manitoba
+    - Visits by arrangement.
+  website: { label: Lab website, aria: Lab website at people.brandonu.ca }
+
+awaiting:
+  title: Awaiting Dr. Majumder's confirmation
+  items:
+    - The equipment list, and what outsiders can use
+    - Services, fees and how to book, if any
+    - Whether and how visitors can tour the lab
+    - Photo credits, and permission to show everyone pictured
+    - Which partners and sample types the lab is looking for
+  note: Draft from public sources, Dec 11, 2026

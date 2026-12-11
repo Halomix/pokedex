@@ -9,15 +9,16 @@ This folder is a snapshot of every source the prototype site had before the move
 | Folder | What it is | Where it came from |
 | --- | --- | --- |
 | [`canvas/`](canvas/) | The 12 page drafts (`*.dc.html`) and the board layout (`canvas.json`) from the design canvas | Design canvas artifact, version `1797001587-86fa`, copied 2026-12-11 |
-| [`site/`](site/) | The built single-page prototype (`index.html`) with its images | The live `gh-pages` branch (commit `4cd95aa`, including the Knowledge Mobilization Suite page and the lab group photo on Home), plus the 8 extra Research Experts, which are **not live yet** |
+| [`build/`](build/) | The prototype build script and the People and Partner page generators | Rescued from the scratchpad of the session that built them, 2026-12-11 |
+| [`site/`](site/) | The built single-page prototype (`index.html`) with its images | The live `gh-pages` branch, commit `7ab37dd` (Knowledge Mobilization Suite page, 45 Research Experts, Partner with BU page, home audience cards and field browse, facility access and costs) |
 
-### `site/` is one change ahead of the live site
+### `site/` matches the live site
 
-`site/index.html` = live `gh-pages` (`4cd95aa`) with the People directory list grown from 37 to 45 people, matching `content/records.csv` from PR #1. That change is still waiting for approval. Putting it in this folder doesn't make it live, because GitHub Pages serves the `gh-pages` branch only.
+`site/index.html` is a copy of live `gh-pages` commit `7ab37dd`. The Partner page, home audience cards and facility costs were built in the scratchpad prototype and merged onto the live file; their sources and a porting guide are on the branch `claude/partner-handoff` in `docs/handoff/partner/`.
 
 ### Gaps to know about
 
-- The **build script (`build.js`) that turned canvas pages into `site/index.html` was never saved** anywhere. It can't be recovered. The new build replaces it.
+- The **build script** that turned canvas pages into `site/index.html` is in [`build/`](build/), rescued from the session that wrote it. `node build/build.js <canvas folder>` renders each `*.dc.html` page in Chromium (Playwright) and wraps them in `shell.html`; `people*.js` and `partner*.js` generate the People directory and Partner page. It does not reproduce the Knowledge Mobilization Suite page or later hand edits on `gh-pages`, so treat `site/index.html` as the truth and `build/` as a reference.
 - **Home, People directory and the Knowledge Mobilization Suite page have no canvas draft.** They exist only inside `site/index.html`.
 - Canvas pages load `./support.js` (the canvas runtime) and show images from canvas-only `/_blob/<id>` addresses. They don't open as normal web pages. The same images are in `site/img/` under readable names.
 

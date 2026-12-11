@@ -1,0 +1,52 @@
+---
+// Page shell for every page: head, prototype note, header, footer.
+import '../styles/base.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { pageUrl } from '../lib/routes';
+interface Props {
+  title: string;
+  current?: 'People' | 'Equipment' | 'Facilities' | 'Projects';
+}
+const { title, current } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{title} | Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div role="region" aria-label="Prototype note">
+<a class="skip" href="#main-content">Skip to main content</a>
+<div class="note">Prototype: pages built from interview notes and BU sources. Links that go nowhere yet say so. <a href={pageUrl('home')}>Start page</a></div>
+</div>
+<div style="font-family: 'Crimson Text', Georgia, serif; color: #404040; background: #FFFFFF; min-height: 100vh">
+<SiteHeader current={current} />
+<main id="main-content" tabindex="-1">
+<div class="bu-braid" aria-hidden="true"></div>
+<slot />
+</main>
+<SiteFooter />
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+  // Links and buttons that aren't wired up yet say so, as in the prototype.
+  const toast = document.getElementById('toast')!;
+  let timer: ReturnType<typeof setTimeout>;
+  const say = (msg: string) => {
+    toast.textContent = msg; toast.classList.add('on');
+    clearTimeout(timer); timer = setTimeout(() => toast.classList.remove('on'), 2600);
+  };
+  document.addEventListener('click', e => {
+    const el = (e.target as Element).closest('a, button');
+    if (el?.tagName === 'A' && el.getAttribute('href') === '#') { e.preventDefault(); say("That page isn't part of this prototype yet."); }
+    else if (el?.tagName === 'BUTTON' && !el.closest('form, [data-live]')) say("That control isn't wired up in this prototype.");
+  });
+</script>
+</body>
+</html>

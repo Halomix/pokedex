@@ -1,0 +1,5 @@
+---
+// The home page isn't built here yet. Until it is, send visitors to the People page.
+import { pageUrl } from '../lib/routes';
+return Astro.redirect(pageUrl('people'));
+---

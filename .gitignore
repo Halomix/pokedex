@@ -5,3 +5,8 @@ data/raw/
 *[Ll]ogin*
 *[Pp]assword*
 *[Cc]redential*
+
+# Astro site build output and dependencies
+site/node_modules/
+site/dist/
+site/.astro/

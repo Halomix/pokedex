@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Equipment</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&amp;family=Crimson+Text:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+*,*::before,*::after{box-sizing:border-box}
+a{color:#005283}a:hover{color:#003057}
+h1,h2,h3{text-wrap:balance}
+p,li,dd{text-wrap:pretty}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #005283;outline-offset:2px}
+.on-navy a:focus-visible,.on-navy button:focus-visible,.on-navy input:focus-visible{outline-color:#FDBF42}
+.on-gold a:focus-visible,.on-gold button:focus-visible{outline-color:#003057}
+::selection{background:#EAAA00;color:#003057}
+.bu-braid{height:12px;background:url(/_blob/e7129e974733f2de00becc875c223a03) repeat-x left center;background-size:auto 12px}
+.card:hover .card-title{text-decoration:underline;text-underline-offset:4px}
+header a,footer a,nav[aria-label=Breadcrumb] a{display:inline-flex;align-items:center;min-height:44px}
+nav[aria-label=Breadcrumb]{padding-top:0 !important;padding-bottom:0 !important}
+.nav-link{display:inline-flex;align-items:center;min-height:44px;padding:0;line-height:1.3}
+.btn-solid:hover{background:#004577}
+@media (max-width: 640px){
+.wrap{padding-left:20px !important;padding-right:20px !important}
+.h1{font-size:40px !important}
+.lead{font-size:21px !important}
+.h2{font-size:28px !important}
+.hero-sec{padding-top:28px !important}
+.search-row{flex-direction:column}
+.search-row button{width:100%}
+.hero-pad{padding-top:36px !important;padding-bottom:36px !important}
+.main-pad{padding-top:36px !important;padding-bottom:48px !important}
+.main-nav{gap:0 22px !important}
+.dl3{grid-template-columns:1fr !important}
+.tool{flex-direction:column !important;align-items:stretch !important}
+.two{grid-template-columns:1fr !important}
+}
+summary:focus-visible{outline:3px solid #005283;outline-offset:3px}
+.eq-row:hover .eq-name{text-decoration:underline;text-underline-offset:4px}
+.f-opt{display:flex;gap:12px;align-items:center;min-height:44px;font-size:16px;cursor:pointer}
+.f-opt input{width:20px;height:20px;margin:0;accent-color:#003057;flex:0 0 auto}
+.f-sum{list-style:none;display:none;align-items:center;justify-content:space-between;min-height:48px;padding:0 16px;border:1px solid #003057;color:#003057;font-weight:600;font-size:15px;cursor:pointer;box-sizing:border-box}
+.f-sum::-webkit-details-marker{display:none}
+details[open] .f-chev{transform:rotate(180deg)}
+details.filters::details-content{content-visibility:visible;display:block}
+@supports not selector(::details-content){.f-sum{display:flex}}
+.btn-ghost:hover{background:#F0F4F8}
+@media (max-width:640px){
+.f-aside{max-width:none !important;flex:1 1 100% !important}
+.f-sum{display:flex}
+details.filters:not([open])::details-content{content-visibility:hidden;display:none}
+.filters-body{padding-top:16px}
+.eq-row{grid-template-columns:minmax(0,1fr) !important}
+.eq-side{flex-direction:row !important;justify-content:space-between !important;align-items:center !important;text-align:left !important}
+}
+</style>
+</helmet>
+<div style="font-family: 'Crimson Text', Georgia, serif; color: #404040; background: #FFFFFF; min-height: 100vh">
+
+<div style="background: #ECECEC; color: #404040; font-family: Figtree, Calibri, sans-serif; font-size: 13px; text-align: center; padding: 8px 16px">Design sample: the searchable equipment list. Items and counts are real BU inventory; descriptions and access are drafts.</div>
+
+<header style="background: #FFFFFF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif">
+<div style="display: flex; align-items: center; gap: 16px">
+<a href="#" style="display: block; line-height: 0"><img src="/_blob/65259958a4dbf99cacfbac67673254eb" alt="Brandon University" style="display: block; height: 44px; width: auto"></a>
+<span aria-hidden="true" style="width: 1px; height: 32px; background: #D0D0D0"></span>
+<a href="#" style="font-size: 14px; font-weight: 500; letter-spacing: 0.075em; text-transform: uppercase; color: #003057; text-decoration: none">[Site name]</a>
+</div>
+<nav class="main-nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px">
+<a class="nav-link" href="Main.dc.html" style="color: #404040; text-decoration: none">People</a>
+<a class="nav-link" href="EquipmentList.dc.html" aria-current="page" style="color: #003057; text-decoration: none; font-weight: 600; box-shadow: inset 0 -3px 0 #EAAA00">Equipment</a>
+<a class="nav-link" href="FacilitiesIndex.dc.html" style="color: #404040; text-decoration: none">Facilities</a>
+<a class="nav-link" href="ProjectsIndex.dc.html" style="color: #404040; text-decoration: none">Projects</a>
+</nav>
+</div>
+</header>
+<div class="bu-braid" aria-hidden="true"></div>
+
+<section class="wrap hero-sec" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<h1 class="h1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em; color: #003057">Equipment</h1>
+<p class="lead" style="margin: 0; font-size: 24px; line-height: 1.4; max-width: 680px">Instruments, collections and specialist gear across campus. If it's here, you can ask about it.</p>
+<form role="search" style="display: flex; flex-direction: column; gap: 8px; max-width: 720px; margin-top: 4px; font-family: Figtree, Calibri, sans-serif">
+<label for="eq-search" style="font-size: 16px; font-weight: 600; color: #003057">Search equipment</label>
+<div class="search-row" style="display: flex; gap: 8px">
+<input id="eq-search" type="search" placeholder="Try &quot;spectrometer&quot;, &quot;piano&quot; or &quot;3D&quot;" style="flex: 1 1 auto; min-width: 0; font: 16px Figtree, Calibri, sans-serif; padding: 12px 14px; min-height: 48px; box-sizing: border-box; border: 1px solid #6B6B6B; color: #404040; background: #FFFFFF">
+<button class="btn-solid" type="submit" style="flex: 0 0 auto; background: #003057; color: #FFFFFF; border: 0; font: 600 15px Figtree, Calibri, sans-serif; letter-spacing: 0.075em; text-transform: uppercase; padding: 0 28px; min-height: 48px; cursor: pointer">Search</button>
+</div>
+</form>
+</section>
+
+<main class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 16px 32px 64px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
+
+<aside class="f-aside" aria-label="Filters" style="flex: 1 1 240px; max-width: 300px; min-width: 0; font-family: Figtree, Calibri, sans-serif">
+<details class="filters">
+<summary class="f-sum"><span>Filters</span><svg class="f-chev" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></summary>
+<div class="filters-body" style="display: flex; flex-direction: column; gap: 28px">
+<fieldset style="margin: 0; padding: 0; border: 0; min-width: 0">
+<legend style="padding: 0 0 4px; font-size: 18px; font-weight: 600; color: #003057">Can I use it?</legend>
+<sc-for list="{{access}}" as="a" hint-placeholder-count="5">
+<label class="f-opt"><input type="checkbox"><span>{{a}}</span></label>
+</sc-for>
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0; min-width: 0">
+<legend style="padding: 0 0 4px; font-size: 18px; font-weight: 600; color: #003057">Building</legend>
+<sc-for list="{{buildings}}" as="b" hint-placeholder-count="10">
+<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">{{b.name}}</span><span style="color: #5C5C5C; font-size: 15px">{{b.n}}</span></label>
+</sc-for>
+</fieldset>
+<fieldset style="margin: 0; padding: 0; border: 0; min-width: 0">
+<legend style="padding: 0 0 4px; font-size: 18px; font-weight: 600; color: #003057">Kind of equipment</legend>
+<sc-for list="{{kinds}}" as="k" hint-placeholder-count="6">
+<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">{{k.name}}</span><span style="color: #5C5C5C; font-size: 15px">{{k.n}}</span></label>
+</sc-for>
+<a href="#" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 16px">Show all 12 kinds</a>
+</fieldset>
+</div>
+</details>
+</aside>
+
+<section aria-label="Results" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 2px solid #003057; font-family: Figtree, Calibri, sans-serif">
+<p style="margin: 0; font-size: 17px">Showing 12 of 376 items</p>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 16px">Sort by <select style="font: 16px Figtree, Calibri, sans-serif; padding: 8px 10px; border: 1px solid #6B6B6B; background: #FFFFFF; color: #404040; min-height: 44px"><option>Most relevant</option><option>Name A to Z</option><option>Building</option></select></label>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="12">
+<li class="eq-row" style="padding: 22px 0; border-bottom: 1px solid #D4D4D4; display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px 32px; align-items: start">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<a class="eq-name" href="{{it.nameHref}}" style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #003057; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start">{{it.name}}</a>
+<span style="font-size: 18px; line-height: 1.45">{{it.does}}</span>
+<sc-if value="{{it.hasMake}}" hint-placeholder-val="{{ true }}">
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">{{it.make}}</span>
+</sc-if>
+<sc-if value="{{it.isFac}}" hint-placeholder-val="{{ true }}">
+<span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 16px; display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap"><span>{{it.whereLabel}}</span><a href="{{it.whereHref}}" style="display: inline-flex; align-items: center; gap: 4px; min-height: 44px">{{it.where}}<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></a></span>
+</sc-if>
+<sc-if value="{{it.isDept}}" hint-placeholder-val="{{ true }}">
+<span style="margin-top: 6px; font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: #5C5C5C">{{it.bldg}}<span aria-hidden="true" style="display:inline-block;width:1px;height:11px;background:#9AA6B2;margin:0 8px;vertical-align:-1px"></span>{{it.where}}</span>
+</sc-if>
+</div>
+<div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
+<span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">{{it.access}}</span>
+<a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
+</div>
+</li>
+</sc-for>
+</ul>
+<a class="btn-ghost" href="#" style="align-self: center; margin-top: 32px; border: 1px solid #003057; color: #003057; text-decoration: none; font-family: Figtree, Calibri, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Show more</a>
+</section>
+</main>
+
+<div aria-hidden="true" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 56px; box-sizing: border-box"><img src="/_blob/7d8fa9405f1bd3929994499141538921" alt="" style="display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto"></div>
+
+<footer class="on-navy" style="background: #003057; color: #C9D3DF">
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 0; display: flex; flex-wrap: wrap-reverse; gap: 24px 48px; align-items: flex-end">
+<img src="/_blob/8399c93fa1d96523e2257982abe27ea2" alt="" aria-hidden="true" style="display: block; width: 212px; height: auto; flex: 0 0 auto">
+<div style="flex: 1 1 400px; padding-bottom: 48px; display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: center; justify-content: space-between; font-family: Figtree, Calibri, sans-serif; font-size: 14px">
+<div style="display: flex; flex-direction: column; gap: 14px"><img src="/_blob/ed2cc25b5869dca29dd1016d0bed2e8f" alt="Brandon University Research" style="display: block; height: 40px; width: auto; align-self: flex-start"><p style="margin: 0; letter-spacing: 0.075em; text-transform: uppercase; color: #FFFFFF">Brandon, Manitoba</p></div>
+<p style="margin: 0">Questions about this site? <a href="#" style="color: #FDBF42">Contact BU Communications</a></p>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2853}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const access = ['Paid service', 'Collaboration', 'Bookable', 'Teaching use only', 'On display'];
+    const buildings = [
+      { name: 'Brodie Building', n: 251 }, { name: 'Queen Elizabeth II Music Building', n: 71 }, { name: 'Library Building', n: 18 },
+      { name: 'Health Studies Building', n: 10 }, { name: 'Healthy Living Centre', n: 10 }, { name: 'Clark Hall', n: 8 },
+      { name: 'Geology Core Facility', n: 3 }, { name: 'Education Building', n: 2 }, { name: 'McMaster Hall', n: 2 }, { name: 'McKenzie Building', n: 1 }
+    ];
+    const kinds = [
+      { name: 'Imaging and microscopy', n: 80 }, { name: 'Music and performance', n: 69 }, { name: 'Life sciences', n: 49 },
+      { name: 'Earth and field', n: 46 }, { name: 'Analytical chemistry', n: 43 }, { name: 'Physics and astronomy', n: 26 }
+    ];
+    const inFac = (name, href) => ({ whereLabel: 'In the', where: name, whereHref: href });
+    const inDept = (dept, bldg) => ({ whereLabel: '', bldg, where: dept, whereHref: '#' });
+    const items = [
+      { name: 'Scanning electron microscope', does: 'Images surfaces at very high magnification and maps the elements in them.', make: 'JEOL JSM-6390LV', access: 'Paid service', ...inFac('Micro-Analytical Facility', 'FacilityTier1.dc.html') },
+      { name: 'NMR spectrometer (60 MHz)', does: 'Works out the structure of organic molecules.', make: 'Varian EM-360L', access: 'Ask the department', ...inFac('Chemistry instrument labs', 'FacilityTier2.dc.html') },
+      { name: 'Virtual dissection table', does: 'A life-size touchscreen for exploring human anatomy in 3D.', make: 'Anatomage', access: 'Teaching use only', ...inDept('Faculty of Science', 'Brodie Building') },
+      { name: 'X-ray diffractometer', does: 'Identifies the minerals and crystals in a powdered sample.', make: 'Rigaku MiniFlex', access: 'Ask the department', ...inDept('Department of Geology', 'Brodie Building') },
+      { name: 'Gravity meter', does: 'Measures tiny changes in gravity to map what lies underground.', make: 'LaCoste & Romberg', access: 'Ask the department', ...inDept('Department of Geology', 'Brodie Building') },
+      { name: 'Eye tracker', does: 'Records where people look on a screen, for reading and attention studies.', make: 'Tobii Pro Fusion', access: 'Ask the department', ...inDept('Physics and Astronomy', 'Brodie Building') },
+      { name: 'Bioreactor (7.5 litre)', does: 'Grows cells and microbes under tightly controlled conditions.', make: 'BioFlo 310', access: 'Ask the department', ...inDept('Department of Biology', 'Brodie Building') },
+      { name: 'Swimming respirometer', does: 'Measures how much oxygen fish use as they swim.', make: '', access: 'Ask the department', ...inDept('Department of Biology', 'Brodie Building') },
+      { name: 'Mass spectrometer', does: 'Identifies molecules by their mass.', make: 'Bruker HCT Ultra', access: 'Ask the department', ...inDept('Environmental and Life Sciences', 'Brodie Building') },
+      { name: 'Patient simulator', does: 'A full-size manikin for practising nursing care.', make: 'Laerdal Nursing Anne', access: 'Teaching use only', ...inDept('Faculty of Health Studies', 'Clark Hall') },
+      { name: 'Concert grand piano', does: 'A nine-foot concert grand used for performance and teaching.', make: 'Steinway & Sons Model D', access: 'Ask the department', ...inDept('School of Music', 'QE II Music Building') },
+      { name: 'Polar bear', does: 'A mounted polar bear from the natural history collection.', make: 'Natural history display', access: 'On display', ...inDept('Natural history collection', 'Brodie Building') }
+    ];
+    const rows = items.map(i => {
+      const isFac = i.whereHref !== '#';
+      return { ...i, isFac, isDept: !isFac, hasMake: i.make !== '', nameHref: i.whereHref };
+    });
+    return { access, buildings, kinds, items: rows };
+  }
+}
+</script>
+</body>
+</html>

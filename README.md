@@ -24,6 +24,7 @@ This repository contains planning documents, design standards, interview materia
 | [`brand/`](brand/) | Official BU visual assets |
 | [`pipeline/`](pipeline/) | Local inventory processing scripts |
 | [`review/`](review/) | Working prototypes for feedback |
+| [`legacy/`](legacy/) | Frozen copy of the prototype site and canvas page drafts, kept as the reference while the site is rebuilt ([plan](docs/planning/site-architecture.md)) |
 
 ## Data and publication
 

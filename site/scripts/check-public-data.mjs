@@ -1,7 +1,8 @@
 // Fails the build if private inventory data reaches public content or built pages (PLAN.md §2).
-// Runs before the build on content/*.csv and after it on dist/**/*.html: `npm run build` does both.
+// Runs before the build on content/*.csv and content/pages/*.yaml, and after it on dist/**/*.html:
+// `npm run build` does both.
 //
-//   node scripts/check-public-data.mjs          check content/*.csv
+//   node scripts/check-public-data.mjs          check content/*.csv and content/pages/*.yaml
 //   node scripts/check-public-data.mjs dist     check the built site
 //
 // What it looks for:
@@ -10,6 +11,8 @@
 //   - serial numbers in text ("SN: 123", "S/N 123", "serial no. 123");
 //   - inventory asset tags such as 96881A where an equipment or facility value is only a tag;
 //   - dollar amounts anywhere except the facility rate columns (rate_*), which hold confirmed public prices.
+// Page text (content/pages/*.yaml) gets the first three checks. It may quote public dollar figures,
+// such as a grant announced in BU News, so the dollar check does not apply there.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -39,6 +42,25 @@ function checkContent() {
       if (ASSET_TAG.test(v.trim()) && cols[j] !== 'phone') flag(at, `looks like an inventory asset tag: "${v.trim()}"`);
       if (MONEY.test(v) && !/^rate_/.test(cols[j])) flag(at, `has a dollar amount. Costs stay internal; only confirmed rates go in the rate_ columns`);
     }));
+  }
+  return files.length + checkPages();
+}
+
+/** content/pages/*.yaml, line by line: private key names, serial numbers, values that are only an asset tag. */
+function checkPages() {
+  const dir = path.join(CONTENT, 'pages');
+  if (!fs.existsSync(dir)) return 0;
+  const files = fs.readdirSync(dir).filter(f => f.endsWith('.yaml'));
+  for (const f of files) {
+    fs.readFileSync(path.join(dir, f), 'utf8').split('\n').forEach((line, i) => {
+      if (/^\s*#/.test(line)) return;
+      const at = `content/pages/${f} line ${i + 1}`;
+      for (const [, key] of line.matchAll(/(?:^|[{,]|-)\s*([\w-]+):(?:\s|$)/g))
+        if (BANNED_COLUMNS.test(key)) flag(at, `field "${key}" is private inventory data and can't be public`);
+      if (SERIAL.test(line)) flag(at, `looks like a serial number: "${line.match(SERIAL)[0]}"`);
+      for (const [, v] of line.matchAll(/(?::|^\s*-)\s+["']?([^"',{}\[\]]+?)["']?\s*(?:[,}\]]|$)/g))
+        if (ASSET_TAG.test(v.trim())) flag(at, `looks like an inventory asset tag: "${v.trim()}"`);
+    });
   }
   return files.length;
 }

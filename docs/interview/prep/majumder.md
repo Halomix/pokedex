@@ -83,7 +83,8 @@ Her pages are now built by the Astro site in `site/` ([site README](../../../sit
 | Who can use the lab, rates, how to book | `content/records.csv`, row `breast-cancer-lab`, columns `access_who`, `rate_internal`, `rate_academic`, `rate_industry`, `booking` | Fills "Access and costs" on the lab page. Leave empty if she says "ask for a quote". |
 | Lab summary on the Facilities page | `content/facilities.csv`, row `breast-cancer-lab` | |
 | Equipment (by type, no serials or models needed) | Lab page Equipment section; showcase items in `content/equipment.csv` with `facility` = `breast-cancer-lab` | The build rejects serial numbers, asset tags and costs. |
-| Career, PhD, postdoc, first Chair term, milestones, awards | `site/src/pages/people/mousumi-majumder.astro` | |
-| Samples analysed (now "about 300 of about 3,000"), lab size, team size, opening date, Chair renewal to 2031 | **Both** `site/src/pages/people/mousumi-majumder.astro` and `site/src/pages/facilities/breast-cancer-lab.astro` | These are written on both pages: change both. |
-| Answered "Awaiting confirmation" items | Same two page files | Remove the item from the box. |
+| Career, PhD, postdoc, first Chair term, milestones, awards, publications, partners, news | `content/pages/mousumi-majumder.yaml` (`career`, `milestones`, `publications`, `partners`, `news`) | Leave out `years` for a post whose year is not published: the page shows "Year omitted". |
+| What the lab does, its steps, team, research under way, services | `content/pages/breast-cancer-lab.yaml` | |
+| Samples analysed (now "about 300 of about 3,000"), lab size, team size, opening date, Chair renewal to 2031 | **Both** `content/pages/mousumi-majumder.yaml` and `content/pages/breast-cancer-lab.yaml` | Written on both pages: search both files and change every copy. The progress bar's `percent` too. |
+| Answered "Awaiting confirmation" items | `awaiting` in the same two files | Delete the line. |
 | New photos | Add to `site/public/img/`, then point the page or the `photo` column at the file name | Only photos with a release (section 5). |

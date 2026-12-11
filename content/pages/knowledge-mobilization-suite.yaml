@@ -1,0 +1,72 @@
+# Knowledge Mobilization Suite (/facilities/knowledge-mobilization-suite/).
+# Its name comes from content/records.csv (row kms).
+# Formatting inside text: *italic* and **bold** only.
+page: knowledge-mobilization-suite
+
+breadcrumb: [Facilities, Education Building, Knowledge Mobilization Suite]
+department: Research & Graduate Studies
+lead: A studio for sharing research beyond campus, through video, audio and live broadcast.
+buttons: { primary: Book the suite, secondary: See ways to use it }
+facts:
+  - { label: Where, value: Education Building }
+  - { label: Open, value: "Weekdays, by booking" }
+  - { label: Run by, value: Nick Brown }
+hero_photo:
+  file: suite-podcast-set.jpg
+  alt: "The podcast set: a blue armchair and sofa with boom microphones, under the Brandon University crest"
+
+about:
+  lead: The Knowledge Mobilization Suite helps Brandon University researchers reach the general public. It is a working studio with lights, several cameras, a control room and an editing station.
+  text: "Nick Brown, BU's Knowledge Mobilization Officer, manages the suite and can produce the whole session for you: setup, filming, live mixing and editing. You can also book the space and bring your own team."
+
+ways:
+  intro: The room changes to fit the work. These are setups it has already been used for.
+  list:
+    - title: Podcast
+      text: A sofa and chair set under the BU crest, with boom microphones and headphones for each guest.
+      photo: { file: suite-podcast-recording.jpg, alt: "Two people recording a podcast in headphones, seated in front of the Brandon University crest" }
+    - title: Interview or announcement
+      text: A branded desk and backdrop for one-on-one interviews, statements and press conferences.
+      photo: { file: suite-interview-desk.jpg, alt: "The studio set up with a desk draped in a Brandon University Research cloth, lights and cameras" }
+    - title: Panel discussion
+      text: Room for four or more speakers, filmed from several cameras at once and mixed live.
+      photo: { file: suite-panel.jpg, alt: "Four people in conversation on two blue sofas, with cameras and studio lights" }
+    - title: Lecture or teaching video
+      text: A lectern and whiteboards for recording a talk, a course module or a conference presentation.
+      photo: { file: suite-lectern.jpg, alt: "A lectern with a microphone between two whiteboards, under studio lights" }
+    - title: Green screen
+      text: A full green wall for scenario videos, explainers and anything that needs a custom background.
+      photo: { file: suite-green-screen.jpg, alt: "A team in scrubs and a lab coat in front of the green screen, one holding a clapperboard" }
+    - title: Live performance
+      text: Multi-camera capture and live audio mixing for music, readings and other performances.
+      photo: { file: suite-live-music.jpg, alt: "A jazz quartet with drums, double bass and guitar performing in the studio" }
+
+gallery:
+  - { file: suite-podcast-group.jpg, alt: Four podcast guests seated on blue sofas under the BU crest, caption: Guests on the podcast set }
+  - { file: suite-control-room.jpg, alt: A producer in headphones at the audio mixer and video switcher, caption: Producing a session from the control room }
+  - { file: kms-control-desk.jpg, alt: "Control desk with the TriCaster control surface, camera controller and audio mixer", caption: The control desk }
+
+equipment:
+  - TriCaster multi-camera production system
+  - PTZ (pan-tilt-zoom) cameras
+  - Audio mixer
+  - Teleprompter
+
+how_to:
+  heading: How to book the suite
+  button: Send an inquiry
+  steps:
+    - Tell us what you want to make and which setup fits.
+    - Say how long you need the space and how much help you would like.
+    - Pick a weekday time. Evenings and weekends are not available.
+
+contact:
+  name: Nick Brown
+  person: nick-brown
+  role: Knowledge Mobilization Officer
+  address:
+    - Education Building, Brandon University campus.
+    - Weekdays, by booking.
+  photo: kms-edit-station.jpg
+
+updated: Last updated [Date]

@@ -1,43 +1,48 @@
 ---
-// Ported from the prototype page <template id="p-knowledge-mobilization-suite"> in legacy/site/index.html.
+// The Knowledge Mobilization Suite's page. The words are in content/pages/knowledge-mobilization-suite.yaml;
+// its name comes from content/records.csv (row kms). This file is the layout only.
+import { getEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { asset, pageUrl } from '../../lib/routes';
+import { inline, pageText } from '../../lib/text';
+
+const t = await pageText('knowledge-mobilization-suite');
+const r = (await getEntry('records', 'kms'))!.data;
+const [top, ...mid] = t.breadcrumb.slice(0, -1), here = t.breadcrumb.at(-1);
 ---
-<Base title={'Knowledge Mobilization Suite'} current="Facilities">
-<nav aria-label="Breadcrumb" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040"><a href={pageUrl('facilities')}>Facilities</a> / <a href="#">Education Building</a> / Knowledge Mobilization Suite</nav>
+<Base title={r.name} current="Facilities">
+<nav aria-label="Breadcrumb" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040"><a href={pageUrl('facilities')}>{top}</a> / {mid.map(c => <Fragment><a href="#">{c}</a> / </Fragment>)}{here}</nav>
 
 <section class="on-navy" style="background: #003057; color: #FFFFFF">
 <div class="wrap hero-pad hero-wrap" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
 <div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<h1 class="h1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em">Knowledge Mobilization Suite</h1>
-<p style="margin: -8px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 17px; font-weight: 500; color: #FDBF42">Research &amp; Graduate Studies</p>
-<p class="lead" style="margin: 0; font-size: 26px; line-height: 1.35; max-width: 560px">A studio for sharing research beyond campus, through video, audio and live broadcast.</p>
+<h1 class="h1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em">{r.name}</h1>
+<p style="margin: -8px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 17px; font-weight: 500; color: #FDBF42">{t.department}</p>
+<p class="lead" style="margin: 0; font-size: 26px; line-height: 1.35; max-width: 560px">{t.lead}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; margin-top: 4px; font-family: Figtree, Calibri, sans-serif">
-<a href="#access" style="background: #EAAA00; color: #003057; text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Book the suite</a>
-<a href="#ways" style="color: #FFFFFF; font-size: 16px; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px">See ways to use it</a>
+<a href="#access" style="background: #EAAA00; color: #003057; text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">{t.buttons.primary}</a>
+<a href="#ways" style="color: #FFFFFF; font-size: 16px; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px">{t.buttons.secondary}</a>
 </div>
 <dl class="facts" style="margin: 20px 0 0; padding-top: 24px; border-top: 1px solid #2F5B85; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px 32px; font-family: Figtree, Calibri, sans-serif">
-<div><dt style="font-size: 14px; font-weight: 500; color: #FDBF42">Where</dt><dd style="margin: 2px 0 0; font-size: 17px">Education Building</dd></div>
-<div><dt style="font-size: 14px; font-weight: 500; color: #FDBF42">Open</dt><dd style="margin: 2px 0 0; font-size: 17px">Weekdays, by booking</dd></div>
-<div><dt style="font-size: 14px; font-weight: 500; color: #FDBF42">Run by</dt><dd style="margin: 2px 0 0; font-size: 17px">Nick Brown</dd></div>
+{t.facts.map(f => <div><dt style="font-size: 14px; font-weight: 500; color: #FDBF42">{f.label}</dt><dd style="margin: 2px 0 0; font-size: 17px">{f.value}</dd></div>)}
 </dl>
 </div>
-<img src={asset('img/suite-podcast-set.jpg')} alt="The podcast set: a blue armchair and sofa with boom microphones, under the Brandon University crest" style="flex: 1 1 400px; min-width: 0; display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #11426E; border-bottom: 6px solid #EAAA00">
+<img src={asset('img/' + t.hero_photo.file)} alt={t.hero_photo.alt} style="flex: 1 1 400px; min-width: 0; display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #11426E; border-bottom: 6px solid #EAAA00">
 </div>
 </section>
 
 <section class="band wrap" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 0; box-sizing: border-box">
 <h2 class="h2" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.1; color: #003057; letter-spacing: -0.005em">About the suite</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 20px 56px; align-items: flex-start">
-<p style="flex: 1 1 420px; min-width: 0; margin: 0; font-size: 23px; line-height: 1.45">The Knowledge Mobilization Suite helps Brandon University researchers reach the general public. It is a working studio with lights, several cameras, a control room and an editing station.</p>
-<p style="flex: 1 1 420px; min-width: 0; margin: 0; font-size: 19px; line-height: 1.55">Nick Brown, BU's Knowledge Mobilization Officer, manages the suite and can produce the whole session for you: setup, filming, live mixing and editing. You can also book the space and bring your own team.</p>
+<p style="flex: 1 1 420px; min-width: 0; margin: 0; font-size: 23px; line-height: 1.45" set:html={inline(t.about.lead)} />
+<p style="flex: 1 1 420px; min-width: 0; margin: 0; font-size: 19px; line-height: 1.55" set:html={inline(t.about.text)} />
 </div>
 </section>
 
 <section id="ways" class="band wrap" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 10px"><h2 class="h2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.1; color: #003057; letter-spacing: -0.005em">Ways to use the suite</h2><p style="margin: 0; font-size: 19px; line-height: 1.5; max-width: 60ch">The room changes to fit the work. These are setups it has already been used for.</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><h2 class="h2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.1; color: #003057; letter-spacing: -0.005em">Ways to use the suite</h2><p style="margin: 0; font-size: 19px; line-height: 1.5; max-width: 60ch">{t.ways.intro}</p></div>
 <ul class="ways">
-<li style="display: flex; flex-direction: column; gap: 12px; min-width: 0"><img src={asset('img/suite-podcast-recording.jpg')} alt="Two people recording a podcast in headphones, seated in front of the Brandon University crest" loading="lazy"><h3 style="margin: 4px 0 0; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 24px; line-height: 1.3; color: #003057">Podcast</h3><p style="margin: 0; font-size: 19px; line-height: 1.45">A sofa and chair set under the BU crest, with boom microphones and headphones for each guest.</p></li><li style="display: flex; flex-direction: column; gap: 12px; min-width: 0"><img src={asset('img/suite-interview-desk.jpg')} alt="The studio set up with a desk draped in a Brandon University Research cloth, lights and cameras" loading="lazy"><h3 style="margin: 4px 0 0; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 24px; line-height: 1.3; color: #003057">Interview or announcement</h3><p style="margin: 0; font-size: 19px; line-height: 1.45">A branded desk and backdrop for one-on-one interviews, statements and press conferences.</p></li><li style="display: flex; flex-direction: column; gap: 12px; min-width: 0"><img src={asset('img/suite-panel.jpg')} alt="Four people in conversation on two blue sofas, with cameras and studio lights" loading="lazy"><h3 style="margin: 4px 0 0; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 24px; line-height: 1.3; color: #003057">Panel discussion</h3><p style="margin: 0; font-size: 19px; line-height: 1.45">Room for four or more speakers, filmed from several cameras at once and mixed live.</p></li><li style="display: flex; flex-direction: column; gap: 12px; min-width: 0"><img src={asset('img/suite-lectern.jpg')} alt="A lectern with a microphone between two whiteboards, under studio lights" loading="lazy"><h3 style="margin: 4px 0 0; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 24px; line-height: 1.3; color: #003057">Lecture or teaching video</h3><p style="margin: 0; font-size: 19px; line-height: 1.45">A lectern and whiteboards for recording a talk, a course module or a conference presentation.</p></li><li style="display: flex; flex-direction: column; gap: 12px; min-width: 0"><img src={asset('img/suite-green-screen.jpg')} alt="A team in scrubs and a lab coat in front of the green screen, one holding a clapperboard" loading="lazy"><h3 style="margin: 4px 0 0; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 24px; line-height: 1.3; color: #003057">Green screen</h3><p style="margin: 0; font-size: 19px; line-height: 1.45">A full green wall for scenario videos, explainers and anything that needs a custom background.</p></li><li style="display: flex; flex-direction: column; gap: 12px; min-width: 0"><img src={asset('img/suite-live-music.jpg')} alt="A jazz quartet with drums, double bass and guitar performing in the studio" loading="lazy"><h3 style="margin: 4px 0 0; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 24px; line-height: 1.3; color: #003057">Live performance</h3><p style="margin: 0; font-size: 19px; line-height: 1.45">Multi-camera capture and live audio mixing for music, readings and other performances.</p></li>
+{t.ways.list.map(w => <li style="display: flex; flex-direction: column; gap: 12px; min-width: 0"><img src={asset('img/' + w.photo.file)} alt={w.photo.alt} loading="lazy"><h3 style="margin: 4px 0 0; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 24px; line-height: 1.3; color: #003057">{w.title}</h3><p style="margin: 0; font-size: 19px; line-height: 1.45" set:html={inline(w.text)} /></li>)}
 </ul>
 </section>
 
@@ -45,7 +50,7 @@ import { asset, pageUrl } from '../../lib/routes';
 <div class="band wrap" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
 <h2 class="h2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.1; color: #003057; letter-spacing: -0.005em">Made in the suite</h2>
 <div class="gal">
-<figure><img src={asset('img/suite-podcast-group.jpg')} alt="Four podcast guests seated on blue sofas under the BU crest" loading="lazy"><figcaption>Guests on the podcast set</figcaption></figure><figure><img src={asset('img/suite-control-room.jpg')} alt="A producer in headphones at the audio mixer and video switcher" loading="lazy"><figcaption>Producing a session from the control room</figcaption></figure><figure><img src={asset('img/kms-control-desk.jpg')} alt="Control desk with the TriCaster control surface, camera controller and audio mixer" loading="lazy"><figcaption>The control desk</figcaption></figure>
+{t.gallery.map(g => <figure><img src={asset('img/' + g.file)} alt={g.alt} loading="lazy"><figcaption>{g.caption}</figcaption></figure>)}
 </div>
 </div>
 </section>
@@ -53,18 +58,18 @@ import { asset, pageUrl } from '../../lib/routes';
 <section class="band wrap" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
 <h2 class="h2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.1; color: #003057; letter-spacing: -0.005em">Equipment</h2>
 <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0 32px; font-family: Figtree, Calibri, sans-serif; font-size: 18px; border-top: 1px solid #E3E3E3">
-<li style="border-bottom: 1px solid #E3E3E3"><a href={pageUrl('equipment')} style="display: flex; align-items: center; min-height: 56px; text-decoration: none; color: #003057">TriCaster multi-camera production system</a></li><li style="border-bottom: 1px solid #E3E3E3"><a href={pageUrl('equipment')} style="display: flex; align-items: center; min-height: 56px; text-decoration: none; color: #003057">PTZ (pan-tilt-zoom) cameras</a></li><li style="border-bottom: 1px solid #E3E3E3"><a href={pageUrl('equipment')} style="display: flex; align-items: center; min-height: 56px; text-decoration: none; color: #003057">Audio mixer</a></li><li style="border-bottom: 1px solid #E3E3E3"><a href={pageUrl('equipment')} style="display: flex; align-items: center; min-height: 56px; text-decoration: none; color: #003057">Teleprompter</a></li>
+{t.equipment.map(e => <li style="border-bottom: 1px solid #E3E3E3"><a href={pageUrl('equipment')} style="display: flex; align-items: center; min-height: 56px; text-decoration: none; color: #003057">{e}</a></li>)}
 </ul>
 </section>
 
 <section id="access" style="background: #EAAA00; color: #003057">
 <div class="band wrap" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
 <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
-<h2 class="h2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.1; letter-spacing: -0.005em">How to book the suite</h2>
-<a href="#" style="background: #003057; color: #FFFFFF; text-decoration: none; font-family: Figtree, Calibri, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Send an inquiry</a>
+<h2 class="h2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.1; letter-spacing: -0.005em">{t.how_to.heading}</h2>
+<a href="#" style="background: #003057; color: #FFFFFF; text-decoration: none; font-family: Figtree, Calibri, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">{t.how_to.button}</a>
 </div>
 <ol style="flex: 2 1 480px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 22px">
-<li style="display: flex; gap: 20px; align-items: baseline"><span aria-hidden="true" style="flex: 0 0 auto; width: 36px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 40px; line-height: 1">1</span><span style="font-size: 21px; line-height: 1.45; min-width: 0">Tell us what you want to make and which setup fits.</span></li><li style="display: flex; gap: 20px; align-items: baseline"><span aria-hidden="true" style="flex: 0 0 auto; width: 36px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 40px; line-height: 1">2</span><span style="font-size: 21px; line-height: 1.45; min-width: 0">Say how long you need the space and how much help you would like.</span></li><li style="display: flex; gap: 20px; align-items: baseline"><span aria-hidden="true" style="flex: 0 0 auto; width: 36px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 40px; line-height: 1">3</span><span style="font-size: 21px; line-height: 1.45; min-width: 0">Pick a weekday time. Evenings and weekends are not available.</span></li>
+{t.how_to.steps.map((st, i) => <li style="display: flex; gap: 20px; align-items: baseline"><span aria-hidden="true" style="flex: 0 0 auto; width: 36px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 40px; line-height: 1">{i + 1}</span><span style="font-size: 21px; line-height: 1.45; min-width: 0" set:html={inline(st)} /></li>)}
 </ol>
 </div>
 </section>
@@ -73,15 +78,15 @@ import { asset, pageUrl } from '../../lib/routes';
 <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <h2 class="h2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">Contact and location</h2>
 <div style="font-family: Figtree, Calibri, sans-serif; font-size: 17px; line-height: 1.5">
-<p style="margin: 0; font-size: 20px; color: #003057; font-weight: 500"><a href={pageUrl('nick-brown')} style="color: #003057">Nick Brown</a></p>
-<p style="margin: 0">Knowledge Mobilization Officer</p>
+<p style="margin: 0; font-size: 20px; color: #003057; font-weight: 500"><a href={pageUrl(t.contact.person)} style="color: #003057">{t.contact.name}</a></p>
+<p style="margin: 0">{t.contact.role}</p>
 </div>
-<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 17px; line-height: 1.5">Education Building, Brandon University campus.<br>Weekdays, by booking.</p>
+<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 17px; line-height: 1.5">{t.contact.address.map((l, i) => <Fragment>{i > 0 && <br>}{l}</Fragment>)}</p>
 </div>
-<img src={asset('img/kms-edit-station.jpg')} alt="" loading="lazy" style="flex: 1 1 420px; min-width: 0; display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; background: #ECECEC">
+<img src={asset('img/' + t.contact.photo)} alt="" loading="lazy" style="flex: 1 1 420px; min-width: 0; display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; background: #ECECEC">
 </section>
 
-<p class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 32px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">Last updated [Date]</p>
+<p class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 32px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">{t.updated}</p>
 
 
 <div aria-hidden="true" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 56px; box-sizing: border-box"><img src={asset('img/wheat-navy.webp')} alt="" style="display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto"></div>

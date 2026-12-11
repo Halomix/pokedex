@@ -1,15 +1,22 @@
 ---
-// Ported from the prototype page <template id="p-partner"> in legacy/site/index.html.
+// The Partner with BU page. The words are in content/pages/partner.yaml; the form's behaviour
+// and error messages are in src/scripts/partner-form.js. This file is the layout only.
 import Base from '../../layouts/Base.astro';
-import { asset, pageUrl } from '../../lib/routes';
+import { pageUrl } from '../../lib/routes';
+import { inline, pageText } from '../../lib/text';
+
+const t = await pageText('partner');
+const f = t.form;
+const to = (x: string) => (x.startsWith('#') ? x : pageUrl(x as Parameters<typeof pageUrl>[0]));
+const EXT = '<svg class="pt-ext" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2h6v6M10 2 3 9"/></svg>';
 ---
-<Base title={'Partner with BU'} current="Partner with BU" braid={false}>
+<Base title={t.title} current="Partner with BU" braid={false}>
 <section class="on-navy pt" style="background:#003057;color:#FFFFFF">
 <div class="wrap hero-pad" style="max-width:1200px;margin:0 auto;padding:64px 32px 72px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px 64px;align-items:end">
 <div style="display:flex;flex-direction:column;gap:22px">
-<h1 class="h1" style="margin:0;font-family:Figtree,Calibri,sans-serif;font-weight:300;font-size:60px;line-height:1.05;letter-spacing:-0.005em">Partner with BU</h1>
-<p class="lead" style="margin:0;font-size:24px;line-height:1.4;max-width:40ch;color:#E4E9EF">Bring a problem or a question to Brandon University. We will help you find the researcher, lab or student team that can work on it with you.</p>
-<div style="display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center"><a class="pt-btn" href="#describe">Describe your challenge</a><a class="pt-inline" href="#how" style="color:#FFFFFF;text-underline-offset:4px">See how it works</a></div>
+<h1 class="h1" style="margin:0;font-family:Figtree,Calibri,sans-serif;font-weight:300;font-size:60px;line-height:1.05;letter-spacing:-0.005em">{t.title}</h1>
+<p class="lead" style="margin:0;font-size:24px;line-height:1.4;max-width:40ch;color:#E4E9EF">{t.lead}</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center"><a class="pt-btn" href="#describe">{t.buttons.primary}</a><a class="pt-inline" href="#how" style="color:#FFFFFF;text-underline-offset:4px">{t.buttons.secondary}</a></div>
 </div>
 <nav aria-labelledby="pt-jump-h"><h2 class="pt-jump-h" id="pt-jump-h">On this page</h2>
 <ul class="pt-jump"><li><a href="#help">What BU can help with</a></li><li><a href="#how">How it works</a></li><li><a href="#describe">Describe your challenge</a></li><li><a href="#funding">Funding that can help</a></li></ul></nav>
@@ -17,64 +24,57 @@ import { asset, pageUrl } from '../../lib/routes';
 <div class="bu-braid" aria-hidden="true"></div>
 <div class="wrap pt" style="max-width:1200px;margin:0 auto;padding:72px 32px 72px">
 <h2 id="help" class="h2 pt-h2">What BU can help with</h2>
-<p class="pt-lead">You do not need to know who to ask. Start with what you are trying to do.</p>
+<p class="pt-lead" set:html={inline(t.help.intro)} />
 <ul class="pt-help">
-<li><h3>Expertise</h3><p>Researchers in fields from biology and geology to education and rural health can advise on a problem, look at the evidence, or run a study with you.</p><div class="pt-links"><a href={pageUrl('people')}>Find a researcher</a></div></li>
-<li><h3>Equipment and labs</h3><p>Some BU labs take outside work, such as sample analysis, imaging, and audio and video production. Each lab page lists what it offers.</p><div class="pt-links"><a href={pageUrl('facilities')}>See facilities</a><a href={pageUrl('equipment')}>Search equipment</a></div></li>
-<li><h3>Student projects and talent</h3><p>Students can take on real problems through projects and research placements. Tell us what you have in mind and we will look at what fits.</p><div class="pt-links"><a href="#describe">Describe a student project</a></div></li>
+{t.help.list.map(h => <li><h3>{h.title}</h3><p set:html={inline(h.text)} /><div class="pt-links">{h.links.map(l => <a href={to(l.to)}>{l.label}</a>)}</div></li>)}
 </ul>
 </div>
 <section id="how-sec" class="on-gold" aria-labelledby="how" style="background:#EAAA00;color:#003057">
 <div class="wrap pt" style="max-width:1200px;margin:0 auto;padding:64px 32px">
 <h2 id="how" class="h2 pt-h2" style="margin-bottom:36px">How it works</h2>
 <ol class="pt-steps">
-<li><span class="n" aria-hidden="true">1</span><h3>Tell us what you need</h3><p>Describe your challenge in the form below. Plain words are fine.</p></li>
-<li><span class="n" aria-hidden="true">2</span><h3>We connect you</h3><p>Research Services finds the right researcher or lab and puts you in touch.</p></li>
-<li><span class="n" aria-hidden="true">3</span><h3>Agree the details</h3><p>You and the researcher settle the scope, the costs and any agreements before work starts.</p></li>
-<li><span class="n" aria-hidden="true">4</span><h3>Work together</h3><p>The project begins. Outside funding can sometimes cover part of the cost.</p></li>
+{t.steps.map((st, i) => <li><span class="n" aria-hidden="true">{i + 1}</span><h3>{st.title}</h3><p set:html={inline(st.text)} /></li>)}
 </ol></div></section>
 <section class="wrap pt" aria-labelledby="describe" style="max-width:1200px;margin:0 auto;padding:72px 32px" data-live="1">
 <div class="pt-form-wrap">
 <div class="pt-side">
 <h2 id="describe" class="h2 pt-h2" style="margin:0" tabindex="-1">Describe your challenge</h2>
-<p style="margin:0;font-size:20px;line-height:1.5">Tell us what you are trying to solve. A few sentences is enough to start.</p>
-<div class="tbc"><b>Prefer to talk first?</b>[Named contact at Research Services &#8212; to confirm]</div>
+<p style="margin:0;font-size:20px;line-height:1.5" set:html={inline(t.describe.intro)} />
+<div class="tbc"><b>{t.describe.talk_first}</b>{t.describe.contact}</div>
 </div>
 <div class="pt-formcol">
-<div id="pt-summary" class="pt-summary" tabindex="-1" hidden><h3>There is a problem</h3><ul id="pt-summary-l"></ul></div>
+<div id="pt-summary" class="pt-summary" tabindex="-1" hidden><h3>{f.error_title}</h3><ul id="pt-summary-l"></ul></div>
 <form id="pt-form" class="pt-form" novalidate aria-labelledby="describe">
-<p class="pt-hint" style="font-size:16px">Fields marked required must be filled in.</p>
-<div class="pt-field" data-for="f-name"><label for="f-name">Your name <span class="pt-req">(required)</span></label><input id="f-name" name="name" type="text" autocomplete="name" aria-describedby="e-f-name" aria-required="true"><p class="pt-err" id="e-f-name" hidden></p></div>
-<div class="pt-field" data-for="f-org"><label for="f-org">Organization <span class="pt-req">(optional)</span></label><input id="f-org" name="org" type="text" autocomplete="organization"><p class="pt-err" id="e-f-org" hidden></p></div>
-<div class="pt-field" data-for="f-email"><label for="f-email">Email <span class="pt-req">(required)</span></label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-f-email" aria-required="true"><p class="pt-err" id="e-f-email" hidden></p></div>
-<div class="pt-field" data-for="f-what"><label for="f-what">What are you trying to solve? <span class="pt-req">(required)</span></label><p class="pt-hint" id="h-f-what">Say what the problem is, who it affects and what a good result would look like.</p><textarea id="f-what" name="what" rows="6" aria-describedby="h-f-what e-f-what" aria-required="true"></textarea><p class="pt-err" id="e-f-what" hidden></p></div>
-<fieldset class="pt-field pt-fs"><legend>What kind of help are you looking for? <span class="pt-req">(optional, choose any)</span></legend>
-<div class="pt-checks"><label class="pt-check"><input type="checkbox" name="help" value="expertise">Expertise from a researcher</label><label class="pt-check"><input type="checkbox" name="help" value="equipment">Equipment or lab use</label><label class="pt-check"><input type="checkbox" name="help" value="student">A student project</label><label class="pt-check"><input type="checkbox" name="help" value="unsure">Not sure yet</label></div></fieldset>
-<div class="pt-field" data-for="f-when"><label for="f-when">When do you need this? <span class="pt-req">(optional)</span></label><select id="f-when" name="when"><option value="">Choose one</option><option>As soon as possible</option><option>In the next 3 months</option><option>In 3 to 6 months</option><option>Later than 6 months</option><option>No fixed date</option></select><p class="pt-err" id="e-f-when" hidden></p></div>
-<div class="pt-actions"><button type="submit" class="pt-btn pt-btn-navy">Send to Research Services</button><p class="pt-note-proto">This is a prototype. Pressing the button does not send or save anything.</p></div>
+<p class="pt-hint" style="font-size:16px">{f.required_note}</p>
+<div class="pt-field" data-for="f-name"><label for="f-name">{f.name} <span class="pt-req">(required)</span></label><input id="f-name" name="name" type="text" autocomplete="name" aria-describedby="e-f-name" aria-required="true"><p class="pt-err" id="e-f-name" hidden></p></div>
+<div class="pt-field" data-for="f-org"><label for="f-org">{f.org} <span class="pt-req">(optional)</span></label><input id="f-org" name="org" type="text" autocomplete="organization"><p class="pt-err" id="e-f-org" hidden></p></div>
+<div class="pt-field" data-for="f-email"><label for="f-email">{f.email} <span class="pt-req">(required)</span></label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-f-email" aria-required="true"><p class="pt-err" id="e-f-email" hidden></p></div>
+<div class="pt-field" data-for="f-what"><label for="f-what">{f.what} <span class="pt-req">(required)</span></label><p class="pt-hint" id="h-f-what">{f.what_hint}</p><textarea id="f-what" name="what" rows="6" aria-describedby="h-f-what e-f-what" aria-required="true"></textarea><p class="pt-err" id="e-f-what" hidden></p></div>
+<fieldset class="pt-field pt-fs"><legend>{f.help} <span class="pt-req">(optional, choose any)</span></legend>
+<div class="pt-checks">{f.help_options.map(o => <label class="pt-check"><input type="checkbox" name="help" value={o.value}>{o.label}</label>)}</div></fieldset>
+<div class="pt-field" data-for="f-when"><label for="f-when">{f.when} <span class="pt-req">(optional)</span></label><select id="f-when" name="when"><option value="">{f.when_placeholder}</option>{f.when_options.map(o => <option>{o}</option>)}</select><p class="pt-err" id="e-f-when" hidden></p></div>
+<div class="pt-actions"><button type="submit" class="pt-btn pt-btn-navy">{f.submit}</button><p class="pt-note-proto">{f.prototype_note}</p></div>
 </form>
 <div id="pt-done" class="pt-done" tabindex="-1" hidden>
-<h3 id="pt-done-h" tabindex="-1">Thanks. Nothing has been sent.</h3>
-<p>This prototype does not send or save anything. On the live site, what you wrote would go to BU Research Services, who would reply to the email address you gave.</p>
-<div class="pt-actions"><button type="button" class="pt-btn pt-btn-line" id="pt-edit">Edit my answers</button><button type="button" class="pt-btn pt-btn-line" id="pt-reset">Clear the form</button></div>
+<h3 id="pt-done-h" tabindex="-1">{f.done_title}</h3>
+<p set:html={inline(f.done_text)} />
+<div class="pt-actions"><button type="button" class="pt-btn pt-btn-line" id="pt-edit">{f.edit}</button><button type="button" class="pt-btn pt-btn-line" id="pt-reset">{f.reset}</button></div>
 </div>
 </div>
 </div></section>
 <section id="funding-sec" style="background:#F5F5F5">
 <div class="wrap pt" style="max-width:1200px;margin:0 auto;padding:64px 32px 72px">
 <h2 id="funding" class="h2 pt-h2" tabindex="-1">Funding that can help</h2>
-<p class="pt-lead" style="margin-bottom:28px">Some Canadian programmes pay part of the cost of working with a university. Each sets its own rules, so check its site or ask us.</p>
+<p class="pt-lead" style="margin-bottom:28px" set:html={inline(t.funding.intro)} />
 <ul class="pt-fund">
-<li><h3>Mitacs Accelerate</h3><p>Research internships that pair a company or non-profit with a graduate student or postdoctoral researcher, supervised by a university professor.</p><a href="https://www.mitacs.ca/en/programs/accelerate" target="_blank" rel="noopener noreferrer">Mitacs Accelerate<span class="sr"> (Mitacs website, opens in a new tab)</span><svg class="pt-ext" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2h6v6M10 2 3 9"/></svg></a></li>
-<li><h3>NSERC Alliance grants</h3><p>Grants for university researchers who carry out research projects with partners in business, government or the not-for-profit sector.</p><a href="https://nserc-crsng.canada.ca/en/funding-opportunity/alliance-society" target="_blank" rel="noopener noreferrer">NSERC Alliance<span class="sr"> (NSERC website, opens in a new tab)</span><svg class="pt-ext" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2h6v6M10 2 3 9"/></svg></a></li>
-<li><h3>NRC IRAP</h3><p>The National Research Council's Industrial Research Assistance Program gives advice, connections and funding to help small and medium-sized Canadian businesses innovate.</p><a href="https://nrc.canada.ca/en/support-technology-innovation/about-nrc-industrial-research-assistance-program" target="_blank" rel="noopener noreferrer">NRC IRAP<span class="sr"> (National Research Council website, opens in a new tab)</span><svg class="pt-ext" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2h6v6M10 2 3 9"/></svg></a></li>
+{t.funding.list.map(x => <li><h3>{x.title}</h3><p set:html={inline(x.text)} /><a href={x.link.url} target="_blank" rel="noopener noreferrer">{x.link.label}<span class="sr"> ({x.link.site} website, opens in a new tab)</span><Fragment set:html={EXT} /></a></li>)}
 </ul>
-<p class="pt-cfi"><b style="font-family:Figtree,Calibri,sans-serif;font-weight:500;color:#003057">Looking for a lab?</b> The Canada Foundation for Innovation's Research Facilities Navigator is a searchable directory of Canadian research facilities that work with industry, universities and government. <a href="https://navigator.innovation.ca/en/" target="_blank" rel="noopener noreferrer">Search the Navigator<span class="sr"> (CFI website, opens in a new tab)</span><svg class="pt-ext" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 2h6v6M10 2 3 9"/></svg></a></p>
+<p class="pt-cfi"><b style="font-family:Figtree,Calibri,sans-serif;font-weight:500;color:#003057">{t.funding.navigator.title}</b> <Fragment set:html={inline(t.funding.navigator.text)} /> <a href={t.funding.navigator.link.url} target="_blank" rel="noopener noreferrer">{t.funding.navigator.link.label}<span class="sr"> ({t.funding.navigator.link.site} website, opens in a new tab)</span><Fragment set:html={EXT} /></a></p>
 </div></section>
 <section class="wrap pt" aria-labelledby="note" style="max-width:1200px;margin:0 auto;padding:56px 32px 64px">
-<div class="pt-awaiting"><h2 id="note">To confirm before this page goes live</h2>
-<ul><li>The named contact at Research Services, with email and phone</li><li>Where the form goes, who replies, and how quickly</li><li>The four steps, and whether BU charges for coordination</li><li>Which student project options exist</li><li>Funding programme descriptions and links, checked against each official site</li><li>Whether BU labs are listed on the CFI Navigator</li></ul>
-<p>Draft from public sources, Dec 11, 2026</p></div></section>
+<div class="pt-awaiting"><h2 id="note">{t.awaiting.title}</h2>
+<ul>{t.awaiting.items.map(x => <li set:html={inline(x)} />)}</ul>
+<p>{t.awaiting.note}</p></div></section>
 </Base>
 
 <style is:global>

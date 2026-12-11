@@ -1,0 +1,52 @@
+# Chemistry instrument labs (/facilities/chemistry-labs/). A short profile, until the full one is written.
+# Its name comes from content/facilities.csv (row chemistry-labs).
+# Formatting inside text: *italic* and **bold** only.
+page: chemistry-labs
+
+breadcrumb: [Facilities, Brodie Building, Chemistry instrument labs]
+kind: Research lab
+department: Department of Chemistry
+lead: Separate, identify and measure the compounds in a sample, from NMR and infrared to HPLC.
+facts:
+  - { label: Where, value: Brodie Building }
+  - { label: Outside access, value: Ask the department }
+button: Ask about this lab
+
+about: "The Department of Chemistry's shared instruments for research and senior lab courses. They cover the main ways chemists work out what a substance is: spectroscopy to read its structure, chromatography to separate a mixture, and electrochemistry to see how it reacts."
+
+# The item count above the list is worked out from this list.
+equipment:
+  - { name: NMR spectrometer (60 MHz), text: Works out the structure of organic molecules., make: Varian EM-360L }
+  - { name: FT-IR spectrometer, text: Identifies chemical bonds from the infrared light a sample absorbs., make: ABB }
+  - { name: UV-visible spectrophotometer, text: "Measures how much light a solution absorbs, and at which colours.", make: Agilent 8453 }
+  - { name: HPLC system, text: Separates the compounds in a liquid mixture so each can be measured., make: Waters }
+  - { name: Nano-flow LC pump, text: Runs separations on very small samples., make: Agilent 1200 series }
+  - { name: Nitrogen generator, text: Supplies nitrogen for mass spectrometry., make: Peak Scientific }
+  - { name: Microplate reader, text: Reads absorbance and fluorescence across 96-well plates., make: Molecular Devices SpectraMax M2 }
+  - { name: Cyclic voltammetry system, text: Shows how a compound gains and loses electrons., make: BASi }
+  - { name: Variable-temperature cell holder, text: Holds a sample at a set temperature during spectroscopy., make: Specac }
+  - { name: Solvent purification system, text: "Supplies dry, oxygen-free solvents for sensitive reactions.", make: Innovative Technology }
+  - { name: Gel and blot imager, text: Photographs gels and blots for protein and DNA work., make: ChemiDoc }
+  - { name: Blot scanner, text: Scans western blots., make: LI-COR C-DiGit }
+  - { name: Inverted microscope, text: Views cells growing in dishes and flasks., make: VWR }
+
+coming_soon:
+  text: "A fuller profile, with photos, services and the people who run these labs, is on its way."
+  link: Tell us what you'd use it for
+
+ask:
+  heading: Ask about this lab
+  text: Tell the Department of Chemistry what you want to measure. They'll tell you if it's possible and who can help.
+  button: Send an inquiry
+find_it:
+  heading: Find it
+  text: Brodie Building, Brandon University campus. Visits by appointment.
+# Neighbouring facilities. `facility` links to its page; leave it out while there is no page.
+nearby:
+  heading: Also in Brodie Building
+  list:
+    - { name: Micro-Analytical Facility, facility: micro-analytical-facility }
+    - { name: Chemistry physical chemistry lab }
+    - { name: Functional Genomics Laboratory }
+
+updated: Last updated [Date]

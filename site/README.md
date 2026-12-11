@@ -23,6 +23,9 @@ npm run build    # writes the finished site to site/dist/
 | `../content/facilities.csv` | Everything on the Facilities page: full-profile cards, "More labs and spaces", research centres. |
 | `../content/equipment.csv` | Showcase items on the Equipment page. `facility` links an item to a row in `facilities.csv`. |
 | `../content/projects.csv` | Projects on the Projects page. `sample` = `yes` marks a design placeholder. |
+| `../content/pages/` | The words on the eight detailed pages, one YAML file each (see rule 12 in the [content README](../content/README.md)). |
+| `src/lib/page-schemas.ts` | What each file in `content/pages/` may contain, one schema per page. An unknown or missing field stops the build. |
+| `src/lib/text.ts` | `pageText('page-name')` reads a page's text file; `inline()` turns `*italic*` and `**bold**` into HTML and escapes the rest. |
 | `src/content.config.ts` | Which columns each spreadsheet may have. A column not listed stops the build, so private fields can't reach a page. Links to facilities and pages are checked too. |
 | `src/lib/routes.ts` | Where every page lives. Links use a route name (`pageUrl('nick-brown')`), never a path. |
 | `src/lib/people.ts` | Turns a spreadsheet row into a People directory entry. |
@@ -43,15 +46,15 @@ All the prototype's pages are ported and match it at desktop and phone widths.
 | --- | --- | --- |
 | `/` | Home | People counts from `records.csv`; old prototype links (`/#nick-brown`) are sent on to the new address |
 | `/people/` | People directory. Filters can be set by link: `?avail=Collaboration`, `?dept=Biology`, `?tag=…`, `?q=…` | `records.csv` |
-| `/people/nick-brown/`, `/people/mousumi-majumder/` | Researcher profiles | Page files |
+| `/people/nick-brown/`, `/people/mousumi-majumder/` | Researcher profiles | `content/pages/`; name, intro, email and links from `records.csv` |
 | `/equipment/` | Equipment | `equipment.csv` (filter counts are from the full inventory triage) |
 | `/facilities/` | Facilities | `facilities.csv` |
-| `/facilities/micro-analytical-facility/`, `/facilities/breast-cancer-lab/` | Tier 1 facilities | Page files; "Access and costs" from `records.csv` |
-| `/facilities/chemistry-labs/`, `/facilities/knowledge-mobilization-suite/` | Facility pages | Page files |
-| `/projects/`, `/projects/what-were-you-wearing/` | Projects | `projects.csv`; project page file |
-| `/partner/` | Partner with BU, with the "Describe your challenge" form (checks the entries, sends nothing) | Page file |
+| `/facilities/micro-analytical-facility/`, `/facilities/breast-cancer-lab/` | Tier 1 facilities | `content/pages/`; name, intro, email and "Access and costs" from `records.csv` |
+| `/facilities/chemistry-labs/`, `/facilities/knowledge-mobilization-suite/` | Facility pages | `content/pages/`; names from `facilities.csv` and `records.csv` |
+| `/projects/`, `/projects/what-were-you-wearing/` | Projects | `projects.csv`; project page text in `content/pages/` |
+| `/partner/` | Partner with BU, with the "Describe your challenge" form (checks the entries, sends nothing) | `content/pages/partner.yaml` |
 
-To add a page: create it under `src/pages/`, add its route to `ROUTES` in `src/lib/routes.ts`, and link to it with `pageUrl()`.
+To add a page: create it under `src/pages/`, add its route to `ROUTES` in `src/lib/routes.ts`, and link to it with `pageUrl()`. Keep its words out of the page file: add `content/pages/<route>.yaml`, a schema for it in `src/lib/page-schemas.ts` (and to the `pageSchema` list at the bottom), and read it with `pageText('<route>')`. Section headings stay in the page file with the layout.
 
 ## Publishing
 

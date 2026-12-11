@@ -111,6 +111,29 @@ const breastCancerLab = obj({
   awaiting,
 });
 
-export const pageSchema = z.discriminatedUnion('page', [nickBrown, mousumiMajumder, breastCancerLab]);
+/** Grey placeholder box text, e.g. "Photo: the SEM", until a real photo arrives. */
+const placeholder = str;
+const offerGroup = obj({ title: str, intro: str, items: z.array(named) });
+
+const microAnalyticalFacility = obj({
+  page: z.literal('micro-analytical-facility'),
+  breadcrumb: strs,
+  department: str,
+  buttons: obj({ primary: str, secondary: str }),
+  facts: z.array(labeled),
+  hero_photo: placeholder,
+  about: obj({ lead: str, text: str }),
+  labs: z.array(obj({ title: str, text: str, photo: placeholder })),
+  services: obj({ intro: str, fee_schedule: link, paid: offerGroup, collaboration: offerGroup }),
+  instrument: obj({ name: str, text: str, photo: placeholder, link: str }),
+  people: obj({ lead: obj({ name: str, role: str, note: str }), rest: str }),
+  research: str,
+  equipment: obj({ link: str, items: z.array(obj({ name: str, place: str })) }),
+  how_to: obj({ heading: str, button: str, partner_link: str, steps: strs }),
+  contact: obj({ name: str, role: str, address: strs, map: placeholder }),
+  updated: str,
+});
+
+export const pageSchema = z.discriminatedUnion('page', [nickBrown, mousumiMajumder, breastCancerLab, microAnalyticalFacility]);
 export type PageText = z.infer<typeof pageSchema>;
 export { photo, chip, link, quote, named, awaiting, labeled, obj, strs, file, route, url };

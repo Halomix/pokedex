@@ -1,0 +1,86 @@
+# Micro-Analytical Facility (/facilities/micro-analytical-facility/).
+# Its name, intro line and email come from content/records.csv (row maf).
+# Access, rates and booking come from the access_ and rate_ columns of the same row.
+# "Photo:" lines are placeholders shown in grey boxes until real photos arrive.
+# Formatting inside text: *italic* and **bold** only.
+page: micro-analytical-facility
+
+breadcrumb: [Facilities, Brodie Building, Micro-Analytical Facility]
+department: Department of Geology
+buttons: { primary: Ask about a project, secondary: See services and fees }
+facts:
+  - { label: Where, value: Brodie Building }
+  - { label: Outside access, value: Paid service or collaboration }
+  - { label: Works with, value: "Industry, government, universities" }
+hero_photo: "Photo: a researcher loading a sample into the SEM"
+
+about:
+  lead: The Micro-Analytical Facility has two labs. In the lapidary lab, samples are cut, ground and polished for analysis. In the scanning electron microscope lab, they are imaged at high magnification and their chemistry is measured.
+  text: The work covers ore mineralogy, mineral exploration, petroleum science and 3D stratigraphy. Brandon University researchers use it, and so do clients from industry, government and other universities. Students learn the instruments through their coursework and research.
+
+labs:
+  - title: Lapidary laboratory
+    text: Rock saws, lapping machines and polishing machines turn raw samples into flat, polished sections ready for the microscope.
+    photo: "Photo: polishing a thin section"
+  - title: Scanning electron microscope laboratory
+    text: The microscope images the surface of a sample. Its X-ray detector shows which elements are present and where.
+    photo: "Photo: SEM screen showing an element map"
+
+services:
+  intro: Rates come from the facility's published fee schedule.
+  fee_schedule: { label: See the fee schedule, url: "https://www.brandonu.ca/microscope/schedule-of-services-and-fees/" }
+  paid:
+    title: Paid services
+    intro: You send samples and the facility does the work.
+    items:
+      - { name: "Imaging minerals, fossils and materials", text: High-magnification images of surface texture and composition. }
+      - { name: Ore characterization and metal distribution, text: "Which minerals carry the metals in your ore, and where they sit." }
+      - { name: Concentrate and tailings characterization, text: "What is in mill concentrate and waste, to help improve recovery." }
+      - { name: Mineral and metallurgical characterization, text: Identify and measure the minerals and metal phases in a sample. }
+  collaboration:
+    title: Research collaboration
+    intro: Longer projects, worked on together with the facility's researchers.
+    items:
+      - { name: Hydrothermal alteration studies, text: "Read how hot fluids changed a rock, as a guide for exploration." }
+      - { name: "Deposit genesis, 3D stratigraphy and reservoirs", text: How mineral deposits and reservoirs formed. }
+
+instrument:
+  name: JEOL JSM-6390LV/GS scanning electron microscope
+  text: It has an Oxford Instruments Ultim Max 100 energy-dispersive X-ray (EDS) detector, plus analytical and imaging software. In low-vacuum mode, many samples can be imaged without a conductive coating.
+  photo: "Photo: the JEOL scanning electron microscope"
+  link: See this instrument's page
+
+people:
+  lead: { name: Ayat Baig, role: Facility director, note: "Services, quotes and training" }
+  rest: Other researchers who list the facility on their profile will appear here.
+research: No projects are listed yet. They will appear here when researchers add the facility to their profiles.
+
+equipment:
+  link: See all 18 items
+  items:
+    - { name: Scanning electron microscope, place: SEM laboratory }
+    - { name: Energy-dispersive X-ray detector, place: SEM laboratory }
+    - { name: Portable mining analyzer (XRF), place: SEM laboratory }
+    - { name: Cathodoluminescence microscope, place: SEM laboratory }
+    - { name: Thin section preparation system, place: Lapidary laboratory }
+    - { name: Lapping and polishing machines, place: Lapidary laboratory }
+    - { name: Rigaku MiniFlex 6G X-ray diffractometer, place: Micro-Analytical Facility }
+
+how_to:
+  heading: How to work with the facility
+  button: Send an inquiry
+  partner_link: "Funding and student help: Partner with BU"
+  steps:
+    - Tell us about your samples and what you need to find out.
+    - We send you a quote based on the fee schedule.
+    - Send or drop off your samples. We prepare and analyse them, then report back.
+
+contact:
+  name: Ayat Baig
+  role: Facility director
+  address:
+    - Brodie Building, Brandon University campus.
+    - Visits by appointment.
+  map: "Campus map: Brodie Building"
+
+updated: Last updated [Date]

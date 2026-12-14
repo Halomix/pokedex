@@ -36,7 +36,7 @@ split, rename, drop).
 
 1. Order the visits by building, so each trip covers several facilities. Brodie is the
    biggest, so split it by floor or department.
-2. Produce a one-page **visit sheet** per facility: working name, what we think is in it, the
+2. Produce a **visit sheet** per facility ([template and example](../visit-sheets/), made by `pipeline/visit_sheet.py`): working name, what we think is in it, the
    questions below and blank columns for the answers. Item lists carry model details to help
    find things, but never go outside the team.
 3. Agree the **shot list**: the space in use (people, 4:3), plus a few hero instruments, plus

@@ -11,6 +11,7 @@ export const ROUTES = {
   'breast-cancer-lab': 'facilities/breast-cancer-lab/',
   'chemistry-labs': 'facilities/chemistry-labs/',
   'knowledge-mobilization-suite': 'facilities/knowledge-mobilization-suite/',
+  services: 'services/',
   projects: 'projects/',
   'what-were-you-wearing': 'projects/what-were-you-wearing/',
   partner: 'partner/',

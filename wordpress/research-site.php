@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: BU Research site content
- * Description: Content types for the BU Research discovery site: research records, facilities, equipment,
+ * Description: Content types for the BU Research discovery site: research records, facilities, equipment, services,
  *              projects and page text. Each matches a file in the site repo's content/ folder, field for field.
  *              Public information only: no serial numbers, asset tags, costs or private inventory fields.
  * Version:     0.1.0
@@ -39,6 +39,12 @@ function bur_types(): array {
 			'file' => 'equipment.csv', 'title' => 'name',
 			'fields' => ['summary', 'make_model', 'facility', 'building', 'unit', 'access'],
 			'long' => ['summary'],
+		],
+		'bur_service' => [
+			'label' => 'Services', 'singular' => 'Service', 'icon' => 'dashicons-clipboard',
+			'file' => 'services.csv', 'title' => 'name',
+			'fields' => ['facility', 'contact', 'kind', 'summary', 'steps', 'equipment', 'who', 'rate_text', 'source', 'confirmed'],
+			'long' => ['summary', 'steps', 'rate_text'],
 		],
 		'bur_project' => [
 			'label' => 'Projects', 'singular' => 'Project', 'icon' => 'dashicons-portfolio',

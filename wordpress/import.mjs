@@ -25,6 +25,7 @@ const TYPES = [
   { type: 'bur_record', file: 'records.csv', title: 'name' },
   { type: 'bur_facility', file: 'facilities.csv', title: 'name' },
   { type: 'bur_equipment', file: 'equipment.csv', title: 'name' },
+  { type: 'bur_service', file: 'services.csv', title: 'name' },
   { type: 'bur_project', file: 'projects.csv', title: 'title' },
 ];
 

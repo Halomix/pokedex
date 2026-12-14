@@ -102,6 +102,28 @@ const equipment = defineCollection({
   }).strict(),
 });
 
+// Services outsiders can ask for (content/services.csv): what a lab does for you, step by step.
+// `steps` and `equipment` are separated by ";". Prices go in rate_text, only as the lab publishes them.
+// confirmed = yes once the lab has checked the entry; until then the site marks it "to confirm".
+const services = defineCollection({
+  loader: source('services.csv', 'bur_service'),
+  schema: z.object({
+    id: z.string(),
+    row: z.number(),
+    name: z.string().min(1),
+    facility: reference('facilities'),
+    contact: reference('records'),
+    kind: z.enum(['Paid service', 'Collaboration', 'Booking']),
+    summary: z.string().min(1),
+    steps: text,
+    equipment: text,
+    who: text,
+    rate_text: text,
+    source: url,
+    confirmed: yes,
+  }).strict(),
+});
+
 // Projects (content/projects.csv). sample = yes marks a design placeholder, to be replaced by a real project.
 const projects = defineCollection({
   loader: source('projects.csv', 'bur_project'),
@@ -124,4 +146,4 @@ const pages = defineCollection({
   schema: pageSchema,
 });
 
-export const collections = { records, facilities, equipment, projects, pages };
+export const collections = { records, facilities, equipment, services, projects, pages };

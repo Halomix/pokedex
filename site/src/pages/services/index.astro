@@ -1,0 +1,87 @@
+---
+// Services outsiders can ask for, grouped by the lab that offers them (content/services.csv).
+import Base from '../../layouts/Base.astro';
+import { getCollection, getEntry } from 'astro:content';
+import { asset, pageUrl } from '../../lib/routes';
+import { inFileOrder } from '../../lib/csv';
+
+const list = (s: string) => s.split(';').map(x => x.trim()).filter(Boolean);
+const services = inFileOrder(await getCollection('services'));
+const equipment = new Map((await getCollection('equipment')).map(e => [e.id, e.data.name]));
+const KINDS = ['Paid service', 'Collaboration', 'Booking'] as const;
+const KIND_TEXT: Record<string, string> = {
+  'Paid service': 'Paid service: the lab does the work for a fee',
+  Collaboration: 'Collaboration: a project worked on together',
+  Booking: 'Booking: book the space, with or without help',
+};
+
+// One group per lab, in the order the labs first appear in services.csv.
+const groups = [];
+for (const s of services) {
+  let g = groups.find(x => x.id === s.facility.id);
+  if (!g) {
+    const f = (await getEntry(s.facility))!.data;
+    g = { id: s.facility.id, name: f.name, department: f.department, page: f.page, items: [] as typeof services };
+    groups.push(g);
+  }
+  g.items.push(s);
+}
+const contacts = new Map(await Promise.all(services.map(async s => [s.contact.id, (await getEntry(s.contact))!.data] as const)));
+/** Where "Ask about this" goes: the contact's email, else the lab's page, else the Partner page. */
+function askLink(s: (typeof services)[number], labPage: string) {
+  const c = contacts.get(s.contact.id)!;
+  if (c.email) return `mailto:${c.email}?subject=${encodeURIComponent('Inquiry: ' + s.name)}`;
+  return labPage ? pageUrl(labPage, '#contact') : pageUrl('partner');
+}
+const count = (k: string) => services.filter(s => s.kind === k).length;
+---
+<Base title={'Services'} current="Services">
+<section class="wrap hero-sec" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+<h1 class="h1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em; color: #003057">Services</h1>
+<p class="lead" style="margin: 0; font-size: 24px; line-height: 1.4; max-width: 720px">What you can get done at Brandon University: analysis, production and research partnerships, and how each one works.</p>
+<p style="margin: 8px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 16px; display: flex; flex-wrap: wrap; gap: 6px 24px">
+{KINDS.filter(count).map(k => <span><strong style="color: #003057">{count(k)}</strong> {k === 'Paid service' ? 'paid services' : k === 'Collaboration' ? 'collaborations' : 'bookable services'}</span>)}
+<span>at {groups.length} labs</span>
+</p>
+<nav aria-label="Labs" style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: Figtree, Calibri, sans-serif; font-size: 16px">
+{groups.map(g => <a href={`#${g.id}`} style="display: inline-flex; align-items: center; min-height: 44px">{g.name}</a>)}
+</nav>
+</section>
+
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
+{groups.map(g => (
+<section id={g.id} aria-labelledby={`${g.id}-h`} style="display: flex; flex-direction: column; gap: 24px; scroll-margin-top: 16px">
+<div style="border-bottom: 3px solid #EAAA00; padding-bottom: 10px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px">
+<h2 id={`${g.id}-h`} class="h2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.1; color: #003057">{g.name}</h2>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 16px">{g.department}{g.page && <> · <a href={pageUrl(g.page)}>See the lab</a></>}</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 32px">
+{g.items.map(s => (
+<article id={s.id} style="display: flex; flex-direction: column; gap: 12px; padding: 24px; background: #F5F5F5; min-width: 0">
+<span title={KIND_TEXT[s.kind]} style="font-family: Figtree, Calibri, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #005283">{s.kind}</span>
+<h3 style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 500; font-size: 22px; line-height: 1.25; color: #003057">{s.name}</h3>
+<p style="margin: 0; font-size: 18px; line-height: 1.45">{s.summary}</p>
+{list(s.steps).length > 0 && (
+<div>
+<p style="margin: 4px 0 6px; font-family: Figtree, Calibri, sans-serif; font-size: 15px; font-weight: 600; color: #003057">How it works</p>
+<ol style="margin: 0; padding-left: 22px; font-size: 17px; line-height: 1.45; display: flex; flex-direction: column; gap: 4px">{list(s.steps).map(x => <li>{x}</li>)}</ol>
+</div>
+)}
+<dl style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 15px; line-height: 1.45; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px">
+{list(s.equipment).length > 0 && <><dt style="font-weight: 600">Uses</dt><dd style="margin: 0">{list(s.equipment).map(id => equipment.get(id) ?? id).join(', ')}</dd></>}
+{s.who && <><dt style="font-weight: 600">For</dt><dd style="margin: 0">{s.who}</dd></>}
+{s.rate_text && <><dt style="font-weight: 600">Price</dt><dd style="margin: 0">{s.rate_text}{s.source && <> <a href={s.source} target="_blank" rel="noopener">Fee schedule</a></>}</dd></>}
+</dl>
+{!s.confirmed && <p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">From the lab's public pages. Details to be confirmed with the lab.</p>}
+<a class="btn-solid" href={askLink(s, g.page)} style="margin-top: auto; align-self: flex-start; background: #003057; color: #FFFFFF; text-decoration: none; font: 600 14px Figtree, Calibri, sans-serif; letter-spacing: 0.075em; text-transform: uppercase; padding: 0 22px; min-height: 48px; display: inline-flex; align-items: center">Ask about this</a>
+</article>
+))}
+</div>
+</section>
+))}
+
+<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 16px; max-width: 720px">Not sure which lab can help? <a href={pageUrl('partner')}>Describe your challenge</a> and we will point you to the right people.</p>
+</div>
+
+<div aria-hidden="true" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 56px; box-sizing: border-box"><img src={asset('img/wheat-navy.webp')} alt="" style="display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto"></div>
+</Base>

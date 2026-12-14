@@ -4,7 +4,6 @@
 // without JavaScript every row shows.
 import Base from '../../layouts/Base.astro';
 import { getCollection, getEntry } from 'astro:content';
-import { pageUrl } from '../../lib/routes';
 import { inFileOrder } from '../../lib/csv';
 import { KINDS, fieldOf, list, serviceUrl, type Kind } from '../../lib/services';
 
@@ -21,7 +20,6 @@ const rows = await Promise.all(services.map(async s => {
 }));
 const kinds = (Object.keys(KINDS) as Kind[]).filter(k => rows.some(r => r.kind === k));
 const fields = [...new Set(rows.map(r => r.field))];
-const nick = (await getEntry('records', 'nick-brown'))?.data;
 ---
 <Base title={'Services'} current="Services">
 <section class="wrap hero-sec" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 8px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
@@ -65,18 +63,8 @@ const nick = (await getEntry('records', 'nick-brown'))?.data;
 </li>
 ))}
 </ul>
-<p id="svc-none" hidden data-live="1" style="margin: 24px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 18px">No services match. <button type="button" class="link-btn" data-clear>Clear search and filters</button>, or ask {nick ? nick.name : 'us'} below.</p>
+<p id="svc-none" hidden data-live="1" style="margin: 24px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 18px">No services match. <button type="button" class="link-btn" data-clear>Clear search and filters</button>.</p>
 </div>
-
-<section class="on-gold" aria-labelledby="help-h" style="background: #EAAA00; color: #003057">
-<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 20px 56px; align-items: center; justify-content: space-between">
-<div style="flex: 1 1 420px">
-<h2 id="help-h" class="h2" style="margin: 0 0 8px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15">Not sure which lab can help?</h2>
-<p style="margin: 0; font-size: 20px; line-height: 1.45; max-width: 60ch">{nick ? <><a href={pageUrl('nick-brown')} style="color: #003057; text-underline-offset: 3px">{nick.name}</a>, {nick.role_or_location}, can </> : 'We can '}point you to the right people. Tell us what you are trying to solve.</p>
-</div>
-<a href={pageUrl('partner')} style="background: #003057; color: #FFFFFF; text-decoration: none; font: 600 15px Figtree, Calibri, sans-serif; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; display: inline-flex; align-items: center">Describe your challenge</a>
-</div>
-</section>
 </Base>
 
 <script>

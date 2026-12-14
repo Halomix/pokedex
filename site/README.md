@@ -55,7 +55,7 @@ All the prototype's pages are ported and match it at desktop and phone widths.
 | `/facilities/micro-analytical-facility/`, `/facilities/breast-cancer-lab/` | Tier 1 facilities | `content/pages/`; name, intro, email and "Access and costs" from `records.csv` |
 | `/facilities/chemistry-labs/`, `/facilities/knowledge-mobilization-suite/` | Facility pages | `content/pages/`; names from `facilities.csv` and `records.csv` |
 | `/facilities/<lab>/` for the six labs in `LAB_PROFILES` | Draft lab profiles from public sources, one shared layout (`src/pages/facilities/[lab].astro`) | `content/pages/<lab>.yaml`; name and summary from `facilities.csv`; services from `services.csv` |
-| `/services/` | Services directory: one row per service, with search, a kind filter (Hire the lab, Research partnership, Book the space; names in `src/lib/services.ts`) and field buttons. Ends with Nick Brown as the guide | `services.csv` |
+| `/services/` | Services directory: one row per service, with search, a kind filter (Hire the lab, Research partnership, Book the space; names in `src/lib/services.ts`) and field buttons | `services.csv` |
 | `/services/<id>/` | One page per service (`src/pages/services/[id].astro`): how it works, equipment, price and who to contact | `services.csv`, `records.csv`, `equipment.csv` |
 | `/projects/`, `/projects/what-were-you-wearing/` | Projects | `projects.csv`; project page text in `content/pages/` |
 | `/partner/` | Partner with BU, with the "Describe your challenge" form (checks the entries, sends nothing) | `content/pages/partner.yaml` |

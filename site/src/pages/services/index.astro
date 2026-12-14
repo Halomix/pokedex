@@ -5,7 +5,8 @@
 import Base from '../../layouts/Base.astro';
 import { getCollection, getEntry } from 'astro:content';
 import { inFileOrder } from '../../lib/csv';
-import { KINDS, fieldOf, list, serviceUrl, type Kind } from '../../lib/services';
+import { FIELD_LOOK, KINDS, fieldOf, list, serviceUrl, type Kind } from '../../lib/services';
+import { asset } from '../../lib/routes';
 
 const services = inFileOrder(await getCollection('services'));
 const equipment = new Map((await getCollection('equipment')).map(e => [e.id, e.data.name]));
@@ -39,9 +40,13 @@ const fields = [...new Set(rows.map(r => r.field))];
 {kinds.map(k => <option value={k}>{KINDS[k].label}</option>)}
 </select>
 </form>
-<div role="group" aria-label="Field of work" class="field-row">
-<button type="button" class="field-btn" data-field="all" aria-pressed="true">All fields</button>
-{fields.map(f => <button type="button" class="field-btn" data-field={f} aria-pressed="false">{f}</button>)}
+<div role="group" aria-label="Field of work" class="field-row" style="margin-top: 12px">
+<button type="button" class="field-btn" data-field="all" aria-pressed="true" style="background: #F5F5F5"><span class="field-name" style="color: #003057">All fields</span></button>
+{fields.map(f => { const look = FIELD_LOOK[f] ?? { tone: '#404040' }; return (
+<button type="button" class="field-btn" data-field={f} aria-pressed="false" style={`background: ${look.tone}`}>
+{look.photo && <img src={asset('img/' + look.photo)} alt="" loading="lazy">}
+<span class="field-name">{f}</span>
+</button>); })}
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; min-height: 44px; font-size: 16px">
 <p id="svc-count" role="status" aria-live="polite" aria-atomic="true" style="margin: 0; color: #404040"></p>
@@ -106,10 +111,18 @@ const fields = [...new Set(rows.map(r => r.field))];
 .tools-q{flex:1 1 320px;max-width:520px;font:16px Figtree,Calibri,sans-serif;padding:12px 14px;min-height:48px;border:1px solid #8A8A8A;color:#404040;background:#FFFFFF}
 .tools-kind{flex:0 1 260px;font:16px Figtree,Calibri,sans-serif;padding:0 12px;min-height:48px;border:1px solid #8A8A8A;color:#003057;background:#FFFFFF}
 .tools-kind:focus-visible{outline:3px solid #005283;outline-offset:2px}
-.field-row{display:flex;flex-wrap:wrap;gap:8px}
-.field-btn{min-height:44px;padding:0 14px;font:500 15px Figtree,Calibri,sans-serif;color:#003057;background:#FFFFFF;border:1px solid #8A8A8A;cursor:pointer}
-.field-btn:hover{border-color:#003057}
-.field-btn[aria-pressed=true]{background:#003057;color:#FFFFFF;border-color:#003057}
+.field-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.field-btn{position:relative;overflow:hidden;aspect-ratio:4/3;padding:0;border:0;cursor:pointer;display:flex;align-items:flex-end;text-align:left}
+.field-btn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+.field-btn img+.field-name{background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.78))}
+.field-name{position:relative;width:100%;padding:36px 14px 16px;font:600 16px/1.2 Figtree,Calibri,sans-serif;color:#FFFFFF}
+.field-btn:hover img{transform:scale(1.04)}
+.field-btn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:#EAAA00;transform:scaleY(0);transform-origin:bottom;transition:transform .2s ease}
+.field-btn[aria-pressed=true]::after{transform:scaleY(1)}
+.field-btn:focus-visible{outline:3px solid #EAAA00;outline-offset:3px}
+@media (max-width:900px){.field-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:480px){.field-row{gap:8px}.field-btn{aspect-ratio:1}.field-name{padding:20px 10px 8px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.field-btn img,.field-btn::after{transition:none}}
 .link-btn{background:none;border:0;padding:0;min-height:44px;font:500 16px Figtree,Calibri,sans-serif;color:#005283;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .dir{margin:0;padding:0;list-style:none;border-top:3px solid #EAAA00}
 .dir-row{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:8px 40px;align-items:start;padding:20px 0;border-bottom:1px solid #D4D4D4}

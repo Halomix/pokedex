@@ -55,7 +55,7 @@ All the prototype's pages are ported and match it at desktop and phone widths.
 | `/facilities/micro-analytical-facility/`, `/facilities/breast-cancer-lab/` | Tier 1 facilities | `content/pages/`; name, intro, email and "Access and costs" from `records.csv` |
 | `/facilities/chemistry-labs/`, `/facilities/knowledge-mobilization-suite/` | Facility pages | `content/pages/`; names from `facilities.csv` and `records.csv` |
 | `/facilities/<lab>/` for the six labs in `LAB_PROFILES` | Draft lab profiles from public sources, one shared layout (`src/pages/facilities/[lab].astro`) | `content/pages/<lab>.yaml`; name and summary from `facilities.csv`; services from `services.csv` |
-| `/services/` | Services, grouped by lab: how each one works, the equipment it uses, who it's for, price and an "Ask about this" link | `services.csv` |
+| `/services/` | Services, grouped by lab, with search and kind filters (Hire the lab, Research partnership, Book the space; names in `src/lib/services.ts`). Each shows who it is for, price, how it works (folded) and who to email | `services.csv` |
 | `/projects/`, `/projects/what-were-you-wearing/` | Projects | `projects.csv`; project page text in `content/pages/` |
 | `/partner/` | Partner with BU, with the "Describe your challenge" form (checks the entries, sends nothing) | `content/pages/partner.yaml` |
 

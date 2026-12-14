@@ -80,7 +80,7 @@ const facilities = defineCollection({
     wide: yes,                 // card spans two columns
     group: text,               // short: the building heading it sits under
     column: z.enum(['', '1', '2']).default(''),
-    short_name: text,          // centre: name used in the link's label
+    short_name: text,          // shorter name for link lists (centres: the link label; labs: the Services page lab list)
     website: url,
   }).strict(),
 });

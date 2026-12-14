@@ -30,6 +30,7 @@ npm run build    # writes the finished site to site/dist/
 | `src/content.config.ts` | Which columns each spreadsheet may have. A column not listed stops the build, so private fields can't reach a page. Links to facilities and pages are checked too. |
 | `src/lib/routes.ts` | Where every page lives. Links use a route name (`pageUrl('nick-brown')`), never a path. |
 | `src/lib/people.ts` | Turns a spreadsheet row into a People directory entry. |
+| `scripts/bu-people.mjs`, `src/lib/bu-people.ts` | Researchers' own BU People pages, read at every build. See [Researchers update their own entries](#researchers-update-their-own-entries). |
 | `src/lib/csv.ts` | Reads the spreadsheets. Use `inFileOrder()` to list rows in spreadsheet order. |
 | `src/layouts/Base.astro` | The shell for every page: head, prototype note, header, footer, "not wired up yet" messages. |
 | `src/components/` | Shared pieces: header, footer, facility "Access and costs". |
@@ -56,6 +57,19 @@ All the prototype's pages are ported and match it at desktop and phone widths.
 | `/partner/` | Partner with BU, with the "Describe your challenge" form (checks the entries, sends nothing) | `content/pages/partner.yaml` |
 
 To add a page: create it under `src/pages/`, add its route to `ROUTES` in `src/lib/routes.ts`, and link to it with `pageUrl()`. Keep its words out of the page file: add `content/pages/<route>.yaml`, a schema for it in `src/lib/page-schemas.ts` (and to the `pageSchema` list at the bottom), and read it with `pageText('<route>')`. Section headings stay in the page file with the layout.
+
+## Researchers update their own entries
+
+Every build reads BU's research-interests list from people.brandonu.ca (`npm run build` does this first, or run `npm run fetch:people` on its own) and saves it as `content/bu-people.json`.
+
+- A researcher row in `records.csv` whose `website` is their BU People page (`https://people.brandonu.ca/<username>/`) gets its **research area, keywords, research interests, "available for", ORCID and email** from that page. Their other columns stay as in the spreadsheet.
+- "Available for" is BU's two switches: media → `Media enquiries`, collaboration → `Collaboration`.
+- If they switch on "hide my contact info" on BU's site, their email is removed everywhere on this site.
+- A researcher on BU's list with no row in `records.csv` is added to the People directory automatically.
+- If BU's site doesn't answer, the build uses the copy saved last time. `BU_PEOPLE=off npm run build` skips the fetch.
+- So to change these fields, the researcher edits their BU People page. Editing them in `records.csv` has no effect for people on BU's list.
+
+The site builds every night to pick up changes (see `.github/workflows/site.yml`).
 
 ## Publishing
 

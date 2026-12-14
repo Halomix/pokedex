@@ -8,10 +8,11 @@
   "scripts": {
     "dev": "astro dev",
     "check:data": "node scripts/check-public-data.mjs",
-    "prebuild": "node scripts/check-public-data.mjs",
+    "prebuild": "node scripts/bu-people.mjs && node scripts/check-public-data.mjs",
     "build": "astro build",
     "postbuild": "node scripts/check-public-data.mjs dist",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "fetch:people": "node scripts/bu-people.mjs"
   },
   "dependencies": {
     "astro": "^7.5.0"

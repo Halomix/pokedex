@@ -41,37 +41,33 @@ const searchText = (s: (typeof services)[number]) =>
 const isPdf = (u: string) => /\.pdf($|\?)/i.test(u);
 ---
 <Base title={'Services'} current="Services">
-<section class="wrap hero-sec" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 8px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+<section class="wrap hero-sec" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 8px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
 <h1 class="h1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em; color: #003057">Services</h1>
 <p class="lead" style="margin: 0; font-size: 24px; line-height: 1.4; max-width: 760px">Hire a Brandon University lab to analyse your samples, start a research partnership, or book a space. For companies, community groups, schools and other universities.</p>
-<p class="draft-note">Drafted from each lab's public pages. Labs are still checking the details, so confirm prices and availability when you get in touch.</p>
-<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 17px">Not sure which lab can help? <a href={pageUrl('partner')} class="tap">Describe your challenge</a></p>
+<p style="margin: 0; font: 15px/1.45 Figtree, Calibri, sans-serif; color: #5C5C5C">Drafted from each lab's public pages. Labs are still confirming prices and details.</p>
 </section>
 
-<section class="wrap" aria-label="Find a service" data-live="1" style="max-width: 1200px; margin: 0 auto; padding: 24px 32px 8px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif">
-<div id="svc-tools" hidden style="display: flex; flex-direction: column; gap: 16px">
-<form role="search" onsubmit="return false" style="display: flex; flex-direction: column; gap: 8px; max-width: 560px">
-<label for="svc-q" style="font-size: 14px; font-weight: 600; color: #003057">Search services</label>
-<input id="svc-q" type="search" autocomplete="off" enterkeyhint="search" placeholder='Try "XRD", "soil" or "concert"' style="font: 16px Figtree, Calibri, sans-serif; padding: 12px 14px; min-height: 48px; border: 1px solid #8A8A8A; color: #404040; background: #FFFFFF">
+<section id="find" class="wrap" aria-label="Find a service" data-live="1" style="max-width: 1200px; margin: 0 auto; padding: 28px 32px 8px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; scroll-margin-top: 16px">
+<div id="svc-tools" hidden class="tools">
+<form role="search" onsubmit="return false" class="tools-search">
+<label for="svc-q" class="sr">Search services</label>
+<input id="svc-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Search, e.g. XRD, soil, concert" style="width: 100%; font: 16px Figtree, Calibri, sans-serif; padding: 12px 14px; min-height: 48px; border: 1px solid #8A8A8A; color: #404040; background: #FFFFFF">
 </form>
 <div role="group" aria-label="Kind of service" class="kind-row">
 <button type="button" class="kind-btn" data-kind="all" aria-pressed="true">All</button>
-{kinds.filter(count).map(k => <button type="button" class="kind-btn" data-kind={k} aria-pressed="false"><svg class={`mark mark-${k[0]}`} width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" /><circle cx="6" cy="6" r="5" /></svg>{KINDS[k].label}</button>)}
-</div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; min-height: 44px">
-<p id="svc-count" role="status" aria-live="polite" aria-atomic="true" style="margin: 0; font-size: 16px; color: #404040"></p>
-<button type="button" id="svc-clear" class="link-btn" hidden>Clear search and filters</button>
+{kinds.filter(count).map(k => <button type="button" class="kind-btn" data-kind={k} aria-pressed="false" data-text={KINDS[k].text}><svg class={`mark mark-${k[0]}`} width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" /><circle cx="6" cy="6" r="5" /></svg>{KINDS[k].label}</button>)}
 </div>
 </div>
-<dl class="legend">
-{kinds.filter(count).map(k => <div><dt><svg class={`mark mark-${k[0]}`} width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" /><circle cx="6" cy="6" r="5" /></svg>{KINDS[k].label}</dt><dd>{KINDS[k].text}</dd></div>)}
-</dl>
-<nav id="labs" aria-labelledby="labs-h" style="margin-top: 24px; scroll-margin-top: 16px">
-<h2 id="labs-h" style="margin: 0 0 4px; font-size: 14px; font-weight: 600; color: #003057">Jump to a lab</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; margin-top: 8px; font-size: 16px">
+<p id="svc-count" role="status" aria-live="polite" aria-atomic="true" style="margin: 0; color: #404040"></p>
+<button type="button" id="svc-clear" class="link-btn" hidden>Clear</button>
+</div>
+<details id="labs" class="jump">
+<summary>Jump to a lab</summary>
 <ul class="lab-nav">
 {groups.map(g => <li data-lab={g.id}><a href={`#${g.id}`}>{g.short}</a></li>)}
 </ul>
-</nav>
+</details>
 </section>
 
 <div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
@@ -79,7 +75,7 @@ const isPdf = (u: string) => /\.pdf($|\?)/i.test(u);
 <section id={g.id} class="lab" aria-labelledby={`${g.id}-h`} style="scroll-margin-top: 16px">
 <div style="border-bottom: 3px solid #EAAA00; padding-bottom: 6px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 24px">
 <h2 id={`${g.id}-h`} class="h2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.1; color: #003057">{g.name}</h2>
-<span style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; display: flex; flex-wrap: wrap; gap: 0 20px">{g.department && <span class="tap">{g.department}</span>}{g.page && <a class="tap" href={pageUrl(g.page)}>See the lab</a>}<a class="tap" href="#labs">All labs</a></span>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; display: flex; flex-wrap: wrap; gap: 0 20px">{g.department && <span class="tap">{g.department}</span>}{g.page && <a class="tap" href={pageUrl(g.page)}>See the lab</a>}<a class="tap" href="#find">Back to top</a></span>
 </div>
 {g.items.map(s => { const c = contact(s); const steps = list(s.steps); const u = uses(s); return (
 <article id={s.id} class="svc" data-kind={s.kind} data-text={searchText(s)} aria-labelledby={`${s.id}-h`}>
@@ -143,7 +139,8 @@ const isPdf = (u: string) => /\.pdf($|\?)/i.test(u);
       if (li) li.hidden = empty;
     }
     for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.kind === kind));
-    countEl.textContent = `Showing ${shown} of ${cards.length} services`;
+    const def = buttons.find(b => b.dataset.kind === kind)?.dataset.text;
+    countEl.textContent = `Showing ${shown} of ${cards.length} services` + (def ? `. ${def}` : '');
     clear.hidden = kind === 'all' && !words.length;
     none.hidden = shown > 0;
   }
@@ -160,24 +157,26 @@ const isPdf = (u: string) => /\.pdf($|\?)/i.test(u);
 </script>
 
 <style is:global>
-.draft-note{margin:0;font:15px/1.45 Figtree,Calibri,sans-serif;color:#404040;background:#FDF3D7;border:1px solid #EAAA00;padding:10px 14px;max-width:760px}
 .tap{display:inline-flex;align-items:center;min-height:44px}
 .mark{flex:0 0 auto}
 .mark rect,.mark circle{display:none}
 .mark-P rect{display:block;fill:#003057}
 .mark-C circle{display:block;fill:none;stroke:#003057;stroke-width:2}
 .mark-B rect{display:block;fill:none;stroke:#003057;stroke-width:2;stroke-dasharray:3 2}
+.tools{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.tools-search{flex:1 1 300px;max-width:420px;margin:0}
 .kind-row{display:flex;flex-wrap:wrap;gap:8px}
+.jump summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:600 15px Figtree,Calibri,sans-serif;color:#005283;cursor:pointer;list-style:none}
+.jump summary::-webkit-details-marker{display:none}
+.jump summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-right:4px}
+.jump[open] summary::before{transform:rotate(45deg)}
+.jump summary:hover{color:#003057}
 .kind-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:500 15px Figtree,Calibri,sans-serif;color:#003057;background:#FFFFFF;border:1px solid #8A8A8A;cursor:pointer}
 .kind-btn:hover{border-color:#003057}
 .kind-btn[aria-pressed=true]{background:#003057;color:#FFFFFF;border-color:#003057}
 .kind-btn[aria-pressed=true] .mark rect,.kind-btn[aria-pressed=true] .mark circle{stroke:#FFFFFF}
 .kind-btn[aria-pressed=true] .mark-P rect{fill:#FFFFFF}
 .link-btn{background:none;border:0;padding:0;min-height:44px;font:500 16px Figtree,Calibri,sans-serif;color:#005283;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.legend{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px 32px;font:15px/1.4 Figtree,Calibri,sans-serif}
-.legend div{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}
-.legend dt{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:#003057}
-.legend dd{margin:0}
 .lab-nav{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:0 24px;font-size:16px}
 .lab-nav li{display:inline-flex;align-items:center;gap:6px}
 .lab-nav a{display:inline-flex;align-items:center;min-height:44px}

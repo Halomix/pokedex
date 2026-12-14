@@ -1,0 +1,61 @@
+# Cassone Lab (/facilities/cassone-lab/).
+# DRAFT written from public sources (listed under sources). Not yet checked by the lab.
+# Name and summary come from content/facilities.csv; services from content/services.csv.
+page: cassone-lab
+
+department: Department of Biology
+facts:
+  - { label: Where, value: Department of Biology (room to confirm) }
+  - { label: Lead, value: Dr. Bryan Cassone }
+  - { label: Works with, value: "Assiniboine College, growers and the crop sector" }
+
+about:
+  - The Cassone Lab studies diseases of field crops, with a focus on soybeans. In 2025 it received a Research Manitoba Innovation Proof-of-Concept grant to build a molecular test that detects four soybean root and stem diseases.
+  - The project is shared with Dr. Baljeet Singh of Assiniboine College and Dr. Chris LeMoine of BU. Its goals are to check that the test works across growing seasons, to catch disease early before symptoms show, and to find the pathogens in seed. The aim is a test ready for commercial use, so growers can make better decisions and spray less.
+
+in_the_lab:
+  intro: "For the soybean project, the work moves through four stages. These steps are our summary of the public description."
+  steps:
+    - { title: Samples are collected., text: "Plants, soil and seed come in from fields and partners." }
+    - { title: DNA is extracted., text: "Genetic material is pulled out of each sample." }
+    - { title: The molecular test runs., text: "The test checks each sample for four of the most common and damaging soybean root and stem pathogens." }
+    - { title: Results are checked against the field., text: "The test is compared with what is seen in the field, across more than one season." }
+
+equipment:
+  intro: "No instruments are named in public sources yet. We will add them after talking to the lab."
+  items: []
+
+people:
+  - { name: Dr. Bryan Cassone, role: "Principal investigator. Department of Biology" }
+  - { name: Dr. Chris LeMoine, role: "Co-investigator. Dean of Science" }
+  - { name: Dr. Baljeet Singh, role: "Co-investigator. Assiniboine College" }
+
+underway:
+  - kind: Research Manitoba, 2025
+    title: A molecular test for soybean root and stem disease
+    text: "Detecting four pathogens early, including in seed. With Assiniboine College."
+
+how_to:
+  - "Tell the lab what crop problem you are facing, or what you would like to test."
+  - "Talk through whether a joint project, samples or a student placement makes sense."
+  - "If it fits, agree a plan together."
+
+contact:
+  name: Dr. Bryan Cassone
+  role: Principal investigator
+  email: cassoneb@brandonu.ca
+  address:
+    - Department of Biology
+    - Brandon University, 270 18th Street, Brandon, Manitoba
+
+sources:
+  - { label: "BU News, 2025: grant for BU and Assiniboine researchers", url: "https://news.brandonu.ca/2025/02/24/grant-allows-brandon-university-and-assiniboine-researchers-to-expand-soybean-work-into-the-field/" }
+
+awaiting:
+  title: To confirm with Dr. Cassone
+  items:
+    - Whether growers or companies can send samples for testing, and any fees
+    - The lab's instruments
+    - Other projects to feature, and a lab website
+    - Photos
+  note: Draft from public sources, Dec 14, 2026

@@ -23,7 +23,7 @@ npm run build    # writes the finished site to site/dist/
 | `../content/facilities.csv` | Everything on the Facilities page: full-profile cards, "More labs and spaces", research centres. |
 | `../content/equipment.csv` | Showcase items on the Equipment page. `facility` links an item to a row in `facilities.csv`. |
 | `../content/projects.csv` | Projects on the Projects page. `sample` = `yes` marks a design placeholder. |
-| `../content/services.csv` | Services outsiders can ask for: the steps, equipment, who it's for and published prices. Shown on the Services page and the Micro-Analytical Facility page. |
+| `../content/services.csv` | Services outsiders can ask for: the steps, equipment, who it's for and published prices. Shown on the Services page, the Micro-Analytical Facility page and the draft lab profiles. |
 | `../content/pages/` | The words on the eight detailed pages, one YAML file each (see rule 12 in the [content README](../content/README.md)). |
 | `src/lib/page-schemas.ts` | What each file in `content/pages/` may contain, one schema per page. An unknown or missing field stops the build. |
 | `src/lib/wordpress.ts` | Reads the same content from WordPress instead, when the build is given `WP_URL` (a trial: see [`wordpress/`](../wordpress/README.md)). |
@@ -54,6 +54,7 @@ All the prototype's pages are ported and match it at desktop and phone widths.
 | `/facilities/` | Facilities | `facilities.csv` |
 | `/facilities/micro-analytical-facility/`, `/facilities/breast-cancer-lab/` | Tier 1 facilities | `content/pages/`; name, intro, email and "Access and costs" from `records.csv` |
 | `/facilities/chemistry-labs/`, `/facilities/knowledge-mobilization-suite/` | Facility pages | `content/pages/`; names from `facilities.csv` and `records.csv` |
+| `/facilities/<lab>/` for the six labs in `LAB_PROFILES` | Draft lab profiles from public sources, one shared layout (`src/pages/facilities/[lab].astro`) | `content/pages/<lab>.yaml`; name and summary from `facilities.csv`; services from `services.csv` |
 | `/services/` | Services, grouped by lab: how each one works, the equipment it uses, who it's for, price and an "Ask about this" link | `services.csv` |
 | `/projects/`, `/projects/what-were-you-wearing/` | Projects | `projects.csv`; project page text in `content/pages/` |
 | `/partner/` | Partner with BU, with the "Describe your challenge" form (checks the entries, sends nothing) | `content/pages/partner.yaml` |

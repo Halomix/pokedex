@@ -1,0 +1,65 @@
+# Gulliver Astronomical Observatory (/facilities/gulliver-astronomical-observatory/).
+# DRAFT written from public sources (listed under sources). Not yet checked by the department.
+# Name and summary come from content/facilities.csv; services from content/services.csv.
+page: gulliver-astronomical-observatory
+
+department: Department of Physics & Astronomy
+facts:
+  - { label: Where, value: Roof of McMaster Hall }
+  - { label: Telescope, value: "16-inch Ritchey-Chrétien, computerized" }
+  - { label: Visitors, value: "More than 1,000 a year" }
+
+about:
+  - "The Gulliver Astronomical Observatory sits on the roof of McMaster Hall. Its 16-inch telescope is the largest publicly accessible telescope in Manitoba, and the biggest between Thunder Bay and Calgary. Students, alumni, seniors and summer campers visit, more than a thousand people a year, to see sights like Saturn's rings, Mars and distant galaxies."
+  - "BU's first rooftop telescope and dome went up in 1971. The current computerized telescope was installed in 2009. In 2025 the observatory was named for astronomy professor Dr. Austin Gulliver after a $50,000 gift from his family, and the Manitoba government added $100,000 to replace the 1971 dome. The new dome will be weather-sealed, automated and internet-connected, so the live view can be watched online."
+
+in_the_lab:
+  intro: "The observatory and the Astronomy Lab work together. The steps below are our summary, to be checked with the department."
+  steps:
+    - { title: The dome opens on a clear night., text: "Today someone opens the dome by hand on the roof. The new dome will open and be watched remotely." }
+    - { title: The telescope finds its target., text: "The computerized telescope points itself at a planet, star cluster or galaxy." }
+    - { title: "People look, or the camera records.", text: "Visitors look through the eyepiece, and often take photos with their phones. Students capture images for projects." }
+    - { title: Data are processed in the Astronomy Lab., text: "Computers with specialized software turn the images into measurements for research and lab work." }
+
+equipment:
+  intro: "From BU's public pages."
+  items:
+    - { name: "16-inch Ritchey-Chrétien telescope", text: "Computerized reflector, installed 2009. Can be operated remotely and can image planets and galaxies." }
+    - { name: Observatory dome, text: "Being replaced with an automated, weather-sealed, internet-connected dome." }
+    - { name: Astronomy Lab computers, text: "Specialized software for processing the telescope's data." }
+
+people:
+  - { name: Dr. Austin Gulliver, role: "Professor of Astronomy, Physics & Astronomy" }
+  - { name: Tyler Foster, role: "Astronomy Lab contact, listed on BU's facilities page" }
+
+underway:
+  - kind: 2025 to 2026
+    title: A new dome
+    text: "$150,000 project: $50,000 from the Gulliver family and $100,000 from the Manitoba government."
+
+how_to:
+  - "Tell us who you are: a school, a community group, a student or a researcher, and what you would like to see or do."
+  - "We check dates, the weather and the dome."
+  - "Come on a clear night, or ask about images and data for a project."
+
+contact:
+  name: Dr. Austin Gulliver
+  role: Department of Physics & Astronomy
+  email: gulliver@brandonu.ca
+  address:
+    - McMaster Hall, Brandon University
+    - 270 18th Street, Brandon, Manitoba
+
+sources:
+  - { label: "BU News, April 2025: observatory gets its new name", url: "https://news.brandonu.ca/2025/04/21/gulliver-astronomical-observatory-is-new-name-for-bus-eye-on-the-skies/" }
+  - { label: "BU News, Nov 2025: $100,000 to replace the dome", url: "https://news.brandonu.ca/2025/11/07/gulliver-astronomical-observatory-receives-100000-to-replace-protective-dome/" }
+  - { label: "BU Research Laboratories and Facilities", url: "https://www.brandonu.ca/research/facilities-labs/" }
+
+awaiting:
+  title: To confirm with the department
+  items:
+    - "Who should be the contact: Dr. Gulliver or Tyler Foster"
+    - How the public and schools book a visit, and any cost
+    - Whether the new dome is installed and the live view is online
+    - Photos
+  note: Draft from public sources, Dec 14, 2026

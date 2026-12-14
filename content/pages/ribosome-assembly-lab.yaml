@@ -1,0 +1,64 @@
+# Ribosome Assembly Lab (/facilities/ribosome-assembly-lab/).
+# DRAFT written from public sources (listed under sources). Not yet checked by the lab.
+# Name and summary come from content/facilities.csv; services from content/services.csv.
+page: ribosome-assembly-lab
+
+department: Department of Chemistry
+facts:
+  - { label: Where, value: Brodie Building }
+  - { label: Lead, value: Dr. Michael Charette }
+  - { label: Part of, value: "Children's Hospital Research Institute of Manitoba" }
+
+about:
+  - "The Charette Ribosome Assembly and Ribosomopathy Lab studies how cells build ribosomes, the machines that make proteins, and what happens when that goes wrong. Faults in ribosome building cause a group of disorders called ribosomopathies, and ribosome problems are part of all cancers."
+  - "The lab has a special interest in Bowen-Conradi Syndrome, a ribosomopathy found in the Hutterite community of the Canadian Prairies. Its favourite model organism is baker's yeast. The lab is part of the Children's Hospital Research Institute of Manitoba and BU's Integrative Biology Core Facility."
+
+in_the_lab:
+  intro: "The lab's own page lists the methods it uses. A question moves through stages like these."
+  steps:
+    - { title: Yeast are engineered., text: "Ribosome-building factors are switched off, or changed or shortened versions of proteins are made." }
+    - { title: Ribosome building is tracked., text: "Assays follow how ribosomal RNA is processed and how ribosomes come together." }
+    - { title: Partners are mapped., text: "The yeast two-hybrid system shows which proteins touch which." }
+    - { title: Effects are measured., text: "Structure probing and translation fidelity and frameshifting assays show how well the finished ribosomes work. Systems biology looks at all the players at once." }
+
+equipment:
+  intro: "No instruments are named in public sources yet. The lab's methods are listed above. We will add instruments after talking to the lab."
+  items: []
+
+people:
+  - { name: Dr. Michael Charette, role: "Principal investigator. Department of Chemistry" }
+  - { name: Undergraduate and graduate students, role: "For example, 2025 provincial award winner Danielle Isfeld" }
+
+underway:
+  - kind: Rare disease
+    title: Bowen-Conradi Syndrome
+    text: "How the mutation behind this ribosomopathy disrupts ribosome building."
+  - kind: Cancer
+    title: snoRNAs in ribosome assembly
+    text: "How small nucleolar RNAs linked to cancer affect ribosome building and the accuracy of protein synthesis. Won Best Poster at CancerCare Manitoba Research Day, 2025."
+
+how_to:
+  - "Tell the lab what you are working on: a joint project, a student placement or a question about yeast methods."
+  - "Talk through what is possible."
+  - "If it fits, agree a plan together."
+
+contact:
+  name: Dr. Michael Charette
+  role: Principal investigator
+  email: charettem@brandonu.ca
+  address:
+    - Brodie Building, Brandon University
+    - 270 18th Street, Brandon, Manitoba
+
+sources:
+  - { label: Charette Lab website on BU People, url: "https://people.brandonu.ca/charettem/" }
+  - { label: "BU News, 2025: BU student wins top research award", url: "https://news.brandonu.ca/2025/06/13/bu-student-wins-top-research-award-at-provincial-cancer-research-conference/" }
+
+awaiting:
+  title: To confirm with Dr. Charette
+  items:
+    - The lab's preferred name on this site
+    - Whether the lab offers any assays or yeast strains to others, and on what terms
+    - Instruments to list
+    - Photos, and permission to name students
+  note: Draft from public sources, Dec 14, 2026

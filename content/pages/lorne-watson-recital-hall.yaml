@@ -1,0 +1,61 @@
+# Lorne Watson Recital Hall (/facilities/lorne-watson-recital-hall/).
+# DRAFT written from public sources (listed under sources). Not yet checked by the School of Music.
+# Name and summary come from content/facilities.csv; services from content/services.csv.
+page: lorne-watson-recital-hall
+
+department: School of Music
+facts:
+  - { label: Where, value: Queen Elizabeth II Music Building }
+  - { label: Seats, value: "200" }
+  - { label: Bookings, value: "BU groups and outside renters" }
+
+about:
+  - "The 200-seat Lorne Watson Recital Hall is the School of Music's concert hall. It hosts performances, recitals, classes and rehearsals, CBC broadcasts, the School's pro series, and the Eckhardt-Gramatté National Music Competition, held at BU every year since 1976."
+  - "Its acoustics can be tuned to the music: a motorized stage canopy, reversible stage panels and motorized acoustic drapes. The Media Room upstairs overlooks the hall and can record performances."
+
+in_the_lab:
+  intro: "How an outside booking works, from the School of Music's booking page."
+  steps:
+    - { title: Ask for a date., text: "Email the School of Music office with your event and the dates you want." }
+    - { title: Sign the rental agreement., text: "Outside groups sign a room rental agreement." }
+    - { title: Send proof of insurance., text: "A certificate of insurance may be required." }
+    - { title: Hold your event., text: "The hall is set up for your performance, class or recording." }
+
+equipment:
+  intro: "From the School of Music's pages."
+  items:
+    - { name: Steinway and Baldwin grand pianos, text: "" }
+    - { name: Adjustable acoustics, text: "Motorized stage canopy, reversible stage panels and motorized acoustic drapes." }
+    - { name: Professional electronic lighting board, text: "Backstage." }
+    - { name: Backstage monitor and phone links, text: "A TV monitor to watch the stage, and phone links to the Media Room and Green Room." }
+    - { name: Media Room recording, text: "Microphones permanently hung in the hall, and recording gear in the Media Room above it." }
+
+people:
+  - { name: School of Music office, role: "Bookings and questions" }
+
+how_to:
+  - "Email the School of Music office with your event, dates and audience size."
+  - "The office checks availability and sends the rental agreement."
+  - "Sign the agreement, send insurance if asked, and confirm your booking."
+
+contact:
+  name: School of Music office
+  role: "Bookings. Phone 204-727-9631"
+  email: bumusicoffice@brandonu.ca
+  address:
+    - Queen Elizabeth II Music Building, Brandon University
+    - 270 18th Street, Brandon, Manitoba
+
+sources:
+  - { label: Lorne Watson Recital Hall, url: "https://www.brandonu.ca/music/lorne-watson-hall/" }
+  - { label: School of Music room booking requests, url: "https://www.brandonu.ca/music/about/room-booking-requests/" }
+  - { label: School of Music Media Room, url: "https://www.brandonu.ca/music/about/places/media-room/" }
+
+awaiting:
+  title: To confirm with the School of Music
+  items:
+    - Rental rates, and what is included (piano, technician, recording)
+    - Whether outside groups can book recording in the Media Room
+    - Accessibility details
+    - Photos
+  note: Draft from public sources, Dec 14, 2026

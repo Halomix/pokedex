@@ -1,0 +1,74 @@
+# Laboratory for Applied Research in Resource Geology (/facilities/laboratory-for-applied-research-in-resource-geology/).
+# DRAFT written from public sources (listed under sources). Not yet checked by the lab.
+# Name and summary come from content/facilities.csv; services from content/services.csv.
+# Formatting inside text: *italic* and **bold** only.
+page: laboratory-for-applied-research-in-resource-geology
+
+department: Department of Geology
+facts:
+  - { label: Where, value: Department of Geology (room to confirm) }
+  - { label: Directors, value: Dr. Hamid Mumin and Dr. Simon Pattison }
+  - { label: Works with, value: "Mining, minerals and petroleum companies, government, universities" }
+
+about:
+  - The Laboratory for Applied Research in Resource Geology, or LARRG, studies how mineral deposits form and how to find and develop them. In BU's words, it provides petrographic, chemical analytical and micro-imaging facilities and services for the minerals, mining and petroleum sectors, including applied research, exploration and development.
+  - Its research areas include the geology, mineralogy, structure, geochemistry and origin of mineral deposits, exploration technologies, petrographic analysis, fluid inclusion studies and cathodoluminescence. Dr. Mumin's projects have included iron-oxide copper-gold deposits in the Great Bear Magmatic Zone, the Eden Lake carbonatite in Manitoba, and mineral belts in the Andes. The lab works next to BU's Micro-Analytical Facility, which runs the electron microscope.
+
+in_the_lab:
+  intro: A typical question, such as "where is the metal in this rock, and how did it get there?", moves through four stages.
+  steps:
+    - { title: Rocks come in., text: "Drill core, outcrop or ore samples arrive from the field or from a partner." }
+    - { title: Thin sections are made and studied., text: "Slices of rock are examined under petrographic microscopes, and with cathodoluminescence, which makes growth zones in minerals glow." }
+    - { title: Fluids and chemistry are measured., text: "Fluid inclusions, tiny drops of the fluid a mineral grew in, are heated and frozen to find the temperature and saltiness of that fluid. Portable XRF and XRD measure elements and minerals." }
+    - { title: The story is put together., text: "The results show how a deposit formed, which guides where to explore next." }
+
+equipment:
+  intro: "Instruments BU lists for the lab. Which ones outside users can use, and how, is still to be confirmed."
+  items:
+    - { name: Petrographic microscopes, text: "For identifying minerals and textures in thin sections." }
+    - { name: Fluid inclusion apparatus, text: "A heating and freezing stage. BU News described an automated stage working from −80 °C to 600 °C, bought in 2021." }
+    - { name: Cathodoluminescence apparatus, text: "Shows growth zones and alteration that ordinary light cannot." }
+    - { name: Portable X-ray diffractometer with XRF, text: "Identifies minerals and elements, in the lab or the field." }
+    - { name: Portable XRF analyzer, text: "Fast element readings on rock and core." }
+    - { name: Printing and imaging facilities, text: "" }
+
+people:
+  - { name: Dr. Hamid Mumin, role: "Co-director. Department of Geology" }
+  - { name: Dr. Simon Pattison, role: "Co-director. Department of Geology" }
+  - { name: Dr. Alireza Somarin, role: "Department of Geology. Fluid inclusion work" }
+
+underway:
+  - kind: Mineral deposits
+    title: Iron-oxide copper-gold deposits
+    text: "Studies of how these deposits formed, including in the Great Bear Magmatic Zone in the Northwest Territories."
+  - kind: Industry partnership
+    title: Stabilizing haul roads
+    text: "Work with Cypher Environmental on making mine haul roads more stable, as listed on Dr. Mumin's page."
+
+how_to:
+  - "Tell the lab about your samples and your question: exploration, deposit study, or a student project."
+  - "Talk through which analyses fit, and whether the work is a paid service or a research collaboration."
+  - "Agree a plan, then send or bring the samples."
+
+contact:
+  name: Dr. Hamid Mumin
+  role: Co-director
+  email: mumin@brandonu.ca
+  address:
+    - Department of Geology
+    - Brandon University, 270 18th Street, Brandon, Manitoba
+
+sources:
+  - { label: LARRG page on Dr. Mumin's BU People site, url: "https://people.brandonu.ca/mumin/laboratory-for-applied-research-in-resource-geology/" }
+  - { label: "BU Research Laboratories and Facilities", url: "https://www.brandonu.ca/research/facilities-labs/" }
+  - { label: "BU News, 2021: new technology benefits geology researchers", url: "https://news.brandonu.ca/2021/06/21/new-technology-benefits-bu-geology-researchers-students/" }
+
+awaiting:
+  title: To confirm with Dr. Mumin
+  items:
+    - Which services outside clients can ask for, and any fees
+    - Which instruments are in LARRG and which belong to the Micro-Analytical Facility
+    - Whether the heating-freezing stage is part of LARRG
+    - "The LARRG page names Dr. Michelle Huminicki as Micro-Analytical Facility manager. The 2026 fee schedule names Ayat Baig: the page may need updating"
+    - Photos, and current projects to feature
+  note: Draft from public sources, Dec 14, 2026

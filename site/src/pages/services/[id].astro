@@ -70,7 +70,10 @@ const h2 = 'margin: 0 0 12px; font-family: Figtree, Calibri, sans-serif; font-we
 <p style="margin: 0; font-size: 18px; color: #003057">{c.name}</p>
 {c.role_or_location && <p style="margin: 0; font-size: 15px">{c.role_or_location}</p>}
 {c.email && <p style="margin: 4px 0 0; font-size: 15px; overflow-wrap: anywhere">{c.email}</p>}
-<a href={contactHref} class="btn-navy" style="margin-top: 16px">{c.email ? `Email ${who}` : 'Contact the lab'}</a>
+{s.quote_url
+  ? <><a href={s.quote_url} target="_blank" rel="noopener" class="btn-navy" style="margin-top: 16px">Request a quote</a>
+    {c.email && <a href={contactHref} class="tap" style="font-size: 15px; margin-top: 8px">Or email {who}</a>}</>
+  : <a href={contactHref} class="btn-navy" style="margin-top: 16px">{c.email ? `Email ${who}` : 'Contact the lab'}</a>}
 </section>
 <section aria-labelledby="lab">
 <h2 id="lab" style="margin: 0 0 6px; font-weight: 600; font-size: 15px; color: #003057">The lab</h2>

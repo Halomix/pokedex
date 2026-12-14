@@ -121,6 +121,7 @@ const services = defineCollection({
     rate_text: text,
     source: url,
     confirmed: yes,
+    quote_url: url, // a booking or quote form; shown as the main button on the service page
   }).strict(),
 });
 

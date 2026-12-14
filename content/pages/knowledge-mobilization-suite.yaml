@@ -6,7 +6,9 @@ page: knowledge-mobilization-suite
 breadcrumb: [Facilities, Education Building, Knowledge Mobilization Suite]
 department: Research & Graduate Studies
 lead: A studio for sharing research beyond campus, through video, audio and live broadcast.
-buttons: { primary: Book the suite, secondary: See ways to use it }
+buttons: { primary: Request a quote, secondary: See ways to use it }
+# Nick's booking form (Microsoft Forms). Both "Request a quote" buttons open it.
+quote_url: https://forms.cloud.microsoft/pages/responsepage.aspx?id=CIemAmMP2068baxj8PlSY5fQf3939ABDgXCk6Xo5N6NUN05OWDNIVFdEWkg2Q1lDR08zUEYxWU9WSC4u&origin=lprLink&route=shorturl
 facts:
   - { label: Where, value: Education Building }
   - { label: Open, value: "Weekdays, by booking" }
@@ -54,7 +56,7 @@ equipment:
 
 how_to:
   heading: How to book the suite
-  button: Send an inquiry
+  button: Request a quote
   steps:
     - Tell us what you want to make and which setup fits.
     - Say how long you need the space and how much help you would like.

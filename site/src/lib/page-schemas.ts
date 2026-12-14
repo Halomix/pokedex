@@ -158,6 +158,7 @@ const knowledgeMobilizationSuite = obj({
   department: str,
   lead: str,
   buttons: obj({ primary: str, secondary: str }),
+  quote_url: url,
   facts: z.array(labeled),
   hero_photo: photo,
   about: obj({ lead: str, text: str }),

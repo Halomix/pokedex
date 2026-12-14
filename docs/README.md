@@ -28,4 +28,10 @@ Start with the [project plan](PLAN.md). It is the source of truth for scope, pri
 | Facility | [Web form](interview/facility-interview.html) | [PDF](interview/facility-interview-printable.pdf) |
 | Tier 1 facilities (Nick) | [Questions](interview/tier1-questions-for-nick.md) | — |
 
+## Facility visit sheets
+
+One printable sheet per facility to take on visits (facilities plan, Phase B): the same questions, photo list and sign-off on every sheet, with that facility's details and item list at the top. [Blank template](visit-sheets/template.pdf) · [Example: Micro-Analytical Facility](visit-sheets/example-micro-analytical-facility.pdf), from public sources only.
+
+Made by `pipeline/visit_sheet.py`. Real sheets list rooms and models, so write them to `data/raw/visit-sheets/` (gitignored), never here.
+
 Interview forms are for collecting and reviewing information. They do not replace the owner's approval before publication.

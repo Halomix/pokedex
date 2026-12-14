@@ -1,0 +1,21 @@
+{
+  "id": "example-micro-analytical-facility",
+  "facility_id": "",
+  "name": "Micro-Analytical Facility",
+  "building": "Brodie Building",
+  "department": "Department of Geology",
+  "rooms": "",
+  "contact": "Ayat Baig, Facility director",
+  "confidence": "Clear: BU names this facility",
+  "example": "Filled in from BU's public pages only, to show what a sheet looks like. A real sheet comes from the working workbook and also lists rooms, the facility ID and every keep item.",
+  "items": [
+    {"name": "Scanning electron microscope", "model": "JEOL JSM-6390LV"},
+    {"name": "Energy-dispersive X-ray (EDS) detector", "model": "Oxford Instruments Ultim Max 100"},
+    {"name": "X-ray diffractometer", "model": "Rigaku MiniFlex 6G"}
+  ],
+  "ask": [
+    "BU's older pages name an Oxford INCA x-act detector. Is it still here, or replaced by the Ultim Max?",
+    "Is the X-ray diffractometer part of this facility, or a separate Geology lab?",
+    "Visits: weekdays only? By appointment? Are students trained on the instruments?"
+  ]
+}

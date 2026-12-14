@@ -55,8 +55,8 @@ const isPdf = (u: string) => /\.pdf($|\?)/i.test(u);
 <input id="svc-q" type="search" autocomplete="off" enterkeyhint="search" placeholder='Try "XRD", "soil" or "concert"' style="font: 16px Figtree, Calibri, sans-serif; padding: 12px 14px; min-height: 48px; border: 1px solid #8A8A8A; color: #404040; background: #FFFFFF">
 </form>
 <div role="group" aria-label="Kind of service" class="kind-row">
-<button type="button" class="kind-btn" data-kind="all" aria-pressed="true">All <span class="n">{services.length}</span></button>
-{kinds.filter(count).map(k => <button type="button" class="kind-btn" data-kind={k} aria-pressed="false"><svg class={`mark mark-${k[0]}`} width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" /><circle cx="6" cy="6" r="5" /></svg>{KINDS[k].label} <span class="n">{count(k)}</span></button>)}
+<button type="button" class="kind-btn" data-kind="all" aria-pressed="true">All</button>
+{kinds.filter(count).map(k => <button type="button" class="kind-btn" data-kind={k} aria-pressed="false"><svg class={`mark mark-${k[0]}`} width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" /><circle cx="6" cy="6" r="5" /></svg>{KINDS[k].label}</button>)}
 </div>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; min-height: 44px">
 <p id="svc-count" role="status" aria-live="polite" aria-atomic="true" style="margin: 0; font-size: 16px; color: #404040"></p>
@@ -69,7 +69,7 @@ const isPdf = (u: string) => /\.pdf($|\?)/i.test(u);
 <nav id="labs" aria-labelledby="labs-h" style="margin-top: 24px; scroll-margin-top: 16px">
 <h2 id="labs-h" style="margin: 0 0 4px; font-size: 14px; font-weight: 600; color: #003057">Jump to a lab</h2>
 <ul class="lab-nav">
-{groups.map(g => <li data-lab={g.id}><a href={`#${g.id}`}>{g.short}</a> <span class="n">{g.items.length}</span></li>)}
+{groups.map(g => <li data-lab={g.id}><a href={`#${g.id}`}>{g.short}</a></li>)}
 </ul>
 </nav>
 </section>
@@ -90,7 +90,7 @@ const isPdf = (u: string) => /\.pdf($|\?)/i.test(u);
 {s.who && <p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 15px; line-height: 1.45"><strong style="font-weight: 600; color: #003057">For:</strong> {s.who}</p>}
 {(steps.length > 0 || u.length > 0) && (
 <details class="how">
-<summary>How it works{steps.length > 0 && <span class="n"> · {steps.length} steps</span>}</summary>
+<summary>How it works</summary>
 {steps.length > 0 && <ol style="margin: 12px 0 0; padding-left: 22px; font-size: 17px; line-height: 1.45; display: flex; flex-direction: column; gap: 6px; max-width: 62ch">{steps.map(x => <li>{x}</li>)}</ol>}
 {u.length > 0 && <p style="margin: 12px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 15px; line-height: 1.45"><strong style="font-weight: 600; color: #003057">Uses:</strong> {u.join(', ')}</p>}
 </details>
@@ -170,9 +170,7 @@ const isPdf = (u: string) => /\.pdf($|\?)/i.test(u);
 .kind-row{display:flex;flex-wrap:wrap;gap:8px}
 .kind-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:500 15px Figtree,Calibri,sans-serif;color:#003057;background:#FFFFFF;border:1px solid #8A8A8A;cursor:pointer}
 .kind-btn:hover{border-color:#003057}
-.kind-btn .n{color:#5C5C5C;font-weight:400}
 .kind-btn[aria-pressed=true]{background:#003057;color:#FFFFFF;border-color:#003057}
-.kind-btn[aria-pressed=true] .n{color:#D5DEE7}
 .kind-btn[aria-pressed=true] .mark rect,.kind-btn[aria-pressed=true] .mark circle{stroke:#FFFFFF}
 .kind-btn[aria-pressed=true] .mark-P rect{fill:#FFFFFF}
 .link-btn{background:none;border:0;padding:0;min-height:44px;font:500 16px Figtree,Calibri,sans-serif;color:#005283;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
@@ -183,7 +181,6 @@ const isPdf = (u: string) => /\.pdf($|\?)/i.test(u);
 .lab-nav{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:0 24px;font-size:16px}
 .lab-nav li{display:inline-flex;align-items:center;gap:6px}
 .lab-nav a{display:inline-flex;align-items:center;min-height:44px}
-.lab-nav .n{color:#5C5C5C;font-size:14px}
 .svc{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px 56px;padding:28px 0;border-bottom:1px solid #D4D4D4;scroll-margin-top:16px}
 .svc-main{display:flex;flex-direction:column;gap:10px}
 .svc-side{display:flex;flex-direction:column;gap:12px;padding-top:4px}
@@ -192,7 +189,6 @@ const isPdf = (u: string) => /\.pdf($|\?)/i.test(u);
 .how summary::-webkit-details-marker{display:none}
 .how summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-right:4px}
 .how[open] summary::before{transform:rotate(45deg)}
-.how summary .n{font-weight:400;color:#404040}
 .how summary:hover{color:#003057}
 .how summary:focus-visible{outline:3px solid #005283;outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){.how summary::before{transition:transform .15s ease-out}}

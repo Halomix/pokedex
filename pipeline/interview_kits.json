@@ -1,0 +1,900 @@
+{
+ "_about": "Questions for every interview form. Edit here, then run: python pipeline/interview_forms.py --pdf. fills: start with \"Profile:\", \"Lab page:\", \"Facility page:\", \"Card:\" or \"Both:\" to tag the page; otherwise the kit's \"page\" is used. lines: ruled lines on paper. save_key: keep it, or answers already saved in a browser are lost.",
+ "kits": {
+  "kit-a-researcher-and-lab": {
+   "title": "Researcher and lab interview",
+   "kit": "A",
+   "tag": "researcher and lab",
+   "time": "About 60 min",
+   "page": "Profile",
+   "lede": "For a lab one researcher runs for their own research. One visit, about 60 minutes plus the photo walk, fills both their profile and the lab page. Questions marked \"Both\" are asked once and used on both pages. Bring the lab's visit sheet for the item-by-item equipment walk.",
+   "meta": [
+    {
+     "id": "m-person",
+     "label": "Researcher"
+    },
+    {
+     "id": "m-space",
+     "label": "Lab"
+    },
+    {
+     "id": "m-who",
+     "label": "Interviewer"
+    },
+    {
+     "id": "m-date",
+     "label": "Date"
+    }
+   ],
+   "save_key": null,
+   "photos_sub": "Show the space in use, never an empty room for the main shot.",
+   "photos_new_page": true,
+   "groups": [
+    {
+     "title": "You",
+     "sub": "The profile's name line, one-liner and About section.",
+     "questions": [
+      {
+       "q": "How should your name appear? Any title before it (Dr., Prof.), letters after it (PhD, RN), and pronouns, if you want them shown. All optional.",
+       "fills": "Profile: name line",
+       "lines": 2
+      },
+      {
+       "q": "What is your job title, and which department and faculty are you in?",
+       "fills": "Profile: role and department",
+       "lines": 2
+      },
+      {
+       "q": "In one sentence someone outside your field would understand: what do you do, and why does it matter?",
+       "fills": "Profile: one-liner (25 words max)",
+       "lines": 3
+      },
+      {
+       "q": "Tell me about your work the way you'd explain it to a neighbour. What got you into it?",
+       "fills": "Profile: About, first paragraph",
+       "lines": 5
+      },
+      {
+       "q": "Where did you train, and what did you do before BU?",
+       "fills": "Profile: About, second paragraph",
+       "lines": 3
+      },
+      {
+       "q": "Which three to six topics would someone search for to find you?",
+       "fills": "Profile: expertise tags",
+       "lines": 2
+      },
+      {
+       "q": "Which inquiries are you open to?",
+       "fills": "Profile: available for",
+       "lines": 1,
+       "options": [
+        "From the public",
+        "From the media",
+        "For collaboration"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Your lab",
+     "sub": "The lab page's header, people and \"Find it\".",
+     "questions": [
+      {
+       "q": "What is the lab called? Is there an official name? Which rooms belong to it?",
+       "fills": "Lab page: name; rooms stay internal",
+       "lines": 2
+      },
+      {
+       "q": "In one sentence, what can someone find out, make or do in your lab?",
+       "fills": "Lab page: one-liner",
+       "lines": 2
+      },
+      {
+       "q": "Who works in the lab: students, postdocs, technicians? What do students do and learn here? Who else would like a profile?",
+       "fills": "Both: lab people, profile About",
+       "lines": 4
+      },
+      {
+       "q": "Walk me through a typical study or job, from sample or question to result.",
+       "fills": "Lab page: how it works",
+       "lines": 5
+      },
+      {
+       "q": "Any visiting rules: appointment only, safety training, accessibility? May we show the room number?",
+       "fills": "Lab page: find it",
+       "lines": 2,
+       "options": [
+        "Yes, show the room number",
+        "No, lab name only"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "Your work",
+     "sub": "Asked once, shown on both pages.",
+     "questions": [
+      {
+       "q": "What are you working on right now? Up to three projects: a title, a sentence or two, and any partners.",
+       "fills": "Both: profile \"What I'm working on\", lab \"Research here\"",
+       "lines": 7
+      },
+      {
+       "q": "Which highlights are you proud of: awards, news stories, papers, grants? A link or a date for each.",
+       "fills": "Both: highlights (up to 5)",
+       "lines": 4
+      },
+      {
+       "q": "Who are your usual outside partners: industry, government, other universities, community groups?",
+       "fills": "Both: works with",
+       "lines": 3
+      }
+     ]
+    },
+    {
+     "title": "Working with outsiders",
+     "sub": "What a company, school or another researcher can get done.",
+     "questions": [
+      {
+       "q": "What could a company, school or another researcher get done with you or in your lab? Two or three real examples. Do you take contract work?",
+       "fills": "Both: lab services, profile \"Work with me\"",
+       "lines": 6
+      },
+      {
+       "q": "For each of those: how can outsiders use it? Tick all that apply.",
+       "fills": "Lab page: services labels, access",
+       "lines": 2,
+       "options": [
+        "Fee for service",
+        "By collaboration",
+        "Bookable",
+        "Teaching use only",
+        "On display only",
+        "Not available externally"
+       ]
+      },
+      {
+       "q": "Are rates published? Where? Typical time from first contact to results?",
+       "fills": "Lab page: fees, services note",
+       "lines": 3
+      },
+      {
+       "q": "What are the steps for an outsider: how do they ask, what happens next, how do they get results? Who handles inquiries, bookings and media?",
+       "fills": "Both: how to work with us, contact",
+       "lines": 4
+      }
+     ]
+    },
+    {
+     "title": "Equipment",
+     "sub": "Use the visit sheet for the item-by-item walk; these are the headlines.",
+     "questions": [
+      {
+       "q": "Which instrument would impress a visitor most? What does it let you do that most places can't?",
+       "fills": "Lab page: featured instrument",
+       "lines": 4
+      },
+      {
+       "q": "Anything wrong, missing or gone on our equipment list? Do you use equipment elsewhere on campus?",
+       "fills": "Both: lab equipment, profile \"Equipment I use\"",
+       "lines": 3
+      }
+     ]
+    },
+    {
+     "title": "Links and limits",
+     "sub": "What builds trust, and what stays off both pages.",
+     "questions": [
+      {
+       "q": "Which links should we show: people.brandonu.ca page, ORCID, Google Scholar, lab website, LinkedIn?",
+       "fills": "Both: links",
+       "lines": 3
+      },
+      {
+       "q": "Is there something you'd like quoted in your own words?",
+       "fills": "Profile: quote (optional)",
+       "lines": 2
+      },
+      {
+       "q": "Is there anything you do not want on either page?",
+       "fills": "Kept off both pages",
+       "lines": 2
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "item": "Headshot",
+     "note": "Profile hero and directory card. 4:5, shoulders up, natural light, eyes to camera."
+    },
+    {
+     "item": "The researcher using the main instrument",
+     "note": "Header photo on both pages. Faces visible, hands busy."
+    },
+    {
+     "item": "The whole lab, wide",
+     "note": "Lab directory card, find it. From the doorway, lights on, tidy."
+    },
+    {
+     "item": "Step 1 of the work (e.g. preparing a sample)",
+     "note": "Lab page, how it works."
+    },
+    {
+     "item": "Step 2 of the work (e.g. running the instrument)",
+     "note": "Lab page, how it works."
+    },
+    {
+     "item": "The featured instrument on its own",
+     "note": "Featured instrument, equipment card."
+    },
+    {
+     "item": "A screen or result (an image, a reading)",
+     "note": "Shows the outcome, not just the machine."
+    },
+    {
+     "item": "With students or the team",
+     "note": "Both About sections. Only people who have signed consent."
+    },
+    {
+     "item": "One photo per current project",
+     "note": "Skip any project that already has a good photo."
+    },
+    {
+     "item": "Building entrance or signage",
+     "note": "Lab page, find it."
+    }
+   ],
+   "docs": [
+    {
+     "item": "Signed photo release",
+     "note": "For the researcher and everyone else in frame."
+    },
+    {
+     "item": "Their own headshot, if they prefer it to ours",
+     "note": "At least 1200 px tall."
+    },
+    {
+     "item": "CV or people.brandonu.ca page",
+     "note": "To draft the About sections and check facts."
+    },
+    {
+     "item": "The visit sheet, walked and ticked",
+     "note": "Equipment for both pages."
+    },
+    {
+     "item": "Fee schedule or price list",
+     "note": "If services are paid."
+    },
+    {
+     "item": "Project photos they own, with photo credit",
+     "note": ""
+    },
+    {
+     "item": "A link or date for each highlight",
+     "note": ""
+    }
+   ]
+  },
+  "facility-interview": {
+   "title": "Facility interview",
+   "kit": "B",
+   "tag": "facility",
+   "time": "About 30 min",
+   "page": "Facility page",
+   "lede": "For a space a manager or office runs for many users. Eighteen questions in page order, about 30 minutes, then the photo list. For each person who works here and wants a profile, add the 10-minute person add-on. Ask for examples and plain words: the page speaks to someone outside the university.",
+   "meta": [
+    {
+     "id": "m-facility",
+     "label": "Facility"
+    },
+    {
+     "id": "m-contact",
+     "label": "Contact interviewed"
+    },
+    {
+     "id": "m-who",
+     "label": "Interviewer"
+    },
+    {
+     "id": "m-date",
+     "label": "Date"
+    }
+   ],
+   "save_key": "bu-facility-interview-v1",
+   "photos_sub": "Show the space in use, never an empty room for the main shot. Landscape, wide and close of each.",
+   "photos_new_page": true,
+   "groups": [
+    {
+     "title": "The space",
+     "sub": "What it is and what happens there.",
+     "questions": [
+      {
+       "q": "What do people call this space? Is there an official name?",
+       "fills": "Name, breadcrumb",
+       "lines": 2
+      },
+      {
+       "q": "Which department or office runs it, and what kind of space is it (research lab, core facility, studio, collection)?",
+       "fills": "Label under the name",
+       "lines": 2
+      },
+      {
+       "q": "In one sentence, what can someone find out, make or do here?",
+       "fills": "One-liner in the header",
+       "lines": 2
+      },
+      {
+       "q": "Who uses it day to day: faculty, students, staff, outside clients, the public?",
+       "fills": "About",
+       "lines": 3
+      },
+      {
+       "q": "What kind of work happens here? Walk me through a typical job from start to finish.",
+       "fills": "About, how it works",
+       "lines": 6
+      },
+      {
+       "q": "What do students do here? Do they learn the instruments?",
+       "fills": "About",
+       "lines": 3
+      }
+     ]
+    },
+    {
+     "title": "Working with outsiders",
+     "sub": "What a company, school or another researcher can get done.",
+     "questions": [
+      {
+       "q": "What could a company, school or another researcher get done here? Give two or three real examples.",
+       "fills": "Services",
+       "lines": 6
+      },
+      {
+       "q": "For each of those: is it a paid service, a collaboration, a booking, or not open to outsiders?",
+       "fills": "Services labels, outside access",
+       "lines": 4
+      },
+      {
+       "q": "Who are your usual outside partners (industry, government, other universities, community)?",
+       "fills": "Works with, in the header",
+       "lines": 3
+      },
+      {
+       "q": "Are rates published? Where? Typical turnaround from first contact to results?",
+       "fills": "Fee link, services note",
+       "lines": 3
+      },
+      {
+       "q": "What are the three steps for an outsider: how do they ask, what happens next, how do they get results?",
+       "fills": "How to work with the facility",
+       "lines": 5
+      },
+      {
+       "q": "Who should inquiries go to? Who runs bookings or quotes?",
+       "fills": "Contact, inquiry button",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "title": "People and equipment",
+     "sub": "Who is here and what they work with.",
+     "questions": [
+      {
+       "q": "Who works here, and in what role (lead, technician, regular user)? Who would like a profile?",
+       "fills": "People",
+       "lines": 4
+      },
+      {
+       "q": "Which instrument would impress a visitor most? What does it let you do that most places can't?",
+       "fills": "Featured instrument",
+       "lines": 4
+      },
+      {
+       "q": "Here is our equipment list for this space. What is wrong, missing or no longer here?",
+       "fills": "Equipment",
+       "lines": 5
+      }
+     ]
+    },
+    {
+     "title": "Projects and visits",
+     "sub": "Recent work, rules and news.",
+     "questions": [
+      {
+       "q": "What current or recent projects used this space? Who led them?",
+       "fills": "Research using the facility",
+       "lines": 4
+      },
+      {
+       "q": "Any visiting rules: appointment only, safety training, accessibility notes? Can we show the room number?",
+       "fills": "Find it",
+       "lines": 3
+      },
+      {
+       "q": "Any recent news, awards, funding or milestones worth mentioning?",
+       "fills": "About, highlights",
+       "lines": 3
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "item": "Someone using the main instrument or doing the main task",
+     "note": "Header photo, 4:3. The most important shot: faces visible, hands busy."
+    },
+    {
+     "item": "The whole room, wide",
+     "note": "Directory card, Find it. From the doorway, lights on, tidy."
+    },
+    {
+     "item": "Step 1 of the work (e.g. preparing a sample)",
+     "note": "How it works, first step. One per step if the work has stages."
+    },
+    {
+     "item": "Step 2 of the work (e.g. running the instrument)",
+     "note": "How it works, second step."
+    },
+    {
+     "item": "The featured instrument on its own",
+     "note": "Featured instrument. Clean background, model name readable if possible."
+    },
+    {
+     "item": "A screen or result (an image, a map, a reading)",
+     "note": "Services, featured instrument. Shows the outcome, not just the machine."
+    },
+    {
+     "item": "Facility contact, head and shoulders",
+     "note": "People, Contact. Plain background, 1:1 crop with room above the head."
+    },
+    {
+     "item": "Each other person who wants a profile",
+     "note": "People. Same setup as the contact."
+    },
+    {
+     "item": "Students at work",
+     "note": "About. Only students who have signed consent."
+    },
+    {
+     "item": "Building entrance or signage",
+     "note": "Find it. Helps visitors find the place."
+    }
+   ],
+   "docs": [
+    {
+     "item": "Confirmed equipment list for the space, with corrections",
+     "note": ""
+    },
+    {
+     "item": "Fee schedule or price list (a link or a PDF)",
+     "note": "If services are paid."
+    },
+    {
+     "item": "Name, title and email of the contact for inquiries",
+     "note": ""
+    },
+    {
+     "item": "Names and roles of everyone who wants to appear under People",
+     "note": ""
+    },
+    {
+     "item": "One or two current or recent projects",
+     "note": "Title, lead, one-sentence summary."
+    },
+    {
+     "item": "Links: the facility's own site, recent news stories, publications it supports",
+     "note": ""
+    },
+    {
+     "item": "Signed photo consent from everyone pictured",
+     "note": ""
+    },
+    {
+     "item": "The contact's yes or no on showing the room number",
+     "note": ""
+    }
+   ]
+  },
+  "kit-b-facility-user": {
+   "title": "Facility user profile",
+   "kit": "B+",
+   "tag": "add-on for each person",
+   "time": "About 10 min",
+   "page": "Profile",
+   "lede": "Use with the facility interview. About 10 minutes with each researcher, technician or student lead who works in the facility and wants a short profile. Their profile links to the facility page.",
+   "meta": [
+    {
+     "id": "m-person",
+     "label": "Person"
+    },
+    {
+     "id": "m-space",
+     "label": "Facility"
+    },
+    {
+     "id": "m-who",
+     "label": "Interviewer"
+    },
+    {
+     "id": "m-date",
+     "label": "Date"
+    }
+   ],
+   "save_key": null,
+   "photos_sub": "Show the space in use, never an empty room for the main shot.",
+   "photos_new_page": false,
+   "groups": [
+    {
+     "title": "The person",
+     "sub": "A short profile, linked to the facility.",
+     "questions": [
+      {
+       "q": "How should your name appear? Title, letters after it, pronouns: all optional.",
+       "fills": "Profile: name line",
+       "lines": 1
+      },
+      {
+       "q": "What is your job title and department?",
+       "fills": "Profile: role",
+       "lines": 1
+      },
+      {
+       "q": "In one sentence: what do you do, and why does it matter?",
+       "fills": "Profile: one-liner (25 words max)",
+       "lines": 2
+      },
+      {
+       "q": "What is your role in this facility, and what do you use it for?",
+       "fills": "Profile: where I work; facility page: people",
+       "lines": 3
+      },
+      {
+       "q": "One current project that uses this facility: a title and a sentence or two.",
+       "fills": "Profile: what I'm working on; facility page: research here",
+       "lines": 3
+      },
+      {
+       "q": "Which three to six topics would someone search for to find you?",
+       "fills": "Profile: expertise tags",
+       "lines": 1
+      },
+      {
+       "q": "Which inquiries are you open to?",
+       "fills": "Profile: available for",
+       "lines": 1,
+       "options": [
+        "From the public",
+        "From the media",
+        "For collaboration"
+       ]
+      },
+      {
+       "q": "Which links should we show, and is there anything you do not want shown?",
+       "fills": "Profile: links; kept off the page",
+       "lines": 2
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "item": "Headshot",
+     "note": "4:5, shoulders up, plain background."
+    },
+    {
+     "item": "At work in the facility",
+     "note": "Profile and facility page. Hands busy, face visible."
+    }
+   ],
+   "docs": [
+    {
+     "item": "Signed photo release",
+     "note": ""
+    },
+    {
+     "item": "Their people.brandonu.ca page or CV",
+     "note": "To check facts."
+    }
+   ]
+  },
+  "researcher-interview": {
+   "title": "Researcher interview",
+   "kit": "C",
+   "tag": "researcher",
+   "time": "About 20 min",
+   "page": "Profile",
+   "lede": "For a researcher without a space of their own. Sixteen questions in page order, about 20 minutes, then the photos. Ask for examples and plain words: the page speaks to someone outside the university.",
+   "meta": [
+    {
+     "id": "m-facility",
+     "label": "Researcher"
+    },
+    {
+     "id": "m-contact",
+     "label": "Facility visited (if any)"
+    },
+    {
+     "id": "m-who",
+     "label": "Interviewer"
+    },
+    {
+     "id": "m-date",
+     "label": "Date"
+    }
+   ],
+   "save_key": "bu-researcher-interview-v1",
+   "photos_sub": "Name each file lastname-firstname-headshot.jpg or lastname-firstname-action-1.jpg.",
+   "photos_new_page": false,
+   "groups": [
+    {
+     "title": "Who you are",
+     "sub": "The name line, the one-liner and the About section.",
+     "questions": [
+      {
+       "q": "How should your name appear? Any title before it (Dr., Prof.), letters after it (PhD, RN), and pronouns, if you want them shown. All optional.",
+       "fills": "Name line",
+       "lines": 2
+      },
+      {
+       "q": "What is your job title, and which department and faculty are you in?",
+       "fills": "Role and department, breadcrumb",
+       "lines": 2
+      },
+      {
+       "q": "In one sentence someone outside your field would understand: what do you do, and why does it matter?",
+       "fills": "One-liner (25 words max)",
+       "lines": 3
+      },
+      {
+       "q": "Tell me about your work the way you'd explain it to a neighbour. What got you into it?",
+       "fills": "About, first paragraph",
+       "lines": 5
+      },
+      {
+       "q": "Where did you train, what did you do before BU, and how do students take part in your work?",
+       "fills": "About, second paragraph",
+       "lines": 4
+      },
+      {
+       "q": "Is there something you'd like quoted in your own words?",
+       "fills": "Quote (optional)",
+       "lines": 2
+      },
+      {
+       "q": "Which three to six topics would someone search for to find you?",
+       "fills": "Expertise tags",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "title": "Working with you",
+     "sub": "Who can contact you, and for what.",
+     "questions": [
+      {
+       "q": "Which inquiries are you open to?",
+       "fills": "Available for",
+       "lines": 1,
+       "options": [
+        "From the public",
+        "From the media",
+        "For collaboration"
+       ]
+      },
+      {
+       "q": "What could a company, school or community group come to you for? Do you take contract work?",
+       "fills": "Work with me box, Open to contract work badge",
+       "lines": 4
+      }
+     ]
+    },
+    {
+     "title": "Work and spaces",
+     "sub": "Projects, the spaces you work in, and the equipment you use.",
+     "questions": [
+      {
+       "q": "What are you working on right now? Up to three projects: a title, a sentence or two, and any partners.",
+       "fills": "What I'm working on",
+       "lines": 7
+      },
+      {
+       "q": "Which labs, studios or rooms do you work in? Which one is your main space?",
+       "fills": "Where I work",
+       "lines": 3
+      },
+      {
+       "q": "Which equipment do you use? We'll match it to the catalogue.",
+       "fills": "Equipment I use",
+       "lines": 3
+      },
+      {
+       "q": "Is there anything you use that's missing from our equipment list?",
+       "fills": "Equipment list",
+       "lines": 2
+      }
+     ]
+    },
+    {
+     "title": "Proof and links",
+     "sub": "What builds trust, and what stays off the page.",
+     "questions": [
+      {
+       "q": "Which highlights are you proud of: awards, news stories, papers, grants? A link or a date for each.",
+       "fills": "Highlights (up to 5)",
+       "lines": 4
+      },
+      {
+       "q": "Which links should we show: your people.brandonu.ca page, ORCID, Google Scholar, LinkedIn?",
+       "fills": "Profile links",
+       "lines": 3
+      },
+      {
+       "q": "Is there anything you do not want on your profile?",
+       "fills": "Kept off the page",
+       "lines": 2
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "item": "Headshot",
+     "note": "Hero and directory card. 4:5, shoulders up, neutral or campus background, natural light, eyes to camera."
+    },
+    {
+     "item": "At work in their main space",
+     "note": "In-action photo, 16:9. Using something, faces visible."
+    },
+    {
+     "item": "A second in-action angle, closer",
+     "note": "Equipment cards, project cards. Hands and the instrument or material in frame."
+    },
+    {
+     "item": "One photo per current project",
+     "note": "What I'm working on, 16:9. Skip any project they already have a good photo for."
+    },
+    {
+     "item": "With students or the team",
+     "note": "About. Only people who have signed consent."
+    }
+   ],
+   "docs": [
+    {
+     "item": "Signed photo release",
+     "note": "For the researcher and anyone else in frame."
+    },
+    {
+     "item": "Their own headshot, if they prefer it to ours",
+     "note": "At least 1200 px tall."
+    },
+    {
+     "item": "Project photos they own, with photo credit",
+     "note": ""
+    },
+    {
+     "item": "Their CV or people.brandonu.ca page",
+     "note": "To draft the About section and check facts."
+    },
+    {
+     "item": "Links for each highlight",
+     "note": "Every highlight needs a link or a date."
+    }
+   ]
+  },
+  "kit-d-quick-check": {
+   "title": "Quick check",
+   "kit": "D",
+   "tag": "Tier 2 and 3 spaces",
+   "time": "About 15 min",
+   "page": "Card",
+   "lede": "For spaces that get a short page or an equipment-list card. About 15 minutes in person, or send the questions by email. Walk the visit sheet for the item list.",
+   "meta": [
+    {
+     "id": "m-space",
+     "label": "Space"
+    },
+    {
+     "id": "m-person",
+     "label": "Contact"
+    },
+    {
+     "id": "m-who",
+     "label": "Checked by"
+    },
+    {
+     "id": "m-date",
+     "label": "Date"
+    }
+   ],
+   "save_key": null,
+   "photos_sub": "Show the space in use, never an empty room for the main shot.",
+   "photos_new_page": false,
+   "groups": [
+    {
+     "title": "Five checks",
+     "sub": "Enough for a card that is correct and safe to show.",
+     "questions": [
+      {
+       "q": "Is it still here and working?",
+       "fills": "Card shown or hidden",
+       "lines": 1,
+       "options": [
+        "Yes",
+        "Partly",
+        "No"
+       ]
+      },
+      {
+       "q": "What do you call this space, and which department runs it?",
+       "fills": "Card: name, department",
+       "lines": 2
+      },
+      {
+       "q": "Who is the contact for visitors: name, title, email?",
+       "fills": "Card: contact, ask about this",
+       "lines": 2
+      },
+      {
+       "q": "Can outsiders use it, and how? Tick all that apply.",
+       "fills": "Card: access label",
+       "lines": 1,
+       "options": [
+        "Fee for service",
+        "By collaboration",
+        "Bookable",
+        "Teaching use only",
+        "On display only",
+        "Not available externally"
+       ]
+      },
+      {
+       "q": "May we show the room number on the public site?",
+       "fills": "Card: location",
+       "lines": 1,
+       "options": [
+        "Yes",
+        "No, name only"
+       ]
+      }
+     ]
+    },
+    {
+     "title": "If there is time",
+     "sub": "Makes the card worth reading.",
+     "questions": [
+      {
+       "q": "In one sentence, what can someone do or find here?",
+       "fills": "Card: one-liner",
+       "lines": 2
+      },
+      {
+       "q": "Do you have a photo we can use, or may we take one?",
+       "fills": "Card: photo",
+       "lines": 1,
+       "options": [
+        "They will send one",
+        "We take one today",
+        "No photo"
+       ]
+      }
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "item": "The space in use, or its best feature",
+     "note": "Card photo, 4:3."
+    }
+   ],
+   "docs": [
+    {
+     "item": "The visit sheet, walked and ticked",
+     "note": "Equipment list for the card."
+    }
+   ]
+  }
+ }
+}

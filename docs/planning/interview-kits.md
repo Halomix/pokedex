@@ -1,6 +1,6 @@
-# Interview kits (proposal)
+# Interview kits
 
-Draft, Dec 14, 2026. How to gather what researcher and facility profiles need without asking anyone
+Agreed Dec 14, 2026. How to gather what researcher and facility profiles need without asking anyone
 the same thing twice. It builds on the two forms we have
 ([researcher](../interview/researcher-interview.html), [facility](../interview/facility-interview.html)),
 the [visit sheets](../visit-sheets/) and the tiers in [Facilities ranking](facilities-ranking.md).
@@ -59,11 +59,12 @@ From [Facilities ranking](facilities-ranking.md). To confirm before visits.
 | **C** | Lam, Anyichie, Newall and Lazinski, Limongi, Pal, Holland, LeMoine, Madison, and the rest of the 148 researchers |
 | **D** | All Tier 2 and Tier 3 spaces. Researcher-led Tier 2 labs (Mycology, Archaeological Residue) get Kit C for the researcher plus Kit D for the lab, on the same visit |
 
-## What to build
+## What's built
 
-1. **Kit A form**, new: the combined researcher-and-lab interview, in the same style as the existing forms
-   (fill in on a laptop, print blank, copy answers out).
-2. **Kit B**: the existing facility form, plus a printable one-page Person block for facility users.
-3. **Kit C**: the existing researcher form, unchanged.
-4. **Kit D**: the visit sheet plus a short Quick confirm email.
-5. **Prep-sheet template**, from the Majumder one.
+All in [`docs/interview/`](../interview/README.md), each as a form to fill in on a device and a printable PDF:
+
+1. **Kit A** researcher-and-lab form (24 questions), new.
+2. **Kit B** the existing facility form (same questions, new design), plus a one-page person add-on (8 questions), new.
+3. **Kit C** the existing researcher form: same questions, new design.
+4. **Kit D** quick-check form (7 questions) and an email version, new.
+5. **Prep-sheet template**, from the Majumder one: [`prep/TEMPLATE.md`](../interview/prep/TEMPLATE.md).

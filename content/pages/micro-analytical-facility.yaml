@@ -29,7 +29,7 @@ labs:
 services:
   intro: Rates come from the facility's published fee schedule.
   fee_schedule: { label: See the fee schedule, url: "https://www.brandonu.ca/microscope/schedule-of-services-and-fees/" }
-  how_link: How each service works
+  how_link: All BU services
   # The services themselves are listed in content/services.csv.
   paid:
     title: Paid services

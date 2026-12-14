@@ -1,0 +1,94 @@
+---
+// One service's page (content/services.csv): what it is, how it works, what it uses, price and who to contact.
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { pageUrl } from '../../lib/routes';
+import { inFileOrder } from '../../lib/csv';
+import { KINDS, fieldOf, list, priceText, serviceUrl } from '../../lib/services';
+
+export async function getStaticPaths() {
+  return (await getCollection('services')).map(s => ({ params: { id: s.id } }));
+}
+
+const s = (await getEntry('services', Astro.params.id!))!.data;
+const lab = (await getEntry(s.facility))!.data;
+const c = (await getEntry(s.contact))!.data;
+const equipment = new Map((await getCollection('equipment')).map(e => [e.id, e.data.name]));
+const steps = list(s.steps);
+const uses = list(s.equipment).map(id => ({ name: equipment.get(id) ?? id, listed: equipment.has(id) }));
+const related = inFileOrder(await getCollection('services', x => x.data.facility.id === s.facility.id && x.id !== Astro.params.id));
+const isPdf = /\.pdf($|\?)/i.test(s.source);
+const who = c.type === 'facility' ? `the ${c.name}` : c.name;
+const contactHref = c.email
+  ? `mailto:${c.email}?subject=${encodeURIComponent('Inquiry: ' + s.name)}`
+  : lab.page ? pageUrl(lab.page, '#contact') : pageUrl('partner');
+const h2 = 'margin: 0 0 12px; font-family: Figtree, Calibri, sans-serif; font-weight: 500; font-size: 22px; color: #003057';
+---
+<Base title={s.name} current="Services">
+<nav aria-label="Breadcrumb" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040"><a href={pageUrl('services')}>Services</a> / {lab.short_name || lab.name}</nav>
+
+<div class="wrap svc-page" style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 72px; box-sizing: border-box; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 40px 72px; align-items: start">
+<article style="display: flex; flex-direction: column; gap: 36px; min-width: 0">
+<header style="display: flex; flex-direction: column; gap: 14px">
+<h1 class="h1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 48px; line-height: 1.08; color: #003057">{s.name}</h1>
+<p style="margin: 0; font: 500 15px Figtree, Calibri, sans-serif; color: #003057; display: flex; flex-wrap: wrap; gap: 4px 16px"><span>{KINDS[s.kind].label}: {KINDS[s.kind].text.replace(/\.$/, '').toLowerCase()}</span><span style="color: #5C5C5C; font-weight: 400">{fieldOf(lab.department)}</span></p>
+<p class="lead" style="margin: 0; font-size: 24px; line-height: 1.4; max-width: 62ch">{s.summary}</p>
+{s.who && <p style="margin: 0; font: 16px/1.5 Figtree, Calibri, sans-serif"><strong style="font-weight: 600; color: #003057">For:</strong> {s.who}</p>}
+</header>
+
+{steps.length > 0 && (
+<section aria-labelledby="how">
+<h2 id="how" style={h2}>How it works</h2>
+<ol class="steps">{steps.map(x => <li>{x}</li>)}</ol>
+</section>
+)}
+
+{uses.length > 0 && (
+<section aria-labelledby="uses">
+<h2 id="uses" style={h2}>Equipment it uses</h2>
+<ul style="margin: 0; padding-left: 20px; font-size: 19px; line-height: 1.5">{uses.map(u => <li>{u.name}</li>)}</ul>
+{uses.some(u => u.listed) && <p style="margin: 10px 0 0; font: 15px Figtree, Calibri, sans-serif"><a href={pageUrl('equipment')} class="tap">See it on the Equipment page</a></p>}
+</section>
+)}
+
+{related.length > 0 && (
+<section aria-labelledby="more">
+<h2 id="more" style={h2}>More from {lab.short_name || lab.name}</h2>
+<ul style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #D4D4D4">{related.map(r => <li style="border-bottom: 1px solid #D4D4D4"><a href={serviceUrl(r.id)} style="display: flex; align-items: center; min-height: 48px; font: 500 17px Figtree, Calibri, sans-serif">{r.name}</a></li>)}</ul>
+</section>
+)}
+</article>
+
+<aside aria-label="Price and contact" class="svc-aside" style="display: flex; flex-direction: column; gap: 24px; background: #F5F5F5; padding: 28px; font-family: Figtree, Calibri, sans-serif">
+<section aria-labelledby="price">
+<h2 id="price" style="margin: 0 0 6px; font-weight: 600; font-size: 15px; color: #003057">Price</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5">{priceText(s.rate_text)}</p>
+{s.rate_text && s.source && <p style="margin: 4px 0 0; font-size: 15px"><a href={s.source} target="_blank" rel="noopener" class="tap">{isPdf ? 'Fee schedule (PDF)' : 'Source'}</a></p>}
+</section>
+<section aria-labelledby="contact">
+<h2 id="contact" style="margin: 0 0 6px; font-weight: 600; font-size: 15px; color: #003057">Who to contact</h2>
+<p style="margin: 0; font-size: 18px; color: #003057">{c.name}</p>
+{c.role_or_location && <p style="margin: 0; font-size: 15px">{c.role_or_location}</p>}
+{c.email && <p style="margin: 4px 0 0; font-size: 15px; overflow-wrap: anywhere">{c.email}</p>}
+<a href={contactHref} class="btn-navy" style="margin-top: 16px">{c.email ? `Email ${who}` : 'Contact the lab'}</a>
+</section>
+<section aria-labelledby="lab">
+<h2 id="lab" style="margin: 0 0 6px; font-weight: 600; font-size: 15px; color: #003057">The lab</h2>
+<p style="margin: 0; font-size: 16px">{lab.name}</p>
+{lab.page && <a href={pageUrl(lab.page)} class="tap" style="font-size: 15px">See the lab</a>}
+</section>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; color: #5C5C5C">{s.confirmed ? 'Checked by the lab.' : "Drafted from the lab's public pages. Confirm the details when you get in touch."}</p>
+</aside>
+</div>
+</Base>
+
+<style is:global>
+.tap{display:inline-flex;align-items:center;min-height:44px}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:16px;max-width:62ch}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;font-size:19px;line-height:1.5}
+.steps li::before{content:counter(s);font:300 32px/1 Figtree,Calibri,sans-serif;color:#003057}
+.btn-navy{align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;padding:12px 20px;background:#003057;color:#FFFFFF;text-decoration:none;font:600 14px Figtree,Calibri,sans-serif;letter-spacing:0.05em}
+.btn-navy:hover{background:#004577;color:#FFFFFF}
+.svc-aside section{display:flex;flex-direction:column}
+@media (max-width:900px){.svc-page{grid-template-columns:1fr !important}}
+</style>

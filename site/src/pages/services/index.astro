@@ -1,44 +1,27 @@
 ---
-// Services outsiders can ask for, grouped by the lab that offers them (content/services.csv).
-// Search and the kind buttons filter the list in the browser; without JavaScript everything shows.
+// The services directory (content/services.csv): one short row per service, each linking to its own page
+// (services/[id].astro). Search, the kind menu and the field buttons filter it in the browser;
+// without JavaScript every row shows.
 import Base from '../../layouts/Base.astro';
 import { getCollection, getEntry } from 'astro:content';
 import { pageUrl } from '../../lib/routes';
 import { inFileOrder } from '../../lib/csv';
-import { KINDS, list, type Kind } from '../../lib/services';
+import { KINDS, fieldOf, list, serviceUrl, type Kind } from '../../lib/services';
 
 const services = inFileOrder(await getCollection('services'));
 const equipment = new Map((await getCollection('equipment')).map(e => [e.id, e.data.name]));
-const kinds = Object.keys(KINDS) as Kind[];
-const count = (k: Kind) => services.filter(s => s.kind === k).length;
-
-// One group per lab, in the order the labs first appear in services.csv.
-const groups = [];
-for (const s of services) {
-  let g = groups.find(x => x.id === s.facility.id);
-  if (!g) {
-    const f = (await getEntry(s.facility))!.data;
-    g = { id: s.facility.id, name: f.name, short: f.short_name || f.name, department: f.department, page: f.page, items: [] as typeof services };
-    groups.push(g);
-  }
-  g.items.push(s);
-}
-const labOf = new Map(groups.flatMap(g => g.items.map(s => [s.id, g] as const)));
-const contacts = new Map(await Promise.all(services.map(async s => [s.contact.id, (await getEntry(s.contact))!.data] as const)));
-
-/** The contact button: email the contact by name, else send people to the lab's page, else to Partner. */
-function contact(s: (typeof services)[number]) {
-  const c = contacts.get(s.contact.id)!, lab = labOf.get(s.id)!;
-  if (c.email) {
-    const label = `Email ${c.type === 'facility' ? 'the ' : ''}${c.name}`;
-    return { label, href: `mailto:${c.email}?subject=${encodeURIComponent('Inquiry: ' + s.name)}`, email: c.email };
-  }
-  return { label: 'Contact the lab', href: lab.page ? pageUrl(lab.page, '#contact') : pageUrl('partner'), email: '' };
-}
-const uses = (s: (typeof services)[number]) => list(s.equipment).map(id => equipment.get(id) ?? id);
-const searchText = (s: (typeof services)[number]) =>
-  [s.name, s.summary, s.steps, s.who, KINDS[s.kind].label, labOf.get(s.id)!.name, ...uses(s)].join(' ').toLowerCase();
-const isPdf = (u: string) => /\.pdf($|\?)/i.test(u);
+const rows = await Promise.all(services.map(async s => {
+  const lab = (await getEntry(s.facility))!.data;
+  const c = (await getEntry(s.contact))!.data;
+  const field = fieldOf(lab.department);
+  const person = c.type === 'researcher' ? c.name : '';
+  const text = [s.name, s.summary, s.steps, s.who, KINDS[s.kind].label, lab.name, field, person,
+    ...list(s.equipment).map(id => equipment.get(id) ?? id)].join(' ').toLowerCase();
+  return { ...s, lab: lab.short_name || lab.name, field, person, text };
+}));
+const kinds = (Object.keys(KINDS) as Kind[]).filter(k => rows.some(r => r.kind === k));
+const fields = [...new Set(rows.map(r => r.field))];
+const nick = (await getEntry('records', 'nick-brown'))?.data;
 ---
 <Base title={'Services'} current="Services">
 <section class="wrap hero-sec" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 8px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
@@ -47,68 +30,49 @@ const isPdf = (u: string) => /\.pdf($|\?)/i.test(u);
 <p style="margin: 0; font: 15px/1.45 Figtree, Calibri, sans-serif; color: #5C5C5C">Drafted from each lab's public pages. Labs are still confirming prices and details.</p>
 </section>
 
-<section id="find" class="wrap" aria-label="Find a service" data-live="1" style="max-width: 1200px; margin: 0 auto; padding: 28px 32px 8px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; scroll-margin-top: 16px">
-<div id="svc-tools" hidden class="tools">
-<form role="search" onsubmit="return false" class="tools-search">
+<section id="find" class="wrap" aria-label="Find a service" data-live="1" style="max-width: 1200px; margin: 0 auto; padding: 28px 32px 0; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif">
+<div id="svc-tools" hidden style="display: flex; flex-direction: column; gap: 12px">
+<form role="search" onsubmit="return false" class="tools">
 <label for="svc-q" class="sr">Search services</label>
-<input id="svc-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Search, e.g. XRD, soil, concert" style="width: 100%; font: 16px Figtree, Calibri, sans-serif; padding: 12px 14px; min-height: 48px; border: 1px solid #8A8A8A; color: #404040; background: #FFFFFF">
+<input id="svc-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Search, e.g. XRD, soil, concert" class="tools-q">
+<label for="svc-kind" class="sr">Kind of service</label>
+<select id="svc-kind" class="tools-kind">
+<option value="all">All kinds of service</option>
+{kinds.map(k => <option value={k}>{KINDS[k].label}</option>)}
+</select>
 </form>
-<div role="group" aria-label="Kind of service" class="kind-row">
-<button type="button" class="kind-btn" data-kind="all" aria-pressed="true">All</button>
-{kinds.filter(count).map(k => <button type="button" class="kind-btn" data-kind={k} aria-pressed="false" data-text={KINDS[k].text}><svg class={`mark mark-${k[0]}`} width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" /><circle cx="6" cy="6" r="5" /></svg>{KINDS[k].label}</button>)}
+<div role="group" aria-label="Field of work" class="field-row">
+<button type="button" class="field-btn" data-field="all" aria-pressed="true">All fields</button>
+{fields.map(f => <button type="button" class="field-btn" data-field={f} aria-pressed="false">{f}</button>)}
 </div>
-</div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; margin-top: 8px; font-size: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; min-height: 44px; font-size: 16px">
 <p id="svc-count" role="status" aria-live="polite" aria-atomic="true" style="margin: 0; color: #404040"></p>
 <button type="button" id="svc-clear" class="link-btn" hidden>Clear</button>
 </div>
-<details id="labs" class="jump">
-<summary>Jump to a lab</summary>
-<ul class="lab-nav">
-{groups.map(g => <li data-lab={g.id}><a href={`#${g.id}`}>{g.short}</a></li>)}
-</ul>
-</details>
+</div>
 </section>
 
-<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 72px; box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
-{groups.map(g => (
-<section id={g.id} class="lab" aria-labelledby={`${g.id}-h`} style="scroll-margin-top: 16px">
-<div style="border-bottom: 3px solid #EAAA00; padding-bottom: 6px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 24px">
-<h2 id={`${g.id}-h`} class="h2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.1; color: #003057">{g.name}</h2>
-<span style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; display: flex; flex-wrap: wrap; gap: 0 20px">{g.department && <span class="tap">{g.department}</span>}{g.page && <a class="tap" href={pageUrl(g.page)}>See the lab</a>}<a class="tap" href="#find">Back to top</a></span>
+<div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 8px 32px 72px; box-sizing: border-box">
+<ul class="dir" aria-label="Services">
+{rows.map(r => (
+<li class="dir-row" data-kind={r.kind} data-field={r.field} data-text={r.text}>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<h2 style="margin: 0; font: 500 20px/1.3 Figtree, Calibri, sans-serif"><a href={serviceUrl(r.id)} class="dir-link">{r.name}</a></h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.4; max-width: 70ch">{r.summary}</p>
+<p class="dir-meta">{r.lab}{r.person && <> · {r.person}</>}{r.rate_text && <> · Published rates</>}</p>
 </div>
-{g.items.map(s => { const c = contact(s); const steps = list(s.steps); const u = uses(s); return (
-<article id={s.id} class="svc" data-kind={s.kind} data-text={searchText(s)} aria-labelledby={`${s.id}-h`}>
-<div class="svc-main">
-<h3 id={`${s.id}-h`} style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 500; font-size: 22px; line-height: 1.25; color: #003057">{s.name}</h3>
-<p class="kind-tag"><svg class={`mark mark-${s.kind[0]}`} width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" /><circle cx="6" cy="6" r="5" /></svg>{KINDS[s.kind].label}{s.confirmed && <span style="color: #2B6A2F"> · Confirmed by the lab</span>}</p>
-<p style="margin: 0; font-size: 19px; line-height: 1.45; max-width: 62ch">{s.summary}</p>
-{s.who && <p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 15px; line-height: 1.45"><strong style="font-weight: 600; color: #003057">For:</strong> {s.who}</p>}
-{(steps.length > 0 || u.length > 0) && (
-<details class="how">
-<summary>How it works</summary>
-{steps.length > 0 && <ol style="margin: 12px 0 0; padding-left: 22px; font-size: 17px; line-height: 1.45; display: flex; flex-direction: column; gap: 6px; max-width: 62ch">{steps.map(x => <li>{x}</li>)}</ol>}
-{u.length > 0 && <p style="margin: 12px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 15px; line-height: 1.45"><strong style="font-weight: 600; color: #003057">Uses:</strong> {u.join(', ')}</p>}
-</details>
-)}
-</div>
-<div class="svc-side">
-<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 15px; line-height: 1.45"><strong style="display: block; font-weight: 600; color: #003057">Price</strong>{s.rate_text || 'Not published yet. Ask the lab.'}{s.rate_text && s.source && <> <a href={s.source} target="_blank" rel="noopener">{isPdf(s.source) ? 'Fee schedule (PDF)' : 'Source'}</a></>}</p>
-<a class="btn-solid" href={c.href} aria-label={`${c.label} about ${s.name}`} style="align-self: flex-start; background: #003057; color: #FFFFFF; text-decoration: none; font: 600 14px Figtree, Calibri, sans-serif; letter-spacing: 0.05em; padding: 12px 20px; min-height: 48px; display: inline-flex; align-items: center">{c.label}</a>
-{c.email && <span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; overflow-wrap: anywhere">{c.email}</span>}
-</div>
-</article>
-); })}
-</section>
+<p class="kind-tag"><svg class={`mark mark-${r.kind[0]}`} width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" /><circle cx="6" cy="6" r="5" /></svg>{KINDS[r.kind].label}</p>
+</li>
 ))}
-<p id="svc-none" hidden data-live="1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 18px">No services match. <button type="button" class="link-btn" data-clear>Clear search and filters</button></p>
+</ul>
+<p id="svc-none" hidden data-live="1" style="margin: 24px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 18px">No services match. <button type="button" class="link-btn" data-clear>Clear search and filters</button>, or ask {nick ? nick.name : 'us'} below.</p>
 </div>
 
 <section class="on-gold" aria-labelledby="help-h" style="background: #EAAA00; color: #003057">
 <div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 20px 56px; align-items: center; justify-content: space-between">
 <div style="flex: 1 1 420px">
 <h2 id="help-h" class="h2" style="margin: 0 0 8px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15">Not sure which lab can help?</h2>
-<p style="margin: 0; font-size: 20px; line-height: 1.45; max-width: 60ch">Tell us what you are trying to solve and we will point you to the right people.</p>
+<p style="margin: 0; font-size: 20px; line-height: 1.45; max-width: 60ch">{nick ? <><a href={pageUrl('nick-brown')} style="color: #003057; text-underline-offset: 3px">{nick.name}</a>, {nick.role_or_location}, can </> : 'We can '}point you to the right people. Tell us what you are trying to solve.</p>
 </div>
 <a href={pageUrl('partner')} style="background: #003057; color: #FFFFFF; text-decoration: none; font: 600 15px Figtree, Calibri, sans-serif; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; display: inline-flex; align-items: center">Describe your challenge</a>
 </div>
@@ -117,82 +81,61 @@ const isPdf = (u: string) => /\.pdf($|\?)/i.test(u);
 
 <script>
   const $ = (s: string) => document.querySelector(s) as HTMLElement;
-  const tools = $('#svc-tools'), q = $('#svc-q') as HTMLInputElement, countEl = $('#svc-count');
-  const clear = $('#svc-clear'), none = $('#svc-none');
-  const cards = [...document.querySelectorAll<HTMLElement>('.svc')];
-  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.kind-btn')];
-  let kind = 'all';
-  tools.hidden = false;
+  const q = $('#svc-q') as HTMLInputElement, kindSel = $('#svc-kind') as HTMLSelectElement;
+  const countEl = $('#svc-count'), clear = $('#svc-clear'), none = $('#svc-none');
+  const rows = [...document.querySelectorAll<HTMLElement>('.dir-row')];
+  const fieldBtns = [...document.querySelectorAll<HTMLButtonElement>('.field-btn')];
+  let field = 'all';
+  $('#svc-tools').hidden = false;
 
   function apply() {
     const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const kind = kindSel.value;
     let shown = 0;
-    for (const c of cards) {
-      const ok = (kind === 'all' || c.dataset.kind === kind) && words.every(w => c.dataset.text!.includes(w));
-      c.hidden = !ok;
+    for (const r of rows) {
+      const ok = (kind === 'all' || r.dataset.kind === kind) && (field === 'all' || r.dataset.field === field)
+        && words.every(w => r.dataset.text!.includes(w));
+      r.hidden = !ok;
       if (ok) shown++;
     }
-    for (const lab of document.querySelectorAll<HTMLElement>('section.lab')) {
-      const empty = !lab.querySelector('.svc:not([hidden])');
-      lab.hidden = empty;
-      const li = document.querySelector<HTMLElement>(`[data-lab="${lab.id}"]`);
-      if (li) li.hidden = empty;
-    }
-    for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.kind === kind));
-    const def = buttons.find(b => b.dataset.kind === kind)?.dataset.text;
-    countEl.textContent = `Showing ${shown} of ${cards.length} services` + (def ? `. ${def}` : '');
-    clear.hidden = kind === 'all' && !words.length;
+    for (const b of fieldBtns) b.setAttribute('aria-pressed', String(b.dataset.field === field));
+    countEl.textContent = `Showing ${shown} of ${rows.length} services`;
+    clear.hidden = kind === 'all' && field === 'all' && !words.length;
     none.hidden = shown > 0;
   }
-  function reset() { kind = 'all'; q.value = ''; apply(); q.focus(); }
+  function reset() { field = 'all'; kindSel.value = 'all'; q.value = ''; apply(); q.focus(); }
 
-  for (const b of buttons) b.addEventListener('click', () => { kind = b.dataset.kind!; apply(); });
+  for (const b of fieldBtns) b.addEventListener('click', () => { field = b.dataset.field!; apply(); });
   q.addEventListener('input', apply);
+  kindSel.addEventListener('change', apply);
   clear.addEventListener('click', reset);
   none.querySelector('[data-clear]')!.addEventListener('click', reset);
-  // A link to one service (from a lab page) opens its steps.
-  const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
-  if (target?.classList.contains('svc')) target.querySelector('details')?.setAttribute('open', '');
   apply();
 </script>
 
 <style is:global>
-.tap{display:inline-flex;align-items:center;min-height:44px}
+.tools{display:flex;flex-wrap:wrap;gap:8px 12px;margin:0}
+.tools-q{flex:1 1 320px;max-width:520px;font:16px Figtree,Calibri,sans-serif;padding:12px 14px;min-height:48px;border:1px solid #8A8A8A;color:#404040;background:#FFFFFF}
+.tools-kind{flex:0 1 260px;font:16px Figtree,Calibri,sans-serif;padding:0 12px;min-height:48px;border:1px solid #8A8A8A;color:#003057;background:#FFFFFF}
+.tools-kind:focus-visible{outline:3px solid #005283;outline-offset:2px}
+.field-row{display:flex;flex-wrap:wrap;gap:8px}
+.field-btn{min-height:44px;padding:0 14px;font:500 15px Figtree,Calibri,sans-serif;color:#003057;background:#FFFFFF;border:1px solid #8A8A8A;cursor:pointer}
+.field-btn:hover{border-color:#003057}
+.field-btn[aria-pressed=true]{background:#003057;color:#FFFFFF;border-color:#003057}
+.link-btn{background:none;border:0;padding:0;min-height:44px;font:500 16px Figtree,Calibri,sans-serif;color:#005283;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.dir{margin:0;padding:0;list-style:none;border-top:3px solid #EAAA00}
+.dir-row{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:8px 40px;align-items:start;padding:20px 0;border-bottom:1px solid #D4D4D4}
+.dir-link{color:#003057;text-decoration:none}
+.dir-link:hover{color:#005283;text-decoration:underline;text-underline-offset:4px}
+.dir-meta{margin:2px 0 0;font:15px/1.45 Figtree,Calibri,sans-serif;color:#404040}
+.kind-tag{margin:4px 0 0;display:inline-flex;align-items:center;gap:8px;font:500 14px Figtree,Calibri,sans-serif;color:#003057}
 .mark{flex:0 0 auto}
 .mark rect,.mark circle{display:none}
 .mark-P rect{display:block;fill:#003057}
 .mark-C circle{display:block;fill:none;stroke:#003057;stroke-width:2}
 .mark-B rect{display:block;fill:none;stroke:#003057;stroke-width:2;stroke-dasharray:3 2}
-.tools{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
-.tools-search{flex:1 1 300px;max-width:420px;margin:0}
-.kind-row{display:flex;flex-wrap:wrap;gap:8px}
-.jump summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:600 15px Figtree,Calibri,sans-serif;color:#005283;cursor:pointer;list-style:none}
-.jump summary::-webkit-details-marker{display:none}
-.jump summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-right:4px}
-.jump[open] summary::before{transform:rotate(45deg)}
-.jump summary:hover{color:#003057}
-.kind-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:500 15px Figtree,Calibri,sans-serif;color:#003057;background:#FFFFFF;border:1px solid #8A8A8A;cursor:pointer}
-.kind-btn:hover{border-color:#003057}
-.kind-btn[aria-pressed=true]{background:#003057;color:#FFFFFF;border-color:#003057}
-.kind-btn[aria-pressed=true] .mark rect,.kind-btn[aria-pressed=true] .mark circle{stroke:#FFFFFF}
-.kind-btn[aria-pressed=true] .mark-P rect{fill:#FFFFFF}
-.link-btn{background:none;border:0;padding:0;min-height:44px;font:500 16px Figtree,Calibri,sans-serif;color:#005283;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.lab-nav{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:0 24px;font-size:16px}
-.lab-nav li{display:inline-flex;align-items:center;gap:6px}
-.lab-nav a{display:inline-flex;align-items:center;min-height:44px}
-.svc{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px 56px;padding:28px 0;border-bottom:1px solid #D4D4D4;scroll-margin-top:16px}
-.svc-main{display:flex;flex-direction:column;gap:10px}
-.svc-side{display:flex;flex-direction:column;gap:12px;padding-top:4px}
-.kind-tag{margin:0;display:inline-flex;align-items:center;gap:8px;font:500 14px Figtree,Calibri,sans-serif;color:#003057}
-.how summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;font:600 15px Figtree,Calibri,sans-serif;color:#005283;cursor:pointer;list-style:none}
-.how summary::-webkit-details-marker{display:none}
-.how summary::before{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-right:4px}
-.how[open] summary::before{transform:rotate(45deg)}
-.how summary:hover{color:#003057}
-.how summary:focus-visible{outline:3px solid #005283;outline-offset:2px}
-@media (prefers-reduced-motion:no-preference){.how summary::before{transition:transform .15s ease-out}}
-@media (max-width:760px){
-.svc{grid-template-columns:1fr;gap:16px}
-.lab-nav{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media (max-width:640px){
+.dir-row{grid-template-columns:1fr;gap:6px}
+.kind-tag{margin:0}
 }
 </style>

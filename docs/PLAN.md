@@ -294,8 +294,9 @@ staff), owner (BU Communications).
 
 1. **Staff roster:** we ran a survey and **148 researchers** came up. That is the starting list.
    The list lives in the **Interview Notes** artifact (People list tab), which also tracks each
-   person's interview status. It stays there, not in git: personal details only enter the repo
-   once a person approves their profile.
+   person's interview status. Everyone on it is now in the People directory (`content/records.csv`),
+   with only what BU already publishes: name, title, department, BU email, BU web page and, where BU
+   has one, a research summary. Interview notes stay in the artifact, out of git.
    As of Dec 14, 2026, 44 of the 45 researchers on the site (Nick Brown is listed as "Nicholas (Nick) Brown")
    are on it; Chris Hunt (Political Science) is the one missing, and "john doe" is a test entry.
    Researchers keep their research interests, keywords, availability and contact switch up to

@@ -309,8 +309,14 @@ staff), owner (BU Communications).
    Where BU already names the space, we use BU's name. A research group or programme with
    little or no equipment of its own is **not** a facility: it goes on its researchers'
    profiles and on Projects. Details in [Facilities plan](planning/facilities.md#what-counts-as-a-facility).
-4. **Hosting:** most likely **BU's WordPress**. The content moves into WordPress (trial in
-   `wordpress/`). Still to confirm: which BU WordPress site, and who in IT installs the plugin.
+4. **Hosting:** most likely **BU's WordPress**, best case **people.brandonu.ca**, where the site
+   replaces the Research Experts list. Still to confirm with IT: which site, and who installs the plugin.
+   **Decided Dec 14, 2026: researcher profiles are tied to the BU People site.** Researchers keep
+   editing what BU's People form holds (research area, keywords, research summary, availability for
+   media and collaboration, ORCID, contact details and the "hide my contact info" switch) on their
+   own people.brandonu.ca page. Our site reads it through IT's REST API, so what they change there
+   shows on our site too. Everything else on a profile (title, photo, projects, highlights) is edited
+   on our side by Comms. BU's "images" field is not used: most are book covers or diagrams.
 5. **Name:** "Pokedex" is only the repository's name, never the public one. The public name
    is still to be chosen with Comms.
 

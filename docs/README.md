@@ -7,6 +7,7 @@ Start with the [project plan](PLAN.md). It is the source of truth for scope, pri
 - [Site architecture plan](planning/site-architecture.md): how the site is built and deployed, and the move from the prototype to a build in this repo.
 - [Facilities plan](planning/facilities.md): grouping inventory, preparing visits, verifying facilities and collecting content.
 - [Facilities ranking](planning/facilities-ranking.md): draft Tier 1 to 3 ranking, the facilities/researchers split and the inventory mapping.
+- [Interview kits](planning/interview-kits.md) (proposal): which interview to use for a researcher-led lab, a managed facility, a researcher with no space, and Tier 2 and 3 spaces.
 - [Research centres plan](planning/research-centres.md): how to link researchers and projects to existing centre websites.
 
 ## Design

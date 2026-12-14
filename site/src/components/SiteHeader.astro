@@ -1,12 +1,13 @@
 ---
 // Top bar on every page. `current` underlines one menu item.
 import { asset, pageUrl } from '../lib/routes';
-interface Props { current?: 'People' | 'Equipment' | 'Facilities' | 'Projects' | 'Partner with BU' }
+interface Props { current?: 'People' | 'Equipment' | 'Facilities' | 'Services' | 'Projects' | 'Partner with BU' }
 const { current } = Astro.props;
 const NAV = [
   ['People', 'people'],
   ['Equipment', 'equipment'],
   ['Facilities', 'facilities'],
+  ['Services', 'services'],
   ['Projects', 'projects'],
   ['Partner with BU', 'partner'],
 ] as const;

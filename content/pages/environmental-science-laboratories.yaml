@@ -1,0 +1,66 @@
+# Environmental Science Laboratories (/facilities/environmental-science-laboratories/).
+# DRAFT written from public sources (listed under sources). Not yet checked by the labs.
+# Name and summary come from content/facilities.csv; services from content/services.csv.
+page: environmental-science-laboratories
+
+department: Environmental Science
+facts:
+  - { label: Where, value: Room to confirm }
+  - { label: Suites, value: Analytical and microscopy }
+  - { label: Contacts, value: Dr. Terry McGonigle and Dr. David Greenwood }
+
+about:
+  - "The Environmental Science Laboratories are, in BU's words, state-of-the-art analytical and microscopy suites that support research and research training in soil biology and palaeoenvironmental reconstruction: working out what past environments and climates were like."
+  - "Environmental Science at BU is interdisciplinary, drawing on biology, geography and geology to study land, water and air and how people affect them. Researchers connected to these labs work on soil biology, past environments, and watershed science such as soil erosion and water quality."
+
+in_the_lab:
+  intro: "A soil or water question usually moves through these stages. These steps are our summary of the instruments BU lists, to be checked with the labs."
+  steps:
+    - { title: Samples come in., text: "Soil, sediment, water or plant tissue arrive from the field, or plants are grown under controlled conditions in the growth chamber." }
+    - { title: Samples are prepared., text: "They are dried, ground, digested or extracted, depending on what will be measured." }
+    - { title: Instruments measure them., text: "Carbon and nitrogen, nutrients in water, metals and other elements are measured in the analytical suite." }
+    - { title: Some are looked at closely., text: "The microscopy suite is used for close study, for example of soil organisms and of fossil plant material." }
+
+equipment:
+  intro: "Instruments BU lists for the two suites. Which ones outside users can use, and how, is still to be confirmed."
+  items:
+    - { name: Leco TruSpec, text: "Analytical suite. Measures carbon and nitrogen in soil and plant samples." }
+    - { name: Shimadzu instrument, text: "Analytical suite. The exact model is to be confirmed." }
+    - { name: Astoria segmented-flow analyzer, text: "Analytical suite. Measures nutrients such as nitrate and phosphate in water and soil extracts." }
+    - { name: Varian ICP-OES, text: "Analytical suite. Measures many elements at once, including metals." }
+    - { name: BioTek plate spectrophotometer, text: "Analytical suite. Reads many small samples at once." }
+    - { name: Olympus fluorescence microscopy suite, text: "Microscopy suite." }
+    - { name: Conviron growth chamber, text: "Grows plants under set light, temperature and humidity." }
+
+people:
+  - { name: Dr. Terry McGonigle, role: "Analytical suite contact. Professor of Biology, soil biology" }
+  - { name: Dr. David Greenwood, role: "Microscopy suite contact" }
+  - { name: Dr. Alexander Koiter, role: "Watershed science: soil erosion, sediment and water quality" }
+
+how_to:
+  - "Tell us what you want to measure, and in what kind of sample."
+  - "We put you in touch with the right suite, and talk through whether it is a joint project or a student placement. These labs are mainly for research and training, not a testing service."
+  - "If it fits, agree a plan together."
+
+contact:
+  name: Dr. Terry McGonigle
+  role: Analytical suite
+  email: mcgoniglet@brandonu.ca
+  address:
+    - Environmental Science, Brandon University
+    - 270 18th Street, Brandon, Manitoba
+
+sources:
+  - { label: "BU Research Laboratories and Facilities", url: "https://www.brandonu.ca/research/facilities-labs/" }
+  - { label: Environmental Science at BU, url: "https://www.brandonu.ca/environmental-science/" }
+  - { label: Dr. Koiter's research interests on BU People, url: "https://people.brandonu.ca/koitera/" }
+
+awaiting:
+  title: To confirm with the labs
+  items:
+    - Building and rooms
+    - The Shimadzu instrument's model, and what each instrument is used for
+    - Whether outside researchers or companies can have samples run, and any fees
+    - Who else uses the labs, and projects to feature
+    - Photos
+  note: Draft from public sources, Dec 14, 2026

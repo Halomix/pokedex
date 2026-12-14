@@ -80,7 +80,7 @@ const facilities = defineCollection({
     wide: yes,                 // card spans two columns
     group: text,               // short: the building heading it sits under
     column: z.enum(['', '1', '2']).default(''),
-    short_name: text,          // centre: name used in the link's label
+    short_name: text,          // shorter name for link lists (centres: the link label; labs: the Services page lab list)
     website: url,
   }).strict(),
 });
@@ -99,6 +99,29 @@ const equipment = defineCollection({
     building: text,
     unit: text,
     access: z.enum(['Paid service', 'Collaboration', 'Bookable', 'Teaching use only', 'On display', 'Ask the department']),
+  }).strict(),
+});
+
+// Services outsiders can ask for (content/services.csv): what a lab does for you, step by step.
+// `steps` and `equipment` are separated by ";". Prices go in rate_text, only as the lab publishes them.
+// confirmed = yes once the lab has checked the entry; until then the site marks it "to confirm".
+const services = defineCollection({
+  loader: source('services.csv', 'bur_service'),
+  schema: z.object({
+    id: z.string(),
+    row: z.number(),
+    name: z.string().min(1),
+    facility: reference('facilities'),
+    contact: reference('records'),
+    kind: z.enum(['Paid service', 'Collaboration', 'Booking']),
+    summary: z.string().min(1),
+    steps: text,
+    equipment: text,
+    who: text,
+    rate_text: text,
+    source: url,
+    confirmed: yes,
+    quote_url: url, // a booking or quote form; shown as the main button on the service page
   }).strict(),
 });
 
@@ -124,4 +147,4 @@ const pages = defineCollection({
   schema: pageSchema,
 });
 
-export const collections = { records, facilities, equipment, projects, pages };
+export const collections = { records, facilities, equipment, services, projects, pages };

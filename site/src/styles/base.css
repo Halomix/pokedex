@@ -2,7 +2,7 @@
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:#FFFFFF;overflow-x:clip}
-.note{background:#ECECEC;color:#404040;font:13px/1.4 Figtree,Calibri,sans-serif;text-align:center;padding:0 16px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 6px}
+.note{background:#ECECEC;color:#404040;font:13px/1.4 Figtree,Calibri,sans-serif;text-align:center;padding:4px 16px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 6px}
 .note a{color:#005283;display:inline-flex;align-items:center;min-height:44px}
 .skip{position:absolute;left:8px;top:8px;z-index:10;transform:translateY(-200%);background:#003057;color:#FFFFFF;font:600 15px/1.4 Figtree,Calibri,sans-serif;padding:12px 18px;text-decoration:none}
 .skip:hover{color:#FFFFFF}

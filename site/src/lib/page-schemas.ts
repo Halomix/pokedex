@@ -113,7 +113,8 @@ const breastCancerLab = obj({
 
 /** Grey placeholder box text, e.g. "Photo: the SEM", until a real photo arrives. */
 const placeholder = str;
-const offerGroup = obj({ title: str, intro: str, items: z.array(named) });
+// The service names and descriptions come from content/services.csv.
+const offerGroup = obj({ title: str, intro: str });
 
 const microAnalyticalFacility = obj({
   page: z.literal('micro-analytical-facility'),
@@ -124,7 +125,7 @@ const microAnalyticalFacility = obj({
   hero_photo: placeholder,
   about: obj({ lead: str, text: str }),
   labs: z.array(obj({ title: str, text: str, photo: placeholder })),
-  services: obj({ intro: str, fee_schedule: link, paid: offerGroup, collaboration: offerGroup }),
+  services: obj({ intro: str, fee_schedule: link, how_link: str, paid: offerGroup, collaboration: offerGroup }),
   instrument: obj({ name: str, text: str, photo: placeholder, link: str }),
   people: obj({ lead: obj({ name: str, role: str, note: str }), rest: str }),
   research: str,
@@ -157,6 +158,7 @@ const knowledgeMobilizationSuite = obj({
   department: str,
   lead: str,
   buttons: obj({ primary: str, secondary: str }),
+  quote_url: url,
   facts: z.array(labeled),
   hero_photo: photo,
   about: obj({ lead: str, text: str }),
@@ -217,9 +219,30 @@ const partner = obj({
   awaiting,
 });
 
+// Draft lab profiles: one shared layout (src/pages/facilities/[lab].astro), one file per lab,
+// written from public sources until the lab checks it. `page:` is the lab's id in facilities.csv.
+export const LAB_PROFILES = [
+  'laboratory-for-applied-research-in-resource-geology', 'cassone-lab', 'environmental-science-laboratories',
+  'gulliver-astronomical-observatory', 'ribosome-assembly-lab', 'lorne-watson-recital-hall',
+] as const;
+const labProfileShape = {
+  department: str,
+  facts: z.array(labeled),
+  about: strs,
+  in_the_lab: obj({ intro: str, steps: z.array(obj({ title: str, text: str })) }),
+  equipment: obj({ intro: str, items: z.array(obj({ name: str, text: z.string().default('') })) }),
+  people: z.array(obj({ name: str, role: str })),
+  underway: z.array(obj({ kind: str, title: str, text: str })).default([]),
+  how_to: strs,
+  contact: obj({ name: str, role: str, email: z.email(), address: strs }),
+  sources: z.array(link),
+  awaiting,
+};
+const labProfiles = LAB_PROFILES.map(id => obj({ page: z.literal(id), ...labProfileShape }));
+
 export const pageSchema = z.discriminatedUnion('page', [
   nickBrown, mousumiMajumder, breastCancerLab, microAnalyticalFacility, chemistryLabs, knowledgeMobilizationSuite,
-  whatWereYouWearing, partner,
+  whatWereYouWearing, partner, ...labProfiles,
 ]);
 export type PageText = z.infer<typeof pageSchema>;
 export { photo, chip, link, quote, named, awaiting, labeled, obj, strs, file, route, url };

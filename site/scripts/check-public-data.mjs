@@ -66,7 +66,7 @@ async function checkWordPress(base) {
     }
   };
   let n = 0;
-  for (const type of ['bur_record', 'bur_facility', 'bur_equipment', 'bur_project']) {
+  for (const type of ['bur_record', 'bur_facility', 'bur_equipment', 'bur_service', 'bur_project']) {
     const rows = await get(type);
     const cols = [...new Set(rows.flatMap(r => Object.keys(r)))].filter(c => c !== 'row');
     checkTable(`WordPress ${type}`, cols, rows.map(r => cols.map(c => String(r[c] ?? ''))));

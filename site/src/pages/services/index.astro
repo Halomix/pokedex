@@ -43,7 +43,7 @@ const fields = [...new Set(rows.map(r => r.field))];
 <div class="field-wrap" style="margin-top: 12px">
 <button type="button" class="field-arrow prev" aria-label="Show previous fields" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div role="group" aria-label="Field of work" class="field-row">
-<button type="button" class="field-btn" data-field="all" aria-pressed="true" style="background: #F5F5F5"><span class="field-name" style="color: #003057">All fields</span></button>
+<button type="button" class="field-btn" data-field="all" aria-pressed="true" style="background: #003057"><img src={asset('img/field-all.jpg')} alt="" loading="lazy"><span class="field-name">All fields</span></button>
 {fields.map(f => { const look = FIELD_LOOK[f] ?? { tone: '#404040' }; return (
 <button type="button" class="field-btn" data-field={f} aria-pressed="false" style={`background: ${look.tone}`}>
 {look.photo && <img src={asset('img/' + look.photo)} alt="" loading="lazy">}

@@ -31,10 +31,12 @@ export const serviceUrl = (id: string) => pageUrl('services', `${id}/`);
 /** Price wording: the lab's published rate, or the honest default. */
 export const priceText = (rate: string) => rate || 'No published rate. Rates are confirmed with the lab.';
 // The field tiles on the Services page. A field without a photo shows its tone instead; add photo (a file in public/img) when one exists.
+// Photos from BU's own pages: field-earth (people.brandonu.ca/mumin, LARRG), field-environment (brandonu.ca/environmental-science),
+// field-space (news.brandonu.ca, Gulliver Astronomical Observatory, Nov 2025); field-all, the All fields tile (news.brandonu.ca, aerial of campus, Apr 2025).
 export const FIELD_LOOK: Record<string, { tone: string; photo?: string }> = {
-  'Earth and minerals': { tone: '#5B4A3A' },
+  'Earth and minerals': { tone: '#5B4A3A', photo: 'field-earth.jpg' },
   'Life sciences': { tone: '#2F5D50', photo: 'majumder-lab.jpg' },
-  Environment: { tone: '#3F5F2A' },
-  Space: { tone: '#1B2A4A' },
+  Environment: { tone: '#3F5F2A', photo: 'field-environment.jpg' },
+  Space: { tone: '#1B2A4A', photo: 'field-space.jpg' },
   'Arts and media': { tone: '#003057', photo: 'suite-live-music.jpg' },
 };

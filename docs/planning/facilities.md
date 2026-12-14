@@ -100,8 +100,26 @@ mode and at least one photo.
 
 ## Open decisions
 
-- What counts as a facility is still parked in `docs/PLAN.md` §7. This plan assumes a named
-  room or small cluster of rooms with one contact. Confirm that before Phase A is final.
+- None. What counts as a facility is settled (below).
+
+## What counts as a facility
+
+Decided Dec 14, 2026 (see `docs/PLAN.md` §7).
+
+**A facility is a named space with one contact.** It is a room, or a small group of
+neighbouring rooms whose equipment is used together.
+
+- **Yes:** Micro-Analytical Facility, Knowledge Mobilization Suite, Lorne Watson Recital Hall,
+  the nursing skills lab, the Gulliver Astronomical Observatory.
+- **Not a facility:** a whole building (that is a Building), a single instrument (that is an
+  Item), or a research group or programme with little or no equipment of its own (that goes on
+  its researchers' profiles and on Projects).
+- **Naming:** if BU already names the space, use BU's name. Otherwise use a plain working name
+  and confirm it with the contact.
+- **One contact:** every facility has one named person visitors can write to. A space with no
+  contact stays a draft until it has one.
+- **Holding groups** such as `FAC-BB-BIO-UNSORTED` are working buckets, not facilities. They
+  are never shown on the site.
 
 ## What the web research changed
 

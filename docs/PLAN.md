@@ -1,6 +1,6 @@
 # Pokedex: Implementation Plan
 
-> "Pokedex" is the internal working name. The public site needs its own name (see §7).
+> "Pokedex" is only the repository's name. The public site will have its own name (see §7).
 
 ## 0. What we're building
 
@@ -177,7 +177,10 @@ harpsichord can be as Legendary as a mass spectrometer.
 - ✅ People: BU staff researchers, with rich profiles (photos, what they do, current work).
 - ✅ Owner: BU Communications. Official BU site, so BU brand guidelines and Comms sign-off apply.
 - Agree on the public data policy (§2) and the rubric (§4) with Comms.
-- Settle where inquiries go (see §7).
+- ✅ Inquiries go straight to the researcher (see §7).
+- ✅ Hosting: most likely BU's WordPress (see §7).
+- ✅ Researcher list: 148 researchers from our survey (see §7).
+- ✅ What counts as a facility (see §7).
 - Choose a public name with Comms.
 
 **Exit:** the open questions in §7 are answered.
@@ -216,7 +219,7 @@ facility and a contact.
 
 ### Phase 3: People, projects and stories
 Turns a list of names into profiles people want to read.
-- **Roster:** Comms provides the list of BU staff researchers (name, title, unit, email).
+- **Roster:** the 148 researchers from our survey (name, title, unit, email).
   Link each person to the units, facilities and items from Phases 1–2.
 - **Starter drafts:** pre-fill each profile from public BU sources: faculty pages, BU News
   stories, grant announcements, ORCID and publications. Mark every pre-filled field as a draft.
@@ -275,26 +278,41 @@ at least one project each. Each facility with external access has a Service and 
   Static hosting (Netlify / Vercel / GitHub Pages).
 - **Inquiry form:** a small serverless function that emails the contact (or a form service).
   This is the only dynamic piece.
-- **Content:** curated data as YAML/JSON in the repo at first. Move to a headless CMS or
-  database when the editor UI arrives (Phase 5).
+- **Content:** curated data as CSV/YAML in `content/` for now. Hosting is most likely BU's
+  WordPress (§7), so content moves into WordPress. A trial plugin and import script are in
+  `wordpress/`.
 
-## 7. Open questions (parked)
+## 7. Open questions
 
-> Parked until the user asks to revisit them. Then ask these again, one by one.
+> The answered ones are recorded below. Ask the remaining ones again only when the user asks
+> to revisit the questions.
 
-Answered: audience (public), scope (all disciplines, not only science), people (BU staff),
-owner (BU Communications).
+Answered earlier: audience (public), scope (all disciplines, not only science), people (BU
+staff), owner (BU Communications).
 
-1. **Staff roster:** can Comms export the list of researchers (name, title, department, email),
-   or should we build the first list from BU's public faculty pages?
-2. **Inquiries:** should "Work with me" and "Ask about this" go straight to the person or
-   facility contact, or to a Comms or research-office inbox that forwards them?
-3. **What counts as a facility:** a single lab/room, a named core facility, or a whole
-   building? (Suggestion: a named space with a contact, e.g. "SEM Lab", "Recital Hall".)
-4. **The empty triage columns:** were `DECISION / REASON / FACILITY_ID / QUESTION` meant for
+### Answered (Dec 14, 2026)
+
+1. **Staff roster:** we ran a survey and **148 researchers** came up. That is the starting list.
+   The list lives in the **Interview Notes** artifact (People list tab), which also tracks each
+   person's interview status. It stays there, not in git: personal details only enter the repo
+   once a person approves their profile. As of Dec 14, 2026, 44 of the 45 researchers on the site (Nick Brown is listed as "Nicholas (Nick) Brown")
+   are on it; Chris Hunt (Political Science) is the one missing, and "john doe" is a test entry.
+2. **Inquiries:** "Work with me" goes **straight to the researcher**. "Ask about this" on a
+   facility or item goes to that facility's named contact.
+3. **What counts as a facility:** a **named space with one contact**: a room or a small group of
+   neighbouring rooms used together (e.g. "Micro-Analytical Facility", "Knowledge Mobilization
+   Suite", "Lorne Watson Recital Hall"). Not a whole building, and not a single instrument.
+   Where BU already names the space, we use BU's name. A research group or programme with
+   little or no equipment of its own is **not** a facility: it goes on its researchers'
+   profiles and on Projects. Details in [Facilities plan](planning/facilities.md#what-counts-as-a-facility).
+4. **Hosting:** most likely **BU's WordPress**. The content moves into WordPress (trial in
+   `wordpress/`). Still to confirm: which BU WordPress site, and who in IT installs the plugin.
+5. **Name:** "Pokedex" is only the repository's name, never the public one. The public name
+   is still to be chosen with Comms.
+
+### Still open
+
+1. **The empty triage columns:** were `DECISION / REASON / FACILITY_ID / QUESTION` meant for
    include/exclude plus facility mapping, as assumed here?
-5. **Hosting:** on BU's own web platform or CMS (if Comms has one), or a standalone site on a
-   BU subdomain? This decides the stack in §6.
-6. **Public name.** "Pokedex" is a Nintendo/Pokémon trademark, so it can't be the public name
-   or look. We'll keep the collectible-card idea in our own style and pick a name with Comms,
-   e.g. *BU Research Atlas*, *Brandon Discovery Index*, *What's at BU* or *Bobcat Catalogue*.
+2. **Public name:** to choose with Comms, e.g. *BU Research Atlas*, *Brandon Discovery Index*,
+   *What's at BU* or *Bobcat Catalogue*.

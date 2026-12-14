@@ -1,8 +1,8 @@
 # Pokedex
 
-Pokedex is the internal working name for a Brandon University research discovery website. The public site will help visitors find BU researchers, explore equipment and facilities, and discover the projects that connect them.
+Pokedex is just this repository's name. It holds a Brandon University research discovery website, which will have its own public name. The public site will help visitors find BU researchers, explore equipment and facilities, and discover the projects that connect them.
 
-This repository contains planning documents, design standards, interview materials, a private-data triage script and review prototypes. The full public site is not built yet.
+This repository contains the site (`site/`), its content (`content/`), a trial of keeping that content in WordPress (`wordpress/`), planning documents, design standards, interview materials, a private-data triage script and the old prototypes.
 
 ## Start here
 

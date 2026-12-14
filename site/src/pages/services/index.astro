@@ -97,7 +97,7 @@ const isPdf = (u: string) => /\.pdf($|\?)/i.test(u);
 )}
 </div>
 <div class="svc-side">
-<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 15px; line-height: 1.45"><strong style="display: block; font-weight: 600; color: #003057">Price</strong>{s.rate_text || 'Not published yet. Ask the lab.'}{s.rate_text && s.source && <> <a class="tap" href={s.source} target="_blank" rel="noopener">{isPdf(s.source) ? 'Fee schedule (PDF)' : 'Source'}</a></>}</p>
+<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 15px; line-height: 1.45"><strong style="display: block; font-weight: 600; color: #003057">Price</strong>{s.rate_text || 'Not published yet. Ask the lab.'}{s.rate_text && s.source && <> <a href={s.source} target="_blank" rel="noopener">{isPdf(s.source) ? 'Fee schedule (PDF)' : 'Source'}</a></>}</p>
 <a class="btn-solid" href={c.href} aria-label={`${c.label} about ${s.name}`} style="align-self: flex-start; background: #003057; color: #FFFFFF; text-decoration: none; font: 600 14px Figtree, Calibri, sans-serif; letter-spacing: 0.05em; padding: 12px 20px; min-height: 48px; display: inline-flex; align-items: center">{c.label}</a>
 {c.email && <span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; overflow-wrap: anywhere">{c.email}</span>}
 </div>

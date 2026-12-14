@@ -12,13 +12,11 @@ const tally = new Map<string, number>();
 for (const p of people) for (const u of p.units) tally.set(u, (tally.get(u) || 0) + 1);
 const fields = [...tally].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 8);
 const q = (k: string, v: string) => `?${k}=${encodeURIComponent(v)}`;
-// Each audience card shows a photo already on the site: the Breast Cancer lab, and the Knowledge Mobilization Suite
-// (a recorded interview, a group of students, a panel). pos is the part of the photo kept in view.
 const AUDIENCES = [
-  { title: 'Business and industry', href: pageUrl('partner'), go: 'Partner with BU', photo: 'majumder-lab.jpg', pos: '50% 30%', text: 'Bring us a problem. We will connect you with the right researcher, lab or student team.' },
-  { title: 'Media', href: pageUrl('people', q('avail', 'Media enquiries')), go: 'See available researchers', photo: 'suite-podcast-recording.jpg', pos: '55% 50%', text: `Find researchers who take media enquiries. ${nAvail('Media enquiries')} are listed.` },
-  { title: 'Students', href: pageUrl('people'), go: 'Browse researchers', photo: 'suite-green-screen.jpg', pos: '50% 40%', text: 'Find researchers in your field.' },
-  { title: 'Researchers and collaborators', href: pageUrl('people', q('avail', 'Collaboration')), go: 'See open collaborators', photo: 'suite-podcast-group.jpg', pos: '50% 50%', text: `Find colleagues who are open to collaboration. ${nAvail('Collaboration')} are listed.` },
+  { title: 'Business and industry', href: pageUrl('partner'), go: 'Partner with BU', text: 'Bring us a problem. We will connect you with the right researcher, lab or student team.' },
+  { title: 'Media', href: pageUrl('people', q('avail', 'Media enquiries')), go: 'See available researchers', text: `Find researchers who take media enquiries. ${nAvail('Media enquiries')} are listed.` },
+  { title: 'Students', href: pageUrl('people'), go: 'Browse researchers', text: 'Find researchers in your field.' },
+  { title: 'Researchers and collaborators', href: pageUrl('people', q('avail', 'Collaboration')), go: 'See open collaborators', text: `Find colleagues who are open to collaboration. ${nAvail('Collaboration')} are listed.` },
 ];
 // Search box: only the matching words are needed here, so send a small copy of the people list.
 const searchJson = JSON.stringify(people).replace(/</g, '\\u003c');
@@ -44,9 +42,9 @@ const searchJson = JSON.stringify(people).replace(/</g, '\\u003c');
 <div class="wrap main-pad" style="max-width:1200px;margin:0 auto;padding:64px 32px 72px;font-family:Figtree,Calibri,sans-serif">
 <h2 id="who-h" class="h2" style="margin:0 0 8px;font-weight:300;font-size:32px;line-height:1.1;color:#003057;letter-spacing:-0.005em">Who are you?</h2>
 <p style="margin:0 0 32px;font-family:'Crimson Text',Georgia,serif;font-size:20px;line-height:1.45;color:#404040">Pick the one closest to you and we will take you to the right place.</p>
-<ul class="aud-grid">
+<ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px">
 {AUDIENCES.map(a => (
-<li><a class="aud" href={a.href}><img src={asset('img/' + a.photo)} alt="" loading="lazy" style={`object-position:${a.pos}`}><span class="aud-body"><span class="aud-title">{a.title}</span><span class="aud-more"><span class="aud-in"><span class="aud-text">{a.text}</span><span class="aud-go">{a.go} <span aria-hidden="true">&#8594;</span></span></span></span></span></a></li>
+<li style="display:flex"><a class="card aud" href={a.href} style="flex:1;display:flex;flex-direction:column;gap:10px;padding:22px 24px 12px;background:#FFFFFF;border-top:3px solid #EAAA00;text-decoration:none;color:#404040"><span class="card-title" style="font-size:22px;line-height:1.25;color:#003057">{a.title}</span><span style="font-family:'Crimson Text',Georgia,serif;font-size:18px;line-height:1.45">{a.text}</span><span class="aud-go" style="margin-top:auto;display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:#005283">{a.go} &#8250;</span></a></li>
 ))}
 </ul>
 <h2 id="field-h" class="h2" style="margin:56px 0 16px;font-weight:300;font-size:32px;line-height:1.1;color:#003057;letter-spacing:-0.005em">Browse by field</h2>
@@ -77,34 +75,8 @@ const searchJson = JSON.stringify(people).replace(/</g, '\\u003c');
 </script>
 
 <style is:global>
-/* Who are you? Photo cards. Pointing at one (or tabbing to it) lifts its words up over the photo and dims the others.
-   On touch screens, which can't point, the words always show. */
-.aud-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.aud-grid li{display:flex}
-.aud{position:relative;flex:1;display:flex;align-items:flex-end;min-height:400px;overflow:hidden;background:#003057;color:#FFFFFF;text-decoration:none;font-family:Figtree,Calibri,sans-serif;transition:opacity .25s ease,transform .25s ease,box-shadow .25s ease}
-.aud img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
-.aud::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(0,48,87,0) 30%,rgba(0,48,87,.55) 55%,rgba(0,30,55,.94));transition:background-color .3s ease}
-.aud::after{content:"";position:absolute;left:0;right:0;top:0;z-index:2;height:6px;background:#EAAA00;transform:scaleX(.18);transform-origin:left;transition:transform .35s ease}
-.aud-body{position:relative;z-index:2;display:flex;flex-direction:column;padding:24px 22px 18px}
-.aud:hover,.aud:focus-visible{color:#FFFFFF}
-.aud-title{color:#FFFFFF;font-size:24px;line-height:1.2;font-weight:500;text-shadow:0 1px 3px rgba(0,0,0,.4)}
-.aud-more{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .35s ease,opacity .3s ease}
-.aud-in{min-height:0;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start}
-.aud-text{padding-top:10px;font:18px/1.4 'Crimson Text',Georgia,serif;color:#E4E9EF}
-.aud-go{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:6px;font-size:15px;font-weight:600;color:#EAAA00}
-.aud:hover,.aud:focus-visible{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,48,87,.3)}
-.aud:hover img,.aud:focus-visible img{transform:scale(1.07)}
-.aud:hover::before,.aud:focus-visible::before{background-color:rgba(0,48,87,.35)}
-.aud:hover::after,.aud:focus-visible::after{transform:scaleX(1)}
-.aud:hover .aud-more,.aud:focus-visible .aud-more{grid-template-rows:1fr;opacity:1}
-.aud:hover .aud-go,.aud:focus-visible .aud-go{text-decoration:underline;text-underline-offset:3px}
-.aud:focus-visible{outline:3px solid #EAAA00;outline-offset:3px}
-.aud-grid:has(.aud:hover) .aud:not(:hover) img{filter:grayscale(1) brightness(.75)}
-.aud img{transition:transform .6s ease,filter .3s ease}
-@media (hover:none){.aud-more{grid-template-rows:1fr;opacity:1}.aud::after{transform:scaleX(1)}.aud::before{background-image:linear-gradient(rgba(0,48,87,0) 15%,rgba(0,30,55,.86) 52%,rgba(0,30,55,.97))}}
-@media (max-width:1000px){.aud-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.aud{min-height:340px}}
-@media (max-width:560px){.aud-grid{grid-template-columns:1fr;gap:14px}.aud{min-height:380px}.aud::before{background-image:linear-gradient(rgba(0,48,87,0) 15%,rgba(0,30,55,.86) 52%,rgba(0,30,55,.97))}.aud-more{grid-template-rows:1fr;opacity:1}.aud::after{transform:scaleX(1)}}
-@media (prefers-reduced-motion:reduce){.aud,.aud img,.aud::before,.aud::after,.aud-more{transition:none}.aud:hover,.aud:focus-visible{transform:none}.aud:hover img,.aud:focus-visible img{transform:none}}
+.aud:hover .card-title{text-decoration:underline;text-underline-offset:4px}
+.aud:hover .aud-go{text-decoration:underline;text-underline-offset:3px}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;background:#FFFFFF;color:#003057;border:1.5px solid #003057;font:600 15px Figtree,Calibri,sans-serif;text-decoration:none}
 .chip:hover{background:#ECECEC}
 .chip-n{font-weight:400;color:#5C5C5C;font-variant-numeric:tabular-nums}

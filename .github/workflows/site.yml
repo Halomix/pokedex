@@ -8,6 +8,11 @@
 # Deploying replaces the live prototype on GitHub Pages, so it only runs when started by hand:
 # Actions > Site build > Run workflow, with "deploy" ticked. It publishes site/dist/ to the gh-pages branch.
 # Old prototype links (…/pokedex/#nick-brown) are sent on to the new pages by the home page.
+#
+# Every build reads researchers' BU People pages fresh (scripts/bu-people.mjs), so the site also builds
+# every night, to pick up what researchers changed there. The nightly build only publishes once the
+# repository variable NIGHTLY_DEPLOY is set to true (Settings > Secrets and variables > Actions > Variables),
+# so it can't replace the live prototype by accident.
 name: Site build
 on:
   pull_request:
@@ -15,6 +20,8 @@ on:
   push:
     branches: [main]
     paths: ['site/**', 'content/**', '.github/workflows/site.yml']
+  schedule:
+    - cron: '17 8 * * *'   # every night, 2:17 am in Brandon (08:17 UTC)
   workflow_dispatch:
     inputs:
       deploy:
@@ -45,7 +52,10 @@ jobs:
           name: site
           path: site/dist
   deploy:
-    if: github.event_name == 'workflow_dispatch' && inputs.deploy && github.ref == 'refs/heads/main'
+    if: >-
+      github.ref == 'refs/heads/main' && (
+        (github.event_name == 'workflow_dispatch' && inputs.deploy) ||
+        (github.event_name == 'schedule' && vars.NIGHTLY_DEPLOY == 'true'))
     needs: build
     runs-on: ubuntu-latest
     permissions:

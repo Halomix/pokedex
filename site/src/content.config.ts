@@ -2,15 +2,30 @@
 // Every schema is an allow-list (.strict()): a column that isn't named here stops the build.
 // With WP_URL set, the same content is read from WordPress instead (wordpress/README.md); the schemas are the same.
 import { defineCollection, reference } from 'astro:content';
-import { file, glob } from 'astro/loaders';
+import fs from 'node:fs';
+import { file, glob, type Loader } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { csvRecords } from './lib/csv';
 import { ROUTES } from './lib/routes';
 import { pageSchema } from './lib/page-schemas';
-import { WP_URL, wpPages, wpTable } from './lib/wordpress';
+import { WP_URL, wpPages, wpRows, wpTable } from './lib/wordpress';
+import { withBuPeople } from './lib/bu-people';
 
 /** content/<file> from the repo, or its WordPress type when the build is given WP_URL. */
 const source = (csv: string, type: string) => (WP_URL ? wpTable(type) : file(`../content/${csv}`, { parser: csvRecords }));
+
+/** records.csv (or WordPress), with what researchers wrote on their BU People pages merged in (lib/bu-people.ts). */
+const recordsLoader: Loader = {
+  name: 'records+bu-people',
+  async load({ store, parseData }) {
+    store.clear();
+    const rows = WP_URL ? await wpRows('bur_record') : csvRecords(fs.readFileSync('../content/records.csv', 'utf8'));
+    for (const row of withBuPeople(rows)) {
+      const id = String(row.id);
+      store.set({ id, data: await parseData({ id, data: row }) });
+    }
+  },
+};
 
 const url = z.union([z.literal(''), z.url({ protocol: /^https?$/ })]);
 const text = z.string().default('');
@@ -22,7 +37,7 @@ const page = z.union([z.literal(''), z.enum(Object.keys(ROUTES) as [string, ...s
 // Public data only (PLAN.md §2). The schema is an allow-list: a column that isn't named here
 // never reaches a page, so serial numbers, asset tags or costs can't leak in by accident.
 const records = defineCollection({
-  loader: source('records.csv', 'bur_record'),
+  loader: recordsLoader,
   schema: z.object({
     id: z.string(),
     row: z.number(),

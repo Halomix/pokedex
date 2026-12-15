@@ -14,7 +14,7 @@ if (!$f) throw new RuntimeException("No published facility \"$lab\".");
 $services = bur_services_for($lab);
 $e = fn($s) => esc_html((string) $s);
 $a = fn($s) => esc_attr((string) $s);
-$mailto = fn($subject) => esc_url('mailto:' . $t['contact']['email'] . '?subject=' . rawurlencode($subject));
+$mailto = fn($subject) => esc_url('mailto:' . $t['contact']['email'] . '?subject=' . bur_encode_uri_component($subject));
 $h2 = 'margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em';
 $h2_0 = str_replace('0 0 16px', '0', $h2);
 $band = 'max-width: 1200px; margin: 0 auto; padding: 64px 32px 0; box-sizing: border-box';

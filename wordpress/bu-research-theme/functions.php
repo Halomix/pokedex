@@ -103,6 +103,20 @@ function bur_services_for(string $facility): array {
 
 /** Labels for a service's kind, as KINDS in site/src/lib/services.ts. */
 const BUR_SERVICE_KINDS = ['Paid service' => 'Hire the lab', 'Collaboration' => 'Research partnership', 'Booking' => 'Book the space'];
+/** What each kind means, as KINDS[kind].text in site/src/lib/services.ts. */
+const BUR_SERVICE_KIND_TEXT = ['Paid service' => 'The lab does the work for you, for a fee.', 'Collaboration' => 'A project you work on together with the lab.',
+	'Booking' => 'Reserve the space or equipment, with or without help.'];
+
+/** The field of work a service belongs to, from its lab's department (FIELDS in site/src/lib/services.ts). */
+function bur_field_of(string $department): string {
+	return ['Geology' => 'Earth and minerals', 'Biology' => 'Life sciences', 'Chemistry' => 'Life sciences', 'Environmental Science' => 'Environment',
+		'Physics & Astronomy' => 'Space', 'School of Music' => 'Arts and media', 'Research & Graduate Studies' => 'Arts and media'][$department] ?? 'Other';
+}
+
+/** A ";"-separated cell as a list. */
+function bur_list(string $s): array {
+	return array_values(array_filter(array_map('trim', explode(';', $s)), 'strlen'));
+}
 
 /** The "Access and costs" block of Tier 1 facility pages. A port of components/AccessCosts.astro. */
 function bur_access_costs(string $record, string $email): string {
@@ -169,6 +183,11 @@ function bur_inline(?string $s): string {
 	return preg_replace('/\*(.+?)\*/', '<i>$1</i>', $s);
 }
 
+/** Encodes text for a URL as JavaScript's encodeURIComponent does (keeps ! ' ( ) * as they are). */
+function bur_encode_uri_component(string $s): string {
+	return strtr(rawurlencode($s), ['%21' => '!', '%27' => "'", '%28' => '(', '%29' => ')', '%2A' => '*']);
+}
+
 /** Screen-reader label for a link that opens a new tab. */
 function bur_new_tab(string $label): string {
 	return $label . ' (opens in a new tab)';
@@ -180,13 +199,14 @@ function bur_tick(int $size, string $color): string {
 		. '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>';
 }
 
-// /people/ is the directory; /facilities/ and /equipment/ are lists. A profile, /people/<page>/ or /facilities/<page>/, shows templates/<page>.php
+// /people/ is the directory; /facilities/, /equipment/ and /services/ are lists; /services/<id>/ is one service. A profile, /people/<page>/ or /facilities/<page>/, shows templates/<page>.php
 // (the draft labs share templates/lab.php) with that page's text.
 add_action('init', function () {
-	add_rewrite_rule('^(people|facilities|equipment)/?$', 'index.php?bur_view=$matches[1]', 'top');
+	add_rewrite_rule('^(people|facilities|equipment|services)/?$', 'index.php?bur_view=$matches[1]', 'top');
+	add_rewrite_rule('^services/([a-z0-9-]+)/?$', 'index.php?bur_service=$matches[1]', 'top');
 	add_rewrite_rule('^(people|facilities)/([a-z0-9-]+)/?$', 'index.php?bur_section=$matches[1]&bur_profile=$matches[2]', 'top');
 });
-add_filter('query_vars', fn($vars) => [...$vars, 'bur_profile', 'bur_section', 'bur_view']);
+add_filter('query_vars', fn($vars) => [...$vars, 'bur_profile', 'bur_section', 'bur_view', 'bur_service']);
 
 /** The template name for a profile page: its own, "lab" for a draft lab, or null when it is not built. */
 function bur_profile_template(string $page): ?string {
@@ -197,9 +217,22 @@ function bur_profile_template(string $page): ?string {
 add_action('after_switch_theme', 'flush_rewrite_rules');
 
 add_filter('template_include', function ($template) {
-	if (in_array($view = get_query_var('bur_view'), ['people', 'facilities', 'equipment'], true)) {
+	if (in_array($view = get_query_var('bur_view'), ['people', 'facilities', 'equipment', 'services'], true)) {
 		status_header(200);
 		return __DIR__ . "/templates/$view.php";
+	}
+	// /services/<id>/: one service's page, while its entry is published.
+	if ($id = get_query_var('bur_service')) {
+		$s = preg_match('/^[a-z0-9-]+$/', $id) ? bur_entry('bur_service', $id) : null;
+		if ($s) {
+			status_header(200);
+			set_query_var('bur_item', $s);
+			return __DIR__ . '/templates/service.php';
+		}
+		global $wp_query;
+		$wp_query->set_404();
+		status_header(404);
+		return get_404_template() ?: __DIR__ . '/index.php';
 	}
 	$page = get_query_var('bur_profile');
 	if (!$page) return $template;
@@ -223,7 +256,9 @@ add_action('wp_enqueue_scripts', function () {
 	$v = wp_get_theme()->get('Version');
 	// Each profile template has its own styles: assets/<template>.css.
 	if (($page = get_query_var('bur_profile')) && ($name = bur_profile_template($page))) wp_enqueue_style('bur-profile', bur_asset("$name.css"), ['bur-base'], $v);
-	if (in_array($view = get_query_var('bur_view'), ['facilities', 'equipment'], true)) wp_enqueue_style("bur-$view", bur_asset("$view.css"), ['bur-base'], $v);
+	if (in_array($view = get_query_var('bur_view'), ['facilities', 'equipment', 'services'], true)) wp_enqueue_style("bur-$view", bur_asset("$view.css"), ['bur-base'], $v);
+	if (get_query_var('bur_view') === 'services') wp_enqueue_script_module('bur-services', bur_asset('services-directory.js'), [], $v);
+	if (get_query_var('bur_service')) wp_enqueue_style('bur-service', bur_asset('service.css'), ['bur-base'], $v);
 	if (get_query_var('bur_view') === 'people') {
 		wp_enqueue_style('bur-people', bur_asset('people.css'), ['bur-base'], $v);
 		wp_enqueue_script_module('bur-people', bur_asset('people-directory.js'), [], $v);

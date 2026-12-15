@@ -63,6 +63,34 @@ function bur_record(string $id): ?array {
 	return bur_with_bu_people($row);
 }
 
+/** One published project (a row of projects.csv), as column => value. Null when there is none. */
+function bur_project(string $id): ?array {
+	$post = get_page_by_path($id, OBJECT, 'bur_project');
+	if (!$post || $post->post_status !== 'publish') return null;
+	$row = ['id' => $id, 'title' => $post->post_title];
+	foreach (get_post_meta($post->ID) as $k => $v) if ($k[0] !== '_') $row[$k] = (string) $v[0];
+	return $row;
+}
+
+/**
+ * The "Links" block on profile pages, from the link columns of a research record. As ProfileLinks.astro:
+ * a link shows only when its cell is filled; no filled cells, no block.
+ */
+function bur_profile_links(array $r, ?string $style = null): string {
+	$items = '';
+	foreach ([['website', 'Website'], ['orcid', 'ORCID'], ['google_scholar', 'Google Scholar'], ['linkedin', 'LinkedIn'],
+		['x', 'X'], ['youtube', 'YouTube'], ['instagram', 'Instagram'], ['researchgate', 'ResearchGate']] as [$k, $label]) {
+		if (empty($r[$k])) continue;
+		$aria = ($k === 'website' ? "Website of {$r['name']}" : "{$r['name']} on $label") . ' (opens in a new tab)';
+		$items .= '<li style="border-bottom: 1px solid #E3E3E3"><a class="plink" href="' . esc_url($r[$k]) . '" target="_blank" rel="noopener" aria-label="'
+			. esc_attr($aria) . '"><span>' . esc_html($label) . '</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li>';
+	}
+	if ($items === '') return '';
+	return '<section aria-labelledby="links"' . ($style ? ' style="' . esc_attr($style) . '"' : '') . '>'
+		. "\n" . '<h2 id="links" style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; color: #003057">Links</h2>'
+		. "\n" . '<ul class="plist">' . "\n" . $items . "\n</ul>\n</section>";
+}
+
 /** Text with light formatting: *italic* and **bold**. Everything else is escaped. */
 function bur_inline(?string $s): string {
 	$s = esc_html((string) $s);
@@ -113,7 +141,8 @@ add_action('wp_enqueue_scripts', function () {
 	wp_enqueue_style('bur-fonts', 'https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap', [], null);
 	wp_enqueue_style('bur-base', get_stylesheet_uri(), [], wp_get_theme()->get('Version'));
 	$v = wp_get_theme()->get('Version');
-	if (get_query_var('bur_profile')) wp_enqueue_style('bur-profile', bur_asset('profile.css'), ['bur-base'], $v);
+	// Each profile has its own styles: assets/<page>.css.
+	if ($page = get_query_var('bur_profile')) wp_enqueue_style('bur-profile', bur_asset("$page.css"), ['bur-base'], $v);
 	if (get_query_var('bur_view') === 'people') {
 		wp_enqueue_style('bur-people', bur_asset('people.css'), ['bur-base'], $v);
 		wp_enqueue_script_module('bur-people', bur_asset('people-directory.js'), [], $v);
@@ -126,8 +155,8 @@ add_action('wp_enqueue_scripts', function () {
 add_filter('wp_robots', fn($robots) => ['noindex' => true, 'nofollow' => true]);
 add_theme_support('title-tag');
 add_filter('document_title_parts', function ($parts) {
-	if ($t = get_query_var('bur_text')) $parts = ['title' => $t['name'] . ($t['name_suffix'] ?? '')];
-	if (get_query_var('bur_view') === 'people') $parts = ['title' => 'People'];
+	// A template sets its page's title with set_query_var('bur_title', …) before get_header().
+	if ($title = get_query_var('bur_title')) $parts = ['title' => $title];
 	$parts['site'] = 'Research';
 	unset($parts['tagline']);
 	return $parts;

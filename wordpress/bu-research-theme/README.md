@@ -14,6 +14,7 @@ It shows the content kept by the plugin in `../research-site.php`, so both are i
 | Page | Address | Template | Status |
 | --- | --- | --- | --- |
 | Dr. Majumder's profile | `/people/mousumi-majumder/` | `templates/mousumi-majumder.php` | Done. Pixel-identical to the Astro page on desktop and phone (checked Dec 15, 2026). |
+| Nick Brown's profile | `/people/nick-brown/` | `templates/nick-brown.php` | Done. Pixel-identical, same text and links as the Astro page (checked Dec 15, 2026). |
 | People directory | `/people/` | `templates/people.php`, `inc/people.php` | Done. Same 148 people in the same order as the Astro build, pixel-identical on desktop and phone, same search and filter results (checked Dec 15, 2026). The list, search and filters are drawn by `assets/people-directory.js`, copied unchanged from the site. |
 | Everything else | | | Not yet: shows "Page not built yet" (`index.php`). |
 
@@ -21,10 +22,10 @@ It shows the content kept by the plugin in `../research-site.php`, so both are i
 
 ## How it fits together
 
-- `functions.php`: page addresses (`bur_routes()`, the same as `site/src/lib/routes.ts`), reading a page's text and a research record, and the `*italic*` / `**bold**` formatting.
+- `functions.php`: page addresses (`bur_routes()`, the same as `site/src/lib/routes.ts`), reading a page's text, a research record and a project, the profiles' Links block, and the `*italic*` / `**bold**` formatting. Each template sets its page title with `set_query_var('bur_title', …)`.
 - `inc/bu-people.php`: what researchers set on their BU People page (people.brandonu.ca): research area, keywords, interests, availability, ORCID, email and "hide my contact info". Merged into their record with the same rules as the Astro build, and kept for 6 hours. If BU's site doesn't answer, the last copy is used. Checked against the Astro build's fetch: identical for all 44 researchers.
 - `header.php`, `footer.php`: the top bar, footer and prototype note, as `site/src/layouts/Base.astro`.
-- `style.css`: the theme header, then `site/src/styles/base.css`. `assets/profile.css`: the profile page's styles.
+- `style.css`: the theme header, then `site/src/styles/base.css`. Each profile has its own styles in `assets/<page>.css`, copied from its Astro page; the directory's are in `assets/people.css`.
 - `vendor/`: a YAML reader (symfony/yaml), because page text is kept as YAML. Checked: it reads every file in `content/pages/` exactly as the Astro build does.
 
 ## Try it

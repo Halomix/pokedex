@@ -6,6 +6,7 @@
 defined('ABSPATH') || exit;
 
 $json = wp_json_encode(bur_directory(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+set_query_var('bur_title', 'People');
 get_header(null, ['current' => 'People']);
 ?>
 <section class="wrap hero-sec" style="max-width:1200px;margin:0 auto;padding:48px 32px 32px;display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;justify-content:space-between">

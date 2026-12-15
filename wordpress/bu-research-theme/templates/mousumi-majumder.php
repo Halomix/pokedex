@@ -23,14 +23,7 @@ $cite = function (array $q) use ($e, $a) {
 	return $out;
 };
 
-/** The "Links" block, from the link columns of her research record. As ProfileLinks.astro. */
-$links = [];
-foreach ([['website', 'Website'], ['orcid', 'ORCID'], ['google_scholar', 'Google Scholar'], ['linkedin', 'LinkedIn'],
-	['x', 'X'], ['youtube', 'YouTube'], ['instagram', 'Instagram'], ['researchgate', 'ResearchGate']] as [$k, $label]) {
-	if (!empty($r[$k])) $links[] = ['label' => $label, 'url' => $r[$k],
-		'aria' => ($k === 'website' ? "Website of {$r['name']}" : "{$r['name']} on $label") . ' (opens in a new tab)'];
-}
-
+set_query_var('bur_title', $t['name'] . ($t['name_suffix'] ?? ''));
 get_header(null, ['current' => 'People']);
 ?>
 <nav class="wrap" aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040"><?php foreach ($crumbs as $c): ?><a href="#"><?= $e($c) ?></a> / <?php endforeach; ?><?= $e($here) ?></nav>
@@ -101,14 +94,7 @@ get_header(null, ['current' => 'People']);
 </ul></dd></div>
 </dl>
 </section>
-<?php if ($links): ?>
-<section aria-labelledby="links">
-<h2 id="links" style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; color: #003057">Links</h2>
-<ul class="plist">
-<?php foreach ($links as $l): ?><li style="border-bottom: 1px solid #E3E3E3"><a class="plink" href="<?= esc_url($l['url']) ?>" target="_blank" rel="noopener" aria-label="<?= $a($l['aria']) ?>"><span><?= $e($l['label']) ?></span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li><?php endforeach; ?>
-</ul>
-</section>
-<?php endif; ?>
+<?= bur_profile_links($r) ?>
 </div>
 </aside><section class="bleed" style="--bg: #F5F5F5"><div class="wrap band" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 72px; box-sizing: border-box"><section aria-labelledby="research">
 <h2 class="h2" id="research" style="<?= $h2 ?>">What her research is about</h2>

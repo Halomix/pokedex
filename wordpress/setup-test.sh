@@ -29,6 +29,8 @@ if [ ! -f wp/wp-config.php ]; then
   wp config set WP_ENVIRONMENT_TYPE local
   # A test site needs no updates or news from wordpress.org (and a locked-down network can't reach it).
   wp config set WP_HTTP_BLOCK_EXTERNAL true --raw
+  # ...except BU People, which the theme reads (bu-research-theme/inc/bu-people.php).
+  wp config set WP_ACCESSIBLE_HOSTS people.brandonu.ca
   wp config set AUTOMATIC_UPDATER_DISABLED true --raw
 fi
 if ! wp core is-installed 2>/dev/null; then

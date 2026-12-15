@@ -59,7 +59,7 @@ async function api(method, route, body) {
 async function existing(type) {
   const all = [];
   for (let p = 1; ; p++) {
-    const { json, pages } = await api('GET', `${type}?context=edit&status=any&per_page=100&page=${p}`);
+    const { json, pages } = await api('GET', `${type}?context=edit&status=any&per_page=100&page=${p}&orderby=id&order=asc`);
     all.push(...json);
     if (p >= pages) break;
   }

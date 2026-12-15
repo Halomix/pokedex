@@ -11,6 +11,7 @@ Nothing here is connected to BU's WordPress yet. Everything has been tried on a 
 | `research-site.php` | A small WordPress plugin. It adds five types to the admin menu: Research records, Facilities, Equipment, Projects and Page text. Each has a form with one box per column of the matching file in `content/`. The site reads them from WordPress's REST API. |
 | `import.mjs` | Copies everything in `content/` into WordPress, then reads each entry back and compares it with the file. Safe to run again: it updates entries, never duplicates or deletes them. |
 | `setup-test.sh` | Builds a throwaway WordPress on one machine, for trying all this. Not for BU's servers. |
+| `bu-research-theme/` | The site's pages as a WordPress theme, so WordPress shows them itself, with no build step. Started Dec 15, 2026: both profiles (Dr. Majumder, Nick Brown) and the People directory so far. See its [README](bu-research-theme/README.md). |
 
 The site reads from WordPress when the build is given its address: `WP_URL=https://… npm run build` in `site/`. Without `WP_URL` it reads `content/` as before. The same strict schemas check the content either way, and the privacy check scans WordPress instead of the files (serial numbers, asset tags, private fields, and dollar amounts outside the `rate_` fields).
 

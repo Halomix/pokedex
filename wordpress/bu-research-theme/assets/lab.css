@@ -1,0 +1,12 @@
+/* Copied from the built Astro page (site/dist/facilities/cassone-lab), minus the shared base styles. */
+.draft-tag{letter-spacing:.075em;text-transform:uppercase;color:#003057;background:#fdbf42;align-self:flex-start;margin:0;padding:6px 12px;font:600 13px Figtree,Calibri,sans-serif}
+.step{align-items:baseline;gap:20px;display:flex}
+.step-n{color:#003057;flex:none;width:36px;font-family:Figtree,Calibri,sans-serif;font-size:40px;font-weight:300;line-height:1}
+.job{border-top:1px solid #d4d4d4;flex-direction:column;gap:4px;padding:16px 0;display:flex}
+.btn-navy{color:#fff;letter-spacing:.075em;text-transform:uppercase;box-sizing:border-box;background:#003057;align-items:center;min-height:48px;padding:14px 28px;font-family:Figtree,Calibri,sans-serif;font-size:15px;font-weight:600;text-decoration:none;display:inline-flex}
+.btn-navy:hover{color:#fff;background:#11426e}
+@media (width<=640px){.band{padding-top:44px!important}
+.facts{grid-template-columns:1fr!important;gap:12px!important;padding-top:20px!important}
+.step-n{width:28px;font-size:32px}
+.h1-lab{font-size:36px!important}
+}

@@ -1,0 +1,19 @@
+/* Copied from the built Astro page (site/dist/equipment), minus the shared base styles. */
+summary:focus-visible{outline-offset:3px;outline:3px solid #005283}
+.eq-row:hover .eq-name{text-underline-offset:4px;text-decoration:underline}
+.f-opt{cursor:pointer;align-items:center;gap:12px;min-height:44px;font-size:16px;display:flex}
+.f-opt input{accent-color:#003057;flex:none;width:20px;height:20px;margin:0}
+.f-sum{color:#003057;cursor:pointer;box-sizing:border-box;border:1px solid #003057;justify-content:space-between;align-items:center;min-height:48px;padding:0 16px;font-size:15px;font-weight:600;list-style:none;display:none}
+.f-sum::-webkit-details-marker{display:none}
+details[open] .f-chev{transform:rotate(180deg)}
+details.filters::details-content{content-visibility:visible;display:block}
+@supports not selector(::details-content){.f-sum{display:flex}
+}
+.btn-ghost:hover{background:#f0f4f8}
+@media (width<=640px){.f-aside{flex:100%!important;max-width:none!important}
+.f-sum{display:flex}
+details.filters:not([open])::details-content{content-visibility:hidden;display:none}
+.filters-:host{padding-top:16px;display:block}
+.eq-row{grid-template-columns:minmax(0,1fr)!important}
+.eq-side{text-align:left!important;flex-direction:row!important;justify-content:space-between!important;align-items:center!important}
+}

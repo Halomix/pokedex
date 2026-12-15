@@ -88,10 +88,10 @@ function bur_facility(string $id): ?array {
 	return bur_entry('bur_facility', $id);
 }
 
-/** All published facilities (facilities.csv rows), in file order. */
-function bur_facilities(): array {
-	$posts = get_posts(['post_type' => 'bur_facility', 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => ['menu_order' => 'ASC', 'ID' => 'ASC']]);
-	return array_map(fn($p) => bur_entry('bur_facility', $p->post_name), $posts);
+/** All published entries of one kind (e.g. bur_facility: the facilities.csv rows), in file order. */
+function bur_entries(string $type): array {
+	$posts = get_posts(['post_type' => $type, 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => ['menu_order' => 'ASC', 'ID' => 'ASC']]);
+	return array_map(fn($p) => bur_entry($type, $p->post_name), $posts);
 }
 
 /** The published services (services.csv rows) of one facility, in file order. */
@@ -180,10 +180,10 @@ function bur_tick(int $size, string $color): string {
 		. '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>';
 }
 
-// /people/ is the directory, /facilities/ the list of facilities. A profile, /people/<page>/ or /facilities/<page>/, shows templates/<page>.php
+// /people/ is the directory; /facilities/ and /equipment/ are lists. A profile, /people/<page>/ or /facilities/<page>/, shows templates/<page>.php
 // (the draft labs share templates/lab.php) with that page's text.
 add_action('init', function () {
-	add_rewrite_rule('^(people|facilities)/?$', 'index.php?bur_view=$matches[1]', 'top');
+	add_rewrite_rule('^(people|facilities|equipment)/?$', 'index.php?bur_view=$matches[1]', 'top');
 	add_rewrite_rule('^(people|facilities)/([a-z0-9-]+)/?$', 'index.php?bur_section=$matches[1]&bur_profile=$matches[2]', 'top');
 });
 add_filter('query_vars', fn($vars) => [...$vars, 'bur_profile', 'bur_section', 'bur_view']);
@@ -197,7 +197,7 @@ function bur_profile_template(string $page): ?string {
 add_action('after_switch_theme', 'flush_rewrite_rules');
 
 add_filter('template_include', function ($template) {
-	if (in_array($view = get_query_var('bur_view'), ['people', 'facilities'], true)) {
+	if (in_array($view = get_query_var('bur_view'), ['people', 'facilities', 'equipment'], true)) {
 		status_header(200);
 		return __DIR__ . "/templates/$view.php";
 	}
@@ -223,7 +223,7 @@ add_action('wp_enqueue_scripts', function () {
 	$v = wp_get_theme()->get('Version');
 	// Each profile template has its own styles: assets/<template>.css.
 	if (($page = get_query_var('bur_profile')) && ($name = bur_profile_template($page))) wp_enqueue_style('bur-profile', bur_asset("$name.css"), ['bur-base'], $v);
-	if (get_query_var('bur_view') === 'facilities') wp_enqueue_style('bur-facilities', bur_asset('facilities.css'), ['bur-base'], $v);
+	if (in_array($view = get_query_var('bur_view'), ['facilities', 'equipment'], true)) wp_enqueue_style("bur-$view", bur_asset("$view.css"), ['bur-base'], $v);
 	if (get_query_var('bur_view') === 'people') {
 		wp_enqueue_style('bur-people', bur_asset('people.css'), ['bur-base'], $v);
 		wp_enqueue_script_module('bur-people', bur_asset('people-directory.js'), [], $v);

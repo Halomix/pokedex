@@ -19,13 +19,14 @@ It shows the content kept by the plugin in `../research-site.php`, so both are i
 | Lab pages (4 own layouts) | `/facilities/breast-cancer-lab/`, `micro-analytical-facility/`, `chemistry-labs/`, `knowledge-mobilization-suite/` | `templates/<page>.php` | Done. Same text and links, pixel-identical on desktop and phone (checked Dec 15, 2026). "Access and costs" is `bur_access_costs()` in `functions.php`. |
 | Draft lab profiles (6) | `/facilities/<lab>/` for the labs in `bur_lab_profiles()` | `templates/lab.php` (shared) | Done. Same checks as above, all 6. |
 | Facilities list | `/facilities/` | `templates/facilities.php` | Done. Same text and links, pixel-identical on desktop and phone (checked Dec 15, 2026). Lists every published facility entry in file order. |
+| Equipment list | `/equipment/` | `templates/equipment.php` | Done. Same text and links, pixel-identical on desktop and phone (checked Dec 15, 2026). Lists every published equipment entry in file order. The filters, building counts and "of 376" are fixed text, as on the Astro page, until the full inventory is imported. Search, filters, sort and "Show more" don't work yet (same as Astro). |
 | Everything else | | | Not yet: shows "Page not built yet" (`index.php`). |
 
-`/people/` is the directory and `/facilities/` the facilities list. A page at `/people/<page>/` or `/facilities/<page>/` is shown when its template exists (`templates/<page>.php`, or `templates/lab.php` for a draft lab) and its **Page text** entry is published. Drafts and missing entries give a 404.
+`/people/` is the directory; `/facilities/` and `/equipment/` are lists. A page at `/people/<page>/` or `/facilities/<page>/` is shown when its template exists (`templates/<page>.php`, or `templates/lab.php` for a draft lab) and its **Page text** entry is published. Drafts and missing entries give a 404.
 
 ## How it fits together
 
-- `functions.php`: page addresses (`bur_routes()`, the same as `site/src/lib/routes.ts`), reading a page's text, a research record, a project, a facility and its services, the labs' Access and costs block, the profiles' Links block, and the `*italic*` / `**bold**` formatting. Each template sets its page title with `set_query_var('bur_title', …)`.
+- `functions.php`: page addresses (`bur_routes()`, the same as `site/src/lib/routes.ts`), reading a page's text, a research record, a project, a facility and its services, every entry of one kind (`bur_entries()`), the labs' Access and costs block, the profiles' Links block, and the `*italic*` / `**bold**` formatting. Each template sets its page title with `set_query_var('bur_title', …)`.
 - `inc/bu-people.php`: what researchers set on their BU People page (people.brandonu.ca): research area, keywords, interests, availability, ORCID, email and "hide my contact info". Merged into their record with the same rules as the Astro build, and kept for 6 hours. If BU's site doesn't answer, the last copy is used. Checked against the Astro build's fetch: identical for all 44 researchers.
 - `header.php`, `footer.php`: the top bar, footer and prototype note, as `site/src/layouts/Base.astro`.
 - `style.css`: the theme header, then `site/src/styles/base.css`. Each profile has its own styles in `assets/<page>.css` (the draft labs share `assets/lab.css`), copied from its Astro page; the directory's are in `assets/people.css`.

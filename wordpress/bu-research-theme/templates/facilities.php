@@ -5,7 +5,7 @@
  */
 defined('ABSPATH') || exit;
 
-$all = bur_facilities();
+$all = bur_entries('bur_facility');
 $profiles = array_filter($all, fn($f) => $f['kind'] === 'profile');
 $centres = array_filter($all, fn($f) => $f['kind'] === 'centre');
 // "More labs and spaces": two columns of building groups, each a list of labs.

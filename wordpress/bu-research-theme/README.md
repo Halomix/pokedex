@@ -14,9 +14,10 @@ It shows the content kept by the plugin in `../research-site.php`, so both are i
 | Page | Address | Template | Status |
 | --- | --- | --- | --- |
 | Dr. Majumder's profile | `/people/mousumi-majumder/` | `templates/mousumi-majumder.php` | Done. Pixel-identical to the Astro page on desktop and phone (checked Dec 15, 2026). |
+| People directory | `/people/` | `templates/people.php`, `inc/people.php` | Done. Same 148 people in the same order as the Astro build, pixel-identical on desktop and phone, same search and filter results (checked Dec 15, 2026). The list, search and filters are drawn by `assets/people-directory.js`, copied unchanged from the site. |
 | Everything else | | | Not yet: shows "Page not built yet" (`index.php`). |
 
-A page at `/people/<page>/` is shown when `templates/<page>.php` exists and its **Page text** entry is published. Drafts and missing entries give a 404.
+`/people/` is the directory. A page at `/people/<page>/` is shown when `templates/<page>.php` exists and its **Page text** entry is published. Drafts and missing entries give a 404.
 
 ## How it fits together
 

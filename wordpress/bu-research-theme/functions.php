@@ -11,6 +11,7 @@ defined('ABSPATH') || exit;
 
 require __DIR__ . '/vendor/autoload.php';
 require __DIR__ . '/inc/bu-people.php';
+require __DIR__ . '/inc/people.php';
 
 use Symfony\Component\Yaml\Yaml;
 
@@ -80,14 +81,19 @@ function bur_tick(int $size, string $color): string {
 		. '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>';
 }
 
-// Profile pages: /people/<page>/ shows templates/<page>.php with that page's text.
+// /people/ is the directory. A profile, /people/<page>/, shows templates/<page>.php with that page's text.
 add_action('init', function () {
+	add_rewrite_rule('^people/?$', 'index.php?bur_view=people', 'top');
 	add_rewrite_rule('^people/([a-z0-9-]+)/?$', 'index.php?bur_profile=$matches[1]', 'top');
 });
-add_filter('query_vars', fn($vars) => [...$vars, 'bur_profile']);
+add_filter('query_vars', fn($vars) => [...$vars, 'bur_profile', 'bur_view']);
 add_action('after_switch_theme', 'flush_rewrite_rules');
 
 add_filter('template_include', function ($template) {
+	if (get_query_var('bur_view') === 'people') {
+		status_header(200);
+		return __DIR__ . '/templates/people.php';
+	}
 	$page = get_query_var('bur_profile');
 	if (!$page) return $template;
 	$file = __DIR__ . "/templates/$page.php";
@@ -106,7 +112,12 @@ add_filter('template_include', function ($template) {
 add_action('wp_enqueue_scripts', function () {
 	wp_enqueue_style('bur-fonts', 'https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap', [], null);
 	wp_enqueue_style('bur-base', get_stylesheet_uri(), [], wp_get_theme()->get('Version'));
-	if (get_query_var('bur_profile')) wp_enqueue_style('bur-profile', bur_asset('profile.css'), ['bur-base'], wp_get_theme()->get('Version'));
+	$v = wp_get_theme()->get('Version');
+	if (get_query_var('bur_profile')) wp_enqueue_style('bur-profile', bur_asset('profile.css'), ['bur-base'], $v);
+	if (get_query_var('bur_view') === 'people') {
+		wp_enqueue_style('bur-people', bur_asset('people.css'), ['bur-base'], $v);
+		wp_enqueue_script_module('bur-people', bur_asset('people-directory.js'), [], $v);
+	}
 	// The site has its own look: WordPress's block styles are not used.
 	foreach (['wp-block-library', 'global-styles', 'classic-theme-styles'] as $h) wp_dequeue_style($h);
 }, 20);
@@ -116,6 +127,7 @@ add_filter('wp_robots', fn($robots) => ['noindex' => true, 'nofollow' => true]);
 add_theme_support('title-tag');
 add_filter('document_title_parts', function ($parts) {
 	if ($t = get_query_var('bur_text')) $parts = ['title' => $t['name'] . ($t['name_suffix'] ?? '')];
+	if (get_query_var('bur_view') === 'people') $parts = ['title' => 'People'];
 	$parts['site'] = 'Research';
 	unset($parts['tagline']);
 	return $parts;

@@ -43,7 +43,7 @@ function bur_types(): array {
 		'bur_service' => [
 			'label' => 'Services', 'singular' => 'Service', 'icon' => 'dashicons-clipboard',
 			'file' => 'services.csv', 'title' => 'name',
-			'fields' => ['facility', 'contact', 'kind', 'summary', 'steps', 'equipment', 'who', 'rate_text', 'source', 'confirmed'],
+			'fields' => ['facility', 'contact', 'kind', 'summary', 'steps', 'equipment', 'who', 'rate_text', 'source', 'confirmed', 'quote_url'],
 			'long' => ['summary', 'steps', 'rate_text'],
 		],
 		'bur_project' => [

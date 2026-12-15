@@ -13,7 +13,7 @@ type Row = Record<string, string | number>;
 export async function wpRows(type: string): Promise<Row[]> {
   const rows: Row[] = [];
   for (let page = 1; ; page++) {
-    const res = await fetch(`${WP_URL}/wp-json/wp/v2/${type}?per_page=100&page=${page}&_fields=research`);
+    const res = await fetch(`${WP_URL}/wp-json/wp/v2/${type}?per_page=100&page=${page}&orderby=id&order=asc&_fields=research`);
     if (!res.ok) throw new Error(`WordPress ${type}: ${res.status} ${res.statusText} from ${WP_URL}`);
     rows.push(...(await res.json()).map((e: { research?: Row }) => {
       if (!e.research) throw new Error(`WordPress ${type}: no "research" field. Is the research-site plugin installed?`);

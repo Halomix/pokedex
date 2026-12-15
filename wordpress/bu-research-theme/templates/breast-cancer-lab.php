@@ -11,7 +11,7 @@ $r = bur_record('breast-cancer-lab');
 if (!$r) throw new RuntimeException('No published research record "breast-cancer-lab".');
 $e = fn($s) => esc_html((string) $s);
 $a = fn($s) => esc_attr((string) $s);
-$img = fn($file) => esc_url(bur_asset('img/' . $file));
+$img = fn($file) => esc_url(bur_photo($file));
 [$top] = $t['breadcrumb'];
 $mid = array_slice($t['breadcrumb'], 1, -1);
 $here = end($t['breadcrumb']);

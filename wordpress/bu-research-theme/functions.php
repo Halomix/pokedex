@@ -48,6 +48,24 @@ function bur_asset(string $path): string {
 	return get_theme_file_uri('assets/' . ltrim($path, '/'));
 }
 
+/**
+ * URL for a content photo, by its file name as the content gives it (e.g. "nick.jpg"): the Media Library
+ * file with that name, so Comms can add or swap photos there; else the copy in the theme's assets/img/.
+ */
+function bur_photo(string $file): string {
+	static $library = null;
+	if ($library === null) {
+		$library = [];
+		foreach (get_posts(['post_type' => 'attachment', 'post_status' => 'inherit', 'numberposts' => -1, 'post_mime_type' => 'image', 'orderby' => 'ID', 'order' => 'ASC']) as $att) {
+			$url = wp_get_attachment_url($att->ID);
+			// The name as uploaded, also when WordPress kept a "-scaled" copy of a very large photo.
+			$names = [basename((string) get_post_meta($att->ID, '_wp_attached_file', true)), (string) (wp_get_attachment_metadata($att->ID)['original_image'] ?? '')];
+			foreach (array_filter($names) as $n) $library[$n] ??= $url;
+		}
+	}
+	return $library[$file] ?? bur_asset('img/' . $file);
+}
+
 /** The published "Page text" entry for a page, parsed from its YAML. Null when there is none. */
 function bur_page_text(string $page): ?array {
 	$post = get_page_by_path($page, OBJECT, 'bur_page');

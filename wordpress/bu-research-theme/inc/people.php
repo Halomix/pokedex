@@ -76,7 +76,7 @@ function bur_directory_entry(array $r): array {
 		'bioLabel' => $interests !== '' ? 'research interests' : 'bio',
 		'avail' => $list($r['available_for'] ?? ''),
 		'email' => $r['email'] ?? '', 'site' => $r['website'] ?? '', 'orcid' => $r['orcid'] ?? '',
-		'photo' => !empty($r['photo']) ? bur_asset('img/' . $r['photo']) : '',
+		'photo' => !empty($r['photo']) ? bur_photo($r['photo']) : '',
 		'profile' => $route ? bur_url($route) : '',
 		'sort' => mb_strtolower("$last $first"),
 		'initials' => mb_strtoupper(mb_substr($first, 0, 1) . mb_substr($last, 0, 1)),

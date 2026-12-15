@@ -44,7 +44,7 @@ get_header(null, ['current' => 'Facilities']);
 <div class="fac-grid">
 <?php foreach ($profiles as $f): $wide = (bool) $f['wide']; ?>
 <a class="<?= $wide ? 'fac wide' : 'fac' ?>" href="<?= $link($f) ?>" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: #404040; min-width: 0">
-<?php if ($f['photo']): ?><img class="ph" src="<?= esc_url(bur_asset('img/' . $f['photo'])) ?>" alt="<?= $a($f['photo_alt']) ?>" style="display: block; width: 100%; object-fit: cover; background: #11426E">
+<?php if ($f['photo']): ?><img class="ph" src="<?= esc_url(bur_photo($f['photo'])) ?>" alt="<?= $a($f['photo_alt']) ?>" style="display: block; width: 100%; object-fit: cover; background: #11426E">
 <?php else: ?><div class="ph" data-picture-slot="" style="width: 100%; background: #11426E; color: #C9D3DF; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px"><?= $e($f['photo_note'] ?: 'Photo') ?></div>
 <?php endif; ?>
 <span class="fac-t" style="font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: <?= $wide ? 'clamp(26px, 3vw, 34px)' : 'clamp(23px, 2.4vw, 26px)' ?>; line-height: 1.3; color: #003057; margin-top: 2px"><?= $e($f['name']) ?></span>

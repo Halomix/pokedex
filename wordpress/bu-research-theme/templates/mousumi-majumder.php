@@ -30,7 +30,7 @@ get_header(null, ['current' => 'People']);
 
 <section class="on-navy" style="background: #003057; color: #FFFFFF">
 <div class="wrap hero-pad prof-hero" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<img src="<?= esc_url(bur_asset('img/' . $t['photo']['file'])) ?>" alt="<?= $a($t['photo']['alt']) ?>" width="260" height="325" style="display: block; width: 260px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; background: #11426E; flex: 0 0 auto; border-bottom: 6px solid #EAAA00">
+<img src="<?= esc_url(bur_photo($t['photo']['file'])) ?>" alt="<?= $a($t['photo']['alt']) ?>" width="260" height="325" style="display: block; width: 260px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; background: #11426E; flex: 0 0 auto; border-bottom: 6px solid #EAAA00">
 <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 14px; letter-spacing: 0.075em; text-transform: uppercase; color: #FDBF42; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px" class="kick"><?php foreach ($t['kicker'] as $i => $k): ?><?php if ($i > 0): ?><span class="kick-sep" aria-hidden="true" style="width: 1px; height: 14px; background: #5B7894"></span><?php endif; ?><span><?= $e($k) ?></span><?php endforeach; ?></p>
 <h1 class="h1" style="margin: -6px 0 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em"><?= $e($t['name']) ?><?php if (!empty($t['name_suffix'])): ?><span style="font-size: 30px; font-weight: 400; color: #C9D3DF; letter-spacing: 0"><?= $e($t['name_suffix']) ?></span><?php endif; ?></h1>
@@ -129,11 +129,11 @@ get_header(null, ['current' => 'People']);
 <?php $w = $t['where_i_work']; ?>
 <h2 class="h2" id="where" style="<?= $h2 ?>">Where I work</h2>
 <div class="lab-split" style="display: flex; flex-direction: column; gap: 24px; align-items: stretch">
-<img src="<?= esc_url(bur_asset('img/' . $w['photo']['file'])) ?>" alt="<?= $a($w['photo']['alt']) ?>" width="640" height="437" style="display: block; flex: 1 1 300px; min-width: 0; max-width: 100%; width: 100%; max-width: 560px; height: auto; background: #ECECEC">
+<img src="<?= esc_url(bur_photo($w['photo']['file'])) ?>" alt="<?= $a($w['photo']['alt']) ?>" width="640" height="437" style="display: block; flex: 1 1 300px; min-width: 0; max-width: 100%; width: 100%; max-width: 560px; height: auto; background: #ECECEC">
 <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <p style="margin: 0; font-size: 19px; line-height: 1.55"><?= bur_inline($w['text']) ?></p>
 <a class="lab-card" href="<?= esc_url(bur_url($w['facility'])) ?>" style="display: flex; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid #E3E3E3; border-bottom: 1px solid #E3E3E3; text-decoration: none; color: #404040; font-family: Figtree, Calibri, sans-serif">
-<img src="<?= esc_url(bur_asset('img/' . $w['thumb'])) ?>" alt="" style="display: block; width: 72px; height: 72px; flex: 0 0 auto; object-fit: cover; object-position: 78% 60%; background: #ECECEC">
+<img src="<?= esc_url(bur_photo($w['thumb'])) ?>" alt="" style="display: block; width: 72px; height: 72px; flex: 0 0 auto; object-fit: cover; object-position: 78% 60%; background: #ECECEC">
 <span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #005283"><?= $e($w['label']) ?></span><span class="card-title" style="font-size: 19px; line-height: 1.3; color: #003057"><?= $e($w['name']) ?></span></span>
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>
 </a>

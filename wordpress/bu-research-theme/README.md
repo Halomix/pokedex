@@ -57,9 +57,22 @@ php ~/wp-test/wp-cli.phar --allow-root --path=$HOME/wp-test/wp theme activate bu
 
 Open http://127.0.0.1:8080/people/mousumi-majumder/.
 
+## Photos
+
+Content photos (the file names in the page text and spreadsheets, such as `nick.jpg`) come from the **Media Library**: the theme looks for a Media Library file with that name, and uses its own copy in `assets/img/` only when there is none. So Comms can add or swap a photo without touching the theme: upload it, then put its file name in the entry. WordPress renames an upload whose name is taken (`nick-1.jpg`), so delete the old one first or use the new name. To load the current photos into a new site:
+
+```bash
+php wp-cli.phar --path=wp media import wordpress/bu-research-theme/assets/img/*.jpg
+```
+
+The logo, braid, chevron and wheat are part of the design and stay in the theme. Checked Dec 15, 2026: with the photos in the Media Library, all 44 pages are still the same as the Astro site.
+
+## Private data
+
+The plugin (`../research-site.php`) checks every save with the Astro build's rules: no serial numbers, no values that are only an asset tag, no dollar amounts outside the `rate_` fields. The importer gets an error naming the field; the edit form keeps the entry as a draft (drafts never show) with a notice saying why.
+
 ## Before it goes on BU's server
 
-- **Photos** are in `assets/img/` for now. They belong in WordPress's Media Library, so Comms can change them without touching the theme.
 - **Outbound access**: the server must be allowed to reach people.brandonu.ca, or researchers' BU People changes won't show.
 - **Search engines**: the theme tells them not to index the site (prototype). Remove the `wp_robots` filter in `functions.php` at launch.
-- The Astro site's privacy check (no serial numbers, asset tags or costs) runs at build time. In WordPress it still has to be added on save.
+- **Partner form**: like the Astro page, it checks what's typed and shows a confirmation, but sends nothing. Where it should send is still to be decided.

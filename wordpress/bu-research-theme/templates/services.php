@@ -50,10 +50,10 @@ get_header(null, ['current' => 'Services']);
 <div class="field-wrap" style="margin-top: 12px">
 <button type="button" class="field-arrow prev" aria-label="Show previous fields" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div role="group" aria-label="Field of work" class="field-row">
-<button type="button" class="field-btn" data-field="all" aria-pressed="true" style="background: #003057"><img src="<?= esc_url(bur_asset('img/field-all.jpg')) ?>" alt="" loading="lazy"><span class="field-name">All fields</span></button>
+<button type="button" class="field-btn" data-field="all" aria-pressed="true" style="background: #003057"><img src="<?= esc_url(bur_photo('field-all.jpg')) ?>" alt="" loading="lazy"><span class="field-name">All fields</span></button>
 <?php foreach ($fields as $f): [$tone, $photo] = $look[$f] ?? ['#404040', null]; ?>
 <button type="button" class="field-btn" data-field="<?= $a($f) ?>" aria-pressed="false" style="background: <?= $tone ?>">
-<?php if ($photo): ?><img src="<?= esc_url(bur_asset('img/' . $photo)) ?>" alt="" loading="lazy"><?php endif; ?>
+<?php if ($photo): ?><img src="<?= esc_url(bur_photo($photo)) ?>" alt="" loading="lazy"><?php endif; ?>
 <span class="field-name"><?= $e($f) ?></span>
 </button>
 <?php endforeach; ?>

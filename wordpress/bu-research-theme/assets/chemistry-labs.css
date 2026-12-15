@@ -1,0 +1,5 @@
+/* Copied from the built Astro page (site/dist/facilities/chemistry-labs), minus the shared base styles. */
+.gear-row:hover .gear-name{text-underline-offset:4px;text-decoration:underline}
+@media (width<=640px){.hero-wrap{gap:28px!important}
+.facts{grid-template-columns:1fr!important;gap:12px!important}
+}

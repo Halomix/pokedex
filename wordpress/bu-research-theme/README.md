@@ -16,16 +16,18 @@ It shows the content kept by the plugin in `../research-site.php`, so both are i
 | Dr. Majumder's profile | `/people/mousumi-majumder/` | `templates/mousumi-majumder.php` | Done. Pixel-identical to the Astro page on desktop and phone (checked Dec 15, 2026). |
 | Nick Brown's profile | `/people/nick-brown/` | `templates/nick-brown.php` | Done. Pixel-identical, same text and links as the Astro page (checked Dec 15, 2026). |
 | People directory | `/people/` | `templates/people.php`, `inc/people.php` | Done. Same 148 people in the same order as the Astro build, pixel-identical on desktop and phone, same search and filter results (checked Dec 15, 2026). The list, search and filters are drawn by `assets/people-directory.js`, copied unchanged from the site. |
-| Everything else | | | Not yet: shows "Page not built yet" (`index.php`). |
+| Lab pages (4 own layouts) | `/facilities/breast-cancer-lab/`, `micro-analytical-facility/`, `chemistry-labs/`, `knowledge-mobilization-suite/` | `templates/<page>.php` | Done. Same text and links, pixel-identical on desktop and phone (checked Dec 15, 2026). "Access and costs" is `bur_access_costs()` in `functions.php`. |
+| Draft lab profiles (6) | `/facilities/<lab>/` for the labs in `bur_lab_profiles()` | `templates/lab.php` (shared) | Done. Same checks as above, all 6. |
+| Everything else | | | Not yet: shows "Page not built yet" (`index.php`). The facilities list (`/facilities/`) is next. |
 
-`/people/` is the directory. A page at `/people/<page>/` is shown when `templates/<page>.php` exists and its **Page text** entry is published. Drafts and missing entries give a 404.
+`/people/` is the directory. A page at `/people/<page>/` or `/facilities/<page>/` is shown when its template exists (`templates/<page>.php`, or `templates/lab.php` for a draft lab) and its **Page text** entry is published. Drafts and missing entries give a 404.
 
 ## How it fits together
 
-- `functions.php`: page addresses (`bur_routes()`, the same as `site/src/lib/routes.ts`), reading a page's text, a research record and a project, the profiles' Links block, and the `*italic*` / `**bold**` formatting. Each template sets its page title with `set_query_var('bur_title', …)`.
+- `functions.php`: page addresses (`bur_routes()`, the same as `site/src/lib/routes.ts`), reading a page's text, a research record, a project, a facility and its services, the labs' Access and costs block, the profiles' Links block, and the `*italic*` / `**bold**` formatting. Each template sets its page title with `set_query_var('bur_title', …)`.
 - `inc/bu-people.php`: what researchers set on their BU People page (people.brandonu.ca): research area, keywords, interests, availability, ORCID, email and "hide my contact info". Merged into their record with the same rules as the Astro build, and kept for 6 hours. If BU's site doesn't answer, the last copy is used. Checked against the Astro build's fetch: identical for all 44 researchers.
 - `header.php`, `footer.php`: the top bar, footer and prototype note, as `site/src/layouts/Base.astro`.
-- `style.css`: the theme header, then `site/src/styles/base.css`. Each profile has its own styles in `assets/<page>.css`, copied from its Astro page; the directory's are in `assets/people.css`.
+- `style.css`: the theme header, then `site/src/styles/base.css`. Each profile has its own styles in `assets/<page>.css` (the draft labs share `assets/lab.css`), copied from its Astro page; the directory's are in `assets/people.css`.
 - `vendor/`: a YAML reader (symfony/yaml), because page text is kept as YAML. Checked: it reads every file in `content/pages/` exactly as the Astro build does.
 
 ## Try it

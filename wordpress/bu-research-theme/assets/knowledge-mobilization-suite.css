@@ -1,0 +1,17 @@
+/* Copied from the built Astro page (site/dist/facilities/knowledge-mobilization-suite), minus the shared base styles. */
+.soc{align-items:center;gap:8px;min-height:44px;padding:0 16px;font:500 15px Figtree,Calibri,sans-serif;text-decoration:none;display:inline-flex}
+.soc-navy{color:#fff;border:1px solid #5b7894}
+.soc-navy:hover{color:#fff;background:#11426e;border-color:#fff}
+.soc-white{color:#005283;background:#fff;border:1px solid #005283}
+.soc-white:hover{color:#fff;background:#005283}
+@media (width<=640px){.hero-wrap{gap:28px!important}
+.band{padding-top:44px!important;padding-bottom:44px!important}
+.facts{grid-template-columns:1fr!important;gap:12px!important;padding-top:20px!important}
+}
+.ways{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px 32px;margin:0;padding:0;list-style:none;display:grid}
+.ways img,.gal img{aspect-ratio:3/2;object-fit:cover;background:#11426e;width:100%;display:block}
+.gal{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;display:grid}
+.gal figure{flex-direction:column;gap:8px;margin:0;display:flex}
+.gal figcaption{color:#5c5c5c;font:14px/1.4 Figtree,Calibri,sans-serif}
+@media (width<=640px){.ways{gap:32px}
+}

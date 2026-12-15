@@ -27,7 +27,13 @@ function bur_routes(): array {
 		'knowledge-mobilization-suite' => 'facilities/knowledge-mobilization-suite/',
 		'services' => 'services/', 'projects' => 'projects/',
 		'what-were-you-wearing' => 'projects/what-were-you-wearing/', 'partner' => 'partner/',
-	];
+	] + array_combine(bur_lab_profiles(), array_map(fn($l) => "facilities/$l/", bur_lab_profiles()));
+}
+
+/** The draft lab profiles that share templates/lab.php, as LAB_PROFILES in site/src/lib/page-schemas.ts. */
+function bur_lab_profiles(): array {
+	return ['laboratory-for-applied-research-in-resource-geology', 'cassone-lab', 'environmental-science-laboratories',
+		'gulliver-astronomical-observatory', 'ribosome-assembly-lab', 'lorne-watson-recital-hall'];
 }
 
 /** URL for a route name, plus an optional query or #anchor. */
@@ -63,13 +69,72 @@ function bur_record(string $id): ?array {
 	return bur_with_bu_people($row);
 }
 
-/** One published project (a row of projects.csv), as column => value. Null when there is none. */
-function bur_project(string $id): ?array {
-	$post = get_page_by_path($id, OBJECT, 'bur_project');
+/** A published entry of the plugin as column => value ($title_key holds its title). Null when there is none. */
+function bur_entry(string $type, string $id, string $title_key = 'name'): ?array {
+	$post = get_page_by_path($id, OBJECT, $type);
 	if (!$post || $post->post_status !== 'publish') return null;
-	$row = ['id' => $id, 'title' => $post->post_title];
+	$row = ['id' => $id, $title_key => $post->post_title];
 	foreach (get_post_meta($post->ID) as $k => $v) if ($k[0] !== '_') $row[$k] = (string) $v[0];
 	return $row;
+}
+
+/** One published project (a row of projects.csv). Null when there is none. */
+function bur_project(string $id): ?array {
+	return bur_entry('bur_project', $id, 'title');
+}
+
+/** One published facility (a row of facilities.csv). Null when there is none. */
+function bur_facility(string $id): ?array {
+	return bur_entry('bur_facility', $id);
+}
+
+/** The published services (services.csv rows) of one facility, in file order. */
+function bur_services_for(string $facility): array {
+	$posts = get_posts(['post_type' => 'bur_service', 'post_status' => 'publish', 'numberposts' => -1,
+		'meta_key' => 'facility', 'meta_value' => $facility, 'orderby' => ['menu_order' => 'ASC', 'ID' => 'ASC']]);
+	return array_map(fn($p) => bur_entry('bur_service', $p->post_name), $posts);
+}
+
+/** Labels for a service's kind, as KINDS in site/src/lib/services.ts. */
+const BUR_SERVICE_KINDS = ['Paid service' => 'Hire the lab', 'Collaboration' => 'Research partnership', 'Booking' => 'Book the space'];
+
+/** The "Access and costs" block of Tier 1 facility pages. A port of components/AccessCosts.astro. */
+function bur_access_costs(string $record, string $email): string {
+	$r = bur_record($record);
+	if (!$r) throw new RuntimeException("Access and costs: no published research record \"$record\".");
+	$rates = [['BU researchers', $r['rate_internal'] ?? ''], ['Other universities', $r['rate_academic'] ?? ''], ['Industry and community', $r['rate_industry'] ?? '']];
+	$any_rate = (bool) array_filter(array_column($rates, 1), 'strlen');
+	$filled = $any_rate || !empty($r['access_who']) || !empty($r['booking']);
+	$ask = esc_url("mailto:$email");
+	$label = 'margin: 0 0 6px; font-family: Figtree, Calibri, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #005283';
+	$body = 'margin: 0; font-size: 20px; line-height: 1.5';
+	ob_start(); ?>
+<section id="costs" class="band wrap" aria-labelledby="costs-h" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; box-sizing: border-box">
+<div style="border-top: 1px solid #D4D4D4; padding-top: 48px">
+<h2 id="costs-h" class="h2" style="margin: 0 0 20px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.1; color: #003057; letter-spacing: -0.005em">Access and costs</h2>
+<?php if (!$filled): ?>
+<p style="margin: 0; font-size: 21px; line-height: 1.5; max-width: 640px">Costs and booking are being confirmed with the lab. <a href="<?= $ask ?>" style="font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; display: inline-flex; align-items: center; min-height: 44px">Ask about access</a>.</p>
+<?php else: ?>
+<div class="ac" style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px 64px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 420px">
+<?php if (!empty($r['access_who'])): ?><div><h3 style="<?= $label ?>">Who can use it</h3><p style="<?= $body ?>"><?= esc_html($r['access_who']) ?></p></div><?php endif; ?>
+<?php if (!empty($r['booking'])): ?><div><h3 style="<?= $label ?>">How to book</h3><p style="<?= $body ?>"><?= esc_html($r['booking']) ?></p></div><?php endif; ?>
+<p style="margin: 8px 0 0"><a href="<?= $ask ?>" style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; display: inline-flex; align-items: center; min-height: 44px">Ask about access</a></p>
+</div>
+<?php if ($any_rate): ?>
+<div>
+<h3 style="<?= $label ?>">Rates</h3>
+<table class="ac-rates" style="width: 100%; border-collapse: collapse; font-family: Figtree, Calibri, sans-serif">
+<thead><tr><?php foreach ($rates as [$who]): ?><th scope="col" style="text-align: left; padding: 14px 16px; background: #F5F5F5; border-bottom: 3px solid #EAAA00; font-size: 15px; font-weight: 500; color: #003057"><?= esc_html($who) ?></th><?php endforeach; ?></tr></thead>
+<tbody><tr><?php foreach ($rates as [$who, $v]): ?><td data-who="<?= esc_attr($who) ?>" style="padding: 18px 16px; border-bottom: 1px solid #D4D4D4; font-size: 20px; line-height: 1.35; color: #003057; vertical-align: top"><?= esc_html($v ?: 'Ask') ?></td><?php endforeach; ?></tr></tbody>
+</table>
+</div>
+<?php endif; ?>
+</div>
+<?php endif; ?>
+</div>
+</section>
+<?php return ob_get_clean();
 }
 
 /**
@@ -109,12 +174,20 @@ function bur_tick(int $size, string $color): string {
 		. '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>';
 }
 
-// /people/ is the directory. A profile, /people/<page>/, shows templates/<page>.php with that page's text.
+// /people/ is the directory. A profile, /people/<page>/ or /facilities/<page>/, shows templates/<page>.php
+// (the draft labs share templates/lab.php) with that page's text.
 add_action('init', function () {
 	add_rewrite_rule('^people/?$', 'index.php?bur_view=people', 'top');
-	add_rewrite_rule('^people/([a-z0-9-]+)/?$', 'index.php?bur_profile=$matches[1]', 'top');
+	add_rewrite_rule('^(people|facilities)/([a-z0-9-]+)/?$', 'index.php?bur_section=$matches[1]&bur_profile=$matches[2]', 'top');
 });
-add_filter('query_vars', fn($vars) => [...$vars, 'bur_profile', 'bur_view']);
+add_filter('query_vars', fn($vars) => [...$vars, 'bur_profile', 'bur_section', 'bur_view']);
+
+/** The template name for a profile page: its own, "lab" for a draft lab, or null when it is not built. */
+function bur_profile_template(string $page): ?string {
+	if (!preg_match('/^[a-z0-9-]+$/', $page) || (bur_routes()[$page] ?? '') !== get_query_var('bur_section') . "/$page/") return null;
+	if (is_file(__DIR__ . "/templates/$page.php")) return $page;
+	return in_array($page, bur_lab_profiles(), true) ? 'lab' : null;
+}
 add_action('after_switch_theme', 'flush_rewrite_rules');
 
 add_filter('template_include', function ($template) {
@@ -124,8 +197,9 @@ add_filter('template_include', function ($template) {
 	}
 	$page = get_query_var('bur_profile');
 	if (!$page) return $template;
-	$file = __DIR__ . "/templates/$page.php";
-	$text = preg_match('/^[a-z0-9-]+$/', $page) && is_file($file) ? bur_page_text($page) : null;
+	$name = bur_profile_template($page);
+	$file = __DIR__ . "/templates/$name.php";
+	$text = $name ? bur_page_text($page) : null;
 	if (!$text) {
 		global $wp_query;
 		$wp_query->set_404();
@@ -141,8 +215,8 @@ add_action('wp_enqueue_scripts', function () {
 	wp_enqueue_style('bur-fonts', 'https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap', [], null);
 	wp_enqueue_style('bur-base', get_stylesheet_uri(), [], wp_get_theme()->get('Version'));
 	$v = wp_get_theme()->get('Version');
-	// Each profile has its own styles: assets/<page>.css.
-	if ($page = get_query_var('bur_profile')) wp_enqueue_style('bur-profile', bur_asset("$page.css"), ['bur-base'], $v);
+	// Each profile template has its own styles: assets/<template>.css.
+	if (($page = get_query_var('bur_profile')) && ($name = bur_profile_template($page))) wp_enqueue_style('bur-profile', bur_asset("$name.css"), ['bur-base'], $v);
 	if (get_query_var('bur_view') === 'people') {
 		wp_enqueue_style('bur-people', bur_asset('people.css'), ['bur-base'], $v);
 		wp_enqueue_script_module('bur-people', bur_asset('people-directory.js'), [], $v);

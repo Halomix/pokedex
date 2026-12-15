@@ -217,7 +217,13 @@ function bur_profile_template(string $page): ?string {
 }
 add_action('after_switch_theme', 'flush_rewrite_rules');
 
+/** True on the site's front page (/), which shows templates/home.php. */
+function bur_is_home(): bool {
+	return is_front_page() && !is_paged() && !get_query_var('bur_view') && !get_query_var('bur_profile') && !get_query_var('bur_service');
+}
+
 add_filter('template_include', function ($template) {
+	if (bur_is_home()) return __DIR__ . '/templates/home.php';
 	if (in_array($view = get_query_var('bur_view'), ['people', 'facilities', 'equipment', 'services', 'projects'], true)) {
 		status_header(200);
 		return __DIR__ . "/templates/$view.php";
@@ -260,6 +266,12 @@ add_action('wp_enqueue_scripts', function () {
 	if (in_array($view = get_query_var('bur_view'), ['facilities', 'equipment', 'services'], true)) wp_enqueue_style("bur-$view", bur_asset("$view.css"), ['bur-base'], $v);
 	if (get_query_var('bur_view') === 'services') wp_enqueue_script_module('bur-services', bur_asset('services-directory.js'), [], $v);
 	if (get_query_var('bur_service')) wp_enqueue_style('bur-service', bur_asset('service.css'), ['bur-base'], $v);
+	if (bur_is_home()) {
+		wp_enqueue_style('bur-home', bur_asset('home.css'), ['bur-base'], $v);
+		// home.js imports the people search as "bur-people"; WordPress maps that name to the file.
+		wp_register_script_module('bur-people', bur_asset('people-directory.js'), [], $v);
+		wp_enqueue_script_module('bur-home', bur_asset('home.js'), ['bur-people'], $v);
+	}
 	if (get_query_var('bur_profile') === 'partner') wp_enqueue_script_module('bur-partner', bur_asset('partner-form.js'), [], $v);
 	if (get_query_var('bur_view') === 'people') {
 		wp_enqueue_style('bur-people', bur_asset('people.css'), ['bur-base'], $v);

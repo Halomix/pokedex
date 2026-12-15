@@ -25,7 +25,9 @@ It shows the content kept by the plugin in `../research-site.php`, so both are i
 | Projects list | `/projects/` | `templates/projects.php` | Done. Same text and links, pixel-identical on desktop and phone (checked Dec 15, 2026). Lists every published project entry in file order, sample cards included (as on the Astro page). Search, department menu and "Show more" don't work yet (same as Astro). |
 | What Were You Wearing? | `/projects/what-were-you-wearing/` | `templates/what-were-you-wearing.php` | Done. Same checks as above. |
 | Partner with BU | `/partner/` | `templates/partner.php` | Done. Same text and links, pixel-identical on desktop and phone; the "Describe your challenge" form gives the same errors and confirmation (checked Dec 15, 2026). The form is `assets/partner-form.js`, copied unchanged. Like the Astro page it sends nothing yet. |
-| Home page | `/` | | Not yet: shows "Page not built yet" (`index.php`). |
+| Home page | `/` | `templates/home.php` | Done. Same text and links, pixel-identical on desktop and phone; the search box and old prototype links (`/#nick-brown`) go to the same places (checked Dec 15, 2026). Counts come from the research records each time. The search is `assets/home.js`, the Astro page's script with types removed. |
+
+Every page of the Astro site is now built. `index.php` ("Page not built yet") only shows for addresses WordPress itself makes, such as a blog post.
 
 `/people/` is the directory; `/facilities/`, `/equipment/`, `/services/` and `/projects/` are lists; `/services/<id>/` is one service. A page at `/people/<page>/`, `/facilities/<page>/` or `/projects/<page>/` is shown when its template exists (`templates/<page>.php`, or `templates/lab.php` for a draft lab) and its **Page text** entry is published. Drafts and missing entries give a 404.
 

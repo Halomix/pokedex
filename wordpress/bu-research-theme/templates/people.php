@@ -5,7 +5,8 @@
  */
 defined('ABSPATH') || exit;
 
-$json = wp_json_encode(bur_directory(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+// JSON_HEX_TAG: a "</script>" in someone's text can't end the script element early.
+$json = wp_json_encode(bur_directory(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG);
 set_query_var('bur_title', 'People');
 get_header(null, ['current' => 'People']);
 ?>
@@ -35,5 +36,5 @@ get_header(null, ['current' => 'People']);
 <ul class="pd-list" id="pd-list"></ul>
 </div>
 </div>
-<script type="application/json" id="people-data"><?= str_replace('<', '<', $json) ?></script>
+<script type="application/json" id="people-data"><?= $json ?></script>
 <?php get_footer();

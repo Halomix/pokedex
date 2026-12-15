@@ -1,0 +1,8 @@
+/* Copied from the built Astro page (site/dist/index.html), minus the shared base styles. */
+.aud:hover .card-title{text-underline-offset:4px;text-decoration:underline}
+.aud:hover .aud-go{text-underline-offset:3px;text-decoration:underline}
+.chip{color:#003057;background:#fff;border:1.5px solid #003057;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:600 15px Figtree,Calibri,sans-serif;text-decoration:none;display:inline-flex}
+.chip:hover{background:#ececec}
+.chip-n{color:#5c5c5c;font-variant-numeric:tabular-nums;font-weight:400}
+.chip-all{color:#005283;text-underline-offset:3px;background:0 0;border-color:#0000;padding:0 8px;text-decoration:underline}
+.chip-all:hover{color:#003057;background:0 0}

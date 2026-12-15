@@ -233,7 +233,12 @@ function bur_profile_template(string $page): ?string {
 	if (is_file(__DIR__ . "/templates/$page.php")) return $page;
 	return in_array($page, bur_lab_profiles(), true) ? 'lab' : null;
 }
-add_action('after_switch_theme', 'flush_rewrite_rules');
+// The pages need "pretty" addresses (/people/…). A new site starts with plain ones (?p=123), so switch to
+// "Post name" then; old ?p= links keep working. A site that already has pretty addresses is left as it is.
+add_action('after_switch_theme', function () {
+	if (get_option('permalink_structure') === '') update_option('permalink_structure', '/%postname%/');
+	flush_rewrite_rules();
+});
 
 /** True on the site's front page (/), which shows templates/home.php. */
 function bur_is_home(): bool {

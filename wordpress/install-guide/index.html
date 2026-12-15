@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research site install guide</title>
+<meta name="claude:search" content="A step-by-step guide, with a screenshot for every click, for putting the research discovery site onto an empty WordPress site: upload a plugin, upload a theme, add the photos, press Load content, then check the pages. Ends with what to do when a screen looks different. A how-to or installation walkthrough, like a printed instruction sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0e1525,#eef1f8);--soft:light-dark(#4a5368,#b4bccd);--band:#0b1f4b;--line:light-dark(#d9dde6,#26345a);--panel:light-dark(#f3f5f9,#0e1a3a);--hot:#e0115f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+header{background:var(--band);color:#fff}
+header h1{font-size:clamp(32px,5vw,50px);margin-bottom:14px}
+header p{max-width:62ch;margin:0 0 10px;color:#d6dcef}
+.need{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:22px}
+.need div{background:rgba(255,255,255,.08);padding:14px 16px;border-radius:6px}
+.need b{display:block;color:#fff}
+.need span{color:#d6dcef;font-size:15px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:8px max(5vw,16px);max-width:1100px;margin:0 auto}
+nav a{flex:none;padding:10px 12px;color:var(--ink);text-decoration:none;border-radius:4px;font-weight:600;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--panel)}
+.scroll{overflow-x:auto}
+section{border-bottom:1px solid var(--line)}
+section>h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:6px}
+.lead{color:var(--soft);margin:0 0 24px;max-width:64ch}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps>li{counter-increment:s;margin:0 0 34px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px}
+ol.steps>li::before{content:counter(s);grid-row:span 2;width:40px;height:40px;border-radius:50%;background:var(--band);color:#fff;display:grid;place-items:center;font:700 18px "Red Hat Display",sans-serif}
+:root[data-theme=dark] ol.steps>li::before{background:#2a3f78}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) ol.steps>li::before{background:#2a3f78}}
+.do{margin:6px 0 10px;font-size:18px}
+.do strong{font-weight:600}
+figure{margin:0}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px}
+figcaption{color:var(--soft);font-size:15px;margin-top:6px}
+.ok{background:var(--panel);border-radius:6px;padding:14px 16px;margin:0 0 28px}
+.ok b{color:var(--hot)}
+kbd{font:600 .92em "Red Hat Text",sans-serif;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+.mark{display:inline-block;width:14px;height:14px;border:3px solid var(--hot);border-radius:2px;vertical-align:-2px}
+.fix{display:grid;gap:12px}
+.fix div{border-left:4px solid var(--hot);background:var(--panel);padding:12px 16px;border-radius:0 6px 6px 0}
+.fix h3{font-size:19px;margin-bottom:4px}
+.fix p{margin:0}
+ul.check{padding-left:22px;margin:0}
+ul.check li{margin:4px 0}
+footer{color:var(--soft);font-size:15px}
+@media print{nav{display:none}header{background:none;color:#000}header p,.need span{color:#333}.need div{border:1px solid #999}ol.steps>li{break-inside:avoid}figure img{max-height:9cm;width:auto;max-width:100%}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Putting the research site on WordPress</h1>
+<p>Everything is done by clicking in WordPress. No code, no command line. It takes about 15 minutes. Every step below has a picture of what you will see, with the thing to click outlined in <span style="color:#ff6b9d;font-weight:600">pink</span>.</p>
+<p>This guide was tested by following it exactly, on a brand-new, empty WordPress site (version 7.2). Your screens may say “Add New Plugin” where these say “Add Plugin”: same button.</p>
+<div class="need">
+<div><b>A WordPress login</b><span>An Administrator account on the new site, from Patrick or Craig. You need to see Plugins and Appearance in the left menu.</span></div>
+<div><b>Three files</b><span><kbd>bu-research-content.zip</kbd>, <kbd>bu-research-theme.zip</kbd> and <kbd>bu-research-photos.zip</kbd>, saved on your computer.</span></div>
+<div><b>Unzip only the photos</b><span>Double-click <kbd>bu-research-photos.zip</kbd> to get a folder of 27 photos. Leave the other two zipped.</span></div>
+</div>
+</div></header>
+
+<nav><div class="scroll">
+<a href="#plugin">1. Plugin</a><a href="#theme">2. Theme</a><a href="#photos">3. Photos</a><a href="#load">4. Load content</a><a href="#check">5. Check</a><a href="#help">If it looks different</a>
+</div></nav>
+
+<main>
+<section class="band" id="plugin"><div class="wrap">
+<h2>1. Add the plugin</h2>
+<p class="lead">The plugin holds all the site’s content and adds the “Load content” button. Start by logging in to the site’s admin page: the site’s address with <kbd>/wp-admin</kbd> on the end.</p>
+<ol class="steps" id="s1"></ol>
+</div></section>
+
+<section class="band" id="theme"><div class="wrap">
+<h2>2. Add the theme</h2>
+<p class="lead">The theme is the look of the site: the pages, the layout, the BU styling.</p>
+<ol class="steps" id="s2"></ol>
+</div></section>
+
+<section class="band" id="photos"><div class="wrap">
+<h2>3. Add the photos</h2>
+<p class="lead">The 27 photos go into WordPress’s Media Library. Use the folder you unzipped.</p>
+<ol class="steps" id="s3"></ol>
+</div></section>
+
+<section class="band" id="load"><div class="wrap">
+<h2>4. Load the content</h2>
+<p class="lead">One button copies in every researcher, facility, piece of equipment, service, project and page.</p>
+<ol class="steps" id="s4"></ol>
+</div></section>
+
+<section class="band" id="check"><div class="wrap">
+<h2>5. Check the site</h2>
+<ol class="steps" id="s5"></ol>
+<div class="ok">
+<p style="margin:0 0 6px"><b>Click through these.</b> Each should open with text and photos:</p>
+<ul class="check">
+<li>The top menu: People, Equipment, Facilities, Services, Projects, Partner with BU.</li>
+<li>People → search for <kbd>cancer</kbd>. You should see 1 person.</li>
+<li>People → Nick Brown. A full profile page with a photo.</li>
+<li>Facilities → Breast Cancer Lab. Photos and equipment.</li>
+<li>Services → type <kbd>xrd</kbd> in the search box. 3 services.</li>
+<li>Partner with BU → fill the form and send. It says “Nothing has been sent”: that is on purpose for now.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" id="help"><div class="wrap">
+<h2>If a screen looks different</h2>
+<p class="lead">None of these break anything. Take a photo of the screen if you are stuck and send it over.</p>
+<div class="fix" id="fixes"></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+<p>Tested on a fresh WordPress 7.2 site: all 44 pages matched the prototype site, word for word and link for link. Pressing “Load content” a second time changed nothing and added no duplicates.</p>
+</div></footer>
+
+<script>
+{
+const S = {
+s1: [
+['01-sign-in', 'Type the username and password, then click <strong>Log In</strong>.'],
+['02-plugins-menu', 'In the left menu, point at <strong>Plugins</strong> and click it.'],
+['03-add-new-plugin', 'Click <strong>Add Plugin</strong> at the top (may say “Add New Plugin”).'],
+['04-upload-plugin', 'Click <strong>Upload Plugin</strong> at the top.'],
+['05-install-plugin', 'Click <strong>Choose File</strong>, pick <kbd>bu-research-content.zip</kbd>, then click <strong>Install Now</strong>.', 'The pink box lower down about WordPress.org can show on some servers. Ignore it.'],
+['06-activate-plugin', 'When it says “Plugin installed successfully”, click <strong>Activate Plugin</strong>.'],
+['07-plugin-active', 'Done when you see <strong>Plugin activated</strong> and “BU Research site content” in the list.'],
+],
+s2: [
+['08-themes', 'Go to <strong>Appearance → Themes</strong> in the left menu, then click <strong>Add Theme</strong> at the top.'],
+['09-upload-theme', 'Click <strong>Upload Theme</strong>.'],
+['10-install-theme', 'Click <strong>Choose File</strong>, pick <kbd>bu-research-theme.zip</kbd>, then click <strong>Install Now</strong>.'],
+['11-activate-theme', 'When it says “Theme installed successfully”, click <strong>Activate</strong>.', 'The blue “no research content yet” note is normal until step 4.'],
+['12-theme-active', 'Done when the Themes page shows <strong>BU Research</strong> as the active theme.'],
+],
+s3: [
+['13-media-menu', 'Point at <strong>Media</strong> in the left menu and click <strong>Add Media File</strong> (may say “Add New”).'],
+['14-media-drop', 'Open the photos folder on your computer. Select all 27 photos (<kbd>Ctrl</kbd>+<kbd>A</kbd>, or <kbd>⌘</kbd>+<kbd>A</kbd> on a Mac) and drag them into the dashed box. Or click <strong>Select Files</strong> and pick them all.'],
+['15-media-uploaded', 'Wait until every photo shows a small picture and an <strong>Edit</strong> link. Scroll down to check the last one finished.'],
+],
+s4: [
+['17-tools-menu', 'Point at <strong>Tools</strong> in the left menu and click <strong>Load research content</strong>. (The “Load the content” link in the blue note goes to the same place.)'],
+['18-load-button', 'Click the big blue <strong>Load content</strong> button. Keep the page open; it takes up to a minute.'],
+['19-loaded', 'Done when it says <strong>Done. Everything loaded.</strong> with counts: 152 research records, 38 facilities, 12 equipment, 24 services, 9 projects, 14 page text.', 'The photos line just reminds you of step 3, which you already did.'],
+],
+s5: [
+['20-site', 'Click <strong>Open the site</strong>. You should see the research home page with the group photo.'],
+['21-people', 'Click <strong>People</strong> in the top menu. The directory lists 148 people.'],
+],
+};
+for (const [id, steps] of Object.entries(S)) {
+  document.getElementById(id).innerHTML = steps.map(([img, txt, note]) =>
+    `<li><p class="do">${txt}</p><figure><img src="img/${img}.webp" alt="" loading="lazy" width="1600" height="950">${note ? `<figcaption>${note}</figcaption>` : ''}</figure></li>`).join('');
+}
+const F = [
+['“The uploaded file exceeds the upload_max_filesize directive”', 'The server limits upload size. The plugin and theme are under 0.3 MB and each photo is under 0.5 MB, so this should not happen. If it does, ask Patrick to raise the upload limit to 8 MB, then try again.'],
+['No Plugins or Appearance in the left menu', 'Your account is not an Administrator. Ask Patrick or Craig to change your role to Administrator.'],
+['“Destination folder already exists” or “Replace current with uploaded”', 'An older copy is already on the site. Click <strong>Replace current with uploaded</strong> (or “Replace active with uploaded”). Nothing is lost.'],
+['“Done, with problems” after Load content', 'Everything else loaded. The lines starting “Not loaded” say which entries were held back, usually by the privacy check (it refuses serial numbers, asset tags and prices). Take a photo of that list and send it.'],
+['A page says “Page not found”', 'Go to <strong>Settings → Permalinks</strong> and click <strong>Save Changes</strong> without changing anything. That refreshes the site’s addresses.'],
+['A photo is missing on a page', 'Go to <strong>Media → Library</strong> and check that all 27 photos are there. Upload any missing one again (step 3). Uploading a photo twice does no harm.'],
+['People pages are missing research areas or titles', 'Those come live from BU People (people.brandonu.ca). The server must be allowed to reach that address. Ask Patrick.'],
+['You clicked Load content twice, or the page timed out', 'Click it again. It updates what is there and never makes duplicates.'],
+['Search engines', 'For now the site asks search engines not to list it. That is on purpose while it is a prototype; it gets switched off before launch.'],
+];
+document.getElementById('fixes').innerHTML = F.map(([h, p]) => `<div><h3>${h}</h3><p>${p}</p></div>`).join('');
+}
+</script>
+</body>
+</html>

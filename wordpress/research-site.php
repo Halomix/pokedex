@@ -7,7 +7,7 @@
  *              (checked on save: an entry with them can't be published).
  * Version:     0.1.0
  *
- * Install as a must-use plugin: copy this file to wp-content/mu-plugins/.
+ * Install from the plugin zip (Plugins → Add New → Upload), or as a must-use plugin: copy this file to wp-content/mu-plugins/.
  * The site reads published entries from the REST API (/wp-json/wp/v2/<type>), in the `research` field.
  */
 
@@ -211,3 +211,6 @@ add_action('admin_notices', function () {
 	foreach ($problems as $p) echo '<li>' . esc_html($p) . '</li>';
 	echo '</ul></div>';
 });
+
+// Tools → Load research content: the one-button import (content-loader.php, in the plugin zip).
+if (is_file(__DIR__ . '/content-loader.php')) require __DIR__ . '/content-loader.php';

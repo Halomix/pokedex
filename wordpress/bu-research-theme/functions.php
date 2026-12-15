@@ -205,12 +205,13 @@ add_action('init', function () {
 	add_rewrite_rule('^(people|facilities|equipment|services|projects)/?$', 'index.php?bur_view=$matches[1]', 'top');
 	add_rewrite_rule('^services/([a-z0-9-]+)/?$', 'index.php?bur_service=$matches[1]', 'top');
 	add_rewrite_rule('^(people|facilities|projects)/([a-z0-9-]+)/?$', 'index.php?bur_section=$matches[1]&bur_profile=$matches[2]', 'top');
+	add_rewrite_rule('^partner/?$', 'index.php?bur_section=&bur_profile=partner', 'top');
 });
 add_filter('query_vars', fn($vars) => [...$vars, 'bur_profile', 'bur_section', 'bur_view', 'bur_service']);
 
 /** The template name for a profile page: its own, "lab" for a draft lab, or null when it is not built. */
 function bur_profile_template(string $page): ?string {
-	if (!preg_match('/^[a-z0-9-]+$/', $page) || (bur_routes()[$page] ?? '') !== get_query_var('bur_section') . "/$page/") return null;
+	if (!preg_match('/^[a-z0-9-]+$/', $page) || (bur_routes()[$page] ?? '') !== ltrim(get_query_var('bur_section') . "/$page/", '/')) return null;
 	if (is_file(__DIR__ . "/templates/$page.php")) return $page;
 	return in_array($page, bur_lab_profiles(), true) ? 'lab' : null;
 }
@@ -259,6 +260,7 @@ add_action('wp_enqueue_scripts', function () {
 	if (in_array($view = get_query_var('bur_view'), ['facilities', 'equipment', 'services'], true)) wp_enqueue_style("bur-$view", bur_asset("$view.css"), ['bur-base'], $v);
 	if (get_query_var('bur_view') === 'services') wp_enqueue_script_module('bur-services', bur_asset('services-directory.js'), [], $v);
 	if (get_query_var('bur_service')) wp_enqueue_style('bur-service', bur_asset('service.css'), ['bur-base'], $v);
+	if (get_query_var('bur_profile') === 'partner') wp_enqueue_script_module('bur-partner', bur_asset('partner-form.js'), [], $v);
 	if (get_query_var('bur_view') === 'people') {
 		wp_enqueue_style('bur-people', bur_asset('people.css'), ['bur-base'], $v);
 		wp_enqueue_script_module('bur-people', bur_asset('people-directory.js'), [], $v);

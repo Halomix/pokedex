@@ -24,7 +24,8 @@ It shows the content kept by the plugin in `../research-site.php`, so both are i
 | Service pages (24) | `/services/<id>/` | `templates/service.php` (shared) | Done. All 24 checked the same way. A service shows while its entry is published; otherwise 404. |
 | Projects list | `/projects/` | `templates/projects.php` | Done. Same text and links, pixel-identical on desktop and phone (checked Dec 15, 2026). Lists every published project entry in file order, sample cards included (as on the Astro page). Search, department menu and "Show more" don't work yet (same as Astro). |
 | What Were You Wearing? | `/projects/what-were-you-wearing/` | `templates/what-were-you-wearing.php` | Done. Same checks as above. |
-| Everything else | | | Not yet: shows "Page not built yet" (`index.php`). |
+| Partner with BU | `/partner/` | `templates/partner.php` | Done. Same text and links, pixel-identical on desktop and phone; the "Describe your challenge" form gives the same errors and confirmation (checked Dec 15, 2026). The form is `assets/partner-form.js`, copied unchanged. Like the Astro page it sends nothing yet. |
+| Home page | `/` | | Not yet: shows "Page not built yet" (`index.php`). |
 
 `/people/` is the directory; `/facilities/`, `/equipment/`, `/services/` and `/projects/` are lists; `/services/<id>/` is one service. A page at `/people/<page>/`, `/facilities/<page>/` or `/projects/<page>/` is shown when its template exists (`templates/<page>.php`, or `templates/lab.php` for a draft lab) and its **Page text** entry is published. Drafts and missing entries give a 404.
 

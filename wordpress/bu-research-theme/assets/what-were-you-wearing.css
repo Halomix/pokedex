@@ -1,0 +1,2 @@
+/* Copied from the built Astro page (site/dist/projects/what-were-you-wearing), minus the shared base styles. */
+@media (width<=640px){.proj-hero{flex-wrap:wrap!important}}

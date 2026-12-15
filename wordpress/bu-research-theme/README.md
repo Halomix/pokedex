@@ -22,9 +22,11 @@ It shows the content kept by the plugin in `../research-site.php`, so both are i
 | Equipment list | `/equipment/` | `templates/equipment.php` | Done. Same text and links, pixel-identical on desktop and phone (checked Dec 15, 2026). Lists every published equipment entry in file order. The filters, building counts and "of 376" are fixed text, as on the Astro page, until the full inventory is imported. Search, filters, sort and "Show more" don't work yet (same as Astro). |
 | Services list | `/services/` | `templates/services.php` | Done. Same text and links, pixel-identical on desktop and phone; search, kind menu and field buttons give the same counts (checked Dec 15, 2026). The filtering is `assets/services-directory.js`, the Astro page's script with types removed. |
 | Service pages (24) | `/services/<id>/` | `templates/service.php` (shared) | Done. All 24 checked the same way. A service shows while its entry is published; otherwise 404. |
+| Projects list | `/projects/` | `templates/projects.php` | Done. Same text and links, pixel-identical on desktop and phone (checked Dec 15, 2026). Lists every published project entry in file order, sample cards included (as on the Astro page). Search, department menu and "Show more" don't work yet (same as Astro). |
+| What Were You Wearing? | `/projects/what-were-you-wearing/` | `templates/what-were-you-wearing.php` | Done. Same checks as above. |
 | Everything else | | | Not yet: shows "Page not built yet" (`index.php`). |
 
-`/people/` is the directory; `/facilities/`, `/equipment/` and `/services/` are lists; `/services/<id>/` is one service. A page at `/people/<page>/` or `/facilities/<page>/` is shown when its template exists (`templates/<page>.php`, or `templates/lab.php` for a draft lab) and its **Page text** entry is published. Drafts and missing entries give a 404.
+`/people/` is the directory; `/facilities/`, `/equipment/`, `/services/` and `/projects/` are lists; `/services/<id>/` is one service. A page at `/people/<page>/`, `/facilities/<page>/` or `/projects/<page>/` is shown when its template exists (`templates/<page>.php`, or `templates/lab.php` for a draft lab) and its **Page text** entry is published. Drafts and missing entries give a 404.
 
 ## How it fits together
 

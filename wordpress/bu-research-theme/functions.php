@@ -88,10 +88,10 @@ function bur_facility(string $id): ?array {
 	return bur_entry('bur_facility', $id);
 }
 
-/** All published entries of one kind (e.g. bur_facility: the facilities.csv rows), in file order. */
-function bur_entries(string $type): array {
+/** All published entries of one kind (e.g. bur_facility: the facilities.csv rows), in file order. $title_key as in bur_entry(). */
+function bur_entries(string $type, string $title_key = 'name'): array {
 	$posts = get_posts(['post_type' => $type, 'post_status' => 'publish', 'numberposts' => -1, 'orderby' => ['menu_order' => 'ASC', 'ID' => 'ASC']]);
-	return array_map(fn($p) => bur_entry($type, $p->post_name), $posts);
+	return array_map(fn($p) => bur_entry($type, $p->post_name, $title_key), $posts);
 }
 
 /** The published services (services.csv rows) of one facility, in file order. */
@@ -199,12 +199,12 @@ function bur_tick(int $size, string $color): string {
 		. '" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>';
 }
 
-// /people/ is the directory; /facilities/, /equipment/ and /services/ are lists; /services/<id>/ is one service. A profile, /people/<page>/ or /facilities/<page>/, shows templates/<page>.php
+// /people/ is the directory; /facilities/, /equipment/, /services/ and /projects/ are lists; /services/<id>/ is one service. A profile, /people/<page>/, /facilities/<page>/ or /projects/<page>/, shows templates/<page>.php
 // (the draft labs share templates/lab.php) with that page's text.
 add_action('init', function () {
-	add_rewrite_rule('^(people|facilities|equipment|services)/?$', 'index.php?bur_view=$matches[1]', 'top');
+	add_rewrite_rule('^(people|facilities|equipment|services|projects)/?$', 'index.php?bur_view=$matches[1]', 'top');
 	add_rewrite_rule('^services/([a-z0-9-]+)/?$', 'index.php?bur_service=$matches[1]', 'top');
-	add_rewrite_rule('^(people|facilities)/([a-z0-9-]+)/?$', 'index.php?bur_section=$matches[1]&bur_profile=$matches[2]', 'top');
+	add_rewrite_rule('^(people|facilities|projects)/([a-z0-9-]+)/?$', 'index.php?bur_section=$matches[1]&bur_profile=$matches[2]', 'top');
 });
 add_filter('query_vars', fn($vars) => [...$vars, 'bur_profile', 'bur_section', 'bur_view', 'bur_service']);
 
@@ -217,7 +217,7 @@ function bur_profile_template(string $page): ?string {
 add_action('after_switch_theme', 'flush_rewrite_rules');
 
 add_filter('template_include', function ($template) {
-	if (in_array($view = get_query_var('bur_view'), ['people', 'facilities', 'equipment', 'services'], true)) {
+	if (in_array($view = get_query_var('bur_view'), ['people', 'facilities', 'equipment', 'services', 'projects'], true)) {
 		status_header(200);
 		return __DIR__ . "/templates/$view.php";
 	}

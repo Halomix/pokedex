@@ -201,8 +201,9 @@ def classify(r):
     return "REVIEW", "", "", "no rule matched", q
 
 
-def main():
-    df = pd.read_excel(SRC, dtype={"PROPERTY_NUM": str})
+def triage(df):
+    """Add DECISION, REASON, CATEGORY, QUESTION, AUTO and COST_POINTS to the inventory rows."""
+    df = df.copy()
     for col in ("DECISION", "REASON", "QUESTION"):
         df[col] = df[col].astype("object")
     df["CATEGORY"] = ""
@@ -247,7 +248,11 @@ def main():
                 df.at[j, "QUESTION"] = (str(df.at[j, "QUESTION"]) + " " + note).strip()
 
     df["COST_POINTS"] = [tier(a, c, d == "INCLUDE") for a, c, d in zip(df.AMOUNT, df.CATEGORY, df.DECISION)]
-    df = df.drop(columns=["BASE_TAG", "SERIAL"])
+    return df.drop(columns=["BASE_TAG", "SERIAL"])
+
+
+def main():
+    df = triage(pd.read_excel(SRC, dtype={"PROPERTY_NUM": str}))
     write_workbook(df)
     print(df.DECISION.value_counts().to_string())
     print(df[df.DECISION == "EXCLUDE"].REASON.value_counts().to_string())

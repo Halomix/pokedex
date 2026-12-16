@@ -124,11 +124,11 @@ text on the Breast Cancer Lab page.
    `people-preview-bolaji.png` is gone. Still open: the Collection and Field station space types exist,
    but no page uses them yet. In `facilities.csv`, Chemistry is still `kind: short`, so the Facilities
    list shows it with the short entries.
-5. **Inventory pipeline, Phase 1** (PLAN.md §5). This needs the private files from section 3.
-   - Make `make data` rebuild a private and a public dataset (public built from an allow-list).
-   - Add parser tests using the 73 `FIX_NOTE` rows.
-   - Add a test that fails if a serial, tag or cost reaches the public output.
-   - `pipeline/triage.py` is the starting point.
+5. **Done Dec 16, 2026: inventory pipeline, Phase 1.** `make data` builds the private and public
+   datasets and runs the tests (`pipeline/README.md`). The public file is gitignored until its makes and
+   models are verified. Not done: a manual-additions sheet, and merging split-cost groups (triage only
+   marks them DUPLICATE). `content/equipment.csv` is still hand-made from the keep list, not built from
+   the public file.
 6. **Flyers built from data.** The flyers in `docs/flyers/` are hand-made HTML and PDF.
    `docs/planning/site-architecture.md` lists "flyers built from the same data" as still to do.
 7. **Real projects for the 8 placeholders.** `content/projects.csv` rows `sample-1` to

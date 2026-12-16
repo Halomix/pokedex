@@ -1,4 +1,6 @@
 data/raw/
+# The public inventory export (make data). Kept out of git until its makes and models are verified (PLAN.md §2).
+data/public/
 *.xlsx
 
 # Credentials and login documents never go in the repo
@@ -12,3 +14,4 @@ site/dist/
 site/.astro/
 wordpress/dist/
 wordpress/checks/node_modules/
+__pycache__/

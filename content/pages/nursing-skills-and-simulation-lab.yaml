@@ -3,7 +3,7 @@
 # Name and summary come from content/facilities.csv. No services yet, so the hero says "Ask the department".
 page: nursing-skills-and-simulation-lab
 
-type: teaching-lab
+type: simulation-suite
 department: Faculty of Health Studies
 facts:
   - { label: Where, value: Clark Hall }

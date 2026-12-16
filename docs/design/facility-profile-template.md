@@ -56,6 +56,62 @@ A visitor should know within 10 seconds:
 **Never on a facility page:** asset tags, serial numbers, purchase prices, security or alarm
 details, internal access codes, or a room number without the owner's agreement.
 
+## Page rules
+
+How a page behaves when its content is missing, long or private. The shared layout
+(`site/src/pages/facilities/[lab].astro`, mirrored in `wordpress/bu-research-theme/templates/lab.php`)
+follows these, and the build enforces the ones marked **checked**.
+
+**1. Empty sections.** A section with nothing in it is hidden, heading included. The page never
+shows an empty heading or "coming soon" text on its own. The required sections are always there:
+hero, About, What happens here, How to work with us, Contact and location. Two ways to say
+"not yet":
+
+- **Equipment, not yet listed:** an `equipment.empty` box that says what is coming and points to
+  What happens here. Example: [Breast Cancer Lab](../../content/pages/breast-cancer-lab.yaml).
+- **Draft pages:** the grey "awaiting" box beside the contact lists what the facility still has
+  to confirm, at most 6 items. It goes once the facility has answered.
+
+A missing photo shows the navy "Photo to come" box only where the layout already has photos (the
+steps on the Suite page); otherwise the section is laid out without one. See the
+[photo guide](photo-guide.md).
+
+**2. Long lists (checked).** Each list has a cap, so no section needs a "Show all" control:
+
+| List | Cap |
+|---|---|
+| About paragraphs | 3 |
+| What happens here, steps | 1 to 6 |
+| Equipment items | 9 |
+| People | 8 |
+| Research under way | 4 |
+| Awaiting items | 6 |
+
+Over the cap, the build fails. Trim the list to the most useful items and point to the full list:
+equipment to the [Equipment page](../../site/src/pages/equipment/index.astro), which can be filtered.
+
+**3. Long names.** The full name is the page title and wraps onto as many lines as it needs (the
+Breast Cancer Cell & Molecular Research Laboratory takes 4 lines on a phone, with no sideways
+scroll). Facility cards show the full name too. Service lists, breadcrumbs on service pages and
+link labels use `short_name` from `facilities.csv` when it is set. Keep new
+names to 40 characters where the facility agrees; the official name wins if it is longer.
+
+**4. Access words.** One set of words, used the same way everywhere:
+
+| Where | Words |
+|---|---|
+| Equipment (`access` in `equipment.csv`) | Paid service · Collaboration · Bookable · Teaching use only · On display · Ask the department |
+| Service cards (`kind` in `services.csv`) | Hire the lab (Paid service) · Research partnership (Collaboration) · Book the space (Booking) |
+| Hero fact "Outside access" | Built from the facility's services: "Paid service or collaboration". With no services: "Ask the department" |
+
+Shown as plain text, not coloured badges: the words carry the meaning, and the brand has no
+badge colours to spare. Never write "free" or a price outside the rate columns.
+
+**5. Room numbers (checked).** Off by default. "Where" names the building only. The public-data
+check fails the build on any "Room 208" or "Rm. 2-35" in content or built pages. When a
+facility owner agrees, add an allowlist to `site/scripts/check-public-data.mjs` for that room
+and note the agreement in the private keep list.
+
 ## One source of truth for links
 
 - A **researcher** lists their spaces, one marked primary. The facility page builds "People

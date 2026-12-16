@@ -167,6 +167,7 @@ get_header(null, ['current' => 'Facilities']);
 </section>
 <?php endif; ?>
 
+<?php if ($eq['items'] || !empty($eq['intro']) || !empty($eq['empty'])): ?>
 <section id="equipment" class="band wrap" aria-labelledby="eq" style="<?= $band ?>">
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 40px">
 <h2 class="h2" id="eq" style="<?= $h2 ?>">Equipment</h2>
@@ -188,6 +189,7 @@ get_header(null, ['current' => 'Facilities']);
 </div>
 <?php endif; ?>
 </section>
+<?php endif; ?>
 
 <?php if ($people || $underway): ?>
 <div class="band wrap" style="<?= $band ?>; display: flex; flex-wrap: wrap; gap: 44px 64px; align-items: flex-start">

@@ -186,12 +186,14 @@ const labProfileShape = {
   hero_photo: photo.optional(),   // otherwise the facility's photo in facilities.csv
   // Where, then at most one fact for this kind of space. "Outside access" comes from the services.
   facts: z.array(labeled).min(1).max(2).refine(f => f[0].label === 'Where', 'the first fact must be Where'),
-  about: strs,
+  // Page rules (docs/design/facility-profile-template.md): each list has a cap, so no section needs a
+  // "Show all" control. Over the cap, trim it or move the long list to the Equipment page.
+  about: strs.max(3),
   in_the_lab: obj({
     intro: str.optional(),
     numbered: z.boolean().default(true),
     photo: photo.optional(),      // one photo beside the steps
-    steps: z.array(obj({ title: str, text: str, photo: photo.optional() })),
+    steps: z.array(obj({ title: str, text: str, photo: photo.optional() })).min(1).max(6),
     note: str.optional(),
   }),
   // The services come from services.csv. These only add words around them.
@@ -205,14 +207,14 @@ const labProfileShape = {
   featured: obj({ name: str, text: str, photo: photo.optional(), link: str }).optional(),
   equipment: obj({
     intro: str.optional(),
-    items: z.array(obj({ name: str, text: z.string().default(''), place: str.optional() })),
+    items: z.array(obj({ name: str, text: z.string().default(''), place: str.optional() })).max(9),
     link: str.optional(),         // a link to the Equipment page
     empty: obj({ heading: str, text: str, link: str }).optional(),
   }),
-  people: z.array(obj({ name: str, role: str, note: str.optional(), page: route.optional(), photo: file.optional() })).default([]),
+  people: z.array(obj({ name: str, role: str, note: str.optional(), page: route.optional(), photo: file.optional() })).max(8).default([]),
   people_note: str.optional(),
   group_photo: photo.optional(),
-  underway: z.array(obj({ kind: str, title: str, text: str })).default([]),
+  underway: z.array(obj({ kind: str, title: str, text: str })).max(4).default([]),
   gallery: obj({ heading: str, photos: z.array(photo) }).optional(),
   support: obj({ photo, heading: str, text: strs, link }).optional(),
   how_to: strs,
@@ -226,7 +228,7 @@ const labProfileShape = {
     photo: file.optional(),
   }),
   sources: z.array(link).default([]),
-  awaiting: awaiting.optional(),
+  awaiting: obj({ title: str, items: strs.max(6), note: str }).optional(),
   updated: str,
 };
 const labProfiles = LAB_PROFILES.map(id => obj({ page: z.literal(id), ...labProfileShape }));

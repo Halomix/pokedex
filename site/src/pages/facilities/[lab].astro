@@ -43,6 +43,7 @@ const quote = services.find(s => s.quote_url)?.quote_url;
 if (!quote && !email) throw new Error(`${lab}.yaml: the contact needs an email (or a record with one), or a service needs a quote_url`);
 const cta = quote ? { label: 'Request a quote', href: quote } : { label: 'Send an inquiry', href: mailto('Inquiry: ' + f.name) };
 const sv = t.services;
+const hasEquipment = t.equipment.items.length > 0 || !!t.equipment.intro || !!t.equipment.empty;
 const hasServices = services.length > 0 || sv.extra.length > 0 || !!sv.pending;
 const groups = sv.groups?.map(g => ({ ...g, items: services.filter(s => s.kind === g.kind) }));
 const serviceCount = services.length + sv.extra.length + (sv.pending ? 1 : 0);
@@ -163,6 +164,7 @@ const ext = 'font-family: Figtree, Calibri, sans-serif; font-size: 16px; display
 </section>
 )}
 
+{hasEquipment && (
 <section id="equipment" class="band wrap" aria-labelledby="eq" style={band}>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 40px">
 <h2 class="h2" id="eq" style={h2}>Equipment</h2>
@@ -184,6 +186,7 @@ const ext = 'font-family: Figtree, Calibri, sans-serif; font-size: 16px; display
 </div>
 )}
 </section>
+)}
 
 {(t.people.length > 0 || t.underway.length > 0) && (
 <div class="band wrap" style={band + '; display: flex; flex-wrap: wrap; gap: 44px 64px; align-items: flex-start'}>

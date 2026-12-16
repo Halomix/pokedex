@@ -134,10 +134,10 @@ text on the Breast Cancer Lab page.
 7. **Real projects for the 8 placeholders.** `content/projects.csv` rows `sample-1` to
    `sample-8` are samples. Replace them with real projects from public BU sources (BU News,
    faculty pages). The user said to hold this for now, so ask before starting.
-8. **Inquiry form, option 2: a real form in WordPress.**
-   - Send with `wp_mail`, add a honeypot spam trap and store nothing.
-   - It only sends on BU's server once their email is set up.
-   - Don't use an outside form service (such as Formspree) without a privacy decision from BU.
+8. **Done Dec 16, 2026: inquiry form, option 2.** The Partner page form sends by `wp_mail` once an
+   address is set in Settings > General ("Partner inquiries go to"); see the theme README. Before
+   launch: BU picks the address (Research Services?) and checks that WordPress can send mail. The
+   Astro prototype still sends nothing.
 9. **Check the equipment kinds with Nick.** The 11 kinds in `equipment.csv` are our own
    grouping, and the old design said 12. The buildings for the Environmental Science
    Laboratories (6 entries, "Building to confirm") and the 3 anthropology entries are unknown.

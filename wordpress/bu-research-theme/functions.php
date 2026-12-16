@@ -12,6 +12,7 @@ defined('ABSPATH') || exit;
 require __DIR__ . '/vendor/autoload.php';
 require __DIR__ . '/inc/bu-people.php';
 require __DIR__ . '/inc/people.php';
+require __DIR__ . '/inc/inquiry.php';
 
 use Symfony\Component\Yaml\Yaml;
 

@@ -1,6 +1,8 @@
 // Partner page: the "Describe your challenge" form. Prototype only: validates, then shows a confirmation.
 // Ported from legacy/build/partner.client.js; it now runs on a real page instead of a shadow root.
 // Nothing is sent, stored or logged; the entries stay in the form fields until the page is left.
+// WordPress only: once the form has data-send (an address is set, inc/inquiry.php), it posts the message
+// and shows "sent" or the error. Without JavaScript the form posts itself and the page shows the result.
 (() => {
   const RULES = {
     'f-name': {label: 'Your name', ok: v => v.trim() !== '', msg: 'Enter your name.'},
@@ -30,8 +32,19 @@
       renderSummary();
       if (bad.size) { summary.focus(); summary.scrollIntoView({block: 'nearest'}); return; }
       const first = $('f-name').value.trim().split(/\s+/)[0];
-      $('pt-done-h').textContent = first ? `Thanks, ${first}. Nothing has been sent.` : 'Thanks. Nothing has been sent.';
-      form.hidden = true; done.hidden = false; done.scrollIntoView({block: 'nearest'}); $('pt-done-h').focus({preventScroll: true});
+      const finish = title => {
+        $('pt-done-h').textContent = title;
+        form.hidden = true; done.hidden = false; done.scrollIntoView({block: 'nearest'}); $('pt-done-h').focus({preventScroll: true});
+      };
+      if (!('send' in form.dataset)) return finish(first ? `Thanks, ${first}. Nothing has been sent.` : 'Thanks. Nothing has been sent.');
+      const button = form.querySelector('[type=submit]'), body = new FormData(form);
+      body.set('js', '1'); button.disabled = true;
+      fetch(form.getAttribute('action'), {method: 'POST', body}).then(r => r.json()).catch(() => ({ok: false})).then(r => {
+        button.disabled = false;
+        if (r.ok) return finish(first ? form.dataset.doneTitle.replace(/^Thanks\./, `Thanks, ${first}.`) : form.dataset.doneTitle);
+        list.innerHTML = ''; const li = document.createElement('li'); li.textContent = form.dataset.failed; list.append(li);
+        summary.hidden = false; summary.focus();
+      });
     });
     // once a field with an error is fixed, its error goes away
     form.addEventListener('input', e => {

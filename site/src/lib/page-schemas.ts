@@ -129,6 +129,8 @@ const partner = obj({
     help: str, help_options: z.array(obj({ value: z.string().regex(/^[a-z]+$/), label: str })),
     when: str, when_placeholder: str, when_options: strs,
     submit: str, prototype_note: str, done_title: str, done_text: str, edit: str, reset: str,
+    // The WordPress form once it sends (wordpress/bu-research-theme/inc/inquiry.php).
+    live: obj({ note: str, done_title: str, done_text: str, failed: str }),
   }),
   funding: obj({
     intro: str,

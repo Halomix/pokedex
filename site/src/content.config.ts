@@ -86,7 +86,8 @@ const facilities = defineCollection({
 });
 
 // Showcase equipment on the Equipment page (content/equipment.csv). Public fields only (PLAN.md §2):
-// never serial numbers, asset tags or costs. `facility` must be an id in facilities.csv.
+// never serial numbers, asset tags or costs. `facility` must be an id in facilities.csv. `building` is set
+// on every row (the Building filter counts it); the page shows the facility link instead when there is one.
 const equipment = defineCollection({
   loader: source('equipment.csv', 'bur_equipment'),
   schema: z.object({
@@ -98,6 +99,8 @@ const equipment = defineCollection({
     facility: z.union([z.literal('').transform(() => undefined), reference('facilities')]).optional(),
     building: text,
     unit: text,
+    kind: z.enum(['Imaging and microscopy', 'Life sciences', 'Analytical chemistry', 'Earth and field', 'Physics and astronomy',
+      'Music and performance', 'Health and exercise', 'Psychology and behaviour', 'Digital and media', 'Art and collections', 'Art studio']),
     access: z.enum(['Paid service', 'Collaboration', 'Bookable', 'Teaching use only', 'On display', 'Ask the department']),
   }).strict(),
 });

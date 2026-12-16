@@ -302,6 +302,7 @@ add_action('wp_enqueue_scripts', function () {
 	if (($page = get_query_var('bur_profile')) && ($name = bur_profile_template($page))) wp_enqueue_style('bur-profile', bur_asset("$name.css"), ['bur-base'], $v);
 	if (in_array($view = get_query_var('bur_view'), ['facilities', 'equipment', 'services'], true)) wp_enqueue_style("bur-$view", bur_asset("$view.css"), ['bur-base'], $v);
 	if (get_query_var('bur_view') === 'services') wp_enqueue_script_module('bur-services', bur_asset('services-directory.js'), [], $v);
+	if (get_query_var('bur_view') === 'equipment') wp_enqueue_script_module('bur-equipment', bur_asset('equipment.js'), [], $v);
 	if (get_query_var('bur_service')) wp_enqueue_style('bur-service', bur_asset('service.css'), ['bur-base'], $v);
 	if (bur_is_home()) {
 		wp_enqueue_style('bur-home', bur_asset('home.css'), ['bur-base'], $v);

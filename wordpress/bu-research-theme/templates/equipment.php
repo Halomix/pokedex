@@ -8,6 +8,23 @@ defined('ABSPATH') || exit;
 
 $items = bur_entries('bur_equipment');
 $facility_name = fn($id) => bur_facility($id)['name'] ?? $id;
+// "Ask about this" goes to the facility page's email (as its contact block), else its booking or quote form,
+// else the Partner page. Entries with no facility page only name a department, so they go to Partner too.
+// As in site/src/pages/equipment/index.astro.
+$contact = [];
+foreach (bur_lab_profiles() as $lab) {
+	$t = bur_page_text($lab);
+	$record = !empty($t['record']) ? bur_record($t['record']) : null;
+	$contact[$lab] = [
+		'email' => ($t['contact']['email'] ?? '') ?: ($record['email'] ?? ''),
+		'form' => current(array_filter(array_column(bur_services_for($lab), 'quote_url'))),
+	];
+}
+$ask_href = function ($x) use ($contact) {
+	$c = $contact[$x['facility']] ?? null;
+	if ($c && $c['email']) return esc_url('mailto:' . $c['email'] . '?subject=' . bur_encode_uri_component('Inquiry: ' . $x['name']));
+	return esc_url(($c && $c['form']) ? $c['form'] : bur_url('partner'));
+};
 foreach ($items as &$x) $x['text'] = mb_strtolower(implode(' ', [$x['name'], $x['summary'], $x['make_model'], $x['building'], $x['unit'], $x['kind'],
 	$x['facility'] ? $facility_name($x['facility']) : '']));
 unset($x);
@@ -73,7 +90,7 @@ get_header(null, ['current' => 'Equipment']);
 </div>
 <div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
 <span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center"><?= $e($x['access']) ?></span>
-<a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
+<a href="<?= $ask_href($x) ?>" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
 </div>
 </li>
 <?php endforeach; ?>

@@ -1,15 +1,31 @@
 ---
 // Ported from the prototype page <template id="p-equipment"> in legacy/site/index.html.
 import Base from '../../layouts/Base.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import { asset, pageUrl } from '../../lib/routes';
 import { inFileOrder } from '../../lib/csv';
+import { LAB_PROFILES } from '../../lib/page-schemas';
 
 // Showcase items from content/equipment.csv, in file order. Search, the filters and the sort work
 // in the browser; without JavaScript every row shows.
 const items = inFileOrder(await getCollection('equipment'));
 const facilities = new Map((await getCollection('facilities')).map(f => [f.id, f.data.name]));
 const facilityName = (id: string) => facilities.get(id) ?? id;
+// "Ask about this" goes to the facility page's email (as its contact block), else its booking or quote form,
+// else the Partner page. Entries with no facility page only name a department, so they go to Partner too.
+// Mirrored in wordpress/bu-research-theme/templates/equipment.php.
+const services = await getCollection('services');
+const contact = new Map(await Promise.all(LAB_PROFILES.map(async lab => {
+  const t = (await getEntry('pages', lab))!.data as { contact: { email?: string }; record?: string };
+  const email = t.contact.email ?? ((t.record && (await getEntry('records', t.record))?.data.email) || undefined);
+  const form = services.find(s => s.data.facility.id === lab && s.data.quote_url)?.data.quote_url;
+  return [lab, { email, form }] as const;
+})));
+const askHref = (e: (typeof items)[number]) => {
+  const c = e.facility && contact.get(e.facility.id as (typeof LAB_PROFILES)[number]);
+  if (c && c.email) return `mailto:${c.email}?subject=${encodeURIComponent('Inquiry: ' + e.name)}`;
+  return (c && c.form) || pageUrl('partner');
+};
 const rows = items.map(e => ({ ...e, text: [e.name, e.summary, e.make_model, e.building, e.unit, e.kind,
   e.facility ? facilityName(e.facility.id) : ''].join(' ').toLowerCase() }));
 // Each filter lists the values in the data, most entries first, with its count.
@@ -66,7 +82,7 @@ const lead = "Instruments, collections and specialist gear across campus. If it'
 </div>
 <div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
 <span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">{e.access}</span>
-<a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
+<a href={askHref(e)} style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
 </div>
 </li>
 ))}

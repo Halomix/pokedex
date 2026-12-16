@@ -103,19 +103,13 @@ text on the Breast Cancer Lab page.
 
 ### A. Work that needs no interviews or visits (in this order)
 
-1. **Merge PR #17.** This is the user's call, so ask first. Afterwards, 10 old remote branches are
-   fully merged into `main` and can go: `all-148`, `astro-port`, `field-photos`, `page-text`,
+1. **Merge PR #17.** This is the user's call, so ask first. The 10 old merged branches were deleted
+   Dec 16, 2026: `all-148`, `astro-port`, `field-photos`, `page-text`,
    `people-api`, `people-decision`, `services`, `wordpress-test`, `wp-install` and `wp-theme`,
-   all under `claude/`. The user has to delete them.
-2. **Fix the dead "Ask about this" links (inquiry form, option 1).** All 172 equipment links
-   point to `#`. Make each a prefilled email to the right contact, as facility pages already do
-   (`mailto:` with subject "Inquiry: <item>"). Routing is agreed in PLAN.md §7:
-   - "Work with me" goes to the researcher.
-   - "Ask about this" goes to the facility's named contact.
-   - Entries with a `facility` use that facility page's contact.
-   - The other ~140 name only a department. Department office emails would need collecting from
-     brandonu.ca, and until then those links could go to the Partner page.
-   Mirror the change in `templates/equipment.php`.
+   all under `claude/`.
+2. **Done Dec 16, 2026: "Ask about this" links.** Each entry with a facility page goes to that page's
+   email (prefilled subject "Inquiry: <item>"), or its booking form when it has no email (the Suite).
+   The rest go to the Partner page (149 entries) until department office emails are collected.
 3. **Facility pages list equipment from `equipment.csv`.** Today each page types its own list
    in its YAML, so they disagree. The nursing page shows 1 item, but `equipment.csv` has 6 for
    nursing. The template says "Equipment here" should come from entries with that `facility`.

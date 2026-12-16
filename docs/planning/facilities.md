@@ -144,18 +144,26 @@ news items and learning-space listings):
    research facilities first, then named teaching and performance spaces, then the rest after
    the visits.
 2. **Out-of-date sources.** BU pages disagree with each other on some instrument models, so
-   equipment names are "to confirm" until a facility contact checks them.
+   equipment names are "to confirm" until a facility contact checks them. Desk check (Dec 16,
+   2026): for the SEM's X-ray detector, the facility's own page wins over BU's research list.
+   The Functional Genomics PCR machine is still open: two BU pages and the inventory name three
+   different models.
 3. **A building mismatch** for one lab: the inventory and a BU-related page give different
-   buildings. Resolve on the visit.
-4. **Observatory.** The dome is being replaced (funded November 2025; dates not found). Check
-   before planning photos or visits. Two older telescopes in the inventory may be retired.
-5. **Unlocated spaces.** The Hi-fidelity Simulation Centre, the Media Room's room number and the
-   Sports Medicine Clinic's current room were not confirmed.
+   buildings. BU's own pages name no building (desk check, Dec 16, 2026). Ask the lab lead.
+4. **Observatory.** The dome is being replaced (funded November 2025). In May 2026 BU still
+   listed it as underway, with no finish date. Check before planning photos or visits. The 2009
+   telescope replaced the original one, so the older telescopes in the inventory are very likely
+   retired or used elsewhere; confirm on the visit.
+5. **Unlocated spaces.** Desk check (Dec 16, 2026): the nursing skills lab is in the Health
+   Studies Building and the newer simulation lab in Clark Hall; where the 2015 Hi-fidelity
+   Simulation Centre is now is still to confirm. The Media Room is in the Music Building and
+   records three halls; it is not the Knowledge Mobilization Suite. The Sports Medicine Centre is
+   in the Healthy Living Centre.
 6. **No-room items.** About a quarter of the keep items have no room. They stay in holding
    groups until the visits.
 7. **Privacy.** Contacts, room numbers, asset tags and costs live only in the private
    workbook. Nothing about a facility or person goes public until its owner approves. A
    facility's published fee schedule is theirs to confirm before we repeat it.
-8. **Research limits.** Some BU pages did not load in this environment, so a few facts come
-   from search-result summaries, not from reading the page. The detailed sources and contact
+8. **Research limits.** Some BU pages did not load in this environment at first. They were
+   read in full on Dec 16, 2026 (on www.brandonu.ca). The detailed sources and contact
    names are in the private workbook.

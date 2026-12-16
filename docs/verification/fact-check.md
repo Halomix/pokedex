@@ -62,7 +62,7 @@ Claims from the [facilities ranking](../planning/facilities-ranking.md), checked
 |---|---|---|
 | Majumder renewed as Tier 2 CRC in Genotoxicology through 2031 | ✅ | Renewal announced Oct 30, 2026. June 2026 – May 2031, CIHR, $500k |
 | Gulliver: largest publicly accessible telescope in Manitoba | ✅ | 16-inch telescope, installed 2009 (BU News, 2025) |
-| Gulliver: dome replacement "supported in 2026" | ⚠️ | Funding ($100k, Manitoba) was announced Nov 2025. Install date not found |
+| Gulliver: dome replacement "supported in 2026" | ⚠️ | Funding ($100k, Manitoba) was announced Nov 2025. In May 2026 BU listed observatory upgrades as underway. Install date not found (checked Dec 16, 2026) |
 | Cassone: 2025 Research Manitoba grant with Assiniboine College on soybean disease | ✅ | Proof-of-Concept grant, Feb 2025. LeMoine is a co-investigator |
 | Cassone: NSERC Discovery Grant through 2028 | ❓ | Not found |
 | Plosker: CRC, CFI-funded lab, mobile lab funded 2023 | ✅ | CRC term to June 2028. Lab opened 2017. Second CFI grant in 2023 for laptops |

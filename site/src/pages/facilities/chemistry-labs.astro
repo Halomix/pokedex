@@ -10,7 +10,7 @@ const t = await pageText('chemistry-labs');
 const name = (await getEntry('facilities', 'chemistry-labs'))!.data.name;
 const [top, ...mid] = t.breadcrumb.slice(0, -1), here = t.breadcrumb.at(-1);
 ---
-<Base title={name} current="Facilities">
+<Base title={name} description={t.lead} current="Facilities">
 <nav aria-label="Breadcrumb" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040"><a href={pageUrl('facilities')}>{top}</a> / {mid.map(c => <Fragment><a href="#">{c}</a> / </Fragment>)}{here}</nav>
 
 <section class="on-navy" style="background: #003057; color: #FFFFFF">

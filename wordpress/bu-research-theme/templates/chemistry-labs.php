@@ -17,6 +17,7 @@ $here = end($t['breadcrumb']);
 $h2_0 = 'margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.1; color: #003057; letter-spacing: -0.005em';
 
 set_query_var('bur_title', $name);
+set_query_var('bur_description', $t['lead']);
 get_header(null, ['current' => 'Facilities']);
 ?>
 <nav aria-label="Breadcrumb" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040"><a href="<?= esc_url(bur_url('facilities')) ?>"><?= $e($top) ?></a> / <?php foreach ($mid as $c): ?><a href="#"><?= $e($c) ?></a> / <?php endforeach; ?><?= $e($here) ?></nav>

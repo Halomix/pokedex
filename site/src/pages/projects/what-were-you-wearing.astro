@@ -12,7 +12,7 @@ const href = (route?: Parameters<typeof pageUrl>[0]) => (route ? pageUrl(route) 
 const SEP = '<span aria-hidden="true" style="display: inline-block; width: 1px; height: 10px; background: #9AA6B2; margin: 0 6px; vertical-align: -1px"></span>';
 const esc = (x: string) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 ---
-<Base title={p.title} current="Projects">
+<Base title={p.title} description={p.summary} current="Projects">
 <nav aria-label="Breadcrumb" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040"><a href={pageUrl('projects')}>Projects</a> / {p.title}</nav>
 
 <section class="on-navy" style="background: #003057; color: #FFFFFF">

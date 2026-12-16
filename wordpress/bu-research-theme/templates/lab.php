@@ -61,6 +61,8 @@ $img = fn($file) => esc_url(bur_photo($file));
 $ext_link = fn($url, $label, $aria, $style) => '<a href="' . esc_url($url) . '" target="_blank" rel="noopener" aria-label="' . $a(bur_new_tab($aria ?? $label)) . '" style="' . $style . '">' . $e($label) . '</a>';
 
 set_query_var('bur_title', $f['name']);
+set_query_var('bur_description', $lead);
+set_query_var('bur_image', $hero['file'] ?? '');
 get_header(null, ['current' => 'Facilities']);
 ?>
 <nav aria-label="Breadcrumb" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040"><a href="<?= esc_url(bur_url('facilities')) ?>">Facilities</a> / <?= $e($f['department']) ?> / <?= $e($f['name']) ?></nav>

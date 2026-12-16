@@ -22,12 +22,14 @@ $e = fn($s) => esc_html((string) $s);
 $a = fn($s) => esc_attr((string) $s);
 $legend = 'padding: 0 0 4px; font-size: 18px; font-weight: 600; color: #003057';
 
+$lead = 'Instruments, collections and specialist gear across campus. If it\'s here, you can ask about it.';
 set_query_var('bur_title', 'Equipment');
+set_query_var('bur_description', $lead);
 get_header(null, ['current' => 'Equipment']);
 ?>
 <section class="wrap hero-sec" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
 <h1 class="h1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em; color: #003057">Equipment</h1>
-<p class="lead" style="margin: 0; font-size: 24px; line-height: 1.4; max-width: 680px">Instruments, collections and specialist gear across campus. If it's here, you can ask about it.</p>
+<p class="lead" style="margin: 0; font-size: 24px; line-height: 1.4; max-width: 680px"><?= esc_html($lead) ?></p>
 <form id="eq-form" role="search" style="display: flex; flex-direction: column; gap: 8px; max-width: 720px; margin-top: 4px; font-family: Figtree, Calibri, sans-serif">
 <label for="eq-search" style="font-size: 16px; font-weight: 600; color: #003057">Search equipment</label>
 <div class="search-row" style="display: flex; gap: 8px">

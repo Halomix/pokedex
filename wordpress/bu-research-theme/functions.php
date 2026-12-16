@@ -319,13 +319,47 @@ add_action('wp_enqueue_scripts', function () {
 	foreach (['wp-block-library', 'global-styles', 'classic-theme-styles'] as $h) wp_dequeue_style($h);
 }, 20);
 
+const BUR_SITE = 'Brandon University Research';
+
+/** Link previews and search snippet, as in site/src/layouts/Base.astro. Templates set bur_description and bur_image. */
+add_action('wp_head', function () {
+	$title = get_query_var('bur_title');
+	$desc = str_replace('*', '', get_query_var('bur_description') ?: 'Find the people, equipment and spaces behind research at BU, and get in touch with them directly.');
+	$url = home_url(user_trailingslashit($GLOBALS['wp']->request ?? ''));
+	$image = ($file = get_query_var('bur_image')) ? bur_photo($file) : bur_asset('img/share.jpg');
+	$meta = ['og:type' => 'website', 'og:site_name' => BUR_SITE, 'og:title' => !$title || $title === 'Home' ? BUR_SITE : $title,
+		'og:description' => $desc, 'og:url' => $url, 'og:image' => $image];
+	echo '<meta name="description" content="' . esc_attr($desc) . "\">\n";
+	echo '<link rel="canonical" href="' . esc_url($url) . "\">\n";
+	foreach ($meta as $k => $v) echo '<meta property="' . $k . '" content="' . esc_attr($v) . "\">\n";
+	echo "<meta name=\"twitter:card\" content=\"summary_large_image\">\n";
+}, 1);
+remove_action('wp_head', 'rel_canonical');
+
+// The sitemap (wp-sitemap.xml) lists the site's pages, as site/scripts/sitemap.mjs does for Astro. WordPress's own
+// lists (posts, categories, users) are left out: they aren't the site, and the users list would show login names.
+add_filter('wp_sitemaps_add_provider', fn($provider, $name) => $name === 'research' ? $provider : false, 10, 2);
+add_action('init', function () {
+	wp_register_sitemap_provider('research', new class extends WP_Sitemaps_Provider {
+		public function __construct() { $this->name = 'research'; $this->object_type = 'research'; }
+		public function get_max_num_pages($subtype = '') { return 1; }
+		public function get_url_list($page, $subtype = '') {
+			$urls = array_map(fn($r) => bur_url($r), array_keys(bur_routes()));
+			foreach (bur_entries('bur_service') as $s) $urls[] = bur_url('services', $s['id'] . '/');
+			sort($urls);
+			return array_map(fn($u) => ['loc' => $u], $urls);
+		}
+	});
+});
+
 // The prototype is not for search engines yet.
 add_filter('wp_robots', fn($robots) => ['noindex' => true, 'nofollow' => true]);
 add_theme_support('title-tag');
 add_filter('document_title_parts', function ($parts) {
 	// A template sets its page's title with set_query_var('bur_title', …) before get_header().
 	if ($title = get_query_var('bur_title')) $parts = ['title' => $title];
-	$parts['site'] = 'Research';
+	if ($title === 'Home') return ['title' => BUR_SITE];
+	$parts['site'] = BUR_SITE;
 	unset($parts['tagline']);
 	return $parts;
 });

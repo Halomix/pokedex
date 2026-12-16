@@ -10,13 +10,15 @@ $departments = array_values(array_unique(array_filter(array_column($projects, 'd
 class_exists('Collator') ? (new Collator('root'))->sort($departments) : sort($departments, SORT_STRING);
 $e = fn($s) => esc_html((string) $s);
 
+$lead = 'Research under way and recently finished at Brandon University, with the people and equipment behind it.';
 set_query_var('bur_title', 'Projects');
+set_query_var('bur_description', $lead);
 get_header(null, ['current' => 'Projects']);
 ?>
 <section class="wrap hero-sec" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 32px; display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; justify-content: space-between">
 <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <h1 class="h1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em; color: #003057">Projects</h1>
-<p class="lead" style="margin: 0; font-size: 24px; line-height: 1.4; max-width: 680px">Research under way and recently finished at Brandon University, with the people and equipment behind it.</p>
+<p class="lead" style="margin: 0; font-size: 24px; line-height: 1.4; max-width: 680px"><?= esc_html($lead) ?></p>
 </div>
 <form role="search" style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 8px; font-family: Figtree, Calibri, sans-serif">
 <label for="pj-search" style="font-size: 14px; font-weight: 600; color: #003057">Search projects</label>

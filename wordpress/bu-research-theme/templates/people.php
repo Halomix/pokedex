@@ -7,13 +7,15 @@ defined('ABSPATH') || exit;
 
 // JSON_HEX_TAG: a "</script>" in someone's text can't end the script element early.
 $json = wp_json_encode(bur_directory(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG);
+$lead = 'Brandon University researchers you can contact about their work.';
 set_query_var('bur_title', 'People');
+set_query_var('bur_description', $lead);
 get_header(null, ['current' => 'People']);
 ?>
 <section class="wrap hero-sec" style="max-width:1200px;margin:0 auto;padding:48px 32px 32px;display:flex;flex-wrap:wrap;gap:24px 64px;align-items:flex-end;justify-content:space-between">
 <div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:14px">
 <h1 class="h1" style="margin:0;font-family:Figtree,Calibri,sans-serif;font-weight:300;font-size:60px;line-height:1.02;letter-spacing:-0.005em;color:#003057">People</h1>
-<p class="lead" style="margin:0;font-size:24px;line-height:1.4;max-width:680px">Brandon University researchers you can contact about their work.</p>
+<p class="lead" style="margin:0;font-size:24px;line-height:1.4;max-width:680px"><?= esc_html($lead) ?></p>
 </div>
 <form role="search" data-live="1" onsubmit="return false" style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:8px;font-family:Figtree,Calibri,sans-serif">
 <label for="pp-search" style="font-size:14px;font-weight:600;color:#003057">Search people</label>

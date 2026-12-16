@@ -16,6 +16,7 @@ $out = fn($l) => '<a href="' . esc_url($l['url']) . '" target="_blank" rel="noop
 $nav = $t['funding']['navigator'];
 
 set_query_var('bur_title', $t['title']);
+set_query_var('bur_description', $t['lead']);
 get_header(null, ['current' => 'Partner with BU', 'braid' => false]);
 ?>
 <section class="on-navy pt" style="background:#003057;color:#FFFFFF">

@@ -13,7 +13,7 @@ const r = (await getEntry('records', 'mousumi-majumder'))!.data;
 const crumbs = t.breadcrumb.slice(0, -1), here = t.breadcrumb.at(-1);
 const tick = (size: number, color: string) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>`;
 ---
-<Base title={t.name + t.name_suffix} current="People">
+<Base title={t.name + t.name_suffix} description={r.short_description} image={t.photo.file} current="People">
 <nav class="wrap" aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040">{crumbs.map(c => <Fragment><a href="#">{c}</a> / </Fragment>)}{here}</nav>
 
 <section class="on-navy" style="background: #003057; color: #FFFFFF">

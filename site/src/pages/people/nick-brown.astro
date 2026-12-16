@@ -14,7 +14,7 @@ const projects = new Map((await getCollection('projects')).map(p => [p.id, p.dat
 const media = r.media_formats.split(';').map(x => x.trim()).filter(Boolean);
 const crumbs = t.breadcrumb.slice(0, -1), here = t.breadcrumb.at(-1);
 ---
-<Base title={r.name} current="People">
+<Base title={r.name} description={r.short_description} image={t.photo.file} current="People">
 <nav class="wrap" aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040">{crumbs.map(c => <Fragment><a href="#">{c}</a> / </Fragment>)}{here}</nav>
 
 <section class="on-navy" style="background: #003057; color: #FFFFFF">

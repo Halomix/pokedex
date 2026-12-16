@@ -16,11 +16,12 @@ const rows = items.map(e => ({ ...e, text: [e.name, e.summary, e.make_model, e.b
 const tally = (key: 'access' | 'building' | 'kind') => [...rows.reduce((m, r) => m.set(r[key], (m.get(r[key]) ?? 0) + 1), new Map<string, number>())]
   .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 const groups = [['access', 'Can I use it?'], ['building', 'Building'], ['kind', 'Kind of equipment']] as const;
+const lead = "Instruments, collections and specialist gear across campus. If it's here, you can ask about it.";
 ---
-<Base title={'Equipment'} current="Equipment">
+<Base title={'Equipment'} description={lead} current="Equipment">
 <section class="wrap hero-sec" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
 <h1 class="h1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em; color: #003057">Equipment</h1>
-<p class="lead" style="margin: 0; font-size: 24px; line-height: 1.4; max-width: 680px">Instruments, collections and specialist gear across campus. If it's here, you can ask about it.</p>
+<p class="lead" style="margin: 0; font-size: 24px; line-height: 1.4; max-width: 680px">{lead}</p>
 <form id="eq-form" role="search" style="display: flex; flex-direction: column; gap: 8px; max-width: 720px; margin-top: 4px; font-family: Figtree, Calibri, sans-serif">
 <label for="eq-search" style="font-size: 16px; font-weight: 600; color: #003057">Search equipment</label>
 <div class="search-row" style="display: flex; gap: 8px">

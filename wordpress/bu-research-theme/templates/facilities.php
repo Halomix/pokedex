@@ -19,12 +19,14 @@ $e = fn($s) => esc_html((string) $s);
 $a = fn($s) => esc_attr((string) $s);
 $link = fn($f) => $f['page'] ? esc_url(bur_url($f['page'])) : '#';
 
+$lead = 'Labs, studios and spaces at Brandon University where you can get research done, book time or visit.';
 set_query_var('bur_title', 'Facilities');
+set_query_var('bur_description', $lead);
 get_header(null, ['current' => 'Facilities']);
 ?>
 <section class="wrap hero-sec" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
 <h1 class="h1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em; color: #003057">Facilities</h1>
-<p class="lead" style="margin: 0; font-size: 24px; line-height: 1.4; max-width: 680px">Labs, studios and spaces at Brandon University where you can get research done, book time or visit.</p>
+<p class="lead" style="margin: 0; font-size: 24px; line-height: 1.4; max-width: 680px"><?= esc_html($lead) ?></p>
 <form role="search" style="display: flex; flex-direction: column; gap: 8px; max-width: 720px; margin-top: 4px; font-family: Figtree, Calibri, sans-serif">
 <label for="fac-search" style="font-size: 16px; font-weight: 600; color: #003057">Search facilities</label>
 <div class="search-row" style="display: flex; gap: 8px">

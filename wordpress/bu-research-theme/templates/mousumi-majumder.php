@@ -24,6 +24,8 @@ $cite = function (array $q) use ($e, $a) {
 };
 
 set_query_var('bur_title', $t['name'] . ($t['name_suffix'] ?? ''));
+set_query_var('bur_description', $r['short_description'] ?? '');
+set_query_var('bur_image', $t['photo']['file']);
 get_header(null, ['current' => 'People']);
 ?>
 <nav class="wrap" aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040"><?php foreach ($crumbs as $c): ?><a href="#"><?= $e($c) ?></a> / <?php endforeach; ?><?= $e($here) ?></nav>

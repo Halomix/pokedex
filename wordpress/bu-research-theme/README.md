@@ -35,7 +35,7 @@ Every page of the Astro site is now built. `index.php` ("Page not built yet") on
 
 - `functions.php`: page addresses (`bur_routes()`, the same as `site/src/lib/routes.ts`), reading a page's text, a research record, a project, a facility and its services, every entry of one kind (`bur_entries()`), the labs' Access and costs block, the profiles' Links block, and the `*italic*` / `**bold**` formatting. Each template sets its page title with `set_query_var('bur_title', …)`.
 - `inc/bu-people.php`: what researchers set on their BU People page (people.brandonu.ca): research area, keywords, interests, availability, ORCID, email and "hide my contact info". Merged into their record with the same rules as the Astro build, and kept for 6 hours. If BU's site doesn't answer, the last copy is used. Checked against the Astro build's fetch: identical for all 44 researchers.
-- `header.php`, `footer.php`: the top bar, footer and prototype note, as `site/src/layouts/Base.astro`.
+- `header.php`, `footer.php`: the top bar, footer and prototype note, as `site/src/layouts/Base.astro`. The description and link-preview tags come from `functions.php`: a template sets `bur_description` and `bur_image` beside `bur_title`. `functions.php` also limits WordPress's sitemap (`wp-sitemap.xml`) to the site's pages, as `site/scripts/sitemap.mjs`, and leaves out its users list.
 - `style.css`: the theme header, then `site/src/styles/base.css`. Each profile has its own styles in `assets/<page>.css` (the draft labs share `assets/lab.css`), copied from its Astro page; the directory's are in `assets/people.css`.
 - `vendor/`: a YAML reader (symfony/yaml), because page text is kept as YAML. Checked: it reads every file in `content/pages/` exactly as the Astro build does.
 

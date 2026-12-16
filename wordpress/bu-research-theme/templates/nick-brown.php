@@ -19,6 +19,8 @@ $h2 = 'margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight:
 $chev = fn($size, $color) => '<svg aria-hidden="true" width="' . $size . '" height="' . $size . '" viewBox="0 0 24 24" fill="none" stroke="' . $color . '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>';
 
 set_query_var('bur_title', $r['name']);
+set_query_var('bur_description', $r['short_description'] ?? '');
+set_query_var('bur_image', $t['photo']['file']);
 get_header(null, ['current' => 'People']);
 ?>
 <nav class="wrap" aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040"><?php foreach ($crumbs as $c): ?><a href="#"><?= $e($c) ?></a> / <?php endforeach; ?><?= $e($here) ?></nav>

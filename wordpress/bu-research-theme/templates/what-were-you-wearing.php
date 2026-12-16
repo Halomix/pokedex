@@ -20,6 +20,7 @@ $row = 'display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px solid #E3E
 $dt = 'width: 96px; flex: 0 0 auto; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C; padding-top: 3px';
 
 set_query_var('bur_title', $p['title']);
+set_query_var('bur_description', $p['summary']);
 get_header(null, ['current' => 'Projects']);
 ?>
 <nav aria-label="Breadcrumb" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040"><a href="<?= esc_url(bur_url('projects')) ?>">Projects</a> / <?= $e($p['title']) ?></nav>

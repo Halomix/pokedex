@@ -26,6 +26,8 @@ $facts = array_merge([$t['facts'][0], ['label' => 'Outside access', 'value' => $
 $quote = current(array_filter(array_column($services, 'quote_url')));
 $cta = $quote ? ['label' => 'Request a quote', 'href' => esc_url($quote)] : ['label' => 'Send an inquiry', 'href' => $mailto('Inquiry: ' . $f['name'])];
 $numbered = $t['in_the_lab']['numbered'] ?? true;
+// A photo above each item, as on the Suite page, once any item has one.
+$step_photos = (bool) array_filter(array_column($t['in_the_lab']['steps'], 'photo'));
 $people = $t['people'] ?? [];
 $h2 = 'margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em';
 $h2_0 = str_replace('0 0 16px', '0', $h2);
@@ -66,8 +68,8 @@ get_header(null, ['current' => 'Facilities']);
 <section id="work-in-lab" class="band wrap" aria-labelledby="inlab" style="<?= $band ?>">
 <h2 class="h2" id="inlab" style="<?= $h2 ?>">What happens here</h2>
 <p style="margin: 0 0 28px; font-size: 20px; line-height: 1.55; max-width: 760px"><?= bur_inline($t['in_the_lab']['intro']) ?></p>
-<<?= $numbered ? 'ol' : 'ul' ?> class="steps">
-<?php foreach ($t['in_the_lab']['steps'] as $i => $st): ?><li class="step"><?php if ($numbered): ?><span aria-hidden="true" class="step-n"><?= $i + 1 ?></span><?php endif; ?><span style="min-width: 0; font-size: 18px; line-height: 1.5"><span style="display: block; font-family: Figtree, Calibri, sans-serif; font-size: 19px; font-weight: 500; color: #003057"><?= $e($st['title']) ?></span><?= bur_inline($st['text']) ?></span></li><?php endforeach; ?>
+<<?= $numbered ? 'ol' : 'ul' ?> class="<?= $step_photos ? 'steps has-photos' : 'steps' ?>">
+<?php foreach ($t['in_the_lab']['steps'] as $i => $st): ?><li class="step"><?php if ($step_photos): ?><?php if (!empty($st['photo'])): ?><img class="step-photo" src="<?= esc_url(bur_photo($st['photo']['file'])) ?>" alt="<?= $a($st['photo']['alt']) ?>" loading="lazy"><?php else: ?><div class="step-photo photo-to-come"><span>Photo to come</span></div><?php endif; ?><?php endif; ?><?php if ($numbered): ?><span aria-hidden="true" class="step-n"><?= $i + 1 ?></span><?php endif; ?><span style="min-width: 0; font-size: 18px; line-height: 1.5"><span style="display: block; font-family: Figtree, Calibri, sans-serif; font-size: 19px; font-weight: 500; color: #003057"><?= $e($st['title']) ?></span><?= bur_inline($st['text']) ?></span></li><?php endforeach; ?>
 </<?= $numbered ? 'ol' : 'ul' ?>>
 </section>
 

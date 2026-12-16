@@ -2,7 +2,10 @@
 .draft-tag{letter-spacing:.075em;text-transform:uppercase;color:#003057;background:#fdbf42;align-self:flex-start;margin:0;padding:6px 12px;font:600 13px Figtree,Calibri,sans-serif}
 .steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px 40px}
 .hero-photo{flex:1 1 360px;min-width:0;display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;box-sizing:border-box;border-bottom:6px solid #eaaa00}
-.photo-to-come{background:#11426e;display:flex;align-items:center;justify-content:center;font:500 15px Figtree,Calibri,sans-serif;color:#fdbf42;letter-spacing:.075em;text-transform:uppercase}
+.has-photos .step{flex-wrap:wrap;row-gap:16px;align-content:flex-start}
+.step-photo{flex:1 0 100%;display:block;width:100%;aspect-ratio:3/2;object-fit:cover;box-sizing:border-box;background:#11426e}
+.photo-to-come{position:relative;background:#11426e;font:500 15px Figtree,Calibri,sans-serif;color:#fdbf42;letter-spacing:.075em;text-transform:uppercase}
+.photo-to-come span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .step{align-items:baseline;gap:20px;display:flex}
 .step-n{color:#003057;flex:none;width:36px;font-family:Figtree,Calibri,sans-serif;font-size:40px;font-weight:300;line-height:1}
 .job{border-top:1px solid #d4d4d4;flex-direction:column;gap:4px;padding:16px 0;display:flex}

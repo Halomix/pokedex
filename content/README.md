@@ -20,6 +20,7 @@
       - `facts`: `Where` first, then at most one fact that suits the space (for example `Seats`). "Outside access" is added between them from the lab's services in `services.csv`.
       - The main button is "Request a quote" when one of the lab's services has a `quote_url`, otherwise "Send an inquiry".
       - `in_the_lab` takes `numbered: false` when its items are not steps in order (the recital hall's uses).
+      - An item in `in_the_lab` can have a photo, as on the Suite page: `photo: { file: hall-concert.jpg, alt: "One sentence describing it" }`. Once one item has a photo, the others show "Photo to come" until theirs arrive.
       - `people` can be left out; the People section is then hidden. An office goes under `contact`, not `people`.
       - `updated` is the "Last updated" line, for example `Last updated Dec 16, 2026`. Change it when the page's facts change.
       - The hero photo is the facility's `photo` in `facilities.csv`; without one, a "Photo to come" box shows (hidden on phones).

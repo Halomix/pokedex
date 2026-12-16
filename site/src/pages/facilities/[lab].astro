@@ -23,6 +23,8 @@ const services = inFileOrder(await getCollection('services', s => s.data.facilit
 const mailto = (subject: string) => `mailto:${t.contact.email}?subject=${encodeURIComponent(subject)}`;
 const type = SPACE_TYPES[t.type];
 const Steps = t.in_the_lab.numbered ? 'ol' : 'ul';
+// A photo above each item, as on the Suite page, once any item has one.
+const stepPhotos = t.in_the_lab.steps.some(st => st.photo);
 // Outside access is what the services offer, in the order of KINDS.
 const ACCESS = { 'Paid service': 'paid service', Collaboration: 'collaboration', Booking: 'bookings' } as const;
 const offered = (Object.keys(ACCESS) as (keyof typeof ACCESS)[]).filter(k => services.some(s => s.kind === k)).map(k => ACCESS[k]).join(' or ');
@@ -68,8 +70,8 @@ const band = 'max-width: 1200px; margin: 0 auto; padding: 64px 32px 0; box-sizin
 <section id="work-in-lab" class="band wrap" aria-labelledby="inlab" style={band}>
 <h2 class="h2" id="inlab" style={h2}>What happens here</h2>
 <p style="margin: 0 0 28px; font-size: 20px; line-height: 1.55; max-width: 760px" set:html={inline(t.in_the_lab.intro)} />
-<Steps class="steps">
-{t.in_the_lab.steps.map((st, i) => <li class="step">{t.in_the_lab.numbered && <span aria-hidden="true" class="step-n">{i + 1}</span>}<span style="min-width: 0; font-size: 18px; line-height: 1.5"><span style="display: block; font-family: Figtree, Calibri, sans-serif; font-size: 19px; font-weight: 500; color: #003057">{st.title}</span><Fragment set:html={inline(st.text)} /></span></li>)}
+<Steps class={stepPhotos ? 'steps has-photos' : 'steps'}>
+{t.in_the_lab.steps.map((st, i) => <li class="step">{stepPhotos && (st.photo ? <img class="step-photo" src={asset('img/' + st.photo.file)} alt={st.photo.alt} loading="lazy"> : <div class="step-photo photo-to-come"><span>Photo to come</span></div>)}{t.in_the_lab.numbered && <span aria-hidden="true" class="step-n">{i + 1}</span>}<span style="min-width: 0; font-size: 18px; line-height: 1.5"><span style="display: block; font-family: Figtree, Calibri, sans-serif; font-size: 19px; font-weight: 500; color: #003057">{st.title}</span><Fragment set:html={inline(st.text)} /></span></li>)}
 </Steps>
 </section>
 
@@ -169,7 +171,11 @@ const band = 'max-width: 1200px; margin: 0 auto; padding: 64px 32px 0; box-sizin
 .steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px 40px}
 .step{display:flex;gap:20px;align-items:baseline}
 .hero-photo{flex:1 1 360px;min-width:0;display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;box-sizing:border-box;border-bottom:6px solid #EAAA00}
-.photo-to-come{background:#11426E;display:flex;align-items:center;justify-content:center;font:500 15px Figtree,Calibri,sans-serif;color:#FDBF42;letter-spacing:0.075em;text-transform:uppercase}
+.has-photos .step{flex-wrap:wrap;row-gap:16px;align-content:flex-start}
+.step-photo{flex:1 0 100%;display:block;width:100%;aspect-ratio:3/2;object-fit:cover;box-sizing:border-box;background:#11426E}
+.photo-to-come{position:relative;background:#11426E;font:500 15px Figtree,Calibri,sans-serif;color:#FDBF42;letter-spacing:0.075em;text-transform:uppercase}
+/* The caption is laid over the box, so it doesn't move the item's title out of line. */
+.photo-to-come span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .step-n{flex:0 0 auto;width:36px;font-family:Figtree,Calibri,sans-serif;font-weight:300;font-size:40px;line-height:1;color:#003057}
 .job{display:flex;flex-direction:column;gap:4px;padding:16px 0;border-top:1px solid #D4D4D4}
 .btn-navy{background:#003057;color:#FFFFFF;text-decoration:none;font-family:Figtree,Calibri,sans-serif;font-weight:600;font-size:15px;letter-spacing:0.075em;text-transform:uppercase;padding:14px 28px;min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center}

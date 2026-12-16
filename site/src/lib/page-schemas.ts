@@ -244,7 +244,7 @@ const labProfileShape = {
   // Where, then at most one fact for this kind of space. "Outside access" comes from the services.
   facts: z.array(labeled).min(1).max(2).refine(f => f[0].label === 'Where', 'the first fact must be Where'),
   about: strs,
-  in_the_lab: obj({ intro: str, numbered: z.boolean().default(true), steps: z.array(obj({ title: str, text: str })) }),
+  in_the_lab: obj({ intro: str, numbered: z.boolean().default(true), steps: z.array(obj({ title: str, text: str, photo: photo.optional() })) }),
   equipment: obj({ intro: str, items: z.array(obj({ name: str, text: z.string().default('') })) }),
   people: z.array(obj({ name: str, role: str })).default([]),
   underway: z.array(obj({ kind: str, title: str, text: str })).default([]),

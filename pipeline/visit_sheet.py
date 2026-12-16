@@ -21,13 +21,15 @@ QUESTIONS = [
     ('Who is the contact for visitors? Who else works here?', 2),
     ('What can an outside person or company get done here?', 3),
 ]
-SHOTS = [
+SHOTS = [  # docs/design/photo-guide.md
     'The space in use, with people working (landscape, 4:3)',
-    'A wide shot of the whole room, empty and tidy',
-    'Hero instrument 1, close, with someone using it',
-    'Hero instrument 2',
-    'Any collection piece, historic object or sign worth showing',
-    'The contact person, at work in the space',
+    'Each activity or setup, one photo each (3:2)',
+    'The key instrument, close, with a hand or face in frame',
+    'Two to four other notable items, one per photo',
+    'The contact person, head and shoulders (square)',
+    'A wide shot of the whole room, tidy, lights on',
+    'The team, if they agree (optional)',
+    'Any funder plaque or door sign',
 ]
 BLANK_ITEMS = 12
 ADD_ROWS = 4
@@ -116,7 +118,7 @@ def sheet(f):
         out.append('<tr class="add"><td class="num">+</td><td></td><td></td>' + '<td class="c"><span class="box"></span></td>' * 4 + '<td class="notes"></td></tr>')
     out.append('</tbody></table><p class="key"><b>Show</b> worth putting on the site · <b>Skip</b> real but not interesting to visitors · <b>Gone</b> no longer here or not working · <b>Photo</b> photographed today</p>')
 
-    out.append('<h2>Photos<small>Ask before photographing anyone. Each person signs the photo permission form.</small></h2><ul class="shots">'
+    out.append('<h2>Photos<small>Ask before photographing anyone. Each person signs the photo permission form. No serials, asset tags, room numbers or screens with data.</small></h2><ul class="shots">'
                + ''.join(f'<li><span class="box"></span>{e(s)}</li>' for s in SHOTS) + '</ul>')
     out.append('<h2>Before you leave</h2><div class="sign">'
                '<div>Contact agrees to review the draft page (name, date)</div><div>Photo permission forms collected (how many)</div>'

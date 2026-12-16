@@ -76,7 +76,7 @@ const facilities = defineCollection({
     page,
     photo,
     photo_alt: text,
-    photo_note: text,          // shown in the grey box while there is no photo
+    photo_note: text,          // the photo we want (for the shot list); not shown on the site
     wide: yes,                 // card spans two columns
     group: text,               // short: the building heading it sits under
     column: z.enum(['', '1', '2']).default(''),

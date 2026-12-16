@@ -129,5 +129,6 @@ get_header(null, ['current' => 'People']);
 </aside>
 </div>
 
-<div class="wrap" aria-hidden="true" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 56px; box-sizing: border-box"><img src="<?= esc_url(bur_asset('img/wheat-navy.webp')) ?>" alt="" style="display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto"></div>
+<?php /* Divider lines up with the main column, not the page: the sidebar ends higher up. */ ?>
+<div class="wrap" aria-hidden="true" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 56px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 0 64px"><div style="flex: 999 1 560px; min-width: 0"><img src="<?= esc_url(bur_asset('img/wheat-navy.webp')) ?>" alt="" style="display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto"></div><div style="flex: 1 1 320px"></div></div>
 <?php get_footer();

@@ -87,22 +87,6 @@ const labeled = obj({ label: str, value: str });
 const placeholder = str;
 
 
-const chemistryLabs = obj({
-  page: z.literal('chemistry-labs'),
-  breadcrumb: strs,
-  kind: str,
-  department: str,
-  lead: str,
-  facts: z.array(labeled),
-  button: str,
-  about: str,
-  equipment: z.array(obj({ name: str, text: str, make: str })),
-  coming_soon: obj({ text: str, link: str }),
-  ask: obj({ heading: str, text: str, button: str }),
-  find_it: obj({ heading: str, text: str }),
-  nearby: obj({ heading: str, list: z.array(obj({ name: str, facility: route.optional() })) }),
-  updated: str,
-});
 
 
 const whatWereYouWearing = obj({
@@ -160,7 +144,7 @@ export const LAB_PROFILES = [
   'laboratory-for-applied-research-in-resource-geology', 'cassone-lab', 'environmental-science-laboratories',
   'gulliver-astronomical-observatory', 'ribosome-assembly-lab', 'lorne-watson-recital-hall',
   'micro-analytical-facility', 'breast-cancer-lab', 'knowledge-mobilization-suite',
-  'nursing-skills-and-simulation-lab',
+  'nursing-skills-and-simulation-lab', 'chemistry-labs',
 ] as const;
 // The kinds of space a facility page can be (docs/design/facility-profile-template.md). `services` names the
 // services section, so a hall says "Bookings" and a lab "Services". Mirrored in bur_space_types() in the WordPress theme.
@@ -235,7 +219,7 @@ const labProfileShape = {
 const labProfiles = LAB_PROFILES.map(id => obj({ page: z.literal(id), ...labProfileShape }));
 
 export const pageSchema = z.discriminatedUnion('page', [
-  nickBrown, mousumiMajumder, chemistryLabs,
+  nickBrown, mousumiMajumder,
   whatWereYouWearing, partner, ...labProfiles,
 ]);
 export type PageText = z.infer<typeof pageSchema>;

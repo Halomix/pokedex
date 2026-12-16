@@ -83,8 +83,10 @@ text on the Breast Cancer Lab page.
 **Environment notes from the old session:**
 - `gh pr create` fails because GraphQL is blocked. Use `gh api repos/Halomix/pokedex/pulls`.
 - Agents can't delete remote branches (the proxy answers 403). The user deletes them.
-- The network allowlist includes www.brandonu.ca, news.brandonu.ca and people.brandonu.ca,
-  which is enough for desk research from BU's own pages.
+- The network allowlist includes www.brandonu.ca, news.brandonu.ca and people.brandonu.ca
+  (the personal "pokedex" environment), which is enough for desk research from BU's own pages.
+- The parity check needs MariaDB (`apt-get install -y mariadb-server`) and the theme linked in and
+  activated after `setup-test.sh` (see `wordpress/bu-research-theme/README.md`).
 
 ## 5. Done so far (this branch)
 
@@ -117,10 +119,11 @@ text on the Breast Cancer Lab page.
    Conviron, TriCaster and Steinway were added there, each named on BU's research facilities or Lorne
    Watson Hall page and matched to the inventory. Baldwin is a page item on the recital hall. The Geology lab still has its own list,
    because `equipment.csv` puts those instruments under the Micro-Analytical Facility. Check with Nick.
-4. **Small cleanup.**
-   - Move the Chemistry page (`facilities/chemistry-labs`, its own layout) onto the shared layout.
-   - Delete the stray `people-preview-bolaji.png` at the repo root (nothing uses it).
-   - The Collection and Field station space types exist, but no page uses them yet.
+4. **Done Dec 16, 2026: small cleanup.** The Chemistry page is on the shared layout (draft, contact
+   chemistry@brandonu.ca from the department's page), its makes are in `equipment.csv`, and the stray
+   `people-preview-bolaji.png` is gone. Still open: the Collection and Field station space types exist,
+   but no page uses them yet. In `facilities.csv`, Chemistry is still `kind: short`, so the Facilities
+   list shows it with the short entries.
 5. **Inventory pipeline, Phase 1** (PLAN.md §5). This needs the private files from section 3.
    - Make `make data` rebuild a private and a public dataset (public built from an allow-list).
    - Add parser tests using the 73 `FIX_NOTE` rows.

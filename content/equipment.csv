@@ -59,15 +59,15 @@ olfactometer,Olfactometer,Tests how insects and other animals respond to smells.
 rotary-microtome,Rotary microtome,Cuts wax-embedded tissue into thin slices for the microscope.,,,Brodie Building,Department of Biology,Life sciences,Ask the department
 pcr-and-real-time-pcr-systems,PCR and real-time PCR systems,Copy and measure DNA.,,,Brodie Building,Department of Biology,Life sciences,Ask the department
 zebrafish-housing-system,Zebrafish housing system,Racks of tanks for keeping zebrafish for research.,,,Brodie Building,Department of Biology,Life sciences,Ask the department
-blot-and-gel-imagers,Blot and gel imagers,Image proteins and DNA on blots and gels.,,chemistry-labs,Brodie Building,,Imaging and microscopy,Ask the department
-electrochemistry-workstation,Electrochemistry workstation,Studies how molecules gain and lose electrons.,,chemistry-labs,Brodie Building,,Analytical chemistry,Ask the department
-hplc-system,HPLC system,Separates and measures the parts of a liquid mixture.,,chemistry-labs,Brodie Building,,Analytical chemistry,Ask the department
-high-resolution-mass-spectrometry-support,High-resolution mass spectrometry support,Nitrogen supply and nano-flow pump for accurate-mass work.,,chemistry-labs,Brodie Building,,Analytical chemistry,Ask the department
-solvent-purification-system,Solvent purification system,"Supplies very dry, pure solvents for sensitive reactions.",,chemistry-labs,Brodie Building,,Analytical chemistry,Ask the department
-microplate-reader,Microplate reader,Measures light absorbed or given off by many samples at once.,,chemistry-labs,Brodie Building,,Analytical chemistry,Ask the department
-infrared-spectrometer,Infrared spectrometer,Identifies chemical bonds from the infrared light a sample absorbs.,,chemistry-labs,Brodie Building,,Analytical chemistry,Ask the department
-uv-visible-spectrophotometers,UV-visible spectrophotometers,"Measure how much light a solution absorbs, to find concentrations.",,chemistry-labs,Brodie Building,,Analytical chemistry,Ask the department
-chemistry-lab-microscope,Chemistry lab microscope,For looking at crystals and samples.,,chemistry-labs,Brodie Building,,Imaging and microscopy,Ask the department
+blot-and-gel-imagers,Blot and gel imagers,Image proteins and DNA on blots and gels.,"ChemiDoc, LI-COR C-DiGit",chemistry-labs,Brodie Building,,Imaging and microscopy,Ask the department
+electrochemistry-workstation,Electrochemistry workstation,Studies how molecules gain and lose electrons.,BASi,chemistry-labs,Brodie Building,,Analytical chemistry,Ask the department
+hplc-system,HPLC system,Separates and measures the parts of a liquid mixture.,Waters,chemistry-labs,Brodie Building,,Analytical chemistry,Ask the department
+high-resolution-mass-spectrometry-support,High-resolution mass spectrometry support,Nitrogen supply and nano-flow pump for accurate-mass work.,"Agilent 1200 series, Peak Scientific",chemistry-labs,Brodie Building,,Analytical chemistry,Ask the department
+solvent-purification-system,Solvent purification system,"Supplies very dry, pure solvents for sensitive reactions.",Innovative Technology,chemistry-labs,Brodie Building,,Analytical chemistry,Ask the department
+microplate-reader,Microplate reader,Measures light absorbed or given off by many samples at once.,Molecular Devices SpectraMax M2,chemistry-labs,Brodie Building,,Analytical chemistry,Ask the department
+infrared-spectrometer,Infrared spectrometer,Identifies chemical bonds from the infrared light a sample absorbs.,ABB,chemistry-labs,Brodie Building,,Analytical chemistry,Ask the department
+uv-visible-spectrophotometers,UV-visible spectrophotometers,"Measure how much light a solution absorbs, to find concentrations.",Agilent 8453,chemistry-labs,Brodie Building,,Analytical chemistry,Ask the department
+chemistry-lab-microscope,Chemistry lab microscope,For looking at crystals and samples.,VWR,chemistry-labs,Brodie Building,,Imaging and microscopy,Ask the department
 calorimeters,Calorimeters,Measure the heat given off when something burns or reacts.,,,Brodie Building,Department of Chemistry,Analytical chemistry,Ask the department
 potentiostat,Potentiostat,Controls and measures electrochemical reactions.,,,Brodie Building,Department of Chemistry,Analytical chemistry,Ask the department
 scintillation-counter,Scintillation counter,Counts radioactivity in small samples.,,,Brodie Building,Department of Chemistry,Analytical chemistry,Ask the department

@@ -21,7 +21,6 @@ function bur_routes(): array {
 		'home' => '', 'people' => 'people/',
 		'nick-brown' => 'people/nick-brown/', 'mousumi-majumder' => 'people/mousumi-majumder/',
 		'equipment' => 'equipment/', 'facilities' => 'facilities/',
-		'chemistry-labs' => 'facilities/chemistry-labs/',
 		'services' => 'services/', 'projects' => 'projects/',
 		'what-were-you-wearing' => 'projects/what-were-you-wearing/', 'partner' => 'partner/',
 	] + array_combine(bur_lab_profiles(), array_map(fn($l) => "facilities/$l/", bur_lab_profiles()));
@@ -32,7 +31,7 @@ function bur_lab_profiles(): array {
 	return ['laboratory-for-applied-research-in-resource-geology', 'cassone-lab', 'environmental-science-laboratories',
 		'gulliver-astronomical-observatory', 'ribosome-assembly-lab', 'lorne-watson-recital-hall',
 		'micro-analytical-facility', 'breast-cancer-lab', 'knowledge-mobilization-suite',
-		'nursing-skills-and-simulation-lab'];
+		'nursing-skills-and-simulation-lab', 'chemistry-labs'];
 }
 
 /** The kinds of space a facility page can be, as SPACE_TYPES in site/src/lib/page-schemas.ts. */

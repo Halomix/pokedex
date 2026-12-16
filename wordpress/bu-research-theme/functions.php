@@ -31,7 +31,8 @@ function bur_routes(): array {
 function bur_lab_profiles(): array {
 	return ['laboratory-for-applied-research-in-resource-geology', 'cassone-lab', 'environmental-science-laboratories',
 		'gulliver-astronomical-observatory', 'ribosome-assembly-lab', 'lorne-watson-recital-hall',
-		'micro-analytical-facility', 'breast-cancer-lab', 'knowledge-mobilization-suite'];
+		'micro-analytical-facility', 'breast-cancer-lab', 'knowledge-mobilization-suite',
+		'nursing-skills-and-simulation-lab'];
 }
 
 /** The kinds of space a facility page can be, as SPACE_TYPES in site/src/lib/page-schemas.ts. */

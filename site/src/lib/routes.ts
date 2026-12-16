@@ -18,6 +18,7 @@ export const ROUTES = {
   'gulliver-astronomical-observatory': 'facilities/gulliver-astronomical-observatory/',
   'ribosome-assembly-lab': 'facilities/ribosome-assembly-lab/',
   'lorne-watson-recital-hall': 'facilities/lorne-watson-recital-hall/',
+  'nursing-skills-and-simulation-lab': 'facilities/nursing-skills-and-simulation-lab/',
   services: 'services/',
   projects: 'projects/',
   'what-were-you-wearing': 'projects/what-were-you-wearing/',

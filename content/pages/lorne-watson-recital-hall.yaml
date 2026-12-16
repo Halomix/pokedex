@@ -3,23 +3,24 @@
 # Name and summary come from content/facilities.csv; services from content/services.csv.
 page: lorne-watson-recital-hall
 
+type: performance-space
 department: School of Music
 facts:
   - { label: Where, value: Queen Elizabeth II Music Building }
   - { label: Seats, value: "200" }
-  - { label: Bookings, value: "BU groups and outside renters" }
 
 about:
   - "The 200-seat Lorne Watson Recital Hall is the School of Music's concert hall. It hosts performances, recitals, classes and rehearsals, CBC broadcasts, the School's pro series, and the Eckhardt-Gramatté National Music Competition, held at BU every year since 1976."
   - "Its acoustics can be tuned to the music: a motorized stage canopy, reversible stage panels and motorized acoustic drapes. The Media Room upstairs overlooks the hall and can record performances."
 
 in_the_lab:
-  intro: "How an outside booking works, from the School of Music's booking page."
+  intro: "What the hall is used for, from the School of Music's pages."
+  numbered: false
   steps:
-    - { title: Ask for a date., text: "Email the School of Music office with your event and the dates you want." }
-    - { title: Sign the rental agreement., text: "Outside groups sign a room rental agreement." }
-    - { title: Send proof of insurance., text: "A certificate of insurance may be required." }
-    - { title: Hold your event., text: "The hall is set up for your performance, class or recording." }
+    - { title: Concerts and recitals., text: "Performances by students, faculty and guests, including the School's pro series." }
+    - { title: Classes and rehearsals., text: "The stage is used for teaching as well as concerts." }
+    - { title: Broadcasts and recordings., text: "CBC broadcasts, and recordings made from the Media Room upstairs." }
+    - { title: A national competition., text: "The Eckhardt-Gramatté National Music Competition, held at BU every year since 1976." }
 
 equipment:
   intro: "From the School of Music's pages."
@@ -30,8 +31,6 @@ equipment:
     - { name: Backstage monitor and phone links, text: "A TV monitor to watch the stage, and phone links to the Media Room and Green Room." }
     - { name: Media Room recording, text: "Microphones permanently hung in the hall, and recording gear in the Media Room above it." }
 
-people:
-  - { name: School of Music office, role: "Bookings and questions" }
 
 how_to:
   - "Email the School of Music office with your event, dates and audience size."
@@ -59,3 +58,5 @@ awaiting:
     - Accessibility details
     - Photos
   note: Draft from public sources, Dec 14, 2026
+
+updated: Last updated Dec 16, 2026

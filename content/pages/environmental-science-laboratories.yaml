@@ -3,11 +3,11 @@
 # Name and summary come from content/facilities.csv; services from content/services.csv.
 page: environmental-science-laboratories
 
+type: core-facility
 department: Environmental Science
 facts:
   - { label: Where, value: Room to confirm }
   - { label: Suites, value: Analytical and microscopy }
-  - { label: Contacts, value: Dr. Terry McGonigle and Dr. David Greenwood }
 
 about:
   - "The Environmental Science Laboratories are, in BU's words, state-of-the-art analytical and microscopy suites that support research and research training in soil biology and palaeoenvironmental reconstruction: working out what past environments and climates were like."
@@ -64,3 +64,5 @@ awaiting:
     - Who else uses the labs, and projects to feature
     - Photos
   note: Draft from public sources, Dec 14, 2026
+
+updated: Last updated Dec 14, 2026

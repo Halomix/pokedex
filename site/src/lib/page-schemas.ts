@@ -225,18 +225,34 @@ export const LAB_PROFILES = [
   'laboratory-for-applied-research-in-resource-geology', 'cassone-lab', 'environmental-science-laboratories',
   'gulliver-astronomical-observatory', 'ribosome-assembly-lab', 'lorne-watson-recital-hall',
 ] as const;
+// The kinds of space a facility page can be (docs/design/facility-profile-template.md). `services` names the
+// services section, so a hall says "Bookings" and a lab "Services". Mirrored in bur_space_types() in the WordPress theme.
+export const SPACE_TYPES = {
+  'research-lab': { label: 'Research lab', services: 'Services' },
+  'core-facility': { label: 'Core facility', services: 'Services' },
+  'teaching-lab': { label: 'Teaching lab', services: 'Training and bookings' },
+  'simulation-suite': { label: 'Simulation suite', services: 'Training and bookings' },
+  studio: { label: 'Studio', services: 'Ways to use the studio' },
+  'performance-space': { label: 'Performance space', services: 'Bookings' },
+  observatory: { label: 'Observatory', services: 'Visits and projects' },
+  collection: { label: 'Collection', services: 'Visits' },
+  'field-station': { label: 'Field station', services: 'Services' },
+} as const;
 const labProfileShape = {
+  type: z.enum(Object.keys(SPACE_TYPES) as [keyof typeof SPACE_TYPES]),
   department: str,
-  facts: z.array(labeled),
+  // Where, then at most one fact for this kind of space. "Outside access" comes from the services.
+  facts: z.array(labeled).min(1).max(2).refine(f => f[0].label === 'Where', 'the first fact must be Where'),
   about: strs,
-  in_the_lab: obj({ intro: str, steps: z.array(obj({ title: str, text: str })) }),
+  in_the_lab: obj({ intro: str, numbered: z.boolean().default(true), steps: z.array(obj({ title: str, text: str })) }),
   equipment: obj({ intro: str, items: z.array(obj({ name: str, text: z.string().default('') })) }),
-  people: z.array(obj({ name: str, role: str })),
+  people: z.array(obj({ name: str, role: str })).default([]),
   underway: z.array(obj({ kind: str, title: str, text: str })).default([]),
   how_to: strs,
   contact: obj({ name: str, role: str, email: z.email(), address: strs }),
   sources: z.array(link),
   awaiting,
+  updated: str,
 };
 const labProfiles = LAB_PROFILES.map(id => obj({ page: z.literal(id), ...labProfileShape }));
 

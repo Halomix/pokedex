@@ -2,6 +2,8 @@
 
 A trial of keeping the site's content in WordPress instead of the files in `content/`. BU's websites already run on WordPress, so Communications staff could then update profiles, facilities, equipment and page text through WordPress's admin screens, and the site would rebuild from there.
 
+BU's sites (www, news and people.brandonu.ca) run **WordPress 7.2**, going by the version their pages and RSS feeds report (checked Dec 16, 2026). That is the version the install below was tested on.
+
 Nothing here is connected to BU's WordPress yet. Everything has been tried on a test WordPress, with results below.
 
 ## What is here

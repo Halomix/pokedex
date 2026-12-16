@@ -15,6 +15,18 @@ $services = bur_services_for($lab);
 $e = fn($s) => esc_html((string) $s);
 $a = fn($s) => esc_attr((string) $s);
 $mailto = fn($subject) => esc_url('mailto:' . $t['contact']['email'] . '?subject=' . bur_encode_uri_component($subject));
+$type = bur_space_types()[$t['type']];
+// Outside access is what the services offer, in the order of BUR_SERVICE_KINDS.
+$offered = implode(' or ', array_values(array_filter(
+	['Paid service' => 'paid service', 'Collaboration' => 'collaboration', 'Booking' => 'bookings'],
+	fn($k) => in_array($k, array_column($services, 'kind'), true), ARRAY_FILTER_USE_KEY)));
+$access = $offered ? ucfirst($offered) : 'Ask the department';
+$facts = array_merge([$t['facts'][0], ['label' => 'Outside access', 'value' => $access]], array_slice($t['facts'], 1));
+// One main button: a quote form when a service has one, otherwise an email.
+$quote = current(array_filter(array_column($services, 'quote_url')));
+$cta = $quote ? ['label' => 'Request a quote', 'href' => esc_url($quote)] : ['label' => 'Send an inquiry', 'href' => $mailto('Inquiry: ' . $f['name'])];
+$numbered = $t['in_the_lab']['numbered'] ?? true;
+$people = $t['people'] ?? [];
 $h2 = 'margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em';
 $h2_0 = str_replace('0 0 16px', '0', $h2);
 $band = 'max-width: 1200px; margin: 0 auto; padding: 64px 32px 0; box-sizing: border-box';
@@ -24,18 +36,23 @@ get_header(null, ['current' => 'Facilities']);
 ?>
 <nav aria-label="Breadcrumb" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040"><a href="<?= esc_url(bur_url('facilities')) ?>">Facilities</a> / <?= $e($f['department']) ?> / <?= $e($f['name']) ?></nav>
 <section class="on-navy" style="background: #003057; color: #FFFFFF">
-<div class="wrap hero-pad" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
-<p class="draft-tag">Draft profile · from public sources · not yet checked by the lab</p>
+<div class="wrap hero-pad" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: flex-start">
+<div style="flex: 1.3 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p class="draft-tag">Draft profile · from public sources · not yet checked</p>
 <h1 class="h1 h1-lab" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 52px; line-height: 1.06; letter-spacing: -0.005em; max-width: 900px"><?= $e($f['name']) ?></h1>
-<p style="margin: -8px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 17px; font-weight: 500; color: #FDBF42"><?= $e($t['department']) ?></p>
+<p style="margin: -8px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 17px; font-weight: 500; color: #FDBF42"><?= $e($type['label']) ?> · <?= $e($t['department']) ?></p>
 <p class="lead" style="margin: 0; font-size: 26px; line-height: 1.35; max-width: 760px"><?= $e($f['summary']) ?></p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; margin-top: 4px; font-family: Figtree, Calibri, sans-serif">
-<a href="#access" style="background: #EAAA00; color: #003057; text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">How to work with us</a>
-<?php if ($services): ?><a href="#services" style="color: #FFFFFF; font-size: 16px; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px">See the services</a><?php endif; ?>
+<a href="<?= $cta['href'] ?>" style="background: #EAAA00; color: #003057; text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center"><?= $e($cta['label']) ?></a>
+<?php if ($services): ?><a href="#services" style="color: #FFFFFF; font-size: 16px; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px">See <?= $e(strtolower($type['services'])) ?></a><?php endif; ?>
 </div>
 <dl class="facts" style="margin: 20px 0 0; padding-top: 24px; border-top: 1px solid #2F5B85; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px 32px; font-family: Figtree, Calibri, sans-serif">
-<?php foreach ($t['facts'] as $x): ?><div><dt style="font-size: 14px; font-weight: 500; color: #FDBF42"><?= $e($x['label']) ?></dt><dd style="margin: 2px 0 0; font-size: 17px"><?= $e($x['value']) ?></dd></div><?php endforeach; ?>
+<?php foreach ($facts as $x): ?><div><dt style="font-size: 14px; font-weight: 500; color: #FDBF42"><?= $e($x['label']) ?></dt><dd style="margin: 2px 0 0; font-size: 17px"><?= $e($x['value']) ?></dd></div><?php endforeach; ?>
 </dl>
+</div>
+<?php if ($f['photo']): ?><img class="hero-photo" src="<?= esc_url(bur_photo($f['photo'])) ?>" alt="<?= $a($f['photo_alt']) ?>" width="800" height="600">
+<?php else: ?><div class="hero-photo photo-to-come"><span>Photo to come</span></div>
+<?php endif; ?>
 </div>
 </section>
 
@@ -49,22 +66,22 @@ get_header(null, ['current' => 'Facilities']);
 <section id="work-in-lab" class="band wrap" aria-labelledby="inlab" style="<?= $band ?>">
 <h2 class="h2" id="inlab" style="<?= $h2 ?>">What happens here</h2>
 <p style="margin: 0 0 28px; font-size: 20px; line-height: 1.55; max-width: 760px"><?= bur_inline($t['in_the_lab']['intro']) ?></p>
-<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 28px 40px">
-<?php foreach ($t['in_the_lab']['steps'] as $i => $st): ?><li class="step"><span aria-hidden="true" class="step-n"><?= $i + 1 ?></span><span style="min-width: 0; font-size: 18px; line-height: 1.5"><span style="display: block; font-family: Figtree, Calibri, sans-serif; font-size: 19px; font-weight: 500; color: #003057"><?= $e($st['title']) ?></span><?= bur_inline($st['text']) ?></span></li><?php endforeach; ?>
-</ol>
+<<?= $numbered ? 'ol' : 'ul' ?> class="steps">
+<?php foreach ($t['in_the_lab']['steps'] as $i => $st): ?><li class="step"><?php if ($numbered): ?><span aria-hidden="true" class="step-n"><?= $i + 1 ?></span><?php endif; ?><span style="min-width: 0; font-size: 18px; line-height: 1.5"><span style="display: block; font-family: Figtree, Calibri, sans-serif; font-size: 19px; font-weight: 500; color: #003057"><?= $e($st['title']) ?></span><?= bur_inline($st['text']) ?></span></li><?php endforeach; ?>
+</<?= $numbered ? 'ol' : 'ul' ?>>
 </section>
 
 <?php if ($services): ?>
 <section id="services" aria-labelledby="svc" style="background: #F5F5F5; margin-top: 64px">
 <div class="band wrap" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; box-sizing: border-box">
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 40px; margin-bottom: 28px">
-<h2 id="svc" class="h2" style="<?= $h2_0 ?>">Services</h2>
+<h2 id="svc" class="h2" style="<?= $h2_0 ?>"><?= $e($type['services']) ?></h2>
 <a href="<?= esc_url(bur_url('services')) ?>" style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; display: inline-flex; align-items: center; min-height: 44px">All services</a>
 </div>
 <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 28px 40px">
 <?php foreach ($services as $s): ?><li style="min-width: 0; display: flex; flex-direction: column; gap: 4px"><a href="<?= esc_url(bur_url('services', $s['id'] . '/')) ?>" style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; font-weight: 500; line-height: 1.3"><?= $e($s['name']) ?></a><span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; font-weight: 500; color: #003057"><?= $e(BUR_SERVICE_KINDS[$s['kind']]) ?></span><span style="font-size: 17px; line-height: 1.45"><?= $e($s['summary']) ?></span></li><?php endforeach; ?>
 </ul>
-<p style="margin: 24px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">Written from public sources. What is offered, to whom and at what cost is still to be confirmed with the lab.</p>
+<p style="margin: 24px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">Written from public sources. What is offered, to whom and at what cost is still to be confirmed.</p>
 </div>
 </section>
 <?php endif; ?>
@@ -79,13 +96,16 @@ get_header(null, ['current' => 'Facilities']);
 <?php endif; ?>
 </section>
 
-<section class="band wrap" aria-labelledby="people" style="<?= $band ?>; display: flex; flex-wrap: wrap; gap: 44px 64px; align-items: flex-start">
+<?php if ($people || $t['underway']): ?>
+<section class="band wrap" aria-labelledby="<?= $people ? 'people' : 'underway' ?>" style="<?= $band ?>; display: flex; flex-wrap: wrap; gap: 44px 64px; align-items: flex-start">
+<?php if ($people): ?>
 <div style="flex: 1 1 340px; min-width: 0">
 <h2 class="h2" id="people" style="<?= $h2 ?>">People</h2>
 <ul style="margin: 0; padding: 0; list-style: none; font-family: Figtree, Calibri, sans-serif; border-bottom: 1px solid #D4D4D4">
-<?php foreach ($t['people'] as $p): ?><li style="padding: 14px 0; border-top: 1px solid #D4D4D4"><span style="display: block; font-size: 20px; color: #003057"><?= $e($p['name']) ?></span><span style="font-size: 16px"><?= $e($p['role']) ?></span></li><?php endforeach; ?>
+<?php foreach ($people as $p): ?><li style="padding: 14px 0; border-top: 1px solid #D4D4D4"><span style="display: block; font-size: 20px; color: #003057"><?= $e($p['name']) ?></span><span style="font-size: 16px"><?= $e($p['role']) ?></span></li><?php endforeach; ?>
 </ul>
 </div>
+<?php endif; ?>
 <?php if ($t['underway']): ?>
 <div style="flex: 1.3 1 420px; min-width: 0">
 <h2 id="underway" class="h2" style="<?= $h2 ?>">Research under way</h2>
@@ -95,12 +115,13 @@ get_header(null, ['current' => 'Facilities']);
 </div>
 <?php endif; ?>
 </section>
+<?php endif; ?>
 
 <section id="access" class="on-gold" aria-labelledby="how" style="background: #EAAA00; color: #003057; margin-top: 64px">
 <div class="band wrap" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
 <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
 <h2 id="how" class="h2" style="<?= str_replace('color: #003057; ', '', $h2_0) ?>">How to work with us</h2>
-<a class="btn-navy" href="<?= $mailto('Inquiry: ' . $f['name']) ?>">Send an inquiry</a>
+<a class="btn-navy" href="<?= $cta['href'] ?>"><?= $e($cta['label']) ?></a>
 <a href="<?= esc_url(bur_url('partner')) ?>" style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; font-weight: 500; color: #003057; display: inline-flex; align-items: center; min-height: 44px">Funding and student help: Partner with BU</a>
 </div>
 <ol style="flex: 2 1 480px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 22px">
@@ -118,6 +139,8 @@ get_header(null, ['current' => 'Facilities']);
 <a href="<?= $mailto('Inquiry: ' . $f['name']) ?>" style="display: inline-flex; align-items: center; min-height: 44px"><?= $e($t['contact']['email']) ?></a>
 </div>
 <p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 17px; line-height: 1.5"><?= implode('<br>', array_map($e, $t['contact']['address'])) ?></p>
+<a href="https://www.brandonu.ca/campus-map/" target="_blank" rel="noopener" aria-label="<?= $a(bur_new_tab('Find it on the BU campus map')) ?>" style="font-family: Figtree, Calibri, sans-serif; font-size: 17px; display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start">Find it on the BU campus map</a>
+<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C"><?= $e($t['updated']) ?></p>
 </div>
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <section style="font-family: Figtree, Calibri, sans-serif; background: #F5F5F5; padding: 20px 24px" aria-labelledby="note">

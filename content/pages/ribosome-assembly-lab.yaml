@@ -3,10 +3,10 @@
 # Name and summary come from content/facilities.csv; services from content/services.csv.
 page: ribosome-assembly-lab
 
+type: research-lab
 department: Department of Chemistry
 facts:
   - { label: Where, value: Brodie Building }
-  - { label: Lead, value: Dr. Michael Charette }
   - { label: Part of, value: "Children's Hospital Research Institute of Manitoba" }
 
 about:
@@ -62,3 +62,5 @@ awaiting:
     - Instruments to list
     - Photos, and permission to name students
   note: Draft from public sources, Dec 14, 2026
+
+updated: Last updated Dec 14, 2026

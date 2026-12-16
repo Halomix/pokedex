@@ -36,6 +36,21 @@ function bur_lab_profiles(): array {
 		'gulliver-astronomical-observatory', 'ribosome-assembly-lab', 'lorne-watson-recital-hall'];
 }
 
+/** The kinds of space a facility page can be, as SPACE_TYPES in site/src/lib/page-schemas.ts. */
+function bur_space_types(): array {
+	return [
+		'research-lab' => ['label' => 'Research lab', 'services' => 'Services'],
+		'core-facility' => ['label' => 'Core facility', 'services' => 'Services'],
+		'teaching-lab' => ['label' => 'Teaching lab', 'services' => 'Training and bookings'],
+		'simulation-suite' => ['label' => 'Simulation suite', 'services' => 'Training and bookings'],
+		'studio' => ['label' => 'Studio', 'services' => 'Ways to use the studio'],
+		'performance-space' => ['label' => 'Performance space', 'services' => 'Bookings'],
+		'observatory' => ['label' => 'Observatory', 'services' => 'Visits and projects'],
+		'collection' => ['label' => 'Collection', 'services' => 'Visits'],
+		'field-station' => ['label' => 'Field station', 'services' => 'Services'],
+	];
+}
+
 /** URL for a route name, plus an optional query or #anchor. */
 function bur_url(string $route, string $rest = ''): string {
 	$routes = bur_routes();

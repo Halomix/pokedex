@@ -14,6 +14,8 @@ the people, and one clear way to ask.
 
 So this plan is about **refining and extending** that board, not starting over.
 
+**Update, Dec 16, 2026:** the site now has 10 facility pages, built in three different layouts. The [audit](facility-audit.md) covers them and replaces the board as the starting point.
+
 ## What's missing
 
 1. Only one layout. Facilities differ a lot: a core lab sells services, a recital hall hosts
@@ -28,7 +30,7 @@ So this plan is about **refining and extending** that board, not starting over.
 
 | Phase | Work | Output |
 |---|---|---|
-| **D1. Audit** | Review the current board against the researcher profile and [Brand guidelines](brand-guidelines.md). List what to keep, change and add. | A short change list |
+| **D1. Audit** ✅ [done Dec 16, 2026](facility-audit.md) | Review the current board against the researcher profile and [Brand guidelines](brand-guidelines.md). List what to keep, change and add. | A short change list |
 | **D2. Type variants** | Design how the page flexes for: core facility / research lab, teaching lab, studio, performance space, simulation suite, collection, observatory or field site. Test each with a real, confirmed example from our research (for instance the Micro-Analytical Facility, the Lorne Watson Recital Hall, the nursing skills lab, the Gulliver Astronomical Observatory). | One board per type, sharing one skeleton |
 | **D3. Photo direction** | Decide the hero photo (the space in use, people, 4:3), supporting shots, equipment shots and a branded fallback. This list also feeds the visit shot list in [Facilities plan](../planning/facilities.md) Phase B, so it should be settled before any photo shoots. | A one-page shot guide and a fallback design |
 | **D4. Cards** | Facility directory card (grid), equipment card and a simple equipment page. Use real display names from the inventory, never tags or costs. | Card boards |

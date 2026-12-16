@@ -13,6 +13,7 @@ Start with the [project plan](PLAN.md). It is the source of truth for scope, pri
 
 - [Brand guidelines](design/brand-guidelines.md): BU colour, typography, logo and photography standards.
 - [Facility design plan](design/facility-design-plan.md): design work, variants, cards and review phases.
+- [Facility pages audit](design/facility-audit.md): the built facility pages checked against the template (stage D1).
 - [Researcher profile template](design/researcher-profile-template.md): sections, content fields and photography for people.
 - [Facility profile template](design/facility-profile-template.md): sections, service details, access and contact information for spaces.
 

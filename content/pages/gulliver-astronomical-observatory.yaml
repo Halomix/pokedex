@@ -24,7 +24,6 @@ in_the_lab:
 equipment:
   intro: "From BU's public pages."
   items:
-    - { name: "16-inch Ritchey-Chrétien telescope", text: "Computerized reflector, installed 2009. Can be operated remotely and can image planets and galaxies." }
     - { name: Observatory dome, text: "Being replaced with an automated, weather-sealed, internet-connected dome." }
     - { name: Astronomy Lab computers, text: "Specialized software for processing the telescope's data." }
 

@@ -110,10 +110,12 @@ text on the Breast Cancer Lab page.
 2. **Done Dec 16, 2026: "Ask about this" links.** Each entry with a facility page goes to that page's
    email (prefilled subject "Inquiry: <item>"), or its booking form when it has no email (the Suite).
    The rest go to the Partner page (149 entries) until department office emails are collected.
-3. **Facility pages list equipment from `equipment.csv`.** Today each page types its own list
-   in its YAML, so they disagree. The nursing page shows 1 item, but `equipment.csv` has 6 for
-   nursing. The template says "Equipment here" should come from entries with that `facility`.
-   Respect the 9-item cap and link to the Equipment page for more.
+3. **Done Dec 16, 2026: facility pages list equipment from `equipment.csv`.** Each page shows its
+   entries there first, then the YAML `equipment.items`, which now hold only what the inventory lacks
+   (the dome, the acoustics, the teleprompter). At most 9; over that, a "See all N" link. Brand names
+   that were only in the YAML (Leco, Varian, Olympus, Conviron, TriCaster, Steinway, Baldwin) went with
+   the duplicates; add them to `make_model` once verified. The Geology lab still has its own list,
+   because `equipment.csv` puts those instruments under the Micro-Analytical Facility. Check with Nick.
 4. **Small cleanup.**
    - Move the Chemistry page (`facilities/chemistry-labs`, its own layout) onto the shared layout.
    - Delete the stray `people-preview-bolaji.png` at the repo root (nothing uses it).

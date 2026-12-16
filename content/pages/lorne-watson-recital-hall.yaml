@@ -25,7 +25,6 @@ in_the_lab:
 equipment:
   intro: "From the School of Music's pages."
   items:
-    - { name: Steinway and Baldwin grand pianos, text: "" }
     - { name: Adjustable acoustics, text: "Motorized stage canopy, reversible stage panels and motorized acoustic drapes." }
     - { name: Professional electronic lighting board, text: "Backstage." }
     - { name: Backstage monitor and phone links, text: "A TV monitor to watch the stage, and phone links to the Media Room and Green Room." }

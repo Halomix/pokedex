@@ -51,8 +51,6 @@ gallery:
 
 equipment:
   items:
-    - { name: TriCaster multi-camera production system }
-    - { name: PTZ (pan-tilt-zoom) cameras }
     - { name: Audio mixer }
     - { name: Teleprompter }
 

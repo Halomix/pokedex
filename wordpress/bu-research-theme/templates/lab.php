@@ -49,6 +49,13 @@ $pronouns = fn($p) => empty($p['page']) ? '' : (bur_page_text($p['page'])['prono
 $underway = $t['underway'] ?? [];
 $sources = $t['sources'] ?? [];
 $eq = $t['equipment'];
+// Equipment: this facility's entries in equipment.csv, then the page's own items (things not in the inventory),
+// at most 9 (facility-profile-template.md). Over that, the link to the Equipment page shows the full count.
+$inventory = array_values(array_filter(bur_entries('bur_equipment'), fn($x) => $x['facility'] === $lab));
+$multi_building = count(array_unique(array_column($inventory, 'building'))) > 1;
+$all_equipment = array_merge(array_map(fn($x) => ['name' => $x['name'], 'text' => $x['summary'], 'place' => $multi_building ? $x['building'] : ''], $inventory), $eq['items']);
+$equipment = array_slice($all_equipment, 0, 9);
+$equipment_link = ($eq['link'] ?? '') ?: (count($all_equipment) > 9 ? 'See all ' . count($all_equipment) : '');
 // Columns for a grid of n items, so none is left alone on a row: 4 items make 2 by 2.
 $cols = fn(int $n) => '--cols: ' . ($n === 4 ? 2 : max(1, min($n, 3)));
 $h2 = 'margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em';
@@ -171,16 +178,16 @@ get_header(null, ['current' => 'Facilities']);
 </section>
 <?php endif; ?>
 
-<?php if ($eq['items'] || !empty($eq['intro']) || !empty($eq['empty'])): ?>
+<?php if ($equipment || !empty($eq['intro']) || !empty($eq['empty'])): ?>
 <section id="equipment" class="band wrap" aria-labelledby="eq" style="<?= $band ?>">
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 40px">
 <h2 class="h2" id="eq" style="<?= $h2 ?>">Equipment</h2>
-<?php if (!empty($eq['link'])): ?><a href="<?= esc_url(bur_url('equipment')) ?>" style="<?= $ext ?>"><?= $e($eq['link']) ?></a><?php endif; ?>
+<?php if ($equipment_link): ?><a href="<?= esc_url(bur_url('equipment')) ?>" style="<?= $ext ?>"><?= $e($equipment_link) ?></a><?php endif; ?>
 </div>
 <?php if (!empty($eq['intro'])): ?><p style="margin: 0 0 20px; font-size: 19px; line-height: 1.5; max-width: 760px"><?= bur_inline($eq['intro']) ?></p><?php endif; ?>
-<?php if ($eq['items']): ?>
-<ul class="grid" style="margin: 0; padding: 0; list-style: none; gap: 0 40px; border-top: 1px solid #D4D4D4; <?= $cols(count($eq['items'])) ?>">
-<?php foreach ($eq['items'] as $x): ?><li style="padding: 14px 0; border-bottom: 1px solid #D4D4D4; min-width: 0"><span style="display: block; font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; color: #003057"><?= $e($x['name']) ?></span><?php if (!empty($x['place'])): ?><span style="display: block; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C"><?= $e($x['place']) ?></span><?php endif; ?><?php if (!empty($x['text'])): ?><span style="font-size: 16px; line-height: 1.45"><?= bur_inline($x['text']) ?></span><?php endif; ?></li><?php endforeach; ?>
+<?php if ($equipment): ?>
+<ul class="grid" style="margin: 0; padding: 0; list-style: none; gap: 0 40px; border-top: 1px solid #D4D4D4; <?= $cols(count($equipment)) ?>">
+<?php foreach ($equipment as $x): ?><li style="padding: 14px 0; border-bottom: 1px solid #D4D4D4; min-width: 0"><span style="display: block; font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; color: #003057"><?= $e($x['name']) ?></span><?php if (!empty($x['place'])): ?><span style="display: block; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C"><?= $e($x['place']) ?></span><?php endif; ?><?php if (!empty($x['text'])): ?><span style="font-size: 16px; line-height: 1.45"><?= bur_inline($x['text']) ?></span><?php endif; ?></li><?php endforeach; ?>
 </ul>
 <?php endif; ?>
 <?php if (!empty($eq['empty'])): ?>

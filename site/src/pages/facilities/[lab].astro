@@ -48,7 +48,14 @@ const people = await Promise.all(t.people.map(async p => {
   return { ...p, pronouns: d && 'pronouns' in d ? d.pronouns : undefined };
 }));
 const sv = t.services;
-const hasEquipment = t.equipment.items.length > 0 || !!t.equipment.intro || !!t.equipment.empty;
+// Equipment: this facility's entries in equipment.csv, then the page's own items (things not in the inventory),
+// at most 9 (facility-profile-template.md). Over that, the link to the Equipment page shows the full count.
+const inventory = inFileOrder(await getCollection('equipment', e => e.data.facility?.id === lab));
+const multiBuilding = new Set(inventory.map(e => e.building)).size > 1;
+const allEquipment = [...inventory.map(e => ({ name: e.name, text: e.summary, place: multiBuilding ? e.building : undefined })), ...t.equipment.items];
+const equipment = allEquipment.slice(0, 9);
+const equipmentLink = t.equipment.link ?? (allEquipment.length > 9 ? `See all ${allEquipment.length}` : undefined);
+const hasEquipment = equipment.length > 0 || !!t.equipment.intro || !!t.equipment.empty;
 const hasServices = services.length > 0 || sv.extra.length > 0 || !!sv.pending;
 const groups = sv.groups?.map(g => ({ ...g, items: services.filter(s => s.kind === g.kind) }));
 const serviceCount = services.length + sv.extra.length + (sv.pending ? 1 : 0);
@@ -173,12 +180,12 @@ const ext = 'font-family: Figtree, Calibri, sans-serif; font-size: 16px; display
 <section id="equipment" class="band wrap" aria-labelledby="eq" style={band}>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 40px">
 <h2 class="h2" id="eq" style={h2}>Equipment</h2>
-{t.equipment.link && <a href={pageUrl('equipment')} style={ext}>{t.equipment.link}</a>}
+{equipmentLink && <a href={pageUrl('equipment')} style={ext}>{equipmentLink}</a>}
 </div>
 {t.equipment.intro && <p style="margin: 0 0 20px; font-size: 19px; line-height: 1.5; max-width: 760px" set:html={inline(t.equipment.intro)} />}
-{t.equipment.items.length > 0 && (
-<ul class="grid" style={'margin: 0; padding: 0; list-style: none; gap: 0 40px; border-top: 1px solid #D4D4D4; ' + cols(t.equipment.items.length)}>
-{t.equipment.items.map(x => <li style="padding: 14px 0; border-bottom: 1px solid #D4D4D4; min-width: 0"><span style="display: block; font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; color: #003057">{x.name}</span>{x.place && <span style="display: block; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">{x.place}</span>}{x.text && <span style="font-size: 16px; line-height: 1.45" set:html={inline(x.text)} />}</li>)}
+{equipment.length > 0 && (
+<ul class="grid" style={'margin: 0; padding: 0; list-style: none; gap: 0 40px; border-top: 1px solid #D4D4D4; ' + cols(equipment.length)}>
+{equipment.map(x => <li style="padding: 14px 0; border-bottom: 1px solid #D4D4D4; min-width: 0"><span style="display: block; font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; color: #003057">{x.name}</span>{x.place && <span style="display: block; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">{x.place}</span>}{x.text && <span style="font-size: 16px; line-height: 1.45" set:html={inline(x.text)} />}</li>)}
 </ul>
 )}
 {t.equipment.empty && (

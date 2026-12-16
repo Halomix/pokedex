@@ -207,6 +207,7 @@ const labProfileShape = {
   featured: obj({ name: str, text: str, photo: photo.optional(), link: str }).optional(),
   equipment: obj({
     intro: str.optional(),
+    // Only what equipment.csv lacks: the page lists this facility's entries there first, then these.
     items: z.array(obj({ name: str, text: z.string().default(''), place: str.optional() })).max(9),
     link: str.optional(),         // a link to the Equipment page
     empty: obj({ heading: str, text: str, link: str }).optional(),

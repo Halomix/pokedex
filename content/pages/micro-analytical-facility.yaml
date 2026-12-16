@@ -38,15 +38,9 @@ featured:
   # Photo wanted: the JEOL scanning electron microscope.
 
 equipment:
-  link: See all 18 items
+  link: Search all campus equipment
   items:
-    - { name: Scanning electron microscope, place: SEM laboratory }
-    - { name: Energy-dispersive X-ray detector, place: SEM laboratory }
-    - { name: Portable mining analyzer (XRF), place: SEM laboratory }
-    - { name: Cathodoluminescence microscope, place: SEM laboratory }
-    - { name: Thin section preparation system, place: Lapidary laboratory }
-    - { name: Lapping and polishing machines, place: Lapidary laboratory }
-    - { name: Rigaku MiniFlex 6G X-ray diffractometer, place: Micro-Analytical Facility }
+    - { name: Energy-dispersive X-ray detector }
 
 people:
   - { name: Ayat Baig, role: Facility director, note: "Services, quotes and training" }

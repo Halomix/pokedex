@@ -7,8 +7,8 @@ page: laboratory-for-applied-research-in-resource-geology
 type: research-lab
 department: Department of Geology
 facts:
-  - { label: Where, value: Department of Geology (room to confirm) }
-  - { label: Works with, value: "Mining, minerals and petroleum companies, government, universities" }
+  - { label: Where, value: Department of Geology }
+  - { label: Works with, value: "Industry, government, universities" }
 
 about:
   - The Laboratory for Applied Research in Resource Geology, or LARRG, studies how mineral deposits form and how to find and develop them. In BU's words, it provides petrographic, chemical analytical and micro-imaging facilities and services for the minerals, mining and petroleum sectors, including applied research, exploration and development.

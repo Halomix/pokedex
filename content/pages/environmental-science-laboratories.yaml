@@ -6,7 +6,7 @@ page: environmental-science-laboratories
 type: core-facility
 department: Environmental Science
 facts:
-  - { label: Where, value: Room to confirm }
+  - { label: Where, value: Building to confirm }
   - { label: Suites, value: Analytical and microscopy }
 
 about:

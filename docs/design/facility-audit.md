@@ -112,3 +112,22 @@ the sidebar only for short pages.** Update the template to match at D8.
 1. Full-width bands for full pages and the sidebar only for short pages, as proposed above?
 2. Two button labels only, **Request a quote** and **Send an inquiry**?
 3. A campus map on facility pages: yes, or leave it out?
+
+## Design review (Dec 16, 2026)
+
+After D2, three reviewers checked the shared layout using the impeccable design skill: desktop design, phones and accessibility, and consistency with the rest of the site. There were 0 automatic accessibility (axe) violations on 6 pages at 3 widths. Ten fixes were applied:
+
+1. No empty photo box at the top: the text takes the full width until a photo arrives.
+2. With a photo, the top section has fixed column widths (text 1.35, photo 1).
+3. Grids pick their column count from the number of items, so none is left alone on a row (4 items make 2 by 2).
+4. The main title is 60px, as on the other facility pages and the people pages.
+5. The "To confirm" box has larger text and a gold edge.
+6. A single service shows as one row, without the grey band.
+7. "Photo to come" boxes are hidden from screen readers.
+8. Service and source links are 44px tall.
+9. "To confirm" and "Sources" are sub-headings (h3). People and Research are no longer one landmark named "People".
+10. The draft label is an outline, so the gold button is the only solid gold shape at the top.
+
+**Still needed before the three hand-built pages can move onto the shared layout:** a featured item block; services in groups with a fee-schedule link; photo galleries; "Access and costs" (hidden until filled); a "built with support" block; people with headshots and profile links; equipment rows that link to their own pages; a contact person who links to their profile. The hand-built pages also still use their own button labels and section names, and Micro-Analytical has three `href="#"` links.
+
+**Not done:** shared colour settings for the site's greys (#F5F5F5, #5C5C5C, #D4D4D4 are used instead of the brand's #ECECEC and #404040). That is a site-wide cleanup.

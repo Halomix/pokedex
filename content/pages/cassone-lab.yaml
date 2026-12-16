@@ -6,7 +6,7 @@ page: cassone-lab
 type: research-lab
 department: Department of Biology
 facts:
-  - { label: Where, value: Department of Biology (room to confirm) }
+  - { label: Where, value: Department of Biology }
   - { label: Works with, value: "Assiniboine College, growers and the crop sector" }
 
 about:

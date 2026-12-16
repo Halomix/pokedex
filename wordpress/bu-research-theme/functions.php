@@ -21,19 +21,17 @@ function bur_routes(): array {
 		'home' => '', 'people' => 'people/',
 		'nick-brown' => 'people/nick-brown/', 'mousumi-majumder' => 'people/mousumi-majumder/',
 		'equipment' => 'equipment/', 'facilities' => 'facilities/',
-		'micro-analytical-facility' => 'facilities/micro-analytical-facility/',
-		'breast-cancer-lab' => 'facilities/breast-cancer-lab/',
 		'chemistry-labs' => 'facilities/chemistry-labs/',
-		'knowledge-mobilization-suite' => 'facilities/knowledge-mobilization-suite/',
 		'services' => 'services/', 'projects' => 'projects/',
 		'what-were-you-wearing' => 'projects/what-were-you-wearing/', 'partner' => 'partner/',
 	] + array_combine(bur_lab_profiles(), array_map(fn($l) => "facilities/$l/", bur_lab_profiles()));
 }
 
-/** The draft lab profiles that share templates/lab.php, as LAB_PROFILES in site/src/lib/page-schemas.ts. */
+/** The facility pages that share templates/lab.php, as LAB_PROFILES in site/src/lib/page-schemas.ts. */
 function bur_lab_profiles(): array {
 	return ['laboratory-for-applied-research-in-resource-geology', 'cassone-lab', 'environmental-science-laboratories',
-		'gulliver-astronomical-observatory', 'ribosome-assembly-lab', 'lorne-watson-recital-hall'];
+		'gulliver-astronomical-observatory', 'ribosome-assembly-lab', 'lorne-watson-recital-hall',
+		'micro-analytical-facility', 'breast-cancer-lab', 'knowledge-mobilization-suite'];
 }
 
 /** The kinds of space a facility page can be, as SPACE_TYPES in site/src/lib/page-schemas.ts. */
@@ -43,7 +41,7 @@ function bur_space_types(): array {
 		'core-facility' => ['label' => 'Core facility', 'services' => 'Services'],
 		'teaching-lab' => ['label' => 'Teaching lab', 'services' => 'Training and bookings'],
 		'simulation-suite' => ['label' => 'Simulation suite', 'services' => 'Training and bookings'],
-		'studio' => ['label' => 'Studio', 'services' => 'Ways to use the studio'],
+		'studio' => ['label' => 'Studio', 'services' => 'Bookings'],
 		'performance-space' => ['label' => 'Performance space', 'services' => 'Bookings'],
 		'observatory' => ['label' => 'Observatory', 'services' => 'Visits and projects'],
 		'collection' => ['label' => 'Collection', 'services' => 'Visits'],

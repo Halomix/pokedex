@@ -1,29 +1,28 @@
-# Knowledge Mobilization Suite (/facilities/knowledge-mobilization-suite/).
-# Its name comes from content/records.csv (row kms).
+# Knowledge Mobilization Suite (/facilities/knowledge-mobilization-suite/). Uses the shared facility layout.
+# Its name and photo come from content/facilities.csv; its bookings, and the "Request a quote" form
+# (quote_url), from content/services.csv.
 # Formatting inside text: *italic* and **bold** only.
 page: knowledge-mobilization-suite
+type: studio
+draft: false
 
-breadcrumb: [Facilities, Education Building, Knowledge Mobilization Suite]
 department: Research & Graduate Studies
 lead: A studio for sharing research beyond campus, through video, audio and live broadcast.
-buttons: { primary: Request a quote, secondary: See ways to use it }
-# Nick's booking form (Microsoft Forms). Both "Request a quote" buttons open it.
-quote_url: https://forms.cloud.microsoft/pages/responsepage.aspx?id=CIemAmMP2068baxj8PlSY5fQf3939ABDgXCk6Xo5N6NUN05OWDNIVFdEWkg2Q1lDR08zUEYxWU9WSC4u&origin=lprLink&route=shorturl
 facts:
   - { label: Where, value: Education Building }
   - { label: Open, value: "Weekdays, by booking" }
-  - { label: Run by, value: Nick Brown }
 hero_photo:
   file: suite-podcast-set.jpg
   alt: "The podcast set: a blue armchair and sofa with boom microphones, under the Brandon University crest"
 
 about:
-  lead: The Knowledge Mobilization Suite helps Brandon University researchers reach the general public. It is a working studio with lights, several cameras, a control room and an editing station.
-  text: "Nick Brown, BU's Knowledge Mobilization Officer, manages the suite and can produce the whole session for you: setup, filming, live mixing and editing. You can also book the space and bring your own team."
+  - The Knowledge Mobilization Suite helps Brandon University researchers reach the general public. It is a working studio with lights, several cameras, a control room and an editing station.
+  - "Nick Brown, BU's Knowledge Mobilization Officer, manages the suite and can produce the whole session for you: setup, filming, live mixing and editing. You can also book the space and bring your own team."
 
-ways:
+in_the_lab:
   intro: The room changes to fit the work. These are setups it has already been used for.
-  list:
+  numbered: false
+  steps:
     - title: Podcast
       text: A sofa and chair set under the BU crest, with boom microphones and headphones for each guest.
       photo: { file: suite-podcast-recording.jpg, alt: "Two people recording a podcast in headphones, seated in front of the Brandon University crest" }
@@ -44,23 +43,27 @@ ways:
       photo: { file: suite-live-music.jpg, alt: "A jazz quartet with drums, double bass and guitar performing in the studio" }
 
 gallery:
-  - { file: suite-podcast-group.jpg, alt: Four podcast guests seated on blue sofas under the BU crest, caption: Guests on the podcast set }
-  - { file: suite-control-room.jpg, alt: A producer in headphones at the audio mixer and video switcher, caption: Producing a session from the control room }
-  - { file: kms-control-desk.jpg, alt: "Control desk with the TriCaster control surface, camera controller and audio mixer", caption: The control desk }
+  heading: Made in the suite
+  photos:
+    - { file: suite-podcast-group.jpg, alt: Four podcast guests seated on blue sofas under the BU crest, caption: Guests on the podcast set }
+    - { file: suite-control-room.jpg, alt: A producer in headphones at the audio mixer and video switcher, caption: Producing a session from the control room }
+    - { file: kms-control-desk.jpg, alt: "Control desk with the TriCaster control surface, camera controller and audio mixer", caption: The control desk }
 
 equipment:
-  - TriCaster multi-camera production system
-  - PTZ (pan-tilt-zoom) cameras
-  - Audio mixer
-  - Teleprompter
+  items:
+    - { name: TriCaster multi-camera production system }
+    - { name: PTZ (pan-tilt-zoom) cameras }
+    - { name: Audio mixer }
+    - { name: Teleprompter }
+
+people:
+  - { name: Nick Brown, role: Knowledge Mobilization Officer, page: nick-brown }
 
 how_to:
-  heading: How to book the suite
-  button: Request a quote
-  steps:
-    - Tell us what you want to make and which setup fits.
-    - Say how long you need the space and how much help you would like.
-    - Pick a weekday time. Evenings and weekends are not available.
+  - Tell us what you want to make and which setup fits.
+  - Say how long you need the space and how much help you would like.
+  - Pick a weekday time. Evenings and weekends are not available.
+partner_link: false
 
 contact:
   name: Nick Brown

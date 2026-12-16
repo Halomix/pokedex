@@ -8,6 +8,11 @@ defined('ABSPATH') || exit;
 
 $t = get_query_var('bur_text');
 $f = $t['form'];
+// Once Settings > General has an address, the form sends (inc/inquiry.php); until then it is the prototype.
+$live = bur_inquiry_to() !== '';
+$sent = $live && isset($_GET['sent']);
+$failed = $live && isset($_GET['not_sent']);
+$done = $live ? $f['live'] : $f;
 $e = fn($s) => esc_html((string) $s);
 $a = fn($s) => esc_attr((string) $s);
 $to = fn($x) => str_starts_with($x, '#') ? esc_attr($x) : esc_url(bur_url($x));
@@ -16,6 +21,7 @@ $out = fn($l) => '<a href="' . esc_url($l['url']) . '" target="_blank" rel="noop
 $nav = $t['funding']['navigator'];
 
 set_query_var('bur_title', $t['title']);
+set_query_var('bur_description', $t['lead']);
 get_header(null, ['current' => 'Partner with BU', 'braid' => false]);
 ?>
 <section class="on-navy pt" style="background:#003057;color:#FFFFFF">
@@ -50,21 +56,22 @@ get_header(null, ['current' => 'Partner with BU', 'braid' => false]);
 <div class="tbc"><b><?= $e($t['describe']['talk_first']) ?></b><?= $e($t['describe']['contact']) ?></div>
 </div>
 <div class="pt-formcol">
-<div id="pt-summary" class="pt-summary" tabindex="-1" hidden><h3><?= $e($f['error_title']) ?></h3><ul id="pt-summary-l"></ul></div>
-<form id="pt-form" class="pt-form" novalidate aria-labelledby="describe">
+<div id="pt-summary" class="pt-summary" tabindex="-1"<?= $failed ? '' : ' hidden' ?>><h3><?= $e($f['error_title']) ?></h3><ul id="pt-summary-l"><?php if ($failed): ?><li><?= $e($f['live']['failed']) ?></li><?php endif; ?></ul></div>
+<form id="pt-form" class="pt-form" novalidate aria-labelledby="describe"<?php if ($live): ?> method="post" action="<?= esc_url(admin_url('admin-post.php')) ?>" data-send data-done-title="<?= $a($f['live']['done_title']) ?>" data-failed="<?= $a($f['live']['failed']) ?>"<?php endif; ?><?= $sent ? ' hidden' : '' ?>>
+<?php if ($live): ?><input type="hidden" name="action" value="bur_inquiry"><div class="pt-hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div><?php endif; ?>
 <p class="pt-hint" style="font-size:16px"><?= $e($f['required_note']) ?></p>
 <div class="pt-field" data-for="f-name"><label for="f-name"><?= $e($f['name']) ?> <span class="pt-req">(required)</span></label><input id="f-name" name="name" type="text" autocomplete="name" aria-describedby="e-f-name" aria-required="true"><p class="pt-err" id="e-f-name" hidden></p></div>
 <div class="pt-field" data-for="f-org"><label for="f-org"><?= $e($f['org']) ?> <span class="pt-req">(optional)</span></label><input id="f-org" name="org" type="text" autocomplete="organization"><p class="pt-err" id="e-f-org" hidden></p></div>
 <div class="pt-field" data-for="f-email"><label for="f-email"><?= $e($f['email']) ?> <span class="pt-req">(required)</span></label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-f-email" aria-required="true"><p class="pt-err" id="e-f-email" hidden></p></div>
 <div class="pt-field" data-for="f-what"><label for="f-what"><?= $e($f['what']) ?> <span class="pt-req">(required)</span></label><p class="pt-hint" id="h-f-what"><?= $e($f['what_hint']) ?></p><textarea id="f-what" name="what" rows="6" aria-describedby="h-f-what e-f-what" aria-required="true"></textarea><p class="pt-err" id="e-f-what" hidden></p></div>
 <fieldset class="pt-field pt-fs"><legend><?= $e($f['help']) ?> <span class="pt-req">(optional, choose any)</span></legend>
-<div class="pt-checks"><?php foreach ($f['help_options'] as $o): ?><label class="pt-check"><input type="checkbox" name="help" value="<?= $a($o['value']) ?>"><?= $e($o['label']) ?></label><?php endforeach; ?></div></fieldset>
+<div class="pt-checks"><?php foreach ($f['help_options'] as $o): ?><label class="pt-check"><input type="checkbox" name="help[]" value="<?= $a($o['value']) ?>"><?= $e($o['label']) ?></label><?php endforeach; ?></div></fieldset>
 <div class="pt-field" data-for="f-when"><label for="f-when"><?= $e($f['when']) ?> <span class="pt-req">(optional)</span></label><select id="f-when" name="when"><option value=""><?= $e($f['when_placeholder']) ?></option><?php foreach ($f['when_options'] as $o): ?><option><?= $e($o) ?></option><?php endforeach; ?></select><p class="pt-err" id="e-f-when" hidden></p></div>
-<div class="pt-actions"><button type="submit" class="pt-btn pt-btn-navy"><?= $e($f['submit']) ?></button><p class="pt-note-proto"><?= $e($f['prototype_note']) ?></p></div>
+<div class="pt-actions"><button type="submit" class="pt-btn pt-btn-navy"><?= $e($f['submit']) ?></button><p class="pt-note-proto"><?= $e($live ? $f['live']['note'] : $f['prototype_note']) ?></p></div>
 </form>
-<div id="pt-done" class="pt-done" tabindex="-1" hidden>
-<h3 id="pt-done-h" tabindex="-1"><?= $e($f['done_title']) ?></h3>
-<p><?= bur_inline($f['done_text']) ?></p>
+<div id="pt-done" class="pt-done" tabindex="-1"<?= $sent ? '' : ' hidden' ?>>
+<h3 id="pt-done-h" tabindex="-1"><?= $e($done['done_title']) ?></h3>
+<p><?= bur_inline($done['done_text']) ?></p>
 <div class="pt-actions"><button type="button" class="pt-btn pt-btn-line" id="pt-edit"><?= $e($f['edit']) ?></button><button type="button" class="pt-btn pt-btn-line" id="pt-reset"><?= $e($f['reset']) ?></button></div>
 </div>
 </div>

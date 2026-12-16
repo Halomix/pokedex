@@ -12,6 +12,7 @@ defined('ABSPATH') || exit;
 require __DIR__ . '/vendor/autoload.php';
 require __DIR__ . '/inc/bu-people.php';
 require __DIR__ . '/inc/people.php';
+require __DIR__ . '/inc/inquiry.php';
 
 use Symfony\Component\Yaml\Yaml;
 
@@ -21,19 +22,32 @@ function bur_routes(): array {
 		'home' => '', 'people' => 'people/',
 		'nick-brown' => 'people/nick-brown/', 'mousumi-majumder' => 'people/mousumi-majumder/',
 		'equipment' => 'equipment/', 'facilities' => 'facilities/',
-		'micro-analytical-facility' => 'facilities/micro-analytical-facility/',
-		'breast-cancer-lab' => 'facilities/breast-cancer-lab/',
-		'chemistry-labs' => 'facilities/chemistry-labs/',
-		'knowledge-mobilization-suite' => 'facilities/knowledge-mobilization-suite/',
 		'services' => 'services/', 'projects' => 'projects/',
 		'what-were-you-wearing' => 'projects/what-were-you-wearing/', 'partner' => 'partner/',
 	] + array_combine(bur_lab_profiles(), array_map(fn($l) => "facilities/$l/", bur_lab_profiles()));
 }
 
-/** The draft lab profiles that share templates/lab.php, as LAB_PROFILES in site/src/lib/page-schemas.ts. */
+/** The facility pages that share templates/lab.php, as LAB_PROFILES in site/src/lib/page-schemas.ts. */
 function bur_lab_profiles(): array {
 	return ['laboratory-for-applied-research-in-resource-geology', 'cassone-lab', 'environmental-science-laboratories',
-		'gulliver-astronomical-observatory', 'ribosome-assembly-lab', 'lorne-watson-recital-hall'];
+		'gulliver-astronomical-observatory', 'ribosome-assembly-lab', 'lorne-watson-recital-hall',
+		'micro-analytical-facility', 'breast-cancer-lab', 'knowledge-mobilization-suite',
+		'nursing-skills-and-simulation-lab', 'chemistry-labs'];
+}
+
+/** The kinds of space a facility page can be, as SPACE_TYPES in site/src/lib/page-schemas.ts. */
+function bur_space_types(): array {
+	return [
+		'research-lab' => ['label' => 'Research lab', 'services' => 'Services'],
+		'core-facility' => ['label' => 'Core facility', 'services' => 'Services'],
+		'teaching-lab' => ['label' => 'Teaching lab', 'services' => 'Training and bookings'],
+		'simulation-suite' => ['label' => 'Simulation suite', 'services' => 'Training and bookings'],
+		'studio' => ['label' => 'Studio', 'services' => 'Bookings'],
+		'performance-space' => ['label' => 'Performance space', 'services' => 'Bookings'],
+		'observatory' => ['label' => 'Observatory', 'services' => 'Visits and projects'],
+		'collection' => ['label' => 'Collection', 'services' => 'Visits'],
+		'field-station' => ['label' => 'Field station', 'services' => 'Services'],
+	];
 }
 
 /** URL for a route name, plus an optional query or #anchor. */
@@ -288,6 +302,7 @@ add_action('wp_enqueue_scripts', function () {
 	if (($page = get_query_var('bur_profile')) && ($name = bur_profile_template($page))) wp_enqueue_style('bur-profile', bur_asset("$name.css"), ['bur-base'], $v);
 	if (in_array($view = get_query_var('bur_view'), ['facilities', 'equipment', 'services'], true)) wp_enqueue_style("bur-$view", bur_asset("$view.css"), ['bur-base'], $v);
 	if (get_query_var('bur_view') === 'services') wp_enqueue_script_module('bur-services', bur_asset('services-directory.js'), [], $v);
+	if (get_query_var('bur_view') === 'equipment') wp_enqueue_script_module('bur-equipment', bur_asset('equipment.js'), [], $v);
 	if (get_query_var('bur_service')) wp_enqueue_style('bur-service', bur_asset('service.css'), ['bur-base'], $v);
 	if (bur_is_home()) {
 		wp_enqueue_style('bur-home', bur_asset('home.css'), ['bur-base'], $v);
@@ -304,13 +319,47 @@ add_action('wp_enqueue_scripts', function () {
 	foreach (['wp-block-library', 'global-styles', 'classic-theme-styles'] as $h) wp_dequeue_style($h);
 }, 20);
 
+const BUR_SITE = 'Brandon University Research';
+
+/** Link previews and search snippet, as in site/src/layouts/Base.astro. Templates set bur_description and bur_image. */
+add_action('wp_head', function () {
+	$title = get_query_var('bur_title');
+	$desc = str_replace('*', '', get_query_var('bur_description') ?: 'Find the people, equipment and spaces behind research at BU, and get in touch with them directly.');
+	$url = home_url(user_trailingslashit($GLOBALS['wp']->request ?? ''));
+	$image = ($file = get_query_var('bur_image')) ? bur_photo($file) : bur_asset('img/share.jpg');
+	$meta = ['og:type' => 'website', 'og:site_name' => BUR_SITE, 'og:title' => !$title || $title === 'Home' ? BUR_SITE : $title,
+		'og:description' => $desc, 'og:url' => $url, 'og:image' => $image];
+	echo '<meta name="description" content="' . esc_attr($desc) . "\">\n";
+	echo '<link rel="canonical" href="' . esc_url($url) . "\">\n";
+	foreach ($meta as $k => $v) echo '<meta property="' . $k . '" content="' . esc_attr($v) . "\">\n";
+	echo "<meta name=\"twitter:card\" content=\"summary_large_image\">\n";
+}, 1);
+remove_action('wp_head', 'rel_canonical');
+
+// The sitemap (wp-sitemap.xml) lists the site's pages, as site/scripts/sitemap.mjs does for Astro. WordPress's own
+// lists (posts, categories, users) are left out: they aren't the site, and the users list would show login names.
+add_filter('wp_sitemaps_add_provider', fn($provider, $name) => $name === 'research' ? $provider : false, 10, 2);
+add_action('init', function () {
+	wp_register_sitemap_provider('research', new class extends WP_Sitemaps_Provider {
+		public function __construct() { $this->name = 'research'; $this->object_type = 'research'; }
+		public function get_max_num_pages($subtype = '') { return 1; }
+		public function get_url_list($page, $subtype = '') {
+			$urls = array_map(fn($r) => bur_url($r), array_keys(bur_routes()));
+			foreach (bur_entries('bur_service') as $s) $urls[] = bur_url('services', $s['id'] . '/');
+			sort($urls);
+			return array_map(fn($u) => ['loc' => $u], $urls);
+		}
+	});
+});
+
 // The prototype is not for search engines yet.
 add_filter('wp_robots', fn($robots) => ['noindex' => true, 'nofollow' => true]);
 add_theme_support('title-tag');
 add_filter('document_title_parts', function ($parts) {
 	// A template sets its page's title with set_query_var('bur_title', …) before get_header().
 	if ($title = get_query_var('bur_title')) $parts = ['title' => $title];
-	$parts['site'] = 'Research';
+	if ($title === 'Home') return ['title' => BUR_SITE];
+	$parts['site'] = BUR_SITE;
 	unset($parts['tagline']);
 	return $parts;
 });

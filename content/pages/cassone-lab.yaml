@@ -3,10 +3,10 @@
 # Name and summary come from content/facilities.csv; services from content/services.csv.
 page: cassone-lab
 
+type: research-lab
 department: Department of Biology
 facts:
-  - { label: Where, value: Department of Biology (room to confirm) }
-  - { label: Lead, value: Dr. Bryan Cassone }
+  - { label: Where, value: Department of Biology }
   - { label: Works with, value: "Assiniboine College, growers and the crop sector" }
 
 about:
@@ -59,3 +59,5 @@ awaiting:
     - Other projects to feature, and a lab website
     - Photos
   note: Draft from public sources, Dec 14, 2026
+
+updated: Last updated Dec 14, 2026

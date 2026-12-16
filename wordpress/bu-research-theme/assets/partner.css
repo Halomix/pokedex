@@ -73,4 +73,5 @@
 .pt-done h3{font-size:26px}
 .pt-formcol .pt-btn{justify-content:center;width:100%}
 }
-
+/* The spam trap (inc/inquiry.php): off screen, so people never see or fill it. */
+.pt-hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}

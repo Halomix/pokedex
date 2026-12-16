@@ -82,93 +82,12 @@ const mousumiMajumder = obj({
 
 const labeled = obj({ label: str, value: str });
 
-const breastCancerLab = obj({
-  page: z.literal('breast-cancer-lab'),
-  breadcrumb: strs,
-  department: str,
-  buttons: obj({ primary: str, secondary: str }),
-  facts: z.array(labeled),
-  hero_photo: photo,
-  about: obj({ lead: str, text: str }),
-  in_the_lab: obj({ photo, intro: str, steps: z.array(obj({ title: str, text: str })), note: str }),
-  working_with: obj({
-    intro: str,
-    collaboration: obj({ title: str, intro: str, items: z.array(named) }),
-    training: obj({ title: str, intro: str, items: z.array(named) }),
-    services: obj({ title: str, heading: str, text: str }),
-  }),
-  equipment: obj({ heading: str, text: str, link: str }),
-  people: obj({
-    lead: obj({ page: route, name: str, role: str, note: str, photo: file }),
-    others: z.array(obj({ name: str, role: str, note: str })),
-    rest: str,
-    group_photo: photo,
-  }),
-  underway: z.array(obj({ kind: str, title: str, text: str })),
-  support: obj({ photo, heading: str, text: strs, link }),
-  how_to: obj({ heading: str, button: str, partner_link: str, steps: strs }),
-  contact: obj({ name: str, role: str, address: strs, website: obj({ label: str, aria: str }) }),
-  awaiting,
-});
 
 /** Grey placeholder box text, e.g. "Photo: the SEM", until a real photo arrives. */
 const placeholder = str;
-// The service names and descriptions come from content/services.csv.
-const offerGroup = obj({ title: str, intro: str });
 
-const microAnalyticalFacility = obj({
-  page: z.literal('micro-analytical-facility'),
-  breadcrumb: strs,
-  department: str,
-  buttons: obj({ primary: str, secondary: str }),
-  facts: z.array(labeled),
-  hero_photo: placeholder,
-  about: obj({ lead: str, text: str }),
-  labs: z.array(obj({ title: str, text: str, photo: placeholder })),
-  services: obj({ intro: str, fee_schedule: link, how_link: str, paid: offerGroup, collaboration: offerGroup }),
-  instrument: obj({ name: str, text: str, photo: placeholder, link: str }),
-  people: obj({ lead: obj({ name: str, role: str, note: str }), rest: str }),
-  research: str,
-  equipment: obj({ link: str, items: z.array(obj({ name: str, place: str })) }),
-  how_to: obj({ heading: str, button: str, partner_link: str, steps: strs }),
-  contact: obj({ name: str, role: str, address: strs, map: placeholder }),
-  updated: str,
-});
 
-const chemistryLabs = obj({
-  page: z.literal('chemistry-labs'),
-  breadcrumb: strs,
-  kind: str,
-  department: str,
-  lead: str,
-  facts: z.array(labeled),
-  button: str,
-  about: str,
-  equipment: z.array(obj({ name: str, text: str, make: str })),
-  coming_soon: obj({ text: str, link: str }),
-  ask: obj({ heading: str, text: str, button: str }),
-  find_it: obj({ heading: str, text: str }),
-  nearby: obj({ heading: str, list: z.array(obj({ name: str, facility: route.optional() })) }),
-  updated: str,
-});
 
-const knowledgeMobilizationSuite = obj({
-  page: z.literal('knowledge-mobilization-suite'),
-  breadcrumb: strs,
-  department: str,
-  lead: str,
-  buttons: obj({ primary: str, secondary: str }),
-  quote_url: url,
-  facts: z.array(labeled),
-  hero_photo: photo,
-  about: obj({ lead: str, text: str }),
-  ways: obj({ intro: str, list: z.array(obj({ title: str, text: str, photo })) }),
-  gallery: z.array(photo),
-  equipment: strs,
-  how_to: obj({ heading: str, button: str, steps: strs }),
-  contact: obj({ name: str, person: route, role: str, address: strs, photo: file }),
-  updated: str,
-});
 
 const whatWereYouWearing = obj({
   page: z.literal('what-were-you-wearing'),
@@ -210,6 +129,8 @@ const partner = obj({
     help: str, help_options: z.array(obj({ value: z.string().regex(/^[a-z]+$/), label: str })),
     when: str, when_placeholder: str, when_options: strs,
     submit: str, prototype_note: str, done_title: str, done_text: str, edit: str, reset: str,
+    // The WordPress form once it sends (wordpress/bu-research-theme/inc/inquiry.php).
+    live: obj({ note: str, done_title: str, done_text: str, failed: str }),
   }),
   funding: obj({
     intro: str,
@@ -224,24 +145,83 @@ const partner = obj({
 export const LAB_PROFILES = [
   'laboratory-for-applied-research-in-resource-geology', 'cassone-lab', 'environmental-science-laboratories',
   'gulliver-astronomical-observatory', 'ribosome-assembly-lab', 'lorne-watson-recital-hall',
+  'micro-analytical-facility', 'breast-cancer-lab', 'knowledge-mobilization-suite',
+  'nursing-skills-and-simulation-lab', 'chemistry-labs',
 ] as const;
+// The kinds of space a facility page can be (docs/design/facility-profile-template.md). `services` names the
+// services section, so a hall says "Bookings" and a lab "Services". Mirrored in bur_space_types() in the WordPress theme.
+export const SPACE_TYPES = {
+  'research-lab': { label: 'Research lab', services: 'Services' },
+  'core-facility': { label: 'Core facility', services: 'Services' },
+  'teaching-lab': { label: 'Teaching lab', services: 'Training and bookings' },
+  'simulation-suite': { label: 'Simulation suite', services: 'Training and bookings' },
+  studio: { label: 'Studio', services: 'Bookings' },
+  'performance-space': { label: 'Performance space', services: 'Bookings' },
+  observatory: { label: 'Observatory', services: 'Visits and projects' },
+  collection: { label: 'Collection', services: 'Visits' },
+  'field-station': { label: 'Field station', services: 'Services' },
+} as const;
 const labProfileShape = {
+  type: z.enum(Object.keys(SPACE_TYPES) as [keyof typeof SPACE_TYPES]),
+  // A row id in records.csv. When set, the hero line, the contact's email and website, and "Access and costs" come from it.
+  record: str.optional(),
+  // Draft pages show the draft label and say services are still to be confirmed.
+  draft: z.boolean().default(true),
   department: str,
-  facts: z.array(labeled),
-  about: strs,
-  in_the_lab: obj({ intro: str, steps: z.array(obj({ title: str, text: str })) }),
-  equipment: obj({ intro: str, items: z.array(obj({ name: str, text: z.string().default('') })) }),
-  people: z.array(obj({ name: str, role: str })),
-  underway: z.array(obj({ kind: str, title: str, text: str })).default([]),
+  lead: str.optional(),           // the hero line, when neither records.csv nor facilities.csv has the right one
+  hero_photo: photo.optional(),   // otherwise the facility's photo in facilities.csv
+  // Where, then at most one fact for this kind of space. "Outside access" comes from the services.
+  facts: z.array(labeled).min(1).max(2).refine(f => f[0].label === 'Where', 'the first fact must be Where'),
+  // Page rules (docs/design/facility-profile-template.md): each list has a cap, so no section needs a
+  // "Show all" control. Over the cap, trim it or move the long list to the Equipment page.
+  about: strs.max(3),
+  in_the_lab: obj({
+    intro: str.optional(),
+    numbered: z.boolean().default(true),
+    photo: photo.optional(),      // one photo beside the steps
+    steps: z.array(obj({ title: str, text: str, photo: photo.optional() })).min(1).max(6),
+    note: str.optional(),
+  }),
+  // The services come from services.csv. These only add words around them.
+  services: obj({
+    intro: str.optional(),
+    link: link.optional(),        // e.g. the fee schedule
+    groups: z.array(obj({ kind: z.enum(['Paid service', 'Collaboration', 'Booking']), title: str, intro: str })).optional(),
+    extra: z.array(obj({ title: str, intro: str, items: z.array(named) })).default([]),
+    pending: obj({ title: str, heading: str, text: str }).optional(),
+  }).default({ extra: [] }),
+  featured: obj({ name: str, text: str, photo: photo.optional(), link: str }).optional(),
+  equipment: obj({
+    intro: str.optional(),
+    // Only what equipment.csv lacks: the page lists this facility's entries there first, then these.
+    items: z.array(obj({ name: str, text: z.string().default(''), place: str.optional() })).max(9),
+    link: str.optional(),         // a link to the Equipment page
+    empty: obj({ heading: str, text: str, link: str }).optional(),
+  }),
+  people: z.array(obj({ name: str, role: str, note: str.optional(), page: route.optional(), photo: file.optional() })).max(8).default([]),
+  people_note: str.optional(),
+  group_photo: photo.optional(),
+  underway: z.array(obj({ kind: str, title: str, text: str })).max(4).default([]),
+  gallery: obj({ heading: str, photos: z.array(photo) }).optional(),
+  support: obj({ photo, heading: str, text: strs, link }).optional(),
   how_to: strs,
-  contact: obj({ name: str, role: str, email: z.email(), address: strs }),
-  sources: z.array(link),
-  awaiting,
+  partner_link: z.boolean().default(true),
+  contact: obj({
+    name: str, role: str,
+    email: z.email().optional(),  // otherwise the record's email
+    person: route.optional(),     // links the name to their profile
+    address: strs,
+    website: obj({ label: str, aria: str }).optional(), // the record's website
+    photo: file.optional(),
+  }),
+  sources: z.array(link).default([]),
+  awaiting: obj({ title: str, items: strs.max(6), note: str }).optional(),
+  updated: str,
 };
 const labProfiles = LAB_PROFILES.map(id => obj({ page: z.literal(id), ...labProfileShape }));
 
 export const pageSchema = z.discriminatedUnion('page', [
-  nickBrown, mousumiMajumder, breastCancerLab, microAnalyticalFacility, chemistryLabs, knowledgeMobilizationSuite,
+  nickBrown, mousumiMajumder,
   whatWereYouWearing, partner, ...labProfiles,
 ]);
 export type PageText = z.infer<typeof pageSchema>;

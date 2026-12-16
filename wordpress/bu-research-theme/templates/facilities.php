@@ -19,12 +19,14 @@ $e = fn($s) => esc_html((string) $s);
 $a = fn($s) => esc_attr((string) $s);
 $link = fn($f) => $f['page'] ? esc_url(bur_url($f['page'])) : '#';
 
+$lead = 'Labs, studios and spaces at Brandon University where you can get research done, book time or visit.';
 set_query_var('bur_title', 'Facilities');
+set_query_var('bur_description', $lead);
 get_header(null, ['current' => 'Facilities']);
 ?>
 <section class="wrap hero-sec" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
 <h1 class="h1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em; color: #003057">Facilities</h1>
-<p class="lead" style="margin: 0; font-size: 24px; line-height: 1.4; max-width: 680px">Labs, studios and spaces at Brandon University where you can get research done, book time or visit.</p>
+<p class="lead" style="margin: 0; font-size: 24px; line-height: 1.4; max-width: 680px"><?= esc_html($lead) ?></p>
 <form role="search" style="display: flex; flex-direction: column; gap: 8px; max-width: 720px; margin-top: 4px; font-family: Figtree, Calibri, sans-serif">
 <label for="fac-search" style="font-size: 16px; font-weight: 600; color: #003057">Search facilities</label>
 <div class="search-row" style="display: flex; gap: 8px">
@@ -45,7 +47,7 @@ get_header(null, ['current' => 'Facilities']);
 <?php foreach ($profiles as $f): $wide = (bool) $f['wide']; ?>
 <a class="<?= $wide ? 'fac wide' : 'fac' ?>" href="<?= $link($f) ?>" style="display: flex; flex-direction: column; gap: 14px; text-decoration: none; color: #404040; min-width: 0">
 <?php if ($f['photo']): ?><img class="ph" src="<?= esc_url(bur_photo($f['photo'])) ?>" alt="<?= $a($f['photo_alt']) ?>" style="display: block; width: 100%; object-fit: cover; background: #11426E">
-<?php else: ?><div class="ph" data-picture-slot="" style="width: 100%; background: #11426E; color: #C9D3DF; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px"><?= $e($f['photo_note'] ?: 'Photo') ?></div>
+<?php else: ?><div class="ph" data-picture-slot="" aria-hidden="true" style="width: 100%; background: #003057; position: relative; overflow: hidden"><img src="<?= esc_url(bur_asset('img/chevron.png')) ?>" alt="" style="position: absolute; left: 0; bottom: 0; height: 40%; width: auto"></div>
 <?php endif; ?>
 <span class="fac-t" style="font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: <?= $wide ? 'clamp(26px, 3vw, 34px)' : 'clamp(23px, 2.4vw, 26px)' ?>; line-height: 1.3; color: #003057; margin-top: 2px"><?= $e($f['name']) ?></span>
 <span style="font-size: 19px; line-height: 1.4; max-width: <?= $wide ? 52 : 36 ?>ch"><?= $e($f['summary']) ?></span>

@@ -14,7 +14,7 @@ const projects = new Map((await getCollection('projects')).map(p => [p.id, p.dat
 const media = r.media_formats.split(';').map(x => x.trim()).filter(Boolean);
 const crumbs = t.breadcrumb.slice(0, -1), here = t.breadcrumb.at(-1);
 ---
-<Base title={r.name} current="People">
+<Base title={r.name} description={r.short_description} image={t.photo.file} current="People">
 <nav class="wrap" aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040">{crumbs.map(c => <Fragment><a href="#">{c}</a> / </Fragment>)}{here}</nav>
 
 <section class="on-navy" style="background: #003057; color: #FFFFFF">
@@ -122,7 +122,8 @@ const crumbs = t.breadcrumb.slice(0, -1), here = t.breadcrumb.at(-1);
 </aside>
 </div>
 
-<div class="wrap" aria-hidden="true" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 56px; box-sizing: border-box"><img src={asset('img/wheat-navy.webp')} alt="" style="display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto"></div>
+<!-- Divider lines up with the main column, not the page: the sidebar ends higher up. -->
+<div aria-hidden="true" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 56px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 0 64px"><div style="flex: 999 1 560px; min-width: 0"><img src={asset('img/wheat-navy.webp')} alt="" style="display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto"></div><div style="flex: 1 1 320px"></div></div>
 </Base>
 
 <style is:global>

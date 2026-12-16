@@ -4,11 +4,11 @@
 # Formatting inside text: *italic* and **bold** only.
 page: laboratory-for-applied-research-in-resource-geology
 
+type: research-lab
 department: Department of Geology
 facts:
-  - { label: Where, value: Department of Geology (room to confirm) }
-  - { label: Directors, value: Dr. Hamid Mumin and Dr. Simon Pattison }
-  - { label: Works with, value: "Mining, minerals and petroleum companies, government, universities" }
+  - { label: Where, value: Department of Geology }
+  - { label: Works with, value: "Industry, government, universities" }
 
 about:
   - The Laboratory for Applied Research in Resource Geology, or LARRG, studies how mineral deposits form and how to find and develop them. In BU's words, it provides petrographic, chemical analytical and micro-imaging facilities and services for the minerals, mining and petroleum sectors, including applied research, exploration and development.
@@ -72,3 +72,5 @@ awaiting:
     - "The LARRG page names Dr. Michelle Huminicki as Micro-Analytical Facility manager. The 2026 fee schedule names Ayat Baig: the page may need updating"
     - Photos, and current projects to feature
   note: Draft from public sources, Dec 14, 2026
+
+updated: Last updated Dec 14, 2026

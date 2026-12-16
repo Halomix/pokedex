@@ -9,7 +9,6 @@ export const ROUTES = {
   facilities: 'facilities/',
   'micro-analytical-facility': 'facilities/micro-analytical-facility/',
   'breast-cancer-lab': 'facilities/breast-cancer-lab/',
-  'chemistry-labs': 'facilities/chemistry-labs/',
   'knowledge-mobilization-suite': 'facilities/knowledge-mobilization-suite/',
   // Draft lab profiles (content/pages/<id>.yaml, layout src/pages/facilities/[lab].astro).
   'laboratory-for-applied-research-in-resource-geology': 'facilities/laboratory-for-applied-research-in-resource-geology/',
@@ -18,6 +17,8 @@ export const ROUTES = {
   'gulliver-astronomical-observatory': 'facilities/gulliver-astronomical-observatory/',
   'ribosome-assembly-lab': 'facilities/ribosome-assembly-lab/',
   'lorne-watson-recital-hall': 'facilities/lorne-watson-recital-hall/',
+  'nursing-skills-and-simulation-lab': 'facilities/nursing-skills-and-simulation-lab/',
+  'chemistry-labs': 'facilities/chemistry-labs/',
   services: 'services/',
   projects: 'projects/',
   'what-were-you-wearing': 'projects/what-were-you-wearing/',

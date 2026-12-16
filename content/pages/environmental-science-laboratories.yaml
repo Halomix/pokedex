@@ -3,11 +3,11 @@
 # Name and summary come from content/facilities.csv; services from content/services.csv.
 page: environmental-science-laboratories
 
+type: core-facility
 department: Environmental Science
 facts:
-  - { label: Where, value: Room to confirm }
+  - { label: Where, value: Building to confirm }
   - { label: Suites, value: Analytical and microscopy }
-  - { label: Contacts, value: Dr. Terry McGonigle and Dr. David Greenwood }
 
 about:
   - "The Environmental Science Laboratories are, in BU's words, state-of-the-art analytical and microscopy suites that support research and research training in soil biology and palaeoenvironmental reconstruction: working out what past environments and climates were like."
@@ -24,13 +24,8 @@ in_the_lab:
 equipment:
   intro: "Instruments BU lists for the two suites. Which ones outside users can use, and how, is still to be confirmed."
   items:
-    - { name: Leco TruSpec, text: "Analytical suite. Measures carbon and nitrogen in soil and plant samples." }
-    - { name: Shimadzu instrument, text: "Analytical suite. The exact model is to be confirmed." }
     - { name: Astoria segmented-flow analyzer, text: "Analytical suite. Measures nutrients such as nitrate and phosphate in water and soil extracts." }
-    - { name: Varian ICP-OES, text: "Analytical suite. Measures many elements at once, including metals." }
     - { name: BioTek plate spectrophotometer, text: "Analytical suite. Reads many small samples at once." }
-    - { name: Olympus fluorescence microscopy suite, text: "Microscopy suite." }
-    - { name: Conviron growth chamber, text: "Grows plants under set light, temperature and humidity." }
 
 people:
   - { name: Dr. Terry McGonigle, role: "Analytical suite contact. Professor of Biology, soil biology" }
@@ -64,3 +59,5 @@ awaiting:
     - Who else uses the labs, and projects to feature
     - Photos
   note: Draft from public sources, Dec 14, 2026
+
+updated: Last updated Dec 14, 2026

@@ -1,13 +1,16 @@
 ---
-// One layout for the draft lab profiles. The words are in content/pages/<lab>.yaml (schema: labProfile
-// in src/lib/page-schemas.ts); the name and summary come from content/facilities.csv; the services
-// come from content/services.csv. Every profile here is a draft from public sources until the lab checks it.
+// One layout for every facility page. The words are in content/pages/<lab>.yaml (schema: labProfileShape
+// in src/lib/page-schemas.ts); the name and summary come from content/facilities.csv, the services from
+// content/services.csv and, when the page names a `record`, the hero line, email, website and costs from
+// content/records.csv. Every section below the hero is hidden when the page has nothing for it.
+// Mirrored in wordpress/bu-research-theme/templates/lab.php: change both.
 import { getCollection, getEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import AccessCosts from '../../components/AccessCosts.astro';
 import { asset, pageUrl } from '../../lib/routes';
 import { inFileOrder } from '../../lib/csv';
 import { inline, newTab } from '../../lib/text';
-import { LAB_PROFILES } from '../../lib/page-schemas';
+import { LAB_PROFILES, SPACE_TYPES } from '../../lib/page-schemas';
 import { KINDS, serviceUrl } from '../../lib/services';
 
 export async function getStaticPaths() {
@@ -19,27 +22,72 @@ const entry = await getEntry('pages', lab);
 if (!entry || entry.data.page !== lab) throw new Error(`No content/pages/${lab}.yaml with page: ${lab}`);
 const t = entry.data as Extract<typeof entry.data, { page: typeof lab }>;
 const f = (await getEntry('facilities', lab))!.data;
+const record = t.record ? (await getEntry('records', t.record))?.data : undefined;
+if (t.record && !record) throw new Error(`${lab}.yaml: no row "${t.record}" in content/records.csv`);
+const email = t.contact.email ?? (record?.email || undefined);
 const services = inFileOrder(await getCollection('services', s => s.data.facility.id === lab));
-const mailto = (subject: string) => `mailto:${t.contact.email}?subject=${encodeURIComponent(subject)}`;
+const mailto = (subject: string) => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
+const type = SPACE_TYPES[t.type];
+const lead = t.lead ?? (record?.intro || f.summary);
+const hero = t.hero_photo ?? (f.photo ? { file: f.photo, alt: f.photo_alt } : undefined);
+const Steps = t.in_the_lab.numbered ? 'ol' : 'ul';
+// A photo above each item, as on the Suite page, once any item has one.
+const stepPhotos = t.in_the_lab.steps.some(st => st.photo);
+// Outside access is what the services offer, in the order of KINDS.
+const ACCESS = { 'Paid service': 'paid service', Collaboration: 'collaboration', Booking: 'bookings' } as const;
+const offered = (Object.keys(ACCESS) as (keyof typeof ACCESS)[]).filter(k => services.some(s => s.kind === k)).map(k => ACCESS[k]).join(' or ');
+const access = offered ? offered[0].toUpperCase() + offered.slice(1) : 'Ask the department';
+const facts = [t.facts[0], { label: 'Outside access', value: access }, ...t.facts.slice(1)];
+// One main button: a quote form when a service has one, otherwise an email.
+const quote = services.find(s => s.quote_url)?.quote_url;
+if (!quote && !email) throw new Error(`${lab}.yaml: the contact needs an email (or a record with one), or a service needs a quote_url`);
+const cta = quote ? { label: 'Request a quote', href: quote } : { label: 'Send an inquiry', href: mailto('Inquiry: ' + f.name) };
+// Pronouns as the person wrote them on their own profile page, never typed here (researcher-profile-template.md).
+const people = await Promise.all(t.people.map(async p => {
+  const d = p.page ? (await getEntry('pages', p.page))?.data : undefined;
+  return { ...p, pronouns: d && 'pronouns' in d ? d.pronouns : undefined };
+}));
+const sv = t.services;
+// Equipment: this facility's entries in equipment.csv, then the page's own items (things not in the inventory),
+// at most 9 (facility-profile-template.md). Over that, the link to the Equipment page shows the full count.
+const inventory = inFileOrder(await getCollection('equipment', e => e.data.facility?.id === lab));
+const multiBuilding = new Set(inventory.map(e => e.building)).size > 1;
+const allEquipment = [...inventory.map(e => ({ name: e.name, text: e.summary, place: [e.make_model, multiBuilding ? e.building : ''].filter(Boolean).join(' · ') || undefined })), ...t.equipment.items];
+const equipment = allEquipment.slice(0, 9);
+const equipmentLink = t.equipment.link ?? (allEquipment.length > 9 ? `See all ${allEquipment.length}` : undefined);
+const hasEquipment = equipment.length > 0 || !!t.equipment.intro || !!t.equipment.empty;
+const hasServices = services.length > 0 || sv.extra.length > 0 || !!sv.pending;
+const groups = sv.groups?.map(g => ({ ...g, items: services.filter(s => s.kind === g.kind) }));
+const serviceCount = services.length + sv.extra.length + (sv.pending ? 1 : 0);
+// "Access and costs" only once the lab has confirmed something for it.
+const costs = record && (record.access_who || record.booking || record.rate_internal || record.rate_academic || record.rate_industry);
+// Columns for a grid of n items, so none is left alone on a row: 4 items make 2 by 2.
+const cols = (n: number) => `--cols: ${n === 4 ? 2 : Math.max(1, Math.min(n, 3))}`;
 const h2 = 'margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em';
+const h3 = 'margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 500; font-size: 20px; line-height: 1.3; color: #003057';
 const band = 'max-width: 1200px; margin: 0 auto; padding: 64px 32px 0; box-sizing: border-box';
+const small = 'margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C';
+const ext = 'font-family: Figtree, Calibri, sans-serif; font-size: 16px; display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start';
 ---
-<Base title={f.name} current="Facilities">
+<Base title={f.name} description={lead} image={hero?.file} current="Facilities">
 <nav aria-label="Breadcrumb" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040"><a href={pageUrl('facilities')}>Facilities</a> / {f.department} / {f.name}</nav>
 
 <section class="on-navy" style="background: #003057; color: #FFFFFF">
-<div class="wrap hero-pad" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
-<p class="draft-tag">Draft profile · from public sources · not yet checked by the lab</p>
-<h1 class="h1 h1-lab" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 52px; line-height: 1.06; letter-spacing: -0.005em; max-width: 900px">{f.name}</h1>
-<p style="margin: -8px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 17px; font-weight: 500; color: #FDBF42">{t.department}</p>
-<p class="lead" style="margin: 0; font-size: 26px; line-height: 1.35; max-width: 760px">{f.summary}</p>
+<div class={hero ? 'wrap hero-pad hero-grid' : 'wrap hero-pad'} style="max-width: 1200px; margin: 0 auto; padding: 56px 32px; box-sizing: border-box">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 20px">
+{t.draft && <p class="draft-tag">Draft profile · from public sources · not yet checked</p>}
+<h1 class="h1 h1-lab" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em; max-width: 900px">{f.name}</h1>
+<p style="margin: -8px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 17px; font-weight: 500; color: #FDBF42">{type.label} · {t.department}</p>
+<p class="lead" style="margin: 0; font-size: 26px; line-height: 1.35; max-width: 760px">{lead}</p>
 <div style="display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; margin-top: 4px; font-family: Figtree, Calibri, sans-serif">
-<a href="#access" style="background: #EAAA00; color: #003057; text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">How to work with us</a>
-{services.length > 0 && <a href="#services" style="color: #FFFFFF; font-size: 16px; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px">See the services</a>}
+<a href={cta.href} style="background: #EAAA00; color: #003057; text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">{cta.label}</a>
+{hasServices && <a href="#services" style="color: #FFFFFF; font-size: 16px; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px">See {type.services.toLowerCase()}</a>}
 </div>
 <dl class="facts" style="margin: 20px 0 0; padding-top: 24px; border-top: 1px solid #2F5B85; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px 32px; font-family: Figtree, Calibri, sans-serif">
-{t.facts.map(x => <div><dt style="font-size: 14px; font-weight: 500; color: #FDBF42">{x.label}</dt><dd style="margin: 2px 0 0; font-size: 17px">{x.value}</dd></div>)}
+{facts.map(x => <div><dt style="font-size: 14px; font-weight: 500; color: #FDBF42">{x.label}</dt><dd style="margin: 2px 0 0; font-size: 17px">{x.value}</dd></div>)}
 </dl>
+</div>
+{hero && <img class="hero-photo" src={asset('img/' + hero.file)} alt={hero.alt} width="800" height="600">}
 </div>
 </section>
 
@@ -52,44 +100,117 @@ const band = 'max-width: 1200px; margin: 0 auto; padding: 64px 32px 0; box-sizin
 
 <section id="work-in-lab" class="band wrap" aria-labelledby="inlab" style={band}>
 <h2 class="h2" id="inlab" style={h2}>What happens here</h2>
-<p style="margin: 0 0 28px; font-size: 20px; line-height: 1.55; max-width: 760px" set:html={inline(t.in_the_lab.intro)} />
-<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 28px 40px">
-{t.in_the_lab.steps.map((st, i) => <li class="step"><span aria-hidden="true" class="step-n">{i + 1}</span><span style="min-width: 0; font-size: 18px; line-height: 1.5"><span style="display: block; font-family: Figtree, Calibri, sans-serif; font-size: 19px; font-weight: 500; color: #003057">{st.title}</span><Fragment set:html={inline(st.text)} /></span></li>)}
-</ol>
+<div class={t.in_the_lab.photo ? 'side-photo' : ''}>
+{t.in_the_lab.photo && <figure style="margin: 0; min-width: 0"><img class="fig" src={asset('img/' + t.in_the_lab.photo.file)} alt={t.in_the_lab.photo.alt} loading="lazy">{t.in_the_lab.photo.caption && <figcaption style={small + '; margin-top: 8px'}>{t.in_the_lab.photo.caption}</figcaption>}</figure>}
+<div style="min-width: 0">
+{t.in_the_lab.intro && <p style="margin: 0 0 28px; font-size: 20px; line-height: 1.55; max-width: 760px" set:html={inline(t.in_the_lab.intro)} />}
+<Steps class={stepPhotos ? 'steps has-photos' : 'steps'} style={t.in_the_lab.photo ? '--cols: 1' : cols(t.in_the_lab.steps.length)}>
+{t.in_the_lab.steps.map((st, i) => <li class="step">{stepPhotos && (st.photo ? <img class="step-photo" src={asset('img/' + st.photo.file)} alt={st.photo.alt} loading="lazy"> : <div class="step-photo photo-to-come" aria-hidden="true"><span>Photo to come</span></div>)}{t.in_the_lab.numbered && <span aria-hidden="true" class="step-n">{i + 1}</span>}<span style="min-width: 0; font-size: 18px; line-height: 1.5"><span style="display: block; font-family: Figtree, Calibri, sans-serif; font-size: 19px; font-weight: 500; color: #003057">{st.title}</span><Fragment set:html={inline(st.text)} /></span></li>)}
+</Steps>
+{t.in_the_lab.note && <p style={small + '; margin-top: 24px'}>{t.in_the_lab.note}</p>}
+</div>
+</div>
 </section>
 
-{services.length > 0 && (
-<section id="services" aria-labelledby="svc" style="background: #F5F5F5; margin-top: 64px">
-<div class="band wrap" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; box-sizing: border-box">
+{hasServices && (
+<section id="services" aria-labelledby="svc" style={serviceCount > 1 ? 'background: #F5F5F5; margin-top: 64px' : ''}>
+<div class="band wrap" style={`max-width: 1200px; margin: 0 auto; padding: ${serviceCount > 1 ? '64px 32px' : '64px 32px 0'}; box-sizing: border-box`}>
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 40px; margin-bottom: 28px">
-<h2 id="svc" class="h2" style={h2.replace('0 0 16px', '0')}>Services</h2>
-<a href={pageUrl('services')} style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; display: inline-flex; align-items: center; min-height: 44px">All services</a>
+<h2 id="svc" class="h2" style={h2.replace('0 0 16px', '0')}>{type.services}</h2>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; font-family: Figtree, Calibri, sans-serif; font-size: 16px">
+{sv.intro && <span>{sv.intro}</span>}
+{sv.link && <a href={sv.link.url} target="_blank" rel="noopener" aria-label={newTab(sv.link.aria ?? sv.link.label)} style="display: inline-flex; align-items: center; min-height: 44px">{sv.link.label}</a>}
+<a href={pageUrl('services')} style="display: inline-flex; align-items: center; min-height: 44px">All services</a>
 </div>
-<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 28px 40px">
-{services.map(s => <li style="min-width: 0; display: flex; flex-direction: column; gap: 4px"><a href={serviceUrl(s.id)} style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; font-weight: 500; line-height: 1.3">{s.name}</a><span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; font-weight: 500; color: #003057">{KINDS[s.kind].label}</span><span style="font-size: 17px; line-height: 1.45">{s.summary}</span></li>)}
+</div>
+{groups ? (
+<div class="groups">
+{groups.filter(g => g.items.length).map(g => (
+<div class="group" style={`flex: ${g.items.length} 1 300px`}>
+<h3 class="group-h" style={h3}>{g.title}</h3>
+<p style="margin: 0 0 20px; font-size: 17px; line-height: 1.45">{g.intro}</p>
+<ul class="grid" style={'margin: 0; padding: 0; list-style: none; gap: 24px 32px; --cols: ' + (g.items.length > 2 ? 2 : 1)}>
+{g.items.map(s => <li style="min-width: 0; display: flex; flex-direction: column; gap: 4px"><a href={serviceUrl(s.id)} style="font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; line-height: 1.3; display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start">{s.name}</a><span style="font-size: 17px; line-height: 1.45">{s.summary}</span></li>)}
 </ul>
-<p style="margin: 24px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">Written from public sources. What is offered, to whom and at what cost is still to be confirmed with the lab.</p>
+</div>
+))}
+{sv.extra.map(g => (
+<div class="group" style={`flex: ${g.items.length} 1 260px`}>
+<h3 class="group-h" style={h3}>{g.title}</h3>
+<p style="margin: 0 0 20px; font-size: 17px; line-height: 1.45">{g.intro}</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 16px">
+{g.items.map(x => <li><span style="display: block; font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; color: #003057">{x.name}</span><span style="font-size: 17px; line-height: 1.45" set:html={inline(x.text)} /></li>)}
+</ul>
+</div>
+))}
+{sv.pending && (
+<div class="group" style="flex: 1 1 260px">
+<h3 class="group-h" style={h3}>{sv.pending.title}</h3>
+<div style="border: 1px solid #D4D4D4; background: #FFFFFF; padding: 20px">
+<p style="margin: 0 0 8px; font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; color: #003057">{sv.pending.heading}</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.45">{sv.pending.text}</p>
+</div>
+</div>
+)}
+</div>
+) : (
+<ul class={services.length > 1 ? 'grid' : 'grid one-service'} style={'margin: 0; padding: 0; list-style: none; gap: 28px 40px; ' + cols(services.length)}>
+{services.map(s => <li style="min-width: 0; display: flex; flex-direction: column; gap: 4px"><a href={serviceUrl(s.id)} style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; font-weight: 500; line-height: 1.3; display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start">{s.name}</a><span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; font-weight: 500; color: #003057">{KINDS[s.kind].label}</span><span style="font-size: 17px; line-height: 1.45">{s.summary}</span></li>)}
+</ul>
+)}
+{t.draft && <p style={small + '; margin-top: 24px'}>Written from public sources. What is offered, to whom and at what cost is still to be confirmed.</p>}
 </div>
 </section>
 )}
 
+{t.featured && (
+<section class="band wrap" aria-labelledby="featured" style={band}>
+<div class={t.featured.photo ? 'side-photo' : ''} style="align-items: center">
+{t.featured.photo && <img class="fig" src={asset('img/' + t.featured.photo.file)} alt={t.featured.photo.alt} loading="lazy">}
+<div style="min-width: 0; max-width: 760px; display: flex; flex-direction: column; gap: 12px">
+<h2 class="h2" id="featured" style={h2.replace('0 0 16px', '0')}>{t.featured.name}</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.5" set:html={inline(t.featured.text)} />
+<a href={pageUrl('equipment')} style={ext}>{t.featured.link}</a>
+</div>
+</div>
+</section>
+)}
+
+{hasEquipment && (
 <section id="equipment" class="band wrap" aria-labelledby="eq" style={band}>
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 40px">
 <h2 class="h2" id="eq" style={h2}>Equipment</h2>
-<p style="margin: 0 0 20px; font-size: 19px; line-height: 1.5; max-width: 760px" set:html={inline(t.equipment.intro)} />
-{t.equipment.items.length > 0 && (
-<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 0 40px; border-top: 1px solid #D4D4D4">
-{t.equipment.items.map(x => <li style="padding: 14px 0; border-bottom: 1px solid #D4D4D4; min-width: 0"><span style="display: block; font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; color: #003057">{x.name}</span>{x.text && <span style="font-size: 16px; line-height: 1.45" set:html={inline(x.text)} />}</li>)}
+{equipmentLink && <a href={pageUrl('equipment')} style={ext}>{equipmentLink}</a>}
+</div>
+{t.equipment.intro && <p style="margin: 0 0 20px; font-size: 19px; line-height: 1.5; max-width: 760px" set:html={inline(t.equipment.intro)} />}
+{equipment.length > 0 && (
+<ul class="grid" style={'margin: 0; padding: 0; list-style: none; gap: 0 40px; border-top: 1px solid #D4D4D4; ' + cols(equipment.length)}>
+{equipment.map(x => <li style="padding: 14px 0; border-bottom: 1px solid #D4D4D4; min-width: 0"><span style="display: block; font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; color: #003057">{x.name}</span>{x.place && <span style="display: block; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">{x.place}</span>}{x.text && <span style="font-size: 16px; line-height: 1.45" set:html={inline(x.text)} />}</li>)}
 </ul>
 )}
+{t.equipment.empty && (
+<div style="border: 1px solid #D4D4D4; padding: 24px; display: flex; flex-wrap: wrap; gap: 12px 40px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 420px; min-width: 0">
+<p style="margin: 0 0 6px; font-family: Figtree, Calibri, sans-serif; font-size: 20px; font-weight: 500; color: #003057">{t.equipment.empty.heading}</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.45">{t.equipment.empty.text}</p>
+</div>
+<a href="#work-in-lab" style={ext}>{t.equipment.empty.link}</a>
+</div>
+)}
 </section>
+)}
 
-<section class="band wrap" aria-labelledby="people" style={band + '; display: flex; flex-wrap: wrap; gap: 44px 64px; align-items: flex-start'}>
+{(t.people.length > 0 || t.underway.length > 0) && (
+<div class="band wrap" style={band + '; display: flex; flex-wrap: wrap; gap: 44px 64px; align-items: flex-start'}>
+{t.people.length > 0 && (
 <div style="flex: 1 1 340px; min-width: 0">
 <h2 class="h2" id="people" style={h2}>People</h2>
 <ul style="margin: 0; padding: 0; list-style: none; font-family: Figtree, Calibri, sans-serif; border-bottom: 1px solid #D4D4D4">
-{t.people.map(p => <li style="padding: 14px 0; border-top: 1px solid #D4D4D4"><span style="display: block; font-size: 20px; color: #003057">{p.name}</span><span style="font-size: 16px">{p.role}</span></li>)}
+{people.map(p => <li style="padding: 14px 0; border-top: 1px solid #D4D4D4; display: flex; gap: 16px; align-items: center">{p.photo && <img src={asset('img/' + p.photo)} alt="" width="64" height="64" style="flex: 0 0 auto; width: 64px; height: 64px; border-radius: 50%; object-fit: cover">}<span style="min-width: 0"><span style="display: block; font-size: 20px; color: #003057">{p.page ? <a href={pageUrl(p.page)}>{p.name}</a> : p.name}{p.pronouns && <span class="pronouns"><span class="sr-only">Pronouns: </span>{p.pronouns}</span>}</span><span style="display: block; font-size: 16px">{p.role}</span>{p.note && <span style="display: block; font-size: 14px; color: #5C5C5C">{p.note}</span>}</span></li>)}
 </ul>
+{t.people_note && <p style="margin: 16px 0 0; font-size: 17px; line-height: 1.45">{t.people_note}</p>}
 </div>
+)}
 {t.underway.length > 0 && (
 <div style="flex: 1.3 1 420px; min-width: 0">
 <h2 id="underway" class="h2" style={h2}>Research under way</h2>
@@ -98,14 +219,48 @@ const band = 'max-width: 1200px; margin: 0 auto; padding: 64px 32px 0; box-sizin
 </ul>
 </div>
 )}
+</div>
+)}
+
+{t.group_photo && (
+<figure class="band wrap" style={band + '; margin-top: 0; margin-bottom: 0'}>
+<img src={asset('img/' + t.group_photo.file)} alt={t.group_photo.alt} loading="lazy" style="display: block; width: 100%; height: auto">
+{t.group_photo.caption && <figcaption style={small + '; margin-top: 8px'}>{t.group_photo.caption}</figcaption>}
+</figure>
+)}
+
+{t.gallery && (
+<section aria-labelledby="gallery" style="background: #F5F5F5; margin-top: 64px">
+<div class="band wrap" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; box-sizing: border-box">
+<h2 class="h2" id="gallery" style={h2}>{t.gallery.heading}</h2>
+<div class="grid" style={'gap: 24px; ' + cols(t.gallery.photos.length)}>
+{t.gallery.photos.map(g => <figure style="margin: 0; min-width: 0"><img class="gal" src={asset('img/' + g.file)} alt={g.alt} loading="lazy">{g.caption && <figcaption style={small + '; margin-top: 8px'}>{g.caption}</figcaption>}</figure>)}
+</div>
+</div>
 </section>
+)}
+
+{t.support && (
+<section class="band wrap" aria-labelledby="support" style={band}>
+<div class="side-photo" style="align-items: center">
+<img class="fig" src={asset('img/' + t.support.photo.file)} alt={t.support.photo.alt} loading="lazy">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<h2 class="h2" id="support" style={h2.replace('0 0 16px', '0')}>{t.support.heading}</h2>
+{t.support.text.map(p => <p style="margin: 0; font-size: 18px; line-height: 1.5" set:html={inline(p)} />)}
+<a href={t.support.link.url} target="_blank" rel="noopener" aria-label={newTab(t.support.link.aria ?? t.support.link.label)} style={ext}>{t.support.link.label}</a>
+</div>
+</div>
+</section>
+)}
+
+{costs && email && <AccessCosts record={t.record!} email={email} />}
 
 <section id="access" class="on-gold" aria-labelledby="how" style="background: #EAAA00; color: #003057; margin-top: 64px">
 <div class="band wrap" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start">
 <div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
 <h2 id="how" class="h2" style={h2.replace('0 0 16px', '0').replace('color: #003057; ', '')}>How to work with us</h2>
-<a class="btn-navy" href={mailto('Inquiry: ' + f.name)}>Send an inquiry</a>
-<a href={pageUrl('partner')} style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; font-weight: 500; color: #003057; display: inline-flex; align-items: center; min-height: 44px">Funding and student help: Partner with BU</a>
+<a class="btn-navy" href={cta.href}>{cta.label}</a>
+{t.partner_link && <a href={pageUrl('partner')} style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; font-weight: 500; color: #003057; display: inline-flex; align-items: center; min-height: 44px">Funding and student help: Partner with BU</a>}
 </div>
 <ol style="flex: 2 1 480px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 22px">
 {t.how_to.map((st, i) => <li style="display: flex; gap: 20px; align-items: baseline"><span aria-hidden="true" style="flex: 0 0 auto; width: 36px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 40px; line-height: 1">{i + 1}</span><span style="font-size: 21px; line-height: 1.45; min-width: 0" set:html={inline(st)} /></li>)}
@@ -117,43 +272,76 @@ const band = 'max-width: 1200px; margin: 0 auto; padding: 64px 32px 0; box-sizin
 <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <h2 id="contact" class="h2" style={h2.replace('0 0 16px', '0')}>Contact and location</h2>
 <div style="font-family: Figtree, Calibri, sans-serif; font-size: 17px; line-height: 1.5">
-<p style="margin: 0; font-size: 20px; color: #003057; font-weight: 500">{t.contact.name}</p>
+{t.contact.person ? <a href={pageUrl(t.contact.person)} style="display: inline-block; font-size: 20px; font-weight: 500">{t.contact.name}</a> : <p style="margin: 0; font-size: 20px; color: #003057; font-weight: 500">{t.contact.name}</p>}
 <p style="margin: 0">{t.contact.role}</p>
-<a href={mailto('Inquiry: ' + f.name)} style="display: inline-flex; align-items: center; min-height: 44px">{t.contact.email}</a>
+{email && <a href={mailto('Inquiry: ' + f.name)} style="display: inline-flex; align-items: center; min-height: 44px">{email}</a>}
 </div>
 <p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 17px; line-height: 1.5">{t.contact.address.map((l, i) => <Fragment>{i > 0 && <br>}{l}</Fragment>)}</p>
+{t.contact.website && record?.website && <a href={record.website} target="_blank" rel="noopener" aria-label={newTab(t.contact.website.aria)} style={ext + '; font-size: 17px'}>{t.contact.website.label}</a>}
+<a href="https://www.brandonu.ca/campus-map/" target="_blank" rel="noopener" aria-label={newTab('Find it on the BU campus map')} style={ext + '; font-size: 17px'}>Find it on the BU campus map</a>
+<p style={small}>{t.updated}</p>
 </div>
+{(t.contact.photo || t.awaiting || t.sources.length > 0) && (
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<section style="font-family: Figtree, Calibri, sans-serif; background: #F5F5F5; padding: 20px 24px" aria-labelledby="note">
-<h2 id="note" style="margin: 0 0 8px; font-weight: 500; font-size: 16px; color: #003057">{t.awaiting.title}</h2>
-<ul style="margin: 0; padding: 0 0 0 18px; font-size: 14px; line-height: 1.5; color: #404040; display: flex; flex-direction: column; gap: 4px">
+{t.contact.photo && <img class="fig" src={asset('img/' + t.contact.photo)} alt="" loading="lazy">}
+{t.awaiting && (
+<section style="font-family: Figtree, Calibri, sans-serif; background: #F5F5F5; padding: 20px 24px; border-left: 4px solid #EAAA00" aria-labelledby="note">
+<h3 id="note" style="margin: 0 0 8px; font-weight: 500; font-size: 18px; color: #003057">{t.awaiting.title}</h3>
+<ul style="margin: 0; padding: 0 0 0 18px; font-size: 16px; line-height: 1.5; color: #404040; display: flex; flex-direction: column; gap: 4px">
 {t.awaiting.items.map(x => <li set:html={inline(x)} />)}
 </ul>
-<p style="margin: 10px 0 0; font-size: 13px; color: #5C5C5C">{t.awaiting.note}</p>
+<p style="margin: 10px 0 0; font-size: 14px; color: #5C5C5C">{t.awaiting.note}</p>
 </section>
+)}
+{t.sources.length > 0 && (
 <section style="font-family: Figtree, Calibri, sans-serif" aria-labelledby="sources">
-<h2 id="sources" style="margin: 0 0 4px; font-weight: 500; font-size: 16px; color: #003057">Sources</h2>
+<h3 id="sources" style="margin: 0 0 4px; font-weight: 500; font-size: 16px; color: #003057">Sources</h3>
 <ul style="margin: 0; padding: 0 0 0 18px; font-size: 15px; line-height: 1.4">
-{t.sources.map(s => <li><a href={s.url} target="_blank" rel="noopener" aria-label={newTab(s.aria ?? s.label)} style="display: inline-flex; align-items: center; min-height: 36px">{s.label}</a></li>)}
+{t.sources.map(s => <li><a href={s.url} target="_blank" rel="noopener" aria-label={newTab(s.aria ?? s.label)} style="display: inline-flex; align-items: center; min-height: 44px">{s.label}</a></li>)}
 </ul>
 </section>
+)}
 </div>
+)}
 </section>
 
 <div aria-hidden="true" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 56px; box-sizing: border-box"><img src={asset('img/wheat-navy.webp')} alt="" style="display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto"></div>
 </Base>
 
 <style is:global>
-.draft-tag{margin:0;align-self:flex-start;font:600 13px Figtree,Calibri,sans-serif;letter-spacing:0.075em;text-transform:uppercase;color:#003057;background:#FDBF42;padding:6px 12px}
+.draft-tag{margin:0;align-self:flex-start;font:600 13px Figtree,Calibri,sans-serif;letter-spacing:0.075em;text-transform:uppercase;color:#FDBF42;border:1px solid #FDBF42;padding:5px 11px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px 48px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+.one-service li{max-width:760px}
+.side-photo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px 56px;align-items:start}
+.fig{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;box-sizing:border-box;background:#11426E}
+.gal{display:block;width:100%;aspect-ratio:3/2;height:auto;object-fit:cover;background:#11426E}
+.groups{display:flex;flex-wrap:wrap;gap:40px 56px;align-items:flex-start}
+.group{min-width:0}
+.group-h{display:inline-block;padding-bottom:6px;margin-bottom:12px !important;border-bottom:3px solid #EAAA00}
+.steps{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:28px 40px}
 .step{display:flex;gap:20px;align-items:baseline}
+.hero-photo{min-width:0;display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;box-sizing:border-box;border-bottom:6px solid #EAAA00}
+.has-photos .step{flex-wrap:wrap;row-gap:16px;align-content:flex-start}
+.step-photo{flex:1 0 100%;display:block;width:100%;aspect-ratio:3/2;object-fit:cover;box-sizing:border-box;background:#11426E}
+.photo-to-come{position:relative;background:#11426E;font:500 15px Figtree,Calibri,sans-serif;color:#FDBF42;letter-spacing:0.075em;text-transform:uppercase}
+/* The caption is laid over the box, so it doesn't move the item's title out of line. */
+.photo-to-come span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .step-n{flex:0 0 auto;width:36px;font-family:Figtree,Calibri,sans-serif;font-weight:300;font-size:40px;line-height:1;color:#003057}
+.pronouns{margin-left:10px;font-size:16px;color:#5C5C5C}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .job{display:flex;flex-direction:column;gap:4px;padding:16px 0;border-top:1px solid #D4D4D4}
 .btn-navy{background:#003057;color:#FFFFFF;text-decoration:none;font-family:Figtree,Calibri,sans-serif;font-weight:600;font-size:15px;letter-spacing:0.075em;text-transform:uppercase;padding:14px 28px;min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center}
 .btn-navy:hover{background:#11426E;color:#FFFFFF}
+@media (max-width:900px){
+.steps,.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.hero-grid,.side-photo{grid-template-columns:1fr}
+}
 @media (max-width:640px){
 .band{padding-top:44px !important}
 .facts{grid-template-columns:1fr !important;gap:12px !important;padding-top:20px !important}
 .step-n{width:28px;font-size:32px}
 .h1-lab{font-size:36px !important}
+.photo-to-come{display:none}
 }
 </style>

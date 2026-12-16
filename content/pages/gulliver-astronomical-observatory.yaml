@@ -3,11 +3,11 @@
 # Name and summary come from content/facilities.csv; services from content/services.csv.
 page: gulliver-astronomical-observatory
 
+type: observatory
 department: Department of Physics & Astronomy
 facts:
   - { label: Where, value: Roof of McMaster Hall }
   - { label: Telescope, value: "16-inch Ritchey-Chrétien, computerized" }
-  - { label: Visitors, value: "More than 1,000 a year" }
 
 about:
   - "The Gulliver Astronomical Observatory sits on the roof of McMaster Hall. Its 16-inch telescope is the largest publicly accessible telescope in Manitoba, and the biggest between Thunder Bay and Calgary. Students, alumni, seniors and summer campers visit, more than a thousand people a year, to see sights like Saturn's rings, Mars and distant galaxies."
@@ -24,7 +24,6 @@ in_the_lab:
 equipment:
   intro: "From BU's public pages."
   items:
-    - { name: "16-inch Ritchey-Chrétien telescope", text: "Computerized reflector, installed 2009. Can be operated remotely and can image planets and galaxies." }
     - { name: Observatory dome, text: "Being replaced with an automated, weather-sealed, internet-connected dome." }
     - { name: Astronomy Lab computers, text: "Specialized software for processing the telescope's data." }
 
@@ -63,3 +62,5 @@ awaiting:
     - Whether the new dome is installed and the live view is online
     - Photos
   note: Draft from public sources, Dec 14, 2026
+
+updated: Last updated Dec 14, 2026

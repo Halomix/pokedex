@@ -27,12 +27,14 @@ $look = ['Earth and minerals' => ['#5B4A3A', 'field-earth.jpg'], 'Life sciences'
 $e = fn($s) => esc_html((string) $s);
 $a = fn($s) => esc_attr((string) $s);
 
+$lead = 'Hire a Brandon University lab to analyse your samples, start a research partnership, or book a space. For companies, community groups, schools and other universities.';
 set_query_var('bur_title', 'Services');
+set_query_var('bur_description', $lead);
 get_header(null, ['current' => 'Services']);
 ?>
 <section class="wrap hero-sec" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 8px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
 <h1 class="h1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em; color: #003057">Services</h1>
-<p class="lead" style="margin: 0; font-size: 24px; line-height: 1.4; max-width: 760px">Hire a Brandon University lab to analyse your samples, start a research partnership, or book a space. For companies, community groups, schools and other universities.</p>
+<p class="lead" style="margin: 0; font-size: 24px; line-height: 1.4; max-width: 760px"><?= esc_html($lead) ?></p>
 <p style="margin: 0; font: 15px/1.45 Figtree, Calibri, sans-serif; color: #5C5C5C">Drafted from each lab's public pages. Labs are still confirming prices and details.</p>
 </section>
 

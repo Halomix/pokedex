@@ -23,6 +23,7 @@ $h2 = 'margin: 0 0 12px; font-family: Figtree, Calibri, sans-serif; font-weight:
 $e = fn($v) => esc_html((string) $v);
 
 set_query_var('bur_title', $s['name']);
+set_query_var('bur_description', $s['summary']);
 get_header(null, ['current' => 'Services']);
 ?>
 <nav aria-label="Breadcrumb" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040"><a href="<?= esc_url(bur_url('services')) ?>">Services</a> / <?= $e($lab_name) ?></nav>

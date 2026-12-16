@@ -11,8 +11,9 @@
 //     costs (AMOUNT), room numbers, home inventory;
 //   - serial numbers in text ("SN: 123", "S/N 123", "serial no. 123");
 //   - inventory asset tags such as 96881A where an equipment or facility value is only a tag;
-//   - dollar amounts anywhere except the facility rate columns (rate_*), which hold confirmed public prices.
-// Page text (content/pages/*.yaml) gets the first three checks. It may quote public dollar figures,
+//   - dollar amounts anywhere except the facility rate columns (rate_*), which hold confirmed public prices;
+//   - room numbers in text ("Room 208", "Rm. 2-35"), shown only once the facility owner agrees.
+// Page text (content/pages/*.yaml) and built pages get the room check too. Page text gets the first three checks. It may quote public dollar figures,
 // such as a grant announced in BU News, so the dollar check does not apply there.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -27,6 +28,8 @@ const BANNED_COLUMNS = /^(serial|serial_?n(o|um(ber)?)?|sn|property_?num(ber)?|a
 const SERIAL = /\b(?:S\/?N|serial\s*(?:no\.?|number|#)?)\s*[:#]?\s*[A-Z0-9-]*\d[A-Z0-9-]{2,}/i;
 const ASSET_TAG = /^\d{5,6}[A-C]?$/;
 const MONEY = /\$\s?\d/;
+// shortcut: blocks every room number; add an allowlist of agreed rooms when the first owner agrees.
+const ROOM = /\b(?:room|rm\.?)\s*#?\s*[A-Z]?\d[\d-]*[A-Z]?\b/i;
 
 const problems = [];
 const flag = (where, what) => problems.push(`${where}: ${what}`);
@@ -38,6 +41,7 @@ function checkTable(name, cols, rows) {
     const at = `${name} row ${i + 2} (${r[0] || '?'}), column "${cols[j]}"`;
     if (SERIAL.test(v)) flag(at, `looks like a serial number: "${v.match(SERIAL)[0]}"`);
     if (ASSET_TAG.test(v.trim()) && cols[j] !== 'phone') flag(at, `looks like an inventory asset tag: "${v.trim()}"`);
+    if (ROOM.test(v)) flag(at, `has a room number: "${v.match(ROOM)[0]}". Rooms are shown only once the owner agrees`);
     if (MONEY.test(v) && !/^rate_/.test(cols[j])) flag(at, `has a dollar amount. Costs stay internal; only confirmed rates go in the rate_ columns`);
   }));
 }
@@ -84,6 +88,7 @@ function checkPageText(name, text) {
     for (const [, key] of line.matchAll(/(?:^|[{,]|-)\s*([\w-]+):(?:\s|$)/g))
       if (BANNED_COLUMNS.test(key)) flag(at, `field "${key}" is private inventory data and can't be public`);
     if (SERIAL.test(line)) flag(at, `looks like a serial number: "${line.match(SERIAL)[0]}"`);
+    if (ROOM.test(line)) flag(at, `has a room number: "${line.match(ROOM)[0]}". Rooms are shown only once the owner agrees`);
     for (const [, v] of line.matchAll(/(?::|^\s*-)\s+["']?([^"',{}\[\]]+?)["']?\s*(?:[,}\]]|$)/g))
       if (ASSET_TAG.test(v.trim())) flag(at, `looks like an inventory asset tag: "${v.trim()}"`);
   });
@@ -101,6 +106,8 @@ function checkDist() {
       .replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
     const m = text.match(SERIAL);
     if (m) flag(path.relative(DIST, f), `looks like a serial number: "${m[0]}"`);
+    const r = text.match(ROOM);
+    if (r) flag(path.relative(DIST, f), `has a room number: "${r[0]}"`);
   }
   return files.length;
 }

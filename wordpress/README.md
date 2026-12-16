@@ -2,6 +2,8 @@
 
 A trial of keeping the site's content in WordPress instead of the files in `content/`. BU's websites already run on WordPress, so Communications staff could then update profiles, facilities, equipment and page text through WordPress's admin screens, and the site would rebuild from there.
 
+BU's sites (www, news and people.brandonu.ca) run **WordPress 7.2**, going by the version their pages and RSS feeds report (checked Dec 16, 2026). That is the version the install below was tested on.
+
 Nothing here is connected to BU's WordPress yet. Everything has been tried on a test WordPress, with results below.
 
 ## What is here
@@ -14,6 +16,7 @@ Nothing here is connected to BU's WordPress yet. Everything has been tried on a 
 | `build-zips.sh` | Makes the files a person uploads in WordPress, in `dist/` (not committed): the plugin zip (with a copy of `content/`), the theme zip (without the photos, so it fits a 2 MB upload limit) and the photos. |
 | `install-guide/` | The step-by-step install guide, with a screenshot of every click: `index.html`. |
 | `setup-test.sh` | Builds a throwaway WordPress on one machine, for trying all this. Not for BU's servers. |
+| `checks/` | Parity check against the Astro site (`checks/parity.sh <test WordPress folder>`), and the accessibility and phone sweep (`checks/sweep.js`). |
 | `bu-research-theme/` | The site's pages as a WordPress theme, so WordPress shows them itself, with no build step. Started Dec 15, 2026: both profiles (Dr. Majumder, Nick Brown) and the People directory so far. See its [README](bu-research-theme/README.md). |
 
 The site reads from WordPress when the build is given its address: `WP_URL=https://… npm run build` in `site/`. Without `WP_URL` it reads `content/` as before. The same strict schemas check the content either way, and the privacy check scans WordPress instead of the files (serial numbers, asset tags, private fields, and dollar amounts outside the `rate_` fields).

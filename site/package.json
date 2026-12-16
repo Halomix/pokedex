@@ -10,7 +10,7 @@
     "check:data": "node scripts/check-public-data.mjs",
     "prebuild": "node scripts/bu-people.mjs && node scripts/check-public-data.mjs",
     "build": "astro build",
-    "postbuild": "node scripts/check-public-data.mjs dist",
+    "postbuild": "node scripts/check-public-data.mjs dist && node scripts/sitemap.mjs",
     "preview": "astro preview",
     "fetch:people": "node scripts/bu-people.mjs"
   },

@@ -3,14 +3,24 @@
 import '../styles/base.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import { pageUrl } from '../lib/routes';
+import { asset, pageUrl } from '../lib/routes';
 interface Props {
+  /** The page's own name. 'Home' gives just the site name. */
   title: string;
+  /** One or two sentences for link previews and search results. Markdown emphasis is removed. */
+  description?: string;
+  /** A photo in img/ for link previews. Otherwise the navy share card (img/share.jpg). */
+  image?: string;
   current?: 'People' | 'Equipment' | 'Facilities' | 'Services' | 'Projects' | 'Partner with BU';
   /** Gold braid under the header. Pages that open with a navy hero put their own braid under it. */
   braid?: boolean;
 }
 const { title, current, braid = true } = Astro.props;
+const SITE = 'Brandon University Research';
+const name = title === 'Home' ? SITE : title;
+const description = (Astro.props.description || 'Find the people, equipment and spaces behind research at BU, and get in touch with them directly.').replace(/\*/g, '');
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL(asset('img/' + (Astro.props.image ?? 'share.jpg')), Astro.site).href;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -18,7 +28,16 @@ const { title, current, braid = true } = Astro.props;
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>{title} | Research</title>
+<title>{title === 'Home' ? SITE : `${title} | ${SITE}`}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={url}>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content={SITE}>
+<meta property="og:title" content={name}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={url}>
+<meta property="og:image" content={image}>
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
 </head>

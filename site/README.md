@@ -15,6 +15,8 @@ npm run build    # writes the finished site to site/dist/
 
 `npm run build` also runs the public data check before and after the build (`scripts/check-public-data.mjs`). It stops the build if a serial number, asset tag, finance code, cost or room-number column reaches `content/` or a built page (PLAN.md §2). Run it on its own with `npm run check:data`.
 
+After the build, `scripts/sitemap.mjs` writes `dist/sitemap.xml` from every page's canonical link. Each page also gets a description and link-preview tags (Open Graph) from `src/layouts/Base.astro`: pages pass `description` and, when they have a photo, `image`; otherwise the preview uses `img/share.jpg`. The site stays `noindex` until launch, so search engines ignore both for now.
+
 ## Where things are
 
 | Path | What it does |
@@ -39,7 +41,7 @@ npm run build    # writes the finished site to site/dist/
 | `src/scripts/` | Browser code: People search and filters, the Partner form. |
 | `src/styles/` | Shared BU styles, plus one file per page that needs more. |
 | `public/img/` | Photos and logos, served as they are. |
-| `scripts/` | Build checks (public data). |
+| `scripts/` | Build checks (public data) and the sitemap. |
 
 ## Pages
 

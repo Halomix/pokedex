@@ -19,6 +19,8 @@ $h2 = 'margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight:
 $chev = fn($size, $color) => '<svg aria-hidden="true" width="' . $size . '" height="' . $size . '" viewBox="0 0 24 24" fill="none" stroke="' . $color . '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>';
 
 set_query_var('bur_title', $r['name']);
+set_query_var('bur_description', $r['short_description'] ?? '');
+set_query_var('bur_image', $t['photo']['file']);
 get_header(null, ['current' => 'People']);
 ?>
 <nav class="wrap" aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040"><?php foreach ($crumbs as $c): ?><a href="#"><?= $e($c) ?></a> / <?php endforeach; ?><?= $e($here) ?></nav>
@@ -129,5 +131,6 @@ get_header(null, ['current' => 'People']);
 </aside>
 </div>
 
-<div class="wrap" aria-hidden="true" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 56px; box-sizing: border-box"><img src="<?= esc_url(bur_asset('img/wheat-navy.webp')) ?>" alt="" style="display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto"></div>
+<?php /* Divider lines up with the main column, not the page: the sidebar ends higher up. */ ?>
+<div class="wrap" aria-hidden="true" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 56px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 0 64px"><div style="flex: 999 1 560px; min-width: 0"><img src="<?= esc_url(bur_asset('img/wheat-navy.webp')) ?>" alt="" style="display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto"></div><div style="flex: 1 1 320px"></div></div>
 <?php get_footer();

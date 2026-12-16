@@ -1,23 +1,23 @@
-# Breast Cancer Cell & Molecular Research Laboratory (/facilities/breast-cancer-lab/).
-# Its name, intro line, email and website come from content/records.csv (row breast-cancer-lab).
-# Access, rates and booking come from the access_ and rate_ columns of the same row.
+# Breast Cancer Cell & Molecular Research Laboratory (/facilities/breast-cancer-lab/). Uses the shared facility layout.
+# Its name comes from content/facilities.csv; its hero line, email, website and "Access and costs" from
+# content/records.csv (row breast-cancer-lab); its services from content/services.csv.
 # Formatting inside text: *italic* and **bold** only.
 page: breast-cancer-lab
+type: research-lab
+record: breast-cancer-lab
+draft: false
 
-breadcrumb: [Facilities, Biology, Breast Cancer Cell & Molecular Research Laboratory]
 department: Department of Biology
-buttons: { primary: Ask about working together, secondary: See what happens in the lab }
 facts:
   - { label: Where, value: Brodie Science Centre }
-  - { label: Outside access, value: Partnerships. Services to be confirmed }
   - { label: Works with, value: "Cancer centres, sample banks, university labs" }
 hero_photo:
   file: bccmrl-ribbon.jpg
   alt: Dr. Majumder cutting the ribbon with oversized scissors at the lab's opening in October 2023, in front of the lab's pink door
 
 about:
-  lead: The Breast Cancer Cell & Molecular Research Laboratory, or BCCMRL, is led by Dr. Mousumi Majumder. Its mission, in BU's words, is to develop a highly sensitive blood test capable of spotting breast cancer early. The work is still at the research stage.
-  text: The lab opened in October 2023, with 1,000 square feet of research space for up to 20 researchers and students. It was funded by the Canada Foundation for Innovation, Research Manitoba and VWR International. It also tests new treatment targets and studies why some breast cancers stop responding to chemotherapy.
+  - The Breast Cancer Cell & Molecular Research Laboratory, or BCCMRL, is led by Dr. Mousumi Majumder. Its mission, in BU's words, is to develop a highly sensitive blood test capable of spotting breast cancer early. The work is still at the research stage.
+  - The lab opened in October 2023, with 1,000 square feet of research space for up to 20 researchers and students. It was funded by the Canada Foundation for Innovation, Research Manitoba and VWR International. It also tests new treatment targets and studies why some breast cancers stop responding to chemotherapy.
 
 in_the_lab:
   photo:
@@ -32,46 +32,36 @@ in_the_lab:
     - { title: Data become answers., text: "Imaging and bioinformatics turn the data into results. Assays test how cells respond to stress and drugs, and how new blood vessels grow." }
   note: Techniques named on the lab's public pages. The instrument list is below.
 
-working_with:
+services:
   intro: Dr. Majumder's lab is built around research partnerships and training. Services and fees are still being confirmed.
-  collaboration:
-    title: Research collaboration
-    intro: Longer projects, worked on together with the lab's researchers.
-    items:
-      - name: Blood-biomarker validation
-        text: The team has analysed about 300 samples and needs around 3,000 to validate its results. Partners who can contribute samples or clinical expertise can ask about taking part.
-      - name: Treatment-resistance research
-        text: Studies of why some breast cancers stop responding to chemotherapy, and whether a blood test could predict who will not respond.
-  training:
-    title: Training
-    intro: Students from second-year undergraduates to master's level work in the lab.
-    items:
-      - name: Positions open
-        text: Dr. Majumder's site lists a master's position and a postdoctoral fellowship.
-  services:
+  groups:
+    - { kind: Collaboration, title: Research collaboration, intro: "Longer projects, worked on together with the lab's researchers." }
+  extra:
+    - title: Training
+      intro: Students from second-year undergraduates to master's level work in the lab.
+      items:
+        - name: Positions open
+          text: Dr. Majumder's site lists a master's position and a postdoctoral fellowship.
+  pending:
     title: Services and fees
     heading: To be confirmed with the lab
     text: The lab has not said whether it offers sample analysis, shared instrument access or work for a fee. Ask Dr. Majumder what is possible.
 
 equipment:
-  heading: Equipment list coming after our lab visit
-  text: No instruments are named in public sources, so none are listed here yet. After visiting the lab we will add what each one does and whether outside researchers can use it.
-  link: See the techniques the lab uses
+  items: []
+  empty:
+    heading: Equipment list coming after our lab visit
+    text: No instruments are named in public sources, so none are listed here yet. After visiting the lab we will add what each one does and whether outside researchers can use it.
+    link: See the techniques the lab uses
 
 people:
-  lead:
-    page: mousumi-majumder
-    name: Dr. Mousumi Majumder
-    role: Founder and principal investigator
-    note: Canada Research Chair in Genotoxicology
-    photo: majumder-portrait.jpg
-  others:
-    - { name: Sujit Maiti, role: Research assistant and lab manager, note: Bioinformatics and data analysis }
-  rest: Graduate students, honours and summer research undergraduates, and research assistants make up the rest of the team.
-  group_photo:
-    file: bccmrl-group.jpg
-    alt: Twelve members of the lab group standing together outdoors on campus in autumn light, in front of a brick wall
-    caption: "The lab group, 2025–26: graduate students, undergraduates and research staff."
+  - { name: Dr. Mousumi Majumder, role: Founder and principal investigator, note: Canada Research Chair in Genotoxicology, page: mousumi-majumder, photo: majumder-portrait.jpg }
+  - { name: Sujit Maiti, role: Research assistant and lab manager, note: Bioinformatics and data analysis }
+people_note: Graduate students, honours and summer research undergraduates, and research assistants make up the rest of the team.
+group_photo:
+  file: bccmrl-group.jpg
+  alt: Twelve members of the lab group standing together outdoors on campus in autumn light, in front of a brick wall
+  caption: "The lab group, 2025–26: graduate students, undergraduates and research staff."
 
 underway:
   - kind: Canada Research Chair program, 2026 to 2031
@@ -95,14 +85,12 @@ support:
   link: { label: Read about the Waves of Hope plaque, url: "https://news.brandonu.ca/2026/11/12/new-plaque-recognizes-waves-of-hope-fundraising-for-bu-breast-cancer-research-lab/", aria: Read about the Waves of Hope plaque on BU News }
 
 how_to:
-  heading: How to work with the facility
-  button: Send an inquiry
-  partner_link: "Funding and student help: Partner with BU"
-  steps:
-    - "Tell us who you are and what you hope to do: a joint project, samples, a student placement or a visit."
-    - We talk through what is possible. Services, access and any fees are still being confirmed with the lab.
-    - If it fits, we agree a plan together.
+  - "Tell us who you are and what you hope to do: a joint project, samples, a student placement or a visit."
+  - We talk through what is possible. Services, access and any fees are still being confirmed with the lab.
+  - If it fits, we agree a plan together.
 
+# The email comes from the breast-cancer-lab row of records.csv. Dr. Majumder agreed to it on this page
+# (Dec 16, 2026), although she hides her contact details on BU People and so on her profile page.
 contact:
   name: Dr. Mousumi Majumder
   role: Principal investigator
@@ -121,3 +109,5 @@ awaiting:
     - Photo credits, and permission to show everyone pictured
     - Which partners and sample types the lab is looking for
   note: Draft from public sources, Dec 11, 2026
+
+updated: Last updated Dec 11, 2026

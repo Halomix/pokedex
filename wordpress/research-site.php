@@ -38,7 +38,7 @@ function bur_types(): array {
 		'bur_equipment' => [
 			'label' => 'Equipment', 'singular' => 'Equipment item', 'icon' => 'dashicons-admin-tools',
 			'file' => 'equipment.csv', 'title' => 'name',
-			'fields' => ['summary', 'make_model', 'facility', 'building', 'unit', 'access'],
+			'fields' => ['summary', 'make_model', 'facility', 'building', 'unit', 'kind', 'access'],
 			'long' => ['summary'],
 		],
 		'bur_service' => [

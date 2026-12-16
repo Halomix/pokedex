@@ -56,6 +56,12 @@ form:
   done_text: This prototype does not send or save anything. On the live site, what you wrote would go to BU Research Services, who would reply to the email address you gave.
   edit: Edit my answers
   reset: Clear the form
+  # Used by the WordPress site once an address is set in Settings > General ("Partner inquiries go to").
+  live:
+    note: Your message goes to BU Research Services by email. This site keeps no copy.
+    done_title: Thanks. Your message has been sent.
+    done_text: BU Research Services will reply to the email address you gave.
+    failed: Your message could not be sent. Please try again in a few minutes.
 
 funding:
   intro: Some Canadian programmes pay part of the cost of working with a university. Each sets its own rules, so check its site or ask us.

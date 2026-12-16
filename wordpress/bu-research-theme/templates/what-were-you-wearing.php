@@ -20,6 +20,7 @@ $row = 'display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px solid #E3E
 $dt = 'width: 96px; flex: 0 0 auto; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C; padding-top: 3px';
 
 set_query_var('bur_title', $p['title']);
+set_query_var('bur_description', $p['summary']);
 get_header(null, ['current' => 'Projects']);
 ?>
 <nav aria-label="Breadcrumb" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040"><a href="<?= esc_url(bur_url('projects')) ?>">Projects</a> / <?= $e($p['title']) ?></nav>
@@ -31,12 +32,12 @@ get_header(null, ['current' => 'Projects']);
 <p class="lead" style="margin: 0; font-size: 26px; line-height: 1.35; max-width: 600px"><?= $e($p['summary']) ?></p>
 <dl class="dl3" style="margin: 4px 0 0; display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 16px 40px; font-family: Figtree, Calibri, sans-serif; border-top: 1px solid #23507A; padding-top: 16px">
 <div><dt style="<?= $dt3 ?>">Status</dt><dd style="margin: 4px 0 0; font-size: 16px; display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #EAAA00; display: inline-block"></span><?= $e($t['status']) ?></dd></div>
-<div><dt style="<?= $dt3 ?>"><?= $e($t['lead']['label']) ?></dt><dd style="margin: 4px 0 0; font-size: 16px"><a href="<?= esc_url(bur_url($t['lead']['person'])) ?>" style="color: #FFFFFF; text-underline-offset: 4px"><?= $e($t['lead']['name']) ?></a></dd></div>
-<div><dt style="<?= $dt3 ?>"><?= $e($t['working_with']['label']) ?></dt><dd style="margin: 4px 0 0; font-size: 16px"><a href="<?= $href($t['working_with']['person'] ?? null) ?>" style="color: #FFFFFF; text-underline-offset: 4px"><?= $e($t['working_with']['name']) ?></a></dd></div>
+<div><dt style="<?= $dt3 ?>"><?= $e($t['lead']['label']) ?></dt><dd style="margin: 4px 0 0; font-size: 16px"><a href="<?= esc_url(bur_url($t['lead']['person'])) ?>" style="color: #FFFFFF; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 24px"><?= $e($t['lead']['name']) ?></a></dd></div>
+<div><dt style="<?= $dt3 ?>"><?= $e($t['working_with']['label']) ?></dt><dd style="margin: 4px 0 0; font-size: 16px"><a href="<?= $href($t['working_with']['person'] ?? null) ?>" style="color: #FFFFFF; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 24px"><?= $e($t['working_with']['name']) ?></a></dd></div>
 </dl>
 <div style="display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; margin-top: 8px; font-family: Figtree, Calibri, sans-serif">
 <a href="#contact" style="background: #EAAA00; color: #003057; text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center"><?= $e($t['buttons']['primary']) ?></a>
-<a href="<?= esc_url(bur_url('equipment')) ?>" style="color: #FFFFFF; font-size: 15px; text-underline-offset: 4px"><?= $e($t['buttons']['secondary']) ?></a>
+<a href="<?= esc_url(bur_url('equipment')) ?>" style="color: #FFFFFF; font-size: 15px; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px"><?= $e($t['buttons']['secondary']) ?></a>
 </div>
 </div>
 <div data-picture-slot="" style="flex: 1 1 420px; aspect-ratio: 16 / 9; background: #11426E; color: #C9D3DF; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px; border-bottom: 6px solid #EAAA00"><?= $e($t['hero_photo']) ?></div>
@@ -113,5 +114,6 @@ get_header(null, ['current' => 'Projects']);
 </aside>
 </div>
 
-<div aria-hidden="true" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 56px; box-sizing: border-box"><img src="<?= esc_url(bur_asset('img/wheat-navy.webp')) ?>" alt="" style="display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto"></div>
+<?php /* Divider lines up with the main column, not the page: the sidebar ends higher up. */ ?>
+<div aria-hidden="true" class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 56px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 0 64px"><div style="flex: 999 1 560px; min-width: 0"><img src="<?= esc_url(bur_asset('img/wheat-navy.webp')) ?>" alt="" style="display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto"></div><div style="flex: 1 1 320px"></div></div>
 <?php get_footer(); ?>

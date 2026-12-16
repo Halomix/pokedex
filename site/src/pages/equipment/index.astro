@@ -1,22 +1,44 @@
 ---
 // Ported from the prototype page <template id="p-equipment"> in legacy/site/index.html.
 import Base from '../../layouts/Base.astro';
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import { asset, pageUrl } from '../../lib/routes';
 import { inFileOrder } from '../../lib/csv';
+import { LAB_PROFILES } from '../../lib/page-schemas';
 
-// Showcase items from content/equipment.csv, in file order.
+// Showcase items from content/equipment.csv, in file order. Search, the filters and the sort work
+// in the browser; without JavaScript every row shows.
 const items = inFileOrder(await getCollection('equipment'));
 const facilities = new Map((await getCollection('facilities')).map(f => [f.id, f.data.name]));
 const facilityName = (id: string) => facilities.get(id) ?? id;
-// The filter counts and "of 376" are from the full inventory triage (PLAN.md §1), not from equipment.csv.
-// They stay as written until the triaged list is imported.
+// "Ask about this" goes to the facility page's email (as its contact block), else its booking or quote form,
+// else the Partner page. Entries with no facility page only name a department, so they go to Partner too.
+// Mirrored in wordpress/bu-research-theme/templates/equipment.php.
+const services = await getCollection('services');
+const contact = new Map(await Promise.all(LAB_PROFILES.map(async lab => {
+  const t = (await getEntry('pages', lab))!.data as { contact: { email?: string }; record?: string };
+  const email = t.contact.email ?? ((t.record && (await getEntry('records', t.record))?.data.email) || undefined);
+  const form = services.find(s => s.data.facility.id === lab && s.data.quote_url)?.data.quote_url;
+  return [lab, { email, form }] as const;
+})));
+const askHref = (e: (typeof items)[number]) => {
+  const c = e.facility && contact.get(e.facility.id as (typeof LAB_PROFILES)[number]);
+  if (c && c.email) return `mailto:${c.email}?subject=${encodeURIComponent('Inquiry: ' + e.name)}`;
+  return (c && c.form) || pageUrl('partner');
+};
+const rows = items.map(e => ({ ...e, text: [e.name, e.summary, e.make_model, e.building, e.unit, e.kind,
+  e.facility ? facilityName(e.facility.id) : ''].join(' ').toLowerCase() }));
+// Each filter lists the values in the data, most entries first, with its count.
+const tally = (key: 'access' | 'building' | 'kind') => [...rows.reduce((m, r) => m.set(r[key], (m.get(r[key]) ?? 0) + 1), new Map<string, number>())]
+  .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+const groups = [['access', 'Can I use it?'], ['building', 'Building'], ['kind', 'Kind of equipment']] as const;
+const lead = "Instruments, collections and specialist gear across campus. If it's here, you can ask about it.";
 ---
-<Base title={'Equipment'} current="Equipment">
+<Base title={'Equipment'} description={lead} current="Equipment">
 <section class="wrap hero-sec" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
 <h1 class="h1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em; color: #003057">Equipment</h1>
-<p class="lead" style="margin: 0; font-size: 24px; line-height: 1.4; max-width: 680px">Instruments, collections and specialist gear across campus. If it's here, you can ask about it.</p>
-<form role="search" style="display: flex; flex-direction: column; gap: 8px; max-width: 720px; margin-top: 4px; font-family: Figtree, Calibri, sans-serif">
+<p class="lead" style="margin: 0; font-size: 24px; line-height: 1.4; max-width: 680px">{lead}</p>
+<form id="eq-form" role="search" style="display: flex; flex-direction: column; gap: 8px; max-width: 720px; margin-top: 4px; font-family: Figtree, Calibri, sans-serif">
 <label for="eq-search" style="font-size: 16px; font-weight: 600; color: #003057">Search equipment</label>
 <div class="search-row" style="display: flex; gap: 8px">
 <input id="eq-search" type="search" placeholder="Try &quot;spectrometer&quot;, &quot;piano&quot; or &quot;3D&quot;" style="flex: 1 1 auto; min-width: 0; font: 16px Figtree, Calibri, sans-serif; padding: 12px 14px; min-height: 48px; box-sizing: border-box; border: 1px solid #6B6B6B; color: #404040; background: #FFFFFF">
@@ -31,74 +53,25 @@ const facilityName = (id: string) => facilities.get(id) ?? id;
 <details class="filters">
 <summary class="f-sum"><span>Filters</span><svg class="f-chev" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></summary>
 <div class="filters-body" style="display: flex; flex-direction: column; gap: 28px">
+{groups.map(([key, legend]) => (
 <fieldset style="margin: 0; padding: 0; border: 0; min-width: 0">
-<legend style="padding: 0 0 4px; font-size: 18px; font-weight: 600; color: #003057">Can I use it?</legend>
-
-<label class="f-opt"><input type="checkbox"><span>Paid service</span></label>
-
-<label class="f-opt"><input type="checkbox"><span>Collaboration</span></label>
-
-<label class="f-opt"><input type="checkbox"><span>Bookable</span></label>
-
-<label class="f-opt"><input type="checkbox"><span>Teaching use only</span></label>
-
-<label class="f-opt"><input type="checkbox"><span>On display</span></label>
-
+<legend style="padding: 0 0 4px; font-size: 18px; font-weight: 600; color: #003057">{legend}</legend>
+{tally(key).map(([x, n]) => <label class="f-opt"><input type="checkbox" name={key} value={x}><span style="flex: 1 1 auto">{x}</span><span style="color: #5C5C5C; font-size: 15px">{n}</span></label>)}
 </fieldset>
-<fieldset style="margin: 0; padding: 0; border: 0; min-width: 0">
-<legend style="padding: 0 0 4px; font-size: 18px; font-weight: 600; color: #003057">Building</legend>
-
-<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Brodie Building</span><span style="color: #5C5C5C; font-size: 15px">251</span></label>
-
-<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Queen Elizabeth II Music Building</span><span style="color: #5C5C5C; font-size: 15px">71</span></label>
-
-<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Library Building</span><span style="color: #5C5C5C; font-size: 15px">18</span></label>
-
-<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Health Studies Building</span><span style="color: #5C5C5C; font-size: 15px">10</span></label>
-
-<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Healthy Living Centre</span><span style="color: #5C5C5C; font-size: 15px">10</span></label>
-
-<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Clark Hall</span><span style="color: #5C5C5C; font-size: 15px">8</span></label>
-
-<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Geology Core Facility</span><span style="color: #5C5C5C; font-size: 15px">3</span></label>
-
-<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Education Building</span><span style="color: #5C5C5C; font-size: 15px">2</span></label>
-
-<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">McMaster Hall</span><span style="color: #5C5C5C; font-size: 15px">2</span></label>
-
-<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">McKenzie Building</span><span style="color: #5C5C5C; font-size: 15px">1</span></label>
-
-</fieldset>
-<fieldset style="margin: 0; padding: 0; border: 0; min-width: 0">
-<legend style="padding: 0 0 4px; font-size: 18px; font-weight: 600; color: #003057">Kind of equipment</legend>
-
-<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Imaging and microscopy</span><span style="color: #5C5C5C; font-size: 15px">80</span></label>
-
-<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Music and performance</span><span style="color: #5C5C5C; font-size: 15px">69</span></label>
-
-<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Life sciences</span><span style="color: #5C5C5C; font-size: 15px">49</span></label>
-
-<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Earth and field</span><span style="color: #5C5C5C; font-size: 15px">46</span></label>
-
-<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Analytical chemistry</span><span style="color: #5C5C5C; font-size: 15px">43</span></label>
-
-<label class="f-opt"><input type="checkbox"><span style="flex: 1 1 auto">Physics and astronomy</span><span style="color: #5C5C5C; font-size: 15px">26</span></label>
-
-<a href="#" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 16px">Show all 12 kinds</a>
-</fieldset>
+))}
 </div>
 </details>
 </aside>
 
 <section aria-label="Results" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
 <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 2px solid #003057; font-family: Figtree, Calibri, sans-serif">
-<p style="margin: 0; font-size: 17px">Showing {items.length} of 376 items</p>
-<label style="display: flex; gap: 10px; align-items: center; font-size: 16px">Sort by <select style="font: 16px Figtree, Calibri, sans-serif; padding: 8px 10px; border: 1px solid #6B6B6B; background: #FFFFFF; color: #404040; min-height: 44px"><option>Most relevant</option><option>Name A to Z</option><option>Building</option></select></label>
+<p id="eq-count" role="status" aria-live="polite" aria-atomic="true" style="margin: 0; font-size: 17px">Showing {rows.length} entries</p>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 16px">Sort by <select id="eq-sort" style="font: 16px Figtree, Calibri, sans-serif; padding: 8px 10px; border: 1px solid #6B6B6B; background: #FFFFFF; color: #404040; min-height: 44px"><option value="file">Most relevant</option><option value="name">Name A to Z</option><option value="building">Building</option></select></label>
 </div>
-<ul style="margin: 0; padding: 0; list-style: none">
+<ul id="eq-list" style="margin: 0; padding: 0; list-style: none">
 
-{items.map(e => (
-<li class="eq-row" style="padding: 22px 0; border-bottom: 1px solid #D4D4D4; display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px 32px; align-items: start">
+{rows.map(e => (
+<li class="eq-row" data-access={e.access} data-building={e.building} data-kind={e.kind} data-text={e.text} style="padding: 22px 0; border-bottom: 1px solid #D4D4D4; display: grid; grid-template-columns: minmax(0, 1fr) 168px; gap: 12px 32px; align-items: start">
 <div style="min-width: 0; display: flex; flex-direction: column; gap: 4px">
 <a class="eq-name" href={e.facility ? pageUrl(e.facility.id) : '#'} style="font-family: Figtree, Calibri, sans-serif; font-size: 20px; color: #003057; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start">{e.name}</a>
 <span style="font-size: 18px; line-height: 1.45">{e.summary}</span>
@@ -109,12 +82,12 @@ const facilityName = (id: string) => facilities.get(id) ?? id;
 </div>
 <div class="eq-side" style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right; font-family: Figtree, Calibri, sans-serif">
 <span style="font-size: 15px; font-weight: 500; color: #404040; min-height: 32px; display: inline-flex; align-items: center">{e.access}</span>
-<a href="#" style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
+<a href={askHref(e)} style="font-size: 16px; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center">Ask about this</a>
 </div>
 </li>
 ))}
 </ul>
-<a class="btn-ghost" href="#" style="align-self: center; margin-top: 32px; border: 1px solid #003057; color: #003057; text-decoration: none; font-family: Figtree, Calibri, sans-serif; font-weight: 600; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Show more</a>
+<p id="eq-none" hidden style="margin: 24px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 18px">No equipment matches. <button type="button" class="link-btn" data-clear>Clear search and filters</button>.</p>
 <div aria-hidden="true" style="margin-top: 56px"><img src={asset('img/wheat-navy.webp')} alt="" style="display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto"></div>
 </section>
 </div>
@@ -124,6 +97,7 @@ const facilityName = (id: string) => facilities.get(id) ?? id;
 <style is:global>
 summary:focus-visible{outline:3px solid #005283;outline-offset:3px}
 .eq-row:hover .eq-name{text-decoration:underline;text-underline-offset:4px}
+.eq-row[hidden]{display:none !important}
 .f-opt{display:flex;gap:12px;align-items:center;min-height:44px;font-size:16px;cursor:pointer}
 .f-opt input{width:20px;height:20px;margin:0;accent-color:#003057;flex:0 0 auto}
 .f-sum{list-style:none;display:none;align-items:center;justify-content:space-between;min-height:48px;padding:0 16px;border:1px solid #003057;color:#003057;font-weight:600;font-size:15px;cursor:pointer;box-sizing:border-box}
@@ -131,7 +105,7 @@ summary:focus-visible{outline:3px solid #005283;outline-offset:3px}
 details[open] .f-chev{transform:rotate(180deg)}
 details.filters::details-content{content-visibility:visible;display:block}
 @supports not selector(::details-content){.f-sum{display:flex}}
-.btn-ghost:hover{background:#F0F4F8}
+.link-btn{font:500 16px Figtree,Calibri,sans-serif;color:#005283;background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:640px){
 .f-aside{max-width:none !important;flex:1 1 100% !important}
 .f-sum{display:flex}
@@ -141,3 +115,41 @@ details.filters:not([open])::details-content{content-visibility:hidden;display:n
 .eq-side{flex-direction:row !important;justify-content:space-between !important;align-items:center !important;text-align:left !important}
 }
 </style>
+
+<script>
+  // Search, filters and sort. Within a group a row needs any ticked value; across groups, all of them.
+  const $ = (s: string) => document.querySelector(s) as HTMLElement;
+  const q = $('#eq-search') as HTMLInputElement, sort = $('#eq-sort') as HTMLSelectElement;
+  const list = $('#eq-list'), countEl = $('#eq-count'), none = $('#eq-none');
+  const rows = [...list.querySelectorAll<HTMLElement>('.eq-row')];
+  const boxes = [...document.querySelectorAll<HTMLInputElement>('.f-opt input')];
+  const name = (r: HTMLElement) => r.querySelector('.eq-name')!.textContent!;
+
+  function apply() {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const ticked: Record<string, string[]> = {};
+    for (const b of boxes) if (b.checked) (ticked[b.name] ??= []).push(b.value);
+    let shown = 0;
+    for (const r of rows) {
+      const ok = Object.entries(ticked).every(([k, vals]) => vals.includes(r.dataset[k]!))
+        && words.every(w => r.dataset.text!.includes(w));
+      r.hidden = !ok;
+      if (ok) shown++;
+    }
+    countEl.textContent = shown === rows.length ? `Showing ${shown} entries` : `Showing ${shown} of ${rows.length} entries`;
+    none.hidden = shown > 0;
+  }
+  function order() {
+    const by = sort.value;
+    const sorted = by === 'file' ? rows : [...rows].sort((a, b) =>
+      (by === 'building' ? a.dataset.building!.localeCompare(b.dataset.building!) : 0) || name(a).localeCompare(name(b)));
+    list.append(...sorted);
+  }
+  function reset() { for (const b of boxes) b.checked = false; q.value = ''; apply(); q.focus(); }
+
+  $('#eq-form').addEventListener('submit', e => { e.preventDefault(); apply(); });
+  q.addEventListener('input', apply);
+  for (const b of boxes) b.addEventListener('change', apply);
+  sort.addEventListener('change', order);
+  none.querySelector('[data-clear]')!.addEventListener('click', reset);
+</script>

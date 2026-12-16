@@ -1,0 +1,59 @@
+# Nursing skills and simulation lab (/facilities/nursing-skills-and-simulation-lab/).
+# DRAFT written from public sources (listed under sources). Not yet checked by the Faculty of Health Studies.
+# Name and summary come from content/facilities.csv. No services yet, so the hero says "Ask the department".
+page: nursing-skills-and-simulation-lab
+
+type: simulation-suite
+department: Faculty of Health Studies
+facts:
+  - { label: Where, value: Health Studies Building and Clark Hall }
+  - { label: Used by, value: Nursing students }
+
+about:
+  - "Nursing students at Brandon University learn and practise care here. Instructors teach nursing skills and physical health assessment in the lab, and students test what they have learned through case studies and simulation activities, then apply it in the clinical setting."
+  - "The skills lab, in the Health Studies Building, is set up like a hospital ward, with hospital beds. The Faculty of Health Studies set up a Hi-fidelity Simulation Centre at the Brandon campus in the fall of 2015. In 2021, as the Bachelor of Nursing intake grew from 48 to 60 students a year, construction began on a new simulation lab in Clark Hall, in space the Print Shop used to occupy, along with renovated lab space."
+
+in_the_lab:
+  intro: "What the lab is used for, from the Faculty of Health Studies' pages."
+  numbered: false
+  steps:
+    - { title: Skills lab., text: "Lab sections where students learn and practise nursing skills and physical health assessment." }
+    - { title: Simulation., text: "Realistic scenarios on patient simulators. In 2018, a nursing instructor led a new trauma simulation with STARS Air Ambulance." }
+    - { title: Research on simulated learning., text: "Dr. Kathryn Chachula, a nursing professor, studies simulated learning environments in nursing education." }
+
+equipment:
+  intro: "From BU's equipment list. The full list comes after a visit."
+  items:
+    - { name: Patient simulator, text: "A full-size Laerdal Nursing Anne manikin for practising nursing care.", place: Clark Hall }
+
+how_to:
+  - "Email the Faculty of Health Studies with who you are and what you hope to do."
+  - "The office passes your question to the people who run the lab."
+  - "They tell you whether the lab can help, around its teaching timetable."
+
+contact:
+  name: Faculty of Health Studies office
+  role: "Office of the Dean. Phone 204-727-7459"
+  email: healthstudies@brandonu.ca
+  address:
+    - Faculty of Health Studies, Brandon University
+    - 270 18th Street, Brandon, Manitoba
+
+sources:
+  - { label: Faculty of Health Studies learning spaces, url: "https://www.brandonu.ca/ctlt/learning-spaces/faculty-of-health-studies-lsi/" }
+  - { label: History of Health Studies, url: "https://www.brandonu.ca/health-studies/dean/history/" }
+  - { label: BN Degree Planning Guide, url: "https://www.brandonu.ca/health-studies/programs/bachelor-of-nursing/bn-degree-planning-guide/" }
+  - { label: Dr. Kathryn Chachula, url: "https://www.brandonu.ca/health-studies/faculty-and-staff/chachula/" }
+  - { label: "Senate teaching award, 2018 (trauma simulation)", url: "https://news.brandonu.ca/2018/05/25/award-presentations-significant-part-of-bu-convocation/" }
+
+awaiting:
+  title: To confirm with the Faculty of Health Studies
+  items:
+    - Who runs the lab, and one contact for it
+    - Where the Hi-fidelity Simulation Centre is now, and whether it moved to Clark Hall
+    - The equipment list, including the simulators
+    - Whether anyone outside BU can use it, for example for training
+    - Photos
+  note: Draft from public sources, Dec 16, 2026
+
+updated: Last updated Dec 16, 2026

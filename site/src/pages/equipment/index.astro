@@ -9,8 +9,8 @@ import { inFileOrder } from '../../lib/csv';
 const items = inFileOrder(await getCollection('equipment'));
 const facilities = new Map((await getCollection('facilities')).map(f => [f.id, f.data.name]));
 const facilityName = (id: string) => facilities.get(id) ?? id;
-// The filter counts and "of 376" are from the full inventory triage (PLAN.md §1), not from equipment.csv.
-// They stay as written until the triaged list is imported.
+// The filter counts are from the full inventory triage (PLAN.md §1), not from equipment.csv.
+// They stay as written until equipment.csv has a category column.
 ---
 <Base title={'Equipment'} current="Equipment">
 <section class="wrap hero-sec" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
@@ -92,7 +92,7 @@ const facilityName = (id: string) => facilities.get(id) ?? id;
 
 <section aria-label="Results" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
 <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 2px solid #003057; font-family: Figtree, Calibri, sans-serif">
-<p style="margin: 0; font-size: 17px">Showing {items.length} of 376 items</p>
+<p style="margin: 0; font-size: 17px">Showing {items.length} entries</p>
 <label style="display: flex; gap: 10px; align-items: center; font-size: 16px">Sort by <select style="font: 16px Figtree, Calibri, sans-serif; padding: 8px 10px; border: 1px solid #6B6B6B; background: #FFFFFF; color: #404040; min-height: 44px"><option>Most relevant</option><option>Name A to Z</option><option>Building</option></select></label>
 </div>
 <ul style="margin: 0; padding: 0; list-style: none">

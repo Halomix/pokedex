@@ -7,8 +7,8 @@ defined('ABSPATH') || exit;
 
 $items = bur_entries('bur_equipment');
 $facility_name = fn($id) => bur_facility($id)['name'] ?? $id;
-// The filter counts and "of 376" are from the full inventory triage (PLAN.md §1), not from the equipment
-// entries. They stay as written until the triaged list is imported (as in the Astro page).
+// The filter counts are from the full inventory triage (PLAN.md §1), not from the equipment
+// entries. They stay as written until equipment.csv has a category column (as in the Astro page).
 $access = ['Paid service', 'Collaboration', 'Bookable', 'Teaching use only', 'On display'];
 $buildings = ['Brodie Building' => 251, 'Queen Elizabeth II Music Building' => 71, 'Library Building' => 18, 'Health Studies Building' => 10,
 	'Healthy Living Centre' => 10, 'Clark Hall' => 8, 'Geology Core Facility' => 3, 'Education Building' => 2, 'McMaster Hall' => 2, 'McKenzie Building' => 1];
@@ -59,7 +59,7 @@ get_header(null, ['current' => 'Equipment']);
 
 <section aria-label="Results" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
 <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 2px solid #003057; font-family: Figtree, Calibri, sans-serif">
-<p style="margin: 0; font-size: 17px">Showing <?= count($items) ?> of 376 items</p>
+<p style="margin: 0; font-size: 17px">Showing <?= count($items) ?> entries</p>
 <label style="display: flex; gap: 10px; align-items: center; font-size: 16px">Sort by <select style="font: 16px Figtree, Calibri, sans-serif; padding: 8px 10px; border: 1px solid #6B6B6B; background: #FFFFFF; color: #404040; min-height: 44px"><option>Most relevant</option><option>Name A to Z</option><option>Building</option></select></label>
 </div>
 <ul style="margin: 0; padding: 0; list-style: none">

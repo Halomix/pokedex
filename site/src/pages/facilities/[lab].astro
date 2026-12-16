@@ -42,6 +42,11 @@ const facts = [t.facts[0], { label: 'Outside access', value: access }, ...t.fact
 const quote = services.find(s => s.quote_url)?.quote_url;
 if (!quote && !email) throw new Error(`${lab}.yaml: the contact needs an email (or a record with one), or a service needs a quote_url`);
 const cta = quote ? { label: 'Request a quote', href: quote } : { label: 'Send an inquiry', href: mailto('Inquiry: ' + f.name) };
+// Pronouns as the person wrote them on their own profile page, never typed here (researcher-profile-template.md).
+const people = await Promise.all(t.people.map(async p => {
+  const d = p.page ? (await getEntry('pages', p.page))?.data : undefined;
+  return { ...p, pronouns: d && 'pronouns' in d ? d.pronouns : undefined };
+}));
 const sv = t.services;
 const hasEquipment = t.equipment.items.length > 0 || !!t.equipment.intro || !!t.equipment.empty;
 const hasServices = services.length > 0 || sv.extra.length > 0 || !!sv.pending;
@@ -194,7 +199,7 @@ const ext = 'font-family: Figtree, Calibri, sans-serif; font-size: 16px; display
 <div style="flex: 1 1 340px; min-width: 0">
 <h2 class="h2" id="people" style={h2}>People</h2>
 <ul style="margin: 0; padding: 0; list-style: none; font-family: Figtree, Calibri, sans-serif; border-bottom: 1px solid #D4D4D4">
-{t.people.map(p => <li style="padding: 14px 0; border-top: 1px solid #D4D4D4; display: flex; gap: 16px; align-items: center">{p.photo && <img src={asset('img/' + p.photo)} alt="" width="64" height="64" style="flex: 0 0 auto; width: 64px; height: 64px; border-radius: 50%; object-fit: cover">}<span style="min-width: 0">{p.page ? <a href={pageUrl(p.page)} style="display: block; font-size: 20px">{p.name}</a> : <span style="display: block; font-size: 20px; color: #003057">{p.name}</span>}<span style="display: block; font-size: 16px">{p.role}</span>{p.note && <span style="display: block; font-size: 14px; color: #5C5C5C">{p.note}</span>}</span></li>)}
+{people.map(p => <li style="padding: 14px 0; border-top: 1px solid #D4D4D4; display: flex; gap: 16px; align-items: center">{p.photo && <img src={asset('img/' + p.photo)} alt="" width="64" height="64" style="flex: 0 0 auto; width: 64px; height: 64px; border-radius: 50%; object-fit: cover">}<span style="min-width: 0"><span style="display: block; font-size: 20px; color: #003057">{p.page ? <a href={pageUrl(p.page)}>{p.name}</a> : p.name}{p.pronouns && <span class="pronouns"><span class="sr-only">Pronouns: </span>{p.pronouns}</span>}</span><span style="display: block; font-size: 16px">{p.role}</span>{p.note && <span style="display: block; font-size: 14px; color: #5C5C5C">{p.note}</span>}</span></li>)}
 </ul>
 {t.people_note && <p style="margin: 16px 0 0; font-size: 17px; line-height: 1.45">{t.people_note}</p>}
 </div>
@@ -316,6 +321,8 @@ const ext = 'font-family: Figtree, Calibri, sans-serif; font-size: 16px; display
 /* The caption is laid over the box, so it doesn't move the item's title out of line. */
 .photo-to-come span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .step-n{flex:0 0 auto;width:36px;font-family:Figtree,Calibri,sans-serif;font-weight:300;font-size:40px;line-height:1;color:#003057}
+.pronouns{margin-left:10px;font-size:16px;color:#5C5C5C}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .job{display:flex;flex-direction:column;gap:4px;padding:16px 0;border-top:1px solid #D4D4D4}
 .btn-navy{background:#003057;color:#FFFFFF;text-decoration:none;font-family:Figtree,Calibri,sans-serif;font-weight:600;font-size:15px;letter-spacing:0.075em;text-transform:uppercase;padding:14px 28px;min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center}
 .btn-navy:hover{background:#11426E;color:#FFFFFF}

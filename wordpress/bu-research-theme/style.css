@@ -35,7 +35,7 @@ nav[aria-label=Breadcrumb]{padding-top:0 !important;padding-bottom:0 !important}
 .btn-solid:hover{background:#004577}
 @media (max-width: 640px){
 .wrap{padding-left:20px !important;padding-right:20px !important}
-.h1{font-size:40px !important}
+.h1{font-size:40px !important;overflow-wrap:break-word;hyphens:auto}
 .lead{font-size:21px !important}
 .h2{font-size:28px !important}
 .hero-sec{padding-top:28px !important}

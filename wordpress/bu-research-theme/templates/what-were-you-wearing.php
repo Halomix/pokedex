@@ -31,12 +31,12 @@ get_header(null, ['current' => 'Projects']);
 <p class="lead" style="margin: 0; font-size: 26px; line-height: 1.35; max-width: 600px"><?= $e($p['summary']) ?></p>
 <dl class="dl3" style="margin: 4px 0 0; display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 16px 40px; font-family: Figtree, Calibri, sans-serif; border-top: 1px solid #23507A; padding-top: 16px">
 <div><dt style="<?= $dt3 ?>">Status</dt><dd style="margin: 4px 0 0; font-size: 16px; display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #EAAA00; display: inline-block"></span><?= $e($t['status']) ?></dd></div>
-<div><dt style="<?= $dt3 ?>"><?= $e($t['lead']['label']) ?></dt><dd style="margin: 4px 0 0; font-size: 16px"><a href="<?= esc_url(bur_url($t['lead']['person'])) ?>" style="color: #FFFFFF; text-underline-offset: 4px"><?= $e($t['lead']['name']) ?></a></dd></div>
-<div><dt style="<?= $dt3 ?>"><?= $e($t['working_with']['label']) ?></dt><dd style="margin: 4px 0 0; font-size: 16px"><a href="<?= $href($t['working_with']['person'] ?? null) ?>" style="color: #FFFFFF; text-underline-offset: 4px"><?= $e($t['working_with']['name']) ?></a></dd></div>
+<div><dt style="<?= $dt3 ?>"><?= $e($t['lead']['label']) ?></dt><dd style="margin: 4px 0 0; font-size: 16px"><a href="<?= esc_url(bur_url($t['lead']['person'])) ?>" style="color: #FFFFFF; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 24px"><?= $e($t['lead']['name']) ?></a></dd></div>
+<div><dt style="<?= $dt3 ?>"><?= $e($t['working_with']['label']) ?></dt><dd style="margin: 4px 0 0; font-size: 16px"><a href="<?= $href($t['working_with']['person'] ?? null) ?>" style="color: #FFFFFF; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 24px"><?= $e($t['working_with']['name']) ?></a></dd></div>
 </dl>
 <div style="display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; margin-top: 8px; font-family: Figtree, Calibri, sans-serif">
 <a href="#contact" style="background: #EAAA00; color: #003057; text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center"><?= $e($t['buttons']['primary']) ?></a>
-<a href="<?= esc_url(bur_url('equipment')) ?>" style="color: #FFFFFF; font-size: 15px; text-underline-offset: 4px"><?= $e($t['buttons']['secondary']) ?></a>
+<a href="<?= esc_url(bur_url('equipment')) ?>" style="color: #FFFFFF; font-size: 15px; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px"><?= $e($t['buttons']['secondary']) ?></a>
 </div>
 </div>
 <div data-picture-slot="" style="flex: 1 1 420px; aspect-ratio: 16 / 9; background: #11426E; color: #C9D3DF; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px; border-bottom: 6px solid #EAAA00"><?= $e($t['hero_photo']) ?></div>

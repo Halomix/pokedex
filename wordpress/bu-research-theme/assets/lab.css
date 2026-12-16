@@ -18,6 +18,8 @@
 .photo-to-come{position:relative;background:#11426e;font:500 15px Figtree,Calibri,sans-serif;color:#fdbf42;letter-spacing:0.075em;text-transform:uppercase}
 .photo-to-come span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .step-n{flex:0 0 auto;width:36px;font-family:Figtree,Calibri,sans-serif;font-weight:300;font-size:40px;line-height:1;color:#003057}
+.pronouns{color:#5c5c5c;margin-left:10px;font-size:16px}
+.sr-only{clip:rect(0 0 0 0);white-space:nowrap;width:1px;height:1px;position:absolute;overflow:hidden}
 .job{display:flex;flex-direction:column;gap:4px;padding:16px 0;border-top:1px solid #d4d4d4}
 .btn-navy{background:#003057;color:#ffffff;text-decoration:none;font-family:Figtree,Calibri,sans-serif;font-weight:600;font-size:15px;letter-spacing:0.075em;text-transform:uppercase;padding:14px 28px;min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center}
 .btn-navy:hover{background:#11426e;color:#ffffff}

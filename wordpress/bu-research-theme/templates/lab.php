@@ -44,6 +44,8 @@ $service_count = count($services) + count($sv['extra']) + (empty($sv['pending'])
 // "Access and costs" only once the lab has confirmed something for it.
 $costs = $record && array_filter([$record['access_who'] ?? '', $record['booking'] ?? '', $record['rate_internal'] ?? '', $record['rate_academic'] ?? '', $record['rate_industry'] ?? ''], 'strlen');
 $people = $t['people'] ?? [];
+// Pronouns as the person wrote them on their own profile page, never typed here (as in the Astro page).
+$pronouns = fn($p) => empty($p['page']) ? '' : (bur_page_text($p['page'])['pronouns'] ?? '');
 $underway = $t['underway'] ?? [];
 $sources = $t['sources'] ?? [];
 $eq = $t['equipment'];
@@ -197,7 +199,7 @@ get_header(null, ['current' => 'Facilities']);
 <div style="flex: 1 1 340px; min-width: 0">
 <h2 class="h2" id="people" style="<?= $h2 ?>">People</h2>
 <ul style="margin: 0; padding: 0; list-style: none; font-family: Figtree, Calibri, sans-serif; border-bottom: 1px solid #D4D4D4">
-<?php foreach ($people as $p): ?><li style="padding: 14px 0; border-top: 1px solid #D4D4D4; display: flex; gap: 16px; align-items: center"><?php if (!empty($p['photo'])): ?><img src="<?= $img($p['photo']) ?>" alt="" width="64" height="64" style="flex: 0 0 auto; width: 64px; height: 64px; border-radius: 50%; object-fit: cover"><?php endif; ?><span style="min-width: 0"><?php if (!empty($p['page'])): ?><a href="<?= esc_url(bur_url($p['page'])) ?>" style="display: block; font-size: 20px"><?= $e($p['name']) ?></a><?php else: ?><span style="display: block; font-size: 20px; color: #003057"><?= $e($p['name']) ?></span><?php endif; ?><span style="display: block; font-size: 16px"><?= $e($p['role']) ?></span><?php if (!empty($p['note'])): ?><span style="display: block; font-size: 14px; color: #5C5C5C"><?= $e($p['note']) ?></span><?php endif; ?></span></li><?php endforeach; ?>
+<?php foreach ($people as $p): ?><li style="padding: 14px 0; border-top: 1px solid #D4D4D4; display: flex; gap: 16px; align-items: center"><?php if (!empty($p['photo'])): ?><img src="<?= $img($p['photo']) ?>" alt="" width="64" height="64" style="flex: 0 0 auto; width: 64px; height: 64px; border-radius: 50%; object-fit: cover"><?php endif; ?><span style="min-width: 0"><span style="display: block; font-size: 20px; color: #003057"><?php if (!empty($p['page'])): ?><a href="<?= esc_url(bur_url($p['page'])) ?>"><?= $e($p['name']) ?></a><?php else: ?><?= $e($p['name']) ?><?php endif; ?><?php if ($pr = $pronouns($p)): ?><span class="pronouns"><span class="sr-only">Pronouns: </span><?= $e($pr) ?></span><?php endif; ?></span><span style="display: block; font-size: 16px"><?= $e($p['role']) ?></span><?php if (!empty($p['note'])): ?><span style="display: block; font-size: 14px; color: #5C5C5C"><?= $e($p['note']) ?></span><?php endif; ?></span></li><?php endforeach; ?>
 </ul>
 <?php if (!empty($t['people_note'])): ?><p style="margin: 16px 0 0; font-size: 17px; line-height: 1.45"><?= $e($t['people_note']) ?></p><?php endif; ?>
 </div>

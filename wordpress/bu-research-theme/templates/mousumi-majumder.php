@@ -88,7 +88,7 @@ get_header(null, ['current' => 'People']);
 <section aria-labelledby="glance">
 <h2 id="glance" style="margin: 0 0 12px; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; color: #003057">At a glance</h2>
 <dl style="margin: 0; border-top: 1px solid #E3E3E3; font-size: 16px">
-<?php foreach ([...$t['at_a_glance'], ['label' => 'Email', 'value' => $email]] as $g): ?><div style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E3E3E3"><dt style="width: 84px; flex: 0 0 auto; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C; padding-top: 3px"><?= $e($g['label']) ?></dt><dd style="margin: 0; min-width: 0; overflow-wrap: anywhere"><?= $e($g['value']) ?></dd></div><?php endforeach; ?>
+<?php foreach ([...$t['at_a_glance'], ...($email ? [['label' => 'Email', 'value' => $email]] : [])] as $g): ?><div style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E3E3E3"><dt style="width: 84px; flex: 0 0 auto; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C; padding-top: 3px"><?= $e($g['label']) ?></dt><dd style="margin: 0; min-width: 0; overflow-wrap: anywhere"><?= $e($g['value']) ?></dd></div><?php endforeach; ?>
 <div style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E3E3E3"><dt style="width: 84px; flex: 0 0 auto; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C; padding-top: 7px">Open to</dt><dd style="margin: 0; min-width: 0"><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px">
 <?php foreach ($t['available_for'] as $c): $p = !empty($c['pending']); ?><li class="<?= $p ? 'chip-a pending' : 'chip-a' ?>"><?= bur_tick(12, '#003057') ?><?= $e($c['label']) ?><?= $p ? ' (to confirm)' : '' ?></li><?php endforeach; ?>
 </ul></dd></div>
@@ -183,9 +183,9 @@ get_header(null, ['current' => 'People']);
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; margin-bottom: 40px">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 640px">
 <h2 id="work" class="h2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.1; letter-spacing: -0.005em"><?= $e($ct['heading']) ?></h2>
-<p style="margin: 0; font-size: 20px; line-height: 1.4"><?= $e($ct['before']) ?> <a class="ul" href="mailto:<?= $a($email) ?>"><?= $e($email) ?></a> <?= $e($ct['after']) ?></p>
+<?php if ($email): ?><p style="margin: 0; font-size: 20px; line-height: 1.4"><?= $e($ct['before']) ?> <a class="ul" href="mailto:<?= $a($email) ?>"><?= $e($email) ?></a> <?= $e($ct['after']) ?></p><?php endif; ?>
 </div>
-<a class="btn-navy" href="mailto:<?= $a($email) ?>"><?= $e($ct['button']) ?></a>
+<?php if ($email): ?><a class="btn-navy" href="mailto:<?= $a($email) ?>"><?= $e($ct['button']) ?></a><?php endif; ?>
 </div>
 <div class="cta-grid">
 <?php foreach ($ct['cards'] as $c): ?>

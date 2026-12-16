@@ -52,7 +52,7 @@ const sv = t.services;
 // at most 9 (facility-profile-template.md). Over that, the link to the Equipment page shows the full count.
 const inventory = inFileOrder(await getCollection('equipment', e => e.data.facility?.id === lab));
 const multiBuilding = new Set(inventory.map(e => e.building)).size > 1;
-const allEquipment = [...inventory.map(e => ({ name: e.name, text: e.summary, place: multiBuilding ? e.building : undefined })), ...t.equipment.items];
+const allEquipment = [...inventory.map(e => ({ name: e.name, text: e.summary, place: [e.make_model, multiBuilding ? e.building : ''].filter(Boolean).join(' · ') || undefined })), ...t.equipment.items];
 const equipment = allEquipment.slice(0, 9);
 const equipmentLink = t.equipment.link ?? (allEquipment.length > 9 ? `See all ${allEquipment.length}` : undefined);
 const hasEquipment = equipment.length > 0 || !!t.equipment.intro || !!t.equipment.empty;

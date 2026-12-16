@@ -53,7 +53,7 @@ $eq = $t['equipment'];
 // at most 9 (facility-profile-template.md). Over that, the link to the Equipment page shows the full count.
 $inventory = array_values(array_filter(bur_entries('bur_equipment'), fn($x) => $x['facility'] === $lab));
 $multi_building = count(array_unique(array_column($inventory, 'building'))) > 1;
-$all_equipment = array_merge(array_map(fn($x) => ['name' => $x['name'], 'text' => $x['summary'], 'place' => $multi_building ? $x['building'] : ''], $inventory), $eq['items']);
+$all_equipment = array_merge(array_map(fn($x) => ['name' => $x['name'], 'text' => $x['summary'], 'place' => implode(' · ', array_filter([$x['make_model'], $multi_building ? $x['building'] : '']))], $inventory), $eq['items']);
 $equipment = array_slice($all_equipment, 0, 9);
 $equipment_link = ($eq['link'] ?? '') ?: (count($all_equipment) > 9 ? 'See all ' . count($all_equipment) : '');
 // Columns for a grid of n items, so none is left alone on a row: 4 items make 2 by 2.

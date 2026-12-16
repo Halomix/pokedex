@@ -112,9 +112,10 @@ text on the Breast Cancer Lab page.
    The rest go to the Partner page (149 entries) until department office emails are collected.
 3. **Done Dec 16, 2026: facility pages list equipment from `equipment.csv`.** Each page shows its
    entries there first, then the YAML `equipment.items`, which now hold only what the inventory lacks
-   (the dome, the acoustics, the teleprompter). At most 9; over that, a "See all N" link. Brand names
-   that were only in the YAML (Leco, Varian, Olympus, Conviron, TriCaster, Steinway, Baldwin) went with
-   the duplicates; add them to `make_model` once verified. The Geology lab still has its own list,
+   (the dome, the acoustics, the teleprompter). At most 9; over that, a "See all N" link. Makes show
+   in the grey line under each item, from `make_model`. Leco TruSpec, Varian ICP-OES, Shimadzu, Olympus,
+   Conviron, TriCaster and Steinway were added there, each named on BU's research facilities or Lorne
+   Watson Hall page and matched to the inventory. Baldwin is a page item on the recital hall. The Geology lab still has its own list,
    because `equipment.csv` puts those instruments under the Micro-Analytical Facility. Check with Nick.
 4. **Small cleanup.**
    - Move the Chemistry page (`facilities/chemistry-labs`, its own layout) onto the shared layout.

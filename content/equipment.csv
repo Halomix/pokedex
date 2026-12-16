@@ -75,11 +75,11 @@ polarimeter,Polarimeter,"Measures how a solution rotates polarized light, to tel
 gradient-maker,Gradient maker,Pours density gradients for separating cell parts and molecules.,,,Brodie Building,Department of Chemistry,Analytical chemistry,Ask the department
 spectrometer-and-electrochemistry-cell,Spectrometer and electrochemistry cell,Instruments for measuring chemical samples.,,,Brodie Building,Department of Chemistry,Analytical chemistry,Ask the department
 root-and-leaf-image-analysis,Root and leaf image analysis,Measures roots and leaves from scanned images.,,environmental-science-laboratories,Building to confirm,,Imaging and microscopy,Ask the department
-carbon-and-nitrogen-analyzer,Carbon and nitrogen analyzer,Measures the carbon and nitrogen in soil and plant samples.,,environmental-science-laboratories,Building to confirm,,Analytical chemistry,Ask the department
-plant-growth-chambers,Plant growth chambers,"Grow plants under set light, temperature and humidity.",,environmental-science-laboratories,Building to confirm,,Life sciences,Ask the department
-research-microscopes,Research microscopes,Microscope and macro imaging for soil and plant samples.,,environmental-science-laboratories,Building to confirm,,Imaging and microscopy,Ask the department
-spectrometer-with-autosampler,Spectrometer with autosampler,Measures elements in water and soil extracts.,,environmental-science-laboratories,Building to confirm,,Analytical chemistry,Ask the department
-total-organic-carbon-analyzer,Total organic carbon analyzer,Measures the organic carbon in water samples.,,environmental-science-laboratories,Building to confirm,,Analytical chemistry,Ask the department
+carbon-and-nitrogen-analyzer,Carbon and nitrogen analyzer,Measures the carbon and nitrogen in soil and plant samples.,Leco TruSpec,environmental-science-laboratories,Building to confirm,,Analytical chemistry,Ask the department
+plant-growth-chambers,Plant growth chambers,"Grow plants under set light, temperature and humidity.",Conviron,environmental-science-laboratories,Building to confirm,,Life sciences,Ask the department
+research-microscopes,Research microscopes,Microscope and macro imaging for soil and plant samples.,Olympus,environmental-science-laboratories,Building to confirm,,Imaging and microscopy,Ask the department
+spectrometer-with-autosampler,Spectrometer with autosampler,Measures elements in water and soil extracts.,Varian ICP-OES,environmental-science-laboratories,Building to confirm,,Analytical chemistry,Ask the department
+total-organic-carbon-analyzer,Total organic carbon analyzer,Measures the organic carbon in water samples.,Shimadzu,environmental-science-laboratories,Building to confirm,,Analytical chemistry,Ask the department
 heating-and-freezing-stage,Heating and freezing stage,"Heats or freezes tiny fluid pockets trapped in minerals, to learn how rocks formed.",,micro-analytical-facility,Brodie Building,,Imaging and microscopy,Paid service
 cathodoluminescence-microscope,Cathodoluminescence microscope,"Makes minerals glow under an electron beam, showing growth zones.",,micro-analytical-facility,Brodie Building,,Imaging and microscopy,Paid service
 portable-xrf-analyzer,Portable XRF analyzer,A handheld reading of which elements a rock or material contains.,,micro-analytical-facility,Brodie Building,,Earth and field,Paid service
@@ -137,7 +137,7 @@ birthing-simulator,Birthing simulator,For practising care during labour and deli
 patient-care-manikins,Patient care manikins,Full-size manikins for practising nursing skills.,,nursing-skills-and-simulation-lab,Health Studies Building,,Health and exercise,Ask the department
 clinical-skills-trainers,Clinical skills trainers,Task trainers for practising skills such as injections and listening to the heart and lungs.,,nursing-skills-and-simulation-lab,Health Studies Building,,Health and exercise,Ask the department
 simulation-video-system,Simulation video system,Records simulation scenarios so students can review them afterwards.,,nursing-skills-and-simulation-lab,Health Studies Building,,Health and exercise,Ask the department
-live-production-system,Live production system,"Mixes several cameras, graphics and audio live, for streaming or recording.",,knowledge-mobilization-suite,Education Building,,Digital and media,Bookable
+live-production-system,Live production system,"Mixes several cameras, graphics and audio live, for streaming or recording.",TriCaster,knowledge-mobilization-suite,Education Building,,Digital and media,Bookable
 ptz-cameras,PTZ cameras,Remote-controlled pan-tilt-zoom cameras.,,knowledge-mobilization-suite,Education Building,,Digital and media,Bookable
 jaw-crusher,Jaw crusher,Breaks rock into smaller pieces for analysis.,,,Geology Core Facility,Department of Geology,Earth and field,Ask the department
 rock-strength-load-frame,Rock strength load frame,"Squeezes rock cores until they break, to measure their strength.",,,Geology Core Facility,Department of Geology,Earth and field,Ask the department
@@ -157,7 +157,7 @@ slab-roller-and-kiln-shuttle,Slab roller and kiln shuttle,Roll clay slabs and mo
 kilns,Kilns,Gas and electric kilns for firing ceramics.,,,Library Building,Department of Visual Art,Art studio,Ask the department
 large-format-digital-printer,Large-format digital printer,Prints large artworks and photographs.,,,Brodie Building,Department of Visual Art,Digital and media,Ask the department
 16-inch-telescope,16-inch telescope,"Computerized Ritchey-Chrétien reflector on the roof of McMaster Hall, installed 2009.",,gulliver-astronomical-observatory,McMaster Hall,,Physics and astronomy,Ask the department
-recital-hall-concert-grand,Recital hall concert grand,A concert grand piano on the Lorne Watson Recital Hall stage.,,lorne-watson-recital-hall,Queen Elizabeth II Music Building,,Music and performance,Ask the department
+recital-hall-concert-grand,Recital hall concert grand,A concert grand piano on the Lorne Watson Recital Hall stage.,Steinway,lorne-watson-recital-hall,Queen Elizabeth II Music Building,,Music and performance,Ask the department
 electronic-music-studio,Electronic music studio,Synthesizer and tape machines for electronic music.,,,Queen Elizabeth II Music Building,School of Music,Music and performance,Ask the department
 media-room-recording-equipment,Media Room recording equipment,"Hall microphones, a recording console and multitrack tape machines.",,,Queen Elizabeth II Music Building,School of Music,Music and performance,Ask the department
 harpsichord,Harpsichord,A seven-foot harpsichord for early music.,,,Queen Elizabeth II Music Building,School of Music,Music and performance,Ask the department

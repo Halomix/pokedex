@@ -15,7 +15,7 @@ facts:
 
 about:
   - The Micro-Analytical Facility has two labs. In the lapidary lab, samples are cut, ground and polished for analysis. In the scanning electron microscope lab, they are imaged at high magnification and their chemistry is measured.
-  - The work covers ore mineralogy, mineral exploration, petroleum science and 3D stratigraphy. Brandon University researchers use it, and so do clients from industry, government and other universities. Students learn the instruments through their coursework and research.
+  - The work covers ore mineralogy, mineral exploration, petroleum science and 3D stratigraphy. Brandon University researchers use it, and so do clients from industry, government and other universities.
 
 in_the_lab:
   numbered: false
@@ -33,7 +33,7 @@ services:
 
 featured:
   name: JEOL JSM-6390LV/GS scanning electron microscope
-  text: It has an Oxford Instruments Ultim Max 100 energy-dispersive X-ray (EDS) detector, plus analytical and imaging software. In low-vacuum mode, many samples can be imaged without a conductive coating.
+  text: It has an Oxford Instruments Ultim Max 100 energy-dispersive X-ray (EDS) detector, plus analytical and imaging software.
   link: See this instrument's page
   # Photo wanted: the JEOL scanning electron microscope.
 
@@ -61,6 +61,6 @@ contact:
   role: Facility director
   address:
     - Brodie Building, Brandon University campus.
-    - Visits by appointment.
+    - Contact the facility to discuss your project.
 
-updated: Last updated Dec 14, 2026
+updated: Last updated Dec 16, 2026

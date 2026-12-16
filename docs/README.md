@@ -1,6 +1,6 @@
 # Project documentation
 
-Start with the [project plan](PLAN.md). It is the source of truth for scope, privacy policy, data model and the implementation roadmap.
+Picking up the work? Read the [handoff](HANDOFF.md) first. Then the [project plan](PLAN.md). It is the source of truth for scope, privacy policy, data model and the implementation roadmap.
 
 ## Planning
 

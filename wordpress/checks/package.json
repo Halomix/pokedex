@@ -1,0 +1,6 @@
+{
+  "name": "wordpress-checks",
+  "private": true,
+  "description": "Checks that the WordPress theme matches the Astro site. Uses the machine's Playwright (require('playwright')).",
+  "devDependencies": { "axe-core": "^4.10.0" }
+}

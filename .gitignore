@@ -11,3 +11,4 @@ site/node_modules/
 site/dist/
 site/.astro/
 wordpress/dist/
+wordpress/checks/node_modules/

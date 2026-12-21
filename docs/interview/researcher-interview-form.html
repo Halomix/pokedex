@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Researcher interview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#003057;--gold:#EAAA00;--link:#005283;--ink:#2b2b2b;--muted:#5f6670;--line:#d5d9de;--soft:#f3f4f6;--red:#b3261e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Figtree,Calibri,system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:84px}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{background:var(--navy);color:#fff;border-bottom:4px solid var(--gold)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+.band .wrap{padding-top:28px;padding-bottom:24px}
+.band h1{margin:0;font-size:2rem;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+.band p{margin:6px 0 0;color:#d7e1ec;max-width:60ch}
+nav.jump{border-bottom:1px solid var(--line);background:#fff}
+nav.jump .wrap{display:flex;flex-wrap:wrap;gap:4px 20px;padding-top:10px;padding-bottom:10px;font-size:.9rem}
+nav.jump a{text-decoration:none;padding:6px 0;min-height:32px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
+nav.jump a:hover{border-bottom-color:var(--gold)}
+section.sec{display:grid;grid-template-columns:220px 1fr;gap:20px 40px;padding:36px 0;border-bottom:1px solid var(--line)}
+section.sec h2{margin:0 0 10px;font-size:1.3rem;line-height:1.2;color:var(--navy)}
+.ask{list-style:none;margin:0;padding:0;color:var(--muted);font-size:.9rem}
+.ask li{position:relative;padding-left:16px;margin:0 0 8px}
+.ask li::before{content:"\25B8";color:var(--gold);position:absolute;left:0;top:0;font-size:.9em}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;align-content:start}
+.full{grid-column:1/-1}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f>label,.f>.lab{font-weight:600;font-size:.9rem;line-height:1.3}
+.hint{font-weight:400;color:var(--muted);font-size:.82rem}
+input[type=text],input[type=url],input[type=date],select,textarea{font:inherit;color:var(--ink);width:100%;min-height:44px;padding:9px 12px;border:1px solid #8a929b;border-radius:0;background:#fff;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--navy) 50%),linear-gradient(135deg,var(--navy) 50%,transparent 50%);background-position:calc(100% - 18px) 19px,calc(100% - 13px) 19px;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+textarea{resize:vertical;min-height:88px;line-height:1.45}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--gold);outline-offset:0;border-color:var(--navy)}
+.f.us>label{color:var(--muted);font-weight:500}
+.f.us input,.f.us select,.f.us textarea{background-color:var(--soft);border-color:#c3c8ce}
+.f.us select{background-image:linear-gradient(45deg,transparent 50%,#7a828b 50%),linear-gradient(135deg,#7a828b 50%,transparent 50%)}
+.count{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.count.over{color:var(--red);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;min-height:0}
+.chip{background:#fff6d9;border:1px solid var(--gold);padding:2px 10px;font-size:.85rem}
+.checks{display:flex;flex-direction:column;gap:2px}
+.checks label{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:400;font-size:1rem;cursor:pointer}
+.checks input{width:22px;height:22px;accent-color:var(--navy);flex:none;margin:0}
+.group{border-top:2px solid var(--navy);padding-top:14px;margin-bottom:10px}
+.group:first-child{margin-top:0}
+.ghead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.ghead h3{margin:0;font-size:1rem;color:var(--navy)}
+button,.btn{font:inherit;min-height:44px;padding:8px 16px;border:1px solid var(--navy);background:#fff;color:var(--navy);border-radius:0;cursor:pointer;font-weight:600}
+button:hover{background:#eef2f6}
+button.primary{background:var(--navy);color:#fff}
+button.primary:hover{background:#00406f}
+button.link{border:0;background:none;color:var(--link);text-decoration:underline;padding:8px 4px;font-weight:500}
+button.link:hover{background:none}
+button.add{border-style:dashed}
+.sec .actions{margin-top:2px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:3px solid var(--gold);box-shadow:0 -2px 10px rgba(0,0,0,.08);z-index:10}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:10px;padding-bottom:10px}
+#status{margin-right:auto;color:var(--muted);font-size:.9rem}
+.confirm{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--red);font-weight:600;font-size:.9rem}
+button.danger{background:var(--red);border-color:var(--red);color:#fff}
+[hidden]{display:none!important}
+@media(max-width:860px){section.sec{grid-template-columns:1fr;gap:16px;padding:28px 0}}
+@media(max-width:560px){.fields{grid-template-columns:1fr}.wrap{padding:0 16px}.band h1{font-size:1.6rem}.bar button{flex:1 1 auto;padding:8px 10px}#status{flex:1 0 100%}.confirm{flex:1 0 100%}}
+@media print{
+ body{padding:0;font-size:11pt}.bar,nav.jump,.actions,button,.count{display:none!important}
+ .band{background:none;color:#000;border-bottom:2px solid #000;-webkit-print-color-adjust:exact}
+ .band h1,.band p{color:#000}
+ .wrap{max-width:none;padding:0}
+ section.sec{display:block;padding:14px 0;border-bottom:1px solid #999}
+ section.sec h2{break-after:avoid;color:#000}
+ .ask{display:none}
+ .fields{display:grid;gap:8px 16px}
+ .f,.group{break-inside:avoid}
+ input,select,textarea{border:0;border-bottom:1px solid #999;padding:2px 0;min-height:0;background:none!important;background-image:none!important;resize:none;overflow:visible}
+ textarea{height:auto}
+ .checks input{width:14px;height:14px}.checks label{min-height:0}
+}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Researcher interview</h1>
+<p>Notes for one conversation. Everything you type stays in this browser and saves as you go.</p>
+</div></header>
+<nav class="jump" aria-label="Sections"><div class="wrap" id="jump"></div></nav>
+<main class="wrap" id="form" aria-label="Interview form"></main>
+<div class="bar" role="region" aria-label="Actions"><div class="wrap">
+<span id="status" role="status" aria-live="polite">Saved on this laptop</span>
+<span class="confirm" id="confirm" hidden>Wipe every answer on this page?
+<button class="danger" id="yes" type="button">Yes, clear</button><button id="no" type="button">Cancel</button></span>
+<span id="btns" style="display:contents">
+<button id="copy" type="button" class="primary">Copy notes</button>
+<button id="dl" type="button">Download (.md)</button>
+<button id="print" type="button">Print</button>
+<button id="clear" type="button">Clear</button></span>
+</div></div>
+<script>
+(function(){
+var KEY="bu-researcher-interview-form-v1";
+var STATUS=["To contact","To schedule","Scheduled","Interviewed","Draft sent","Approved","Published"];
+var KIND=[["","Not set"],"Faculty","Staff","Other"];
+var PRIORITY=["High","Normal","Low"];
+var S=[
+{t:"Basics",ask:["Confirm name, title, department and email from your prep.","How should your name appear? Any title before it (Dr., Prof.), letters after it (PhD, RN, P.Eng.), and pronouns if they want them shown (optional, never assumed).","Boxes marked \u201cFor us\u201d are our own notes: do not ask them."],f:[
+["name","Researcher name","text"],["prefix","Prefix (e.g. Dr., Prof.)","text"],["suffix","Letters after name (e.g. PhD, RN)","text"],["pronouns","Pronouns (optional, e.g. she/her)","text"],["title","Title","text"],["dept","Department and faculty","text",1],["email","Email","text"],
+["kind","For us: Faculty or staff","select",0,KIND],["priority","For us: Priority","select",0,PRIORITY],["source","For us: Suggested by","text"],["why","For us: Why add them","text",1],["date","For us: Interview date","date"],["status","For us: Status","select",0,STATUS],["interviewer","For us: Interviewer","text"],["notetaker","For us: Note-taker","text"]]},
+{t:"What they do",ask:["How did you end up doing this work?","How would you explain what you do to someone who never went to university?","Who benefits? Give an example from the last year.","Which 3\u20136 words should people search to find you?","What surprises people about your field?"],f:[
+["bio","How they ended up doing this work, plus background, teaching, students","area",1],["oneLiner","Draft one-liner: \"I \u2026 so that \u2026\"","words",1],["benefits","Who benefits: an example from the last year","area",1],["tags","Expertise tags, comma-separated (3\u20136)","tags",1],["surprises","What surprises people about their field","area",1],["quote","Listen for: their best line, word for word (from any answer)","area",1]]},
+{t:"Current work",ask:["What is the project called and what are you trying to find out or make?","Who are you working with?","Active or wrapped up? What is next?","Is there a photo, or something we can photograph?"],g:{key:"projects",name:"Project",max:3,add:"+ Add a project",f:[
+["title","Title","text",1],["summary","Summary: what and why, 1\u20132 sentences","area",1,null,2],["partners","Partners","text"],["status","Status","select",0,["Active","Completed","Starting soon"]],["photo","Photo idea","text",1]]}},
+{t:"Spaces and equipment",ask:["Where does your work mostly happen? Which is your main space?","What equipment, instruments or collections do you use?","Anything cool missing from our list, scientific or not?","Can outsiders use any of it? How, and who do they contact?"],f:[
+["primarySpace","Primary space","text"],["otherSpaces","Other spaces","text"],["equipment","Equipment used","area",1],["missing","Cool items missing from the catalogue","area",1],["access","Outside access: how (service, collaboration, booking, none)","text"],["accessContact","Access contact","text"]]},
+{t:"Working with partners",ask:["What could a company, agency, school or university hire or ask you to do?","What should a good first enquiry tell you?","Anything you are not available for right now?"],f:[
+["available","Available for (tick each kind of work they mention)","checks",1,["Contract research or sample analysis","Consulting or expert advice","Research collaboration or joint grants","Student projects or internships","Media interviews or public talks"]],["enquiry","What a good first enquiry looks like","area",1],["notAvailable","Not available for","text"]]},
+{t:"Highlights",ask:["What are you most proud of from the last few years?","Is there a link for each?"],g:{key:"highlights",name:"Highlight",max:5,add:"+ Add a highlight",f:[
+["type","Type","select",0,["Award","In the news","Paper","Grant","Performance","Media"]],["link","Link","url"],["text","What it is","text",1]]}},
+{t:"Photos",ask:["Can we take a headshot today or book one?","Where could we photograph you at work?"],f:[
+["headshot","Headshot","select",0,[["","Not discussed yet"],"Has a recent headshot","Book a Comms session","Taken at interview"]],["photoIdeas","\u201cIn action\u201d photo ideas","area",1]]},
+{t:"Closing and approval",ask:["Anything we did not ask that a partner should know?","Anything you do not want on your profile?","Tell them: draft within one week, nothing published until approved."],f:[
+["extra","Anything else they want partners to know","area",1],["offRecord","Off the record / do not publish","area",1],["followUps","For us: Follow-ups we owe them","area",1],["draftSent","For us: Draft sent on","date"],["approvedOn","For us: Approved on","date"]]}
+];
+var $=function(s,r){return(r||document).querySelector(s)};
+function el(tag,attrs,kids){var e=document.createElement(tag);for(var k in(attrs||{})){if(k==="class")e.className=attrs[k];else if(k==="text")e.textContent=attrs[k];else e.setAttribute(k,attrs[k]);}(kids||[]).forEach(function(c){e.appendChild(c)});return e}
+var uid=0;
+function mkField(f,id,base){
+ var key=f[0],label=f[1],type=f[2],full=f[3],opts=f[4];
+ var wrap=el("div",{class:"f"+(full?" full":"")+(/^For us:/.test(label)?" us":"")});
+ var name=base+key;
+ if(type==="checks"){
+  wrap.appendChild(el("div",{class:"lab",text:label}));
+  var box=el("div",{class:"checks",role:"group"});
+  opts.forEach(function(o,i){var l=el("label");var c=el("input",{type:"checkbox","data-k":name,"data-opt":o});l.appendChild(c);l.appendChild(el("span",{text:o}));box.appendChild(l)});
+  wrap.appendChild(box);return wrap;
+ }
+ var lab=el("label",{"for":id,text:label});
+ var ctl;
+ if(type==="select"){ctl=el("select",{id:id,"data-k":name});(opts||[]).forEach(function(o){var v=Array.isArray(o)?o[0]:o,t=Array.isArray(o)?o[1]:o;ctl.appendChild(el("option",{value:v,text:t}))});
+  if(!(opts[0] instanceof Array)){ctl.insertBefore(el("option",{value:"",text:""}),ctl.firstChild)}ctl.value=name==="priority"?"Normal":""}
+ else if(type==="area"||type==="words"){ctl=el("textarea",{id:id,"data-k":name,rows:String(f[5]||(type==="words"?2:4))})}
+ else if(type==="date"){ctl=el("input",{id:id,type:"date","data-k":name})}
+ else if(type==="url"){ctl=el("input",{id:id,type:"url","data-k":name,placeholder:"https://",inputmode:"url"})}
+ else{ctl=el("input",{id:id,type:"text","data-k":name,autocomplete:"off"})}
+ if(type==="words"){var h=el("span",{class:"hint",text:" First person, 25 words max"});lab.appendChild(h);ctl.setAttribute("data-words","1")}
+ wrap.appendChild(lab);wrap.appendChild(ctl);
+ if(type==="words"){wrap.appendChild(el("div",{class:"count","data-count":name,text:"0 / 25 words"}))}
+ if(type==="tags"){ctl.setAttribute("data-tags","1");wrap.appendChild(el("div",{class:"chips","data-chips":name}))}
+ return wrap;
+}
+var form=$("#form"),jump=$("#jump");
+var groups={};
+S.forEach(function(s,si){
+ var sec=el("section",{class:"sec",id:"s"+si});
+ var left=el("div",{},[el("h2",{text:s.t})]);
+ var ul=el("ul",{class:"ask"});s.ask.forEach(function(a){ul.appendChild(el("li",{text:a}))});left.appendChild(ul);
+ var right=el("div",{});
+ if(s.f){var g=el("div",{class:"fields"});s.f.forEach(function(f,i){g.appendChild(mkField(f,"f"+si+"_"+i,""))});right.appendChild(g)}
+ if(s.g){var gg=s.g;var holder=el("div",{});var addBtn=el("button",{type:"button",class:"add",text:gg.add});var act=el("div",{class:"actions"},[addBtn]);
+  groups[gg.key]={cfg:gg,holder:holder,add:addBtn,n:0};right.appendChild(holder);right.appendChild(act);}
+ sec.appendChild(left);sec.appendChild(right);form.appendChild(sec);
+ jump.appendChild(el("a",{href:"#s"+si,text:s.t}));
+});
+function renderGroup(key,n){
+ var G=groups[key],c=G.cfg;G.n=n;G.holder.textContent="";
+ for(var i=0;i<n;i++){
+  var gr=el("div",{class:"group"});
+  var head=el("div",{class:"ghead"},[el("h3",{text:c.name+" "+(i+1)})]);
+  if(n>1){var rm=el("button",{type:"button",class:"link","data-rm":key+":"+i,text:"Remove"});head.appendChild(rm)}
+  gr.appendChild(head);
+  var fg=el("div",{class:"fields"});
+  c.f.forEach(function(f,j){fg.appendChild(mkField(f,"g"+key+i+"_"+j,key+"."+i+"."))});
+  gr.appendChild(fg);G.holder.appendChild(gr);
+ }
+ G.add.hidden=n>=c.max;
+}
+Object.keys(groups).forEach(function(k){renderGroup(k,1)});
+
+function fields(){return Array.prototype.slice.call(document.querySelectorAll("[data-k]"))}
+function collect(){
+ var d={};
+ fields().forEach(function(e){
+  if(e.type==="checkbox"){if(e.checked){(d[e.getAttribute("data-k")]=d[e.getAttribute("data-k")]||[]).push(e.getAttribute("data-opt"))}}
+  else if(e.value!=="")d[e.getAttribute("data-k")]=e.value;
+ });
+ d._n={};Object.keys(groups).forEach(function(k){d._n[k]=groups[k].n});
+ return d;
+}
+function words(v){var m=v.trim().match(/\S+/g);return m?m.length:0}
+function refresh(){
+ document.querySelectorAll("[data-words]").forEach(function(t){var n=words(t.value);var c=$('[data-count="'+t.getAttribute("data-k")+'"]');c.textContent=n+" / 25 words";c.classList.toggle("over",n>25)});
+ document.querySelectorAll("[data-tags]").forEach(function(t){var c=$('[data-chips="'+t.getAttribute("data-k")+'"]');c.textContent="";t.value.split(",").map(function(x){return x.trim()}).filter(Boolean).forEach(function(x){c.appendChild(el("span",{class:"chip",text:x}))})});
+ document.querySelectorAll("textarea").forEach(function(t){/* print helper */});
+}
+var st=$("#status");
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(collect()));st.textContent="Saved on this laptop"}
+ catch(e){st.textContent="Could not save here. Use Download (.md) to keep your notes."}
+}
+function apply(d){
+ Object.keys(groups).forEach(function(k){renderGroup(k,Math.min(groups[k].cfg.max,Math.max(1,(d._n&&d._n[k])||1)))});
+ fields().forEach(function(e){var v=d[e.getAttribute("data-k")];
+  if(e.type==="checkbox")e.checked=Array.isArray(v)&&v.indexOf(e.getAttribute("data-opt"))>-1;
+  else e.value=typeof v==="string"?v:"";});
+ refresh();
+}
+function restore(){try{var r=localStorage.getItem(KEY);if(r)apply(JSON.parse(r))}catch(e){}}
+document.addEventListener("input",function(e){if(e.target.matches("[data-k]")){refresh();save()}});
+document.addEventListener("change",function(e){if(e.target.matches("[data-k]")){refresh();save()}});
+document.addEventListener("click",function(e){
+ var t=e.target;
+ Object.keys(groups).forEach(function(k){if(t===groups[k].add){var d=collect();d._n[k]=Math.min(groups[k].cfg.max,groups[k].n+1);apply(d);save();
+  var last=groups[k].holder.lastChild.querySelector("input,textarea,select");if(last)last.focus()}});
+ var rm=t.getAttribute&&t.getAttribute("data-rm");
+ if(rm){var p=rm.split(":"),k=p[0],idx=+p[1];var d=collect(),n=groups[k].n;var nd={};
+  Object.keys(d).forEach(function(kk){var m=kk.match(/^(\w+)\.(\d+)\.(.*)$/);
+   if(m&&m[1]===k){var i=+m[2];if(i===idx)return;nd[m[1]+"."+(i>idx?i-1:i)+"."+m[3]]=d[kk]}else nd[kk]=d[kk]});
+  nd._n=d._n;nd._n[k]=n-1;apply(nd);save()}
+});
+function md(){
+ var d=collect();var out=[];
+ var name=(d.name||"").trim(),pre=(d.prefix||"").trim(),suf=(d.suffix||"").trim();
+ out.push("# "+[pre,name].filter(Boolean).join(" ")+(suf?", "+suf:""));
+ S.forEach(function(s){
+  var lines=[];
+  function one(f,base,ind){
+   var v=d[base+f[0]];if(!v||!v.length)return;
+   if(f[2]==="checks"){lines.push(ind+"**"+f[1]+":**");f[4].forEach(function(o){lines.push(ind+"- ["+(v.indexOf(o)>-1?"x":" ")+"] "+o)})}
+   else lines.push(ind+"**"+f[1]+":** "+String(v).replace(/\n/g,"\n"+ind));
+  }
+  if(s.f){
+   if(s.f.some(function(f){return f[2]==="checks"})){
+    s.f.forEach(function(f){if(f[2]==="checks"){lines.push("**"+f[1]+":**");f[4].forEach(function(o){lines.push("- ["+((d[f[0]]||[]).indexOf(o)>-1?"x":" ")+"] "+o)})}else one(f,"","")});
+   } else s.f.forEach(function(f){one(f,"","")});
+  }
+  if(s.g){var G=groups[s.g.key];for(var i=0;i<G.n;i++){var sub=[];
+   s.g.f.forEach(function(f){var v=d[s.g.key+"."+i+"."+f[0]];if(v)sub.push("**"+f[1]+":** "+v)});
+   if(sub.length){lines.push((i+1)+". "+sub.join("\n   "));}}}
+  if(lines.length){out.push("## "+s.t);out.push(lines.join("\n"))}
+ });
+ return out.join("\n\n")+"\n";
+}
+function slug(){var n=(collect().name||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");return n||"researcher"}
+function flash(m){st.textContent=m;setTimeout(function(){st.textContent="Saved on this laptop"},2200)}
+$("#copy").onclick=function(){var t=md();
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){flash("Notes copied")},fb)}else fb();
+ function fb(){var a=el("textarea",{});a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");flash("Notes copied")}catch(e){flash("Copy failed. Use Download.")}document.body.removeChild(a)}};
+$("#dl").onclick=function(){var d=collect();var date=(d.date||new Date().toISOString().slice(0,10));
+ var b=new Blob([md()],{type:"text/markdown"});var a=el("a",{href:URL.createObjectURL(b),download:"interview-"+slug()+"-"+date+".md"});
+ document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},1000);flash("Downloaded")};
+$("#print").onclick=function(){window.print()};
+$("#clear").onclick=function(){$("#confirm").hidden=false;$("#btns").hidden=true;st.hidden=true;$("#yes").focus()};
+function endConfirm(){$("#confirm").hidden=true;$("#btns").hidden=false;st.hidden=false}
+$("#no").onclick=function(){endConfirm();$("#clear").focus()};
+$("#yes").onclick=function(){try{localStorage.removeItem(KEY)}catch(e){}apply({});endConfirm();flash("Cleared")};
+restore();refresh();
+})();
+</script>
+</body>
+</html>

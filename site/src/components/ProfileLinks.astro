@@ -14,9 +14,9 @@ const links = COLS.filter(([k]) => r[k]).map(([k, label]) => ({
 ---
 {links.length > 0 && (
 <section aria-labelledby="links" style={style}>
-<h2 id="links" style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; color: #003057">Links</h2>
+<h2 id="links" style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; color: var(--navy)">Links</h2>
 <ul class="plist">
-{links.map(l => <li style="border-bottom: 1px solid #E3E3E3"><a class="plink" href={l.url} target="_blank" rel="noopener" aria-label={l.aria}><span>{l.label}</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li>)}
+{links.map(l => <li style="border-bottom: 1px solid var(--rule)"><a class="plink" href={l.url} target="_blank" rel="noopener" aria-label={l.aria}><span>{l.label}</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li>)}
 </ul>
 </section>
 )}

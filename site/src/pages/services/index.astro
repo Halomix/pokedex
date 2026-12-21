@@ -25,9 +25,9 @@ const lead = 'Hire a Brandon University lab to analyse your samples, start a res
 ---
 <Base title={'Services'} description={lead} current="Services">
 <section class="wrap hero-sec" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 8px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
-<h1 class="h1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em; color: #003057">Services</h1>
-<p class="lead" style="margin: 0; font-size: 24px; line-height: 1.4; max-width: 760px">{lead}</p>
-<p style="margin: 0; font: 15px/1.45 Figtree, Calibri, sans-serif; color: #5C5C5C">Drafted from each lab's public pages. Labs are still confirming prices and details.</p>
+<h1 class="h1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em; color: var(--navy)">Services</h1>
+<p class="lead" style="margin: 0; font-size: 22px; line-height: 1.4; max-width: 760px">{lead}</p>
+<p style="margin: 0; font: 15px/1.45 Figtree, Calibri, sans-serif; color: var(--muted)">Drafted from each lab's public pages. Labs are still confirming prices and details.</p>
 </section>
 
 <section id="find" class="wrap" aria-label="Find a service" data-live="1" style="max-width: 1200px; margin: 0 auto; padding: 28px 32px 0; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif">
@@ -44,7 +44,7 @@ const lead = 'Hire a Brandon University lab to analyse your samples, start a res
 <div class="field-wrap" style="margin-top: 12px">
 <button type="button" class="field-arrow prev" aria-label="Show previous fields" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div role="group" aria-label="Field of work" class="field-row">
-<button type="button" class="field-btn" data-field="all" aria-pressed="true" style="background: #003057"><img src={asset('img/field-all.jpg')} alt="" loading="lazy"><span class="field-name">All fields</span></button>
+<button type="button" class="field-btn" data-field="all" aria-pressed="true" style="background: var(--navy)"><img src={asset('img/field-all.jpg')} alt="" loading="lazy"><span class="field-name">All fields</span></button>
 {fields.map(f => { const look = FIELD_LOOK[f] ?? { tone: '#404040' }; return (
 <button type="button" class="field-btn" data-field={f} aria-pressed="false" style={`background: ${look.tone}`}>
 {look.photo && <img src={asset('img/' + look.photo)} alt="" loading="lazy">}
@@ -53,8 +53,8 @@ const lead = 'Hire a Brandon University lab to analyse your samples, start a res
 </div>
 <button type="button" class="field-arrow next" aria-label="Show more fields" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; min-height: 44px; font-size: 16px">
-<p id="svc-count" role="status" aria-live="polite" aria-atomic="true" style="margin: 0; color: #404040"></p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; min-height: 44px; font-size: 17px">
+<p id="svc-count" role="status" aria-live="polite" aria-atomic="true" style="margin: 0; color: var(--text)"></p>
 <button type="button" id="svc-clear" class="link-btn" hidden>Clear</button>
 </div>
 </div>
@@ -65,15 +65,15 @@ const lead = 'Hire a Brandon University lab to analyse your samples, start a res
 {rows.map(r => (
 <li class="dir-row" data-kind={r.kind} data-field={r.field} data-text={r.text}>
 <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
-<h2 style="margin: 0; font: 500 20px/1.3 Figtree, Calibri, sans-serif"><a href={serviceUrl(r.id)} class="dir-link">{r.name}</a></h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.4; max-width: 70ch">{r.summary}</p>
+<h2 style="margin: 0; font: 500 19px/1.3 Figtree, Calibri, sans-serif"><a href={serviceUrl(r.id)} class="dir-link">{r.name}</a></h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.4; max-width: 70ch">{r.summary}</p>
 <p class="dir-meta">{r.lab}{r.person && <> · {r.person}</>}{r.rate_text && <> · Published rates</>}</p>
 </div>
 <p class="kind-tag"><svg class={`mark mark-${r.kind[0]}`} width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" /><circle cx="6" cy="6" r="5" /></svg>{KINDS[r.kind].label}</p>
 </li>
 ))}
 </ul>
-<p id="svc-none" hidden data-live="1" style="margin: 24px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 18px">No services match. <button type="button" class="link-btn" data-clear>Clear search and filters</button>.</p>
+<p id="svc-none" hidden data-live="1" style="margin: 24px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 19px">No services match. <button type="button" class="link-btn" data-clear>Clear search and filters</button>.</p>
 </div>
 </Base>
 
@@ -127,41 +127,41 @@ const lead = 'Hire a Brandon University lab to analyse your samples, start a res
 
 <style is:global>
 .tools{display:flex;flex-wrap:wrap;gap:8px 12px;margin:0}
-.tools-q{flex:1 1 320px;max-width:520px;font:16px Figtree,Calibri,sans-serif;padding:12px 14px;min-height:48px;border:1px solid #8A8A8A;color:#404040;background:#FFFFFF}
-.tools-kind{flex:0 1 260px;font:16px Figtree,Calibri,sans-serif;padding:0 12px;min-height:48px;border:1px solid #8A8A8A;color:#003057;background:#FFFFFF}
-.tools-kind:focus-visible{outline:3px solid #005283;outline-offset:2px}
+.tools-q{flex:1 1 320px;max-width:520px;font:17px Figtree,Calibri,sans-serif;padding:12px 14px;min-height:48px;border:1px solid #8A8A8A;color:var(--text);background:#FFFFFF}
+.tools-kind{flex:0 1 260px;font:17px Figtree,Calibri,sans-serif;padding:0 12px;min-height:48px;border:1px solid #8A8A8A;color:var(--navy);background:#FFFFFF}
+.tools-kind:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 .field-wrap{position:relative}
 .field-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding:0 2px}
 .field-row::-webkit-scrollbar{display:none}
 .field-row .field-btn{flex:0 0 220px;scroll-snap-align:start}
-.field-arrow{position:absolute;top:50%;z-index:2;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:0;background:#FFFFFF;color:#003057;box-shadow:0 2px 10px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.field-arrow{position:absolute;top:50%;z-index:2;width:48px;height:48px;margin-top:-24px;border-radius:50%;border:0;background:#FFFFFF;color:var(--navy);box-shadow:0 2px 10px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .field-arrow[hidden]{display:none}
-.field-arrow:hover{background:#003057;color:#FFFFFF}
-.field-arrow:focus-visible{outline:3px solid #EAAA00;outline-offset:2px}
+.field-arrow:hover{background:var(--navy);color:#FFFFFF}
+.field-arrow:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .field-arrow.prev{left:-20px}.field-arrow.next{right:-20px}
 .field-btn{position:relative;overflow:hidden;aspect-ratio:4/3;padding:0;border:0;cursor:pointer;display:flex;align-items:flex-end;text-align:left}
 .field-btn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
 .field-btn img+.field-name{background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.78))}
-.field-name{position:relative;width:100%;padding:36px 14px 16px;font:600 16px/1.2 Figtree,Calibri,sans-serif;color:#FFFFFF}
+.field-name{position:relative;width:100%;padding:36px 14px 16px;font:600 17px/1.2 Figtree,Calibri,sans-serif;color:#FFFFFF}
 .field-btn:hover img{transform:scale(1.04)}
-.field-btn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:#EAAA00;transform:scaleY(0);transform-origin:bottom;transition:transform .2s ease}
+.field-btn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--gold);transform:scaleY(0);transform-origin:bottom;transition:transform .2s ease}
 .field-btn[aria-pressed=true]::after{transform:scaleY(1)}
-.field-btn:focus-visible{outline:3px solid #EAAA00;outline-offset:3px}
+.field-btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media (max-width:640px){.field-row .field-btn{flex-basis:150px}.field-arrow.prev{left:-12px}.field-arrow.next{right:-12px}}
-@media (max-width:480px){.field-row{gap:8px}.field-btn{aspect-ratio:1}.field-name{padding:20px 10px 8px;font-size:14px}}
+@media (max-width:480px){.field-row{gap:8px}.field-btn{aspect-ratio:1}.field-name{padding:20px 10px 8px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){.field-btn img,.field-btn::after{transition:none}}
-.link-btn{background:none;border:0;padding:0;min-height:44px;font:500 16px Figtree,Calibri,sans-serif;color:#005283;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.dir{margin:0;padding:0;list-style:none;border-top:3px solid #EAAA00}
-.dir-row{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:8px 40px;align-items:start;padding:20px 0;border-bottom:1px solid #D4D4D4}
-.dir-link{color:#003057;text-decoration:none}
-.dir-link:hover{color:#005283;text-decoration:underline;text-underline-offset:4px}
-.dir-meta{margin:2px 0 0;font:15px/1.45 Figtree,Calibri,sans-serif;color:#404040}
-.kind-tag{margin:4px 0 0;display:inline-flex;align-items:center;gap:8px;font:500 14px Figtree,Calibri,sans-serif;color:#003057}
+.link-btn{background:none;border:0;padding:0;min-height:44px;font:500 17px Figtree,Calibri,sans-serif;color:var(--link);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.dir{margin:0;padding:0;list-style:none;border-top:3px solid var(--gold)}
+.dir-row{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:8px 40px;align-items:start;padding:20px 0;border-bottom:1px solid var(--grey-2)}
+.dir-link{color:var(--navy);text-decoration:none;display:inline-block;min-height:24px}
+.dir-link:hover{color:var(--link);text-decoration:underline;text-underline-offset:4px}
+.dir-meta{margin:2px 0 0;font:15px/1.45 Figtree,Calibri,sans-serif;color:var(--text)}
+.kind-tag{margin:4px 0 0;display:inline-flex;align-items:center;gap:8px;font:500 15px Figtree,Calibri,sans-serif;color:var(--navy)}
 .mark{flex:0 0 auto}
 .mark rect,.mark circle{display:none}
-.mark-P rect{display:block;fill:#003057}
-.mark-C circle{display:block;fill:none;stroke:#003057;stroke-width:2}
-.mark-B rect{display:block;fill:none;stroke:#003057;stroke-width:2;stroke-dasharray:3 2}
+.mark-P rect{display:block;fill:var(--navy)}
+.mark-C circle{display:block;fill:none;stroke:var(--navy);stroke-width:2}
+.mark-B rect{display:block;fill:none;stroke:var(--navy);stroke-width:2;stroke-dasharray:3 2}
 @media (max-width:640px){
 .dir-row{grid-template-columns:1fr;gap:6px}
 .kind-tag{margin:0}

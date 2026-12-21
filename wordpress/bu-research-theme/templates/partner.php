@@ -24,11 +24,11 @@ set_query_var('bur_title', $t['title']);
 set_query_var('bur_description', $t['lead']);
 get_header(null, ['current' => 'Partner with BU', 'braid' => false]);
 ?>
-<section class="on-navy pt" style="background:#003057;color:#FFFFFF">
+<section class="on-navy pt" style="background:var(--navy);color:#FFFFFF">
 <div class="wrap hero-pad" style="max-width:1200px;margin:0 auto;padding:64px 32px 72px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px 64px;align-items:end">
 <div style="display:flex;flex-direction:column;gap:22px">
 <h1 class="h1" style="margin:0;font-family:Figtree,Calibri,sans-serif;font-weight:300;font-size:60px;line-height:1.05;letter-spacing:-0.005em"><?= $e($t['title']) ?></h1>
-<p class="lead" style="margin:0;font-size:24px;line-height:1.4;max-width:40ch;color:#E4E9EF"><?= $e($t['lead']) ?></p>
+<p class="lead" style="margin:0;font-size:22px;line-height:1.4;max-width:40ch;color:#E4E9EF"><?= $e($t['lead']) ?></p>
 <div style="display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center"><a class="pt-btn" href="#describe"><?= $e($t['buttons']['primary']) ?></a><a class="pt-inline" href="#how" style="color:#FFFFFF;text-underline-offset:4px"><?= $e($t['buttons']['secondary']) ?></a></div>
 </div>
 <nav aria-labelledby="pt-jump-h"><h2 class="pt-jump-h" id="pt-jump-h">On this page</h2>
@@ -42,7 +42,7 @@ get_header(null, ['current' => 'Partner with BU', 'braid' => false]);
 <?php foreach ($t['help']['list'] as $h): ?><li><h3><?= $e($h['title']) ?></h3><p><?= bur_inline($h['text']) ?></p><div class="pt-links"><?php foreach ($h['links'] as $l): ?><a href="<?= $to($l['to']) ?>"><?= $e($l['label']) ?></a><?php endforeach; ?></div></li><?php endforeach; ?>
 </ul>
 </div>
-<section id="how-sec" class="on-gold" aria-labelledby="how" style="background:#EAAA00;color:#003057">
+<section id="how-sec" class="on-gold" aria-labelledby="how" style="background:var(--gold);color:var(--navy)">
 <div class="wrap pt" style="max-width:1200px;margin:0 auto;padding:64px 32px">
 <h2 id="how" class="h2 pt-h2" style="margin-bottom:36px">How it works</h2>
 <ol class="pt-steps">
@@ -52,13 +52,13 @@ get_header(null, ['current' => 'Partner with BU', 'braid' => false]);
 <div class="pt-form-wrap">
 <div class="pt-side">
 <h2 id="describe" class="h2 pt-h2" style="margin:0" tabindex="-1">Describe your challenge</h2>
-<p style="margin:0;font-size:20px;line-height:1.5"><?= bur_inline($t['describe']['intro']) ?></p>
+<p style="margin:0;font-size:19px;line-height:1.5"><?= bur_inline($t['describe']['intro']) ?></p>
 </div>
 <div class="pt-formcol">
 <div id="pt-summary" class="pt-summary" tabindex="-1"<?= $failed ? '' : ' hidden' ?>><h3><?= $e($f['error_title']) ?></h3><ul id="pt-summary-l"><?php if ($failed): ?><li><?= $e($f['live']['failed']) ?></li><?php endif; ?></ul></div>
 <form id="pt-form" class="pt-form" novalidate aria-labelledby="describe"<?php if ($live): ?> method="post" action="<?= esc_url(admin_url('admin-post.php')) ?>" data-send data-done-title="<?= $a($f['live']['done_title']) ?>" data-failed="<?= $a($f['live']['failed']) ?>"<?php endif; ?><?= $sent ? ' hidden' : '' ?>>
 <?php if ($live): ?><input type="hidden" name="action" value="bur_inquiry"><div class="pt-hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div><?php endif; ?>
-<p class="pt-hint" style="font-size:16px"><?= $e($f['required_note']) ?></p>
+<p class="pt-hint" style="font-size:17px"><?= $e($f['required_note']) ?></p>
 <div class="pt-field" data-for="f-name"><label for="f-name"><?= $e($f['name']) ?> <span class="pt-req">(required)</span></label><input id="f-name" name="name" type="text" autocomplete="name" aria-describedby="e-f-name" aria-required="true"><p class="pt-err" id="e-f-name" hidden></p></div>
 <div class="pt-field" data-for="f-org"><label for="f-org"><?= $e($f['org']) ?> <span class="pt-req">(optional)</span></label><input id="f-org" name="org" type="text" autocomplete="organization"><p class="pt-err" id="e-f-org" hidden></p></div>
 <div class="pt-field" data-for="f-email"><label for="f-email"><?= $e($f['email']) ?> <span class="pt-req">(required)</span></label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-f-email" aria-required="true"><p class="pt-err" id="e-f-email" hidden></p></div>
@@ -75,13 +75,13 @@ get_header(null, ['current' => 'Partner with BU', 'braid' => false]);
 </div>
 </div>
 </div></section>
-<section id="funding-sec" style="background:#F5F5F5">
+<section id="funding-sec" style="background:var(--grey-0)">
 <div class="wrap pt" style="max-width:1200px;margin:0 auto;padding:64px 32px 72px">
 <h2 id="funding" class="h2 pt-h2" tabindex="-1">Funding that can help</h2>
 <p class="pt-lead" style="margin-bottom:28px"><?= bur_inline($t['funding']['intro']) ?></p>
 <ul class="pt-fund">
 <?php foreach ($t['funding']['list'] as $x): ?><li><h3><?= $e($x['title']) ?></h3><p><?= bur_inline($x['text']) ?></p><?= $out($x['link']) ?></li><?php endforeach; ?>
 </ul>
-<p class="pt-cfi"><b style="font-family:Figtree,Calibri,sans-serif;font-weight:500;color:#003057"><?= $e($nav['title']) ?></b> <?= bur_inline($nav['text']) ?> <?= $out($nav['link']) ?></p>
+<p class="pt-cfi"><b style="font-family:Figtree,Calibri,sans-serif;font-weight:500;color:var(--navy)"><?= $e($nav['title']) ?></b> <?= bur_inline($nav['text']) ?> <?= $out($nav['link']) ?></p>
 </div></section>
 <?php get_footer(); ?>

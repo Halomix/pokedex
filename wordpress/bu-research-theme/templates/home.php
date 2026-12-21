@@ -25,20 +25,20 @@ $audiences = [
 $flags = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG;
 $routes = array_map(fn($r) => bur_url($r), array_combine(array_keys(bur_routes()), array_keys(bur_routes())));
 $e = fn($s) => esc_html((string) $s);
-$card = fn($route, $title, $text) => '<a class="card" href="' . esc_url(bur_url($route)) . '" style="display:flex;flex-direction:column;gap:8px;padding:24px 0;border-top:3px solid #003057;text-decoration:none;color:#404040"><span class="card-title" style="font-family:Figtree,Calibri,sans-serif;font-size:24px;color:#003057">' . $title . ' &#8250;</span><span style="font-size:18px;line-height:1.45">' . $text . '</span></a>';
+$card = fn($route, $title, $text) => '<a class="card" href="' . esc_url(bur_url($route)) . '" style="display:flex;flex-direction:column;gap:8px;padding:24px 0;border-top:3px solid var(--navy);text-decoration:none;color:var(--text)"><span class="card-title" style="font-family:Figtree,Calibri,sans-serif;font-size:22px;color:var(--navy)">' . $title . ' &#8250;</span><span style="font-size:19px;line-height:1.45">' . $text . '</span></a>';
 
 set_query_var('bur_title', 'Home');
 get_header(null, ['braid' => false]);
 ?>
-<section class="on-navy" style="background:#003057;color:#FFFFFF">
+<section class="on-navy" style="background:var(--navy);color:#FFFFFF">
 <div class="wrap hero-pad" style="max-width:1200px;margin:0 auto;padding:72px 32px 80px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px 56px;align-items:center"><div style="display:flex;flex-direction:column;gap:22px">
 <h1 class="h1" style="margin:0;font-family:Figtree,Calibri,sans-serif;font-weight:300;font-size:60px;line-height:1.05;max-width:16ch">Work with Brandon University researchers</h1>
-<p class="lead" style="margin:0;font-size:24px;line-height:1.4;max-width:40ch;color:#E4E9EF">Find the people, equipment and spaces behind research at BU, and get in touch with them directly.</p>
+<p class="lead" style="margin:0;font-size:22px;line-height:1.4;max-width:40ch;color:#E4E9EF">Find the people, equipment and spaces behind research at BU, and get in touch with them directly.</p>
 <form data-go="equipment" class="search-row" style="display:flex;flex-wrap:wrap;gap:8px;max-width:640px;font-family:Figtree,Calibri,sans-serif">
 <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search</label>
-<input id="q" type="search" placeholder="Try &quot;microscope&quot; or a researcher's name" style="flex:1 1 280px;font:16px Figtree,Calibri,sans-serif;padding:12px 14px;border:0;min-height:48px">
-<button style="background:#EAAA00;color:#003057;border:0;font:600 15px Figtree,Calibri,sans-serif;letter-spacing:.075em;text-transform:uppercase;padding:0 26px;min-height:48px;cursor:pointer">Search</button>
-</form></div><figure style="margin:0"><a href="<?= esc_url(bur_url('breast-cancer-lab')) ?>" style="display:block;line-height:0"><img src="<?= esc_url(bur_photo('bccmrl-group.jpg')) ?>" alt="Members of the Breast Cancer Cell and Molecular Research Laboratory standing together outdoors on campus in autumn light" style="display:block;width:100%;aspect-ratio:1400/801;object-fit:cover;border-bottom:6px solid #EAAA00"></a><figcaption style="margin-top:10px;font:14px Figtree,Calibri,sans-serif;color:#C9D3DF">Dr. Majumder&#39;s breast cancer research lab</figcaption></figure></div></section>
+<input id="q" type="search" placeholder="Try &quot;microscope&quot; or a researcher's name" style="flex:1 1 280px;font:17px Figtree,Calibri,sans-serif;padding:12px 14px;border:0;min-height:48px">
+<button style="background:var(--gold);color:var(--navy);border:0;font:600 15px Figtree,Calibri,sans-serif;letter-spacing:.075em;text-transform:uppercase;padding:0 26px;min-height:48px;cursor:pointer">Search</button>
+</form></div><figure style="margin:0"><a href="<?= esc_url(bur_url('breast-cancer-lab')) ?>" style="display:block;line-height:0"><img src="<?= esc_url(bur_photo('bccmrl-group.jpg')) ?>" alt="Members of the Breast Cancer Cell and Molecular Research Laboratory standing together outdoors on campus in autumn light" style="display:block;width:100%;aspect-ratio:1400/801;object-fit:cover;border-bottom:6px solid var(--gold)"></a><figcaption style="margin-top:10px;font:15px Figtree,Calibri,sans-serif;color:#C9D3DF">Dr. Majumder&#39;s breast cancer research lab</figcaption></figure></div></section>
 <div class="bu-braid"></div>
 <div class="wrap main-pad" style="max-width:1200px;margin:0 auto;padding:64px 32px 88px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:8px 40px">
 <?= $card('people', 'People', 'Researchers and staff, what they work on and how to reach them.') ?>
@@ -46,16 +46,16 @@ get_header(null, ['braid' => false]);
 <?= $card('facilities', 'Facilities', 'Labs and spaces, with the services they offer to partners and the public.') ?>
 <?= $card('projects', 'Projects', 'Research under way and recently finished, with the people behind it.') ?>
 </div>
-<section class="who" aria-labelledby="who-h" style="background:#F5F5F5">
+<section class="who" aria-labelledby="who-h" style="background:var(--grey-0)">
 <div class="wrap main-pad" style="max-width:1200px;margin:0 auto;padding:64px 32px 72px;font-family:Figtree,Calibri,sans-serif">
-<h2 id="who-h" class="h2" style="margin:0 0 8px;font-weight:300;font-size:32px;line-height:1.1;color:#003057;letter-spacing:-0.005em">Who are you?</h2>
-<p style="margin:0 0 32px;font-family:'Crimson Text',Georgia,serif;font-size:20px;line-height:1.45;color:#404040">Pick the one closest to you and we will take you to the right place.</p>
+<h2 id="who-h" class="h2" style="margin:0 0 8px;font-weight:300;font-size:32px;line-height:1.1;color:var(--navy);letter-spacing:-0.005em">Who are you?</h2>
+<p style="margin:0 0 32px;font-family:'Crimson Text',Georgia,serif;font-size:19px;line-height:1.45;color:var(--text)">Pick the one closest to you and we will take you to the right place.</p>
 <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px">
 <?php foreach ($audiences as $a): ?>
-<li style="display:flex"><a class="card aud" href="<?= esc_url($a['href']) ?>" style="flex:1;display:flex;flex-direction:column;gap:10px;padding:22px 24px 12px;background:#FFFFFF;border-top:3px solid #EAAA00;text-decoration:none;color:#404040"><span class="card-title" style="font-size:22px;line-height:1.25;color:#003057"><?= $e($a['title']) ?></span><span style="font-family:'Crimson Text',Georgia,serif;font-size:18px;line-height:1.45"><?= $e($a['text']) ?></span><span class="aud-go" style="margin-top:auto;display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:#005283"><?= $e($a['go']) ?> &#8250;</span></a></li>
+<li style="display:flex"><a class="card aud" href="<?= esc_url($a['href']) ?>" style="flex:1;display:flex;flex-direction:column;gap:10px;padding:22px 24px 12px;background:#FFFFFF;border-top:3px solid var(--gold);text-decoration:none;color:var(--text)"><span class="card-title" style="font-size:22px;line-height:1.25;color:var(--navy)"><?= $e($a['title']) ?></span><span style="font-family:'Crimson Text',Georgia,serif;font-size:19px;line-height:1.45"><?= $e($a['text']) ?></span><span class="aud-go" style="margin-top:auto;display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;color:var(--link)"><?= $e($a['go']) ?> &#8250;</span></a></li>
 <?php endforeach; ?>
 </ul>
-<h2 id="field-h" class="h2" style="margin:56px 0 16px;font-weight:300;font-size:32px;line-height:1.1;color:#003057;letter-spacing:-0.005em">Browse by field</h2>
+<h2 id="field-h" class="h2" style="margin:56px 0 16px;font-weight:300;font-size:32px;line-height:1.1;color:var(--navy);letter-spacing:-0.005em">Browse by field</h2>
 <ul style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 10px" aria-labelledby="field-h">
 <?php foreach ($fields as $name): ?>
 <li><a class="chip" href="<?= esc_url(bur_url('people', $q('dept', $name))) ?>"><?= $e($name) ?> <span class="chip-n"><?= $tally[$name] ?><span class="sr"> researchers</span></span></a></li>

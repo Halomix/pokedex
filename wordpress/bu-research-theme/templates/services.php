@@ -33,9 +33,9 @@ set_query_var('bur_description', $lead);
 get_header(null, ['current' => 'Services']);
 ?>
 <section class="wrap hero-sec" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 8px; box-sizing: border-box; display: flex; flex-direction: column; gap: 12px">
-<h1 class="h1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em; color: #003057">Services</h1>
-<p class="lead" style="margin: 0; font-size: 24px; line-height: 1.4; max-width: 760px"><?= esc_html($lead) ?></p>
-<p style="margin: 0; font: 15px/1.45 Figtree, Calibri, sans-serif; color: #5C5C5C">Drafted from each lab's public pages. Labs are still confirming prices and details.</p>
+<h1 class="h1" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em; color: var(--navy)">Services</h1>
+<p class="lead" style="margin: 0; font-size: 22px; line-height: 1.4; max-width: 760px"><?= esc_html($lead) ?></p>
+<p style="margin: 0; font: 15px/1.45 Figtree, Calibri, sans-serif; color: var(--muted)">Drafted from each lab's public pages. Labs are still confirming prices and details.</p>
 </section>
 
 <section id="find" class="wrap" aria-label="Find a service" data-live="1" style="max-width: 1200px; margin: 0 auto; padding: 28px 32px 0; box-sizing: border-box; font-family: Figtree, Calibri, sans-serif">
@@ -52,7 +52,7 @@ get_header(null, ['current' => 'Services']);
 <div class="field-wrap" style="margin-top: 12px">
 <button type="button" class="field-arrow prev" aria-label="Show previous fields" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <div role="group" aria-label="Field of work" class="field-row">
-<button type="button" class="field-btn" data-field="all" aria-pressed="true" style="background: #003057"><img src="<?= esc_url(bur_photo('field-all.jpg')) ?>" alt="" loading="lazy"><span class="field-name">All fields</span></button>
+<button type="button" class="field-btn" data-field="all" aria-pressed="true" style="background: var(--navy)"><img src="<?= esc_url(bur_photo('field-all.jpg')) ?>" alt="" loading="lazy"><span class="field-name">All fields</span></button>
 <?php foreach ($fields as $f): [$tone, $photo] = $look[$f] ?? ['#404040', null]; ?>
 <button type="button" class="field-btn" data-field="<?= $a($f) ?>" aria-pressed="false" style="background: <?= $tone ?>">
 <?php if ($photo): ?><img src="<?= esc_url(bur_photo($photo)) ?>" alt="" loading="lazy"><?php endif; ?>
@@ -62,8 +62,8 @@ get_header(null, ['current' => 'Services']);
 </div>
 <button type="button" class="field-arrow next" aria-label="Show more fields" hidden><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; min-height: 44px; font-size: 16px">
-<p id="svc-count" role="status" aria-live="polite" aria-atomic="true" style="margin: 0; color: #404040"></p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; min-height: 44px; font-size: 17px">
+<p id="svc-count" role="status" aria-live="polite" aria-atomic="true" style="margin: 0; color: var(--text)"></p>
 <button type="button" id="svc-clear" class="link-btn" hidden>Clear</button>
 </div>
 </div>
@@ -74,14 +74,14 @@ get_header(null, ['current' => 'Services']);
 <?php foreach ($rows as $r): ?>
 <li class="dir-row" data-kind="<?= $a($r['kind']) ?>" data-field="<?= $a($r['field']) ?>" data-text="<?= $a($r['text']) ?>">
 <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
-<h2 style="margin: 0; font: 500 20px/1.3 Figtree, Calibri, sans-serif"><a href="<?= esc_url(bur_url('services', $r['id'] . '/')) ?>" class="dir-link"><?= $e($r['name']) ?></a></h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.4; max-width: 70ch"><?= $e($r['summary']) ?></p>
+<h2 style="margin: 0; font: 500 19px/1.3 Figtree, Calibri, sans-serif"><a href="<?= esc_url(bur_url('services', $r['id'] . '/')) ?>" class="dir-link"><?= $e($r['name']) ?></a></h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.4; max-width: 70ch"><?= $e($r['summary']) ?></p>
 <p class="dir-meta"><?= $e($r['lab']) ?><?= $r['person'] ? ' · ' . $e($r['person']) : '' ?><?= $r['rate_text'] ? ' · Published rates' : '' ?></p>
 </div>
 <p class="kind-tag"><svg class="mark mark-<?= $r['kind'][0] ?>" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="1" y="1" width="10" height="10" /><circle cx="6" cy="6" r="5" /></svg><?= $e(BUR_SERVICE_KINDS[$r['kind']]) ?></p>
 </li>
 <?php endforeach; ?>
 </ul>
-<p id="svc-none" hidden data-live="1" style="margin: 24px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 18px">No services match. <button type="button" class="link-btn" data-clear>Clear search and filters</button>.</p>
+<p id="svc-none" hidden data-live="1" style="margin: 24px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 19px">No services match. <button type="button" class="link-btn" data-clear>Clear search and filters</button>.</p>
 </div>
 <?php get_footer(); ?>

@@ -2,8 +2,8 @@
 .tap{align-items:center;min-height:44px;display:inline-flex}
 .steps{counter-reset:s;flex-direction:column;gap:16px;max-width:62ch;margin:0;padding:0;list-style:none;display:flex}
 .steps li{counter-increment:s;grid-template-columns:40px minmax(0,1fr);gap:12px;font-size:19px;line-height:1.5;display:grid}
-.steps li:before{content:counter(s);color:#003057;font:300 32px/1 Figtree,Calibri,sans-serif}
-.btn-navy{color:#fff;letter-spacing:.05em;background:#003057;align-self:flex-start;align-items:center;min-height:48px;padding:12px 20px;font:600 14px Figtree,Calibri,sans-serif;text-decoration:none;display:inline-flex}
+.steps li:before{content:counter(s);color:var(--navy);font:300 32px/1 Figtree,Calibri,sans-serif}
+.btn-navy{color:#fff;letter-spacing:.05em;background:var(--navy);align-self:flex-start;align-items:center;min-height:48px;padding:12px 20px;font:600 15px Figtree,Calibri,sans-serif;text-decoration:none;display:inline-flex}
 .btn-navy:hover{color:#fff;background:#004577}
 .svc-aside section{flex-direction:column;display:flex}
 @media (width<=900px){.svc-page{grid-template-columns:1fr!important}

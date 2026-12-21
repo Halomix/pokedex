@@ -14,15 +14,15 @@ const crumbs = t.breadcrumb.slice(0, -1), here = t.breadcrumb.at(-1);
 const tick = (size: number, color: string) => `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>`;
 ---
 <Base title={t.name + t.name_suffix} description={r.short_description} image={t.photo.file} current="People">
-<nav class="wrap" aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #404040">{crumbs.map(c => <Fragment><a href="#">{c}</a> / </Fragment>)}{here}</nav>
+<nav class="wrap" aria-label="Breadcrumb" style="max-width: 1200px; margin: 0 auto; padding: 12px 32px; font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: var(--text)">{crumbs.map(c => <Fragment><a href="#">{c}</a> / </Fragment>)}{here}</nav>
 
-<section class="on-navy" style="background: #003057; color: #FFFFFF">
+<section class="on-navy" style="background: var(--navy); color: #FFFFFF">
 <div class="wrap hero-pad prof-hero" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<img src={asset('img/' + t.photo.file)} alt={t.photo.alt} width="260" height="325" style="display: block; width: 260px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; background: #11426E; flex: 0 0 auto; border-bottom: 6px solid #EAAA00">
+<img src={asset('img/' + t.photo.file)} alt={t.photo.alt} width="260" height="325" style="display: block; width: 260px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%; background: var(--navy-2); flex: 0 0 auto; border-bottom: 6px solid var(--gold)">
 <div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 14px; letter-spacing: 0.075em; text-transform: uppercase; color: #FDBF42; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px" class="kick">{t.kicker.map((k, i) => <Fragment>{i > 0 && <span class="kick-sep" aria-hidden="true" style="width: 1px; height: 14px; background: #5B7894"></span>}<span>{k}</span></Fragment>)}</p>
-<h1 class="h1" style="margin: -6px 0 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em">{t.name}{t.name_suffix && <span style="font-size: 30px; font-weight: 400; color: #C9D3DF; letter-spacing: 0">{t.name_suffix}</span>}</h1>
-<p class="lead" style="margin: 0; font-size: 26px; line-height: 1.35; max-width: 640px">{r.short_description}</p>
+<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; color: var(--gold-light); display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px" class="kick">{t.kicker.map((k, i) => <Fragment>{i > 0 && <span class="kick-sep" aria-hidden="true" style="width: 1px; height: 14px; background: #5B7894"></span>}<span>{k}</span></Fragment>)}</p>
+<h1 class="h1" style="margin: -6px 0 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 60px; line-height: 1.02; letter-spacing: -0.005em">{t.name}{t.name_suffix && <span style="font-size: 28px; font-weight: 400; color: #C9D3DF; letter-spacing: 0">{t.name_suffix}</span>}</h1>
+<p class="lead" style="margin: 0; font-size: 28px; line-height: 1.35; max-width: 640px">{r.short_description}</p>
 <div style="margin-top: 4px; display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; font-family: Figtree, Calibri, sans-serif">
 <span style="font-size: 15px; color: #C9D3DF; margin-right: 4px">This researcher is available for</span>
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px">
@@ -32,55 +32,55 @@ const tick = (size: number, color: string) => `<svg aria-hidden="true" width="${
 </ul>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; margin-top: 8px; font-family: Figtree, Calibri, sans-serif">
-<a href="#contact" style="background: #EAAA00; color: #003057; text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Work with me</a>
+<a href="#contact" style="background: var(--gold); color: var(--navy); text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: 0.075em; text-transform: uppercase; padding: 14px 28px; min-height: 48px; box-sizing: border-box; display: inline-flex; align-items: center">Work with me</a>
 </div>
 </div>
 </div>
 </section>
 
-<section aria-labelledby="backers" style="background: #F5F5F5">
+<section aria-labelledby="backers" style="background: var(--grey-0)">
 <div class="wrap band" style="max-width: 1200px; margin: 0 auto; padding: 48px 32px 52px; box-sizing: border-box">
 <div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 32px; margin-bottom: 28px">
-<h2 id="backers" class="h2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">Who backs this work</h2>
+<h2 id="backers" class="h2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: var(--navy); letter-spacing: -0.005em">Who backs this work</h2>
 <p style="margin: 0; font-size: 19px; line-height: 1.4; max-width: 640px">{t.backers.intro}</p>
 </div>
 <ul class="strip-grid" style="margin: 0; padding: 0; list-style: none">
-{t.backers.list.map(b => <li style="border-top: 3px solid #003057; padding-top: 14px; min-width: 0"><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 19px; font-weight: 500; line-height: 1.3; color: #003057">{b.name}</p><p style="margin: 0; font-size: 18px; line-height: 1.45" set:html={inline(b.text)} /></li>)}
+{t.backers.list.map(b => <li style="border-top: 3px solid var(--navy); padding-top: 14px; min-width: 0"><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 19px; font-weight: 500; line-height: 1.3; color: var(--navy)">{b.name}</p><p style="margin: 0; font-size: 19px; line-height: 1.45" set:html={inline(b.text)} /></li>)}
 </ul>
 </div>
 </section>
 
 <div class="pclip"><div class="pshell"><section class="main-pad" aria-labelledby="about" style="padding: 64px 0 72px"><div>
-<h2 class="h2" id="about" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">About</h2>
+<h2 class="h2" id="about" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: var(--navy); letter-spacing: -0.005em">About</h2>
 <div style="font-size: 19px; line-height: 1.6; display: flex; flex-direction: column; gap: 12px; max-width: 700px">
 {t.about.map(p => <p style="margin: 0" set:html={inline(p)} />)}
 </div>
 <ul style="margin: 20px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; font-family: Figtree, Calibri, sans-serif">
-{t.topics.map(k => <li style="background: #ECECEC; padding: 6px 12px; font-size: 14px">{k}</li>)}
+{t.topics.map(k => <li style="background: var(--grey-1); padding: 6px 12px; font-size: 15px">{k}</li>)}
 </ul>
-<figure style="margin: 28px 0 0; background: #F5F5F5; padding: 24px 28px; max-width: 680px">
-<blockquote style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 21px; line-height: 1.4; color: #003057"><Fragment set:html={inline(t.quote.text)} /></blockquote>
-<figcaption style="margin-top: 12px; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">{t.quote.source}{t.quote.link && <Fragment> <a href={t.quote.link.url} target="_blank" rel="noopener" aria-label={newTab(t.quote.link.aria ?? t.quote.link.label)}>{t.quote.link.label}</a></Fragment>}</figcaption>
+<figure style="margin: 28px 0 0; background: var(--grey-0); padding: 24px 28px; max-width: 680px">
+<blockquote style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 22px; line-height: 1.4; color: var(--navy)"><Fragment set:html={inline(t.quote.text)} /></blockquote>
+<figcaption style="margin-top: 12px; font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: var(--muted)">{t.quote.source}{t.quote.link && <Fragment> <a href={t.quote.link.url} target="_blank" rel="noopener" aria-label={newTab(t.quote.link.aria ?? t.quote.link.label)}>{t.quote.link.label}</a></Fragment>}</figcaption>
 </figure>
 </div></section><aside class="paside" aria-label="Profile summary">
 <nav aria-label="On this page" style="font-family: Figtree, Calibri, sans-serif">
-<p style="margin: 0 0 12px; font-weight: 400; font-size: 22px; color: #003057">On this page</p>
-<ul style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #E3E3E3; font-size: 16px">
-<li style="border-bottom: 1px solid #E3E3E3"><a href="#research" style="display: flex; align-items: center; min-height: 44px">What her research is about</a></li>
-<li style="border-bottom: 1px solid #E3E3E3"><a href="#milestones" style="display: flex; align-items: center; min-height: 44px">Milestones</a></li>
-<li style="border-bottom: 1px solid #E3E3E3"><a href="#pubs" style="display: flex; align-items: center; min-height: 44px">Selected publications</a></li>
-<li style="border-bottom: 1px solid #E3E3E3"><a href="#partners" style="display: flex; align-items: center; min-height: 44px">Partners</a></li>
-<li style="border-bottom: 1px solid #E3E3E3"><a href="#news" style="display: flex; align-items: center; min-height: 44px">In the news</a></li>
-<li style="border-bottom: 1px solid #E3E3E3"><a href="#career" style="display: flex; align-items: center; min-height: 44px">Career and education</a></li>
-<li style="border-bottom: 1px solid #E3E3E3"><a href="#contact" style="display: flex; align-items: center; min-height: 44px">{t.contact.heading}</a></li>
+<p style="margin: 0 0 12px; font-weight: 400; font-size: 22px; color: var(--navy)">On this page</p>
+<ul style="margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); font-size: 17px">
+<li style="border-bottom: 1px solid var(--rule)"><a href="#research" style="display: flex; align-items: center; min-height: 44px">What her research is about</a></li>
+<li style="border-bottom: 1px solid var(--rule)"><a href="#milestones" style="display: flex; align-items: center; min-height: 44px">Milestones</a></li>
+<li style="border-bottom: 1px solid var(--rule)"><a href="#pubs" style="display: flex; align-items: center; min-height: 44px">Selected publications</a></li>
+<li style="border-bottom: 1px solid var(--rule)"><a href="#partners" style="display: flex; align-items: center; min-height: 44px">Partners</a></li>
+<li style="border-bottom: 1px solid var(--rule)"><a href="#news" style="display: flex; align-items: center; min-height: 44px">In the news</a></li>
+<li style="border-bottom: 1px solid var(--rule)"><a href="#career" style="display: flex; align-items: center; min-height: 44px">Career and education</a></li>
+<li style="border-bottom: 1px solid var(--rule)"><a href="#contact" style="display: flex; align-items: center; min-height: 44px">{t.contact.heading}</a></li>
 </ul>
 </nav>
 <div class="psticky" style="font-family: Figtree, Calibri, sans-serif">
 <section aria-labelledby="glance">
-<h2 id="glance" style="margin: 0 0 12px; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; color: #003057">At a glance</h2>
-<dl style="margin: 0; border-top: 1px solid #E3E3E3; font-size: 16px">
-{[...t.at_a_glance, ...(r.email ? [{ label: 'Email', value: r.email }] : [])].map(g => <div style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E3E3E3"><dt style="width: 84px; flex: 0 0 auto; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C; padding-top: 3px">{g.label}</dt><dd style="margin: 0; min-width: 0; overflow-wrap: anywhere">{g.value}</dd></div>)}
-<div style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #E3E3E3"><dt style="width: 84px; flex: 0 0 auto; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C; padding-top: 7px">Open to</dt><dd style="margin: 0; min-width: 0"><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px">
+<h2 id="glance" style="margin: 0 0 12px; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; color: var(--navy)">At a glance</h2>
+<dl style="margin: 0; border-top: 1px solid var(--rule); font-size: 17px">
+{[...t.at_a_glance, ...(r.email ? [{ label: 'Email', value: r.email }] : [])].map(g => <div style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule)"><dt style="width: 84px; flex: 0 0 auto; font-size: 13px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: var(--muted); padding-top: 3px">{g.label}</dt><dd style="margin: 0; min-width: 0; overflow-wrap: anywhere">{g.value}</dd></div>)}
+<div style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule)"><dt style="width: 84px; flex: 0 0 auto; font-size: 13px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: var(--muted); padding-top: 7px">Open to</dt><dd style="margin: 0; min-width: 0"><ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px">
 {t.available_for.map(c => <li class={c.pending ? 'chip-a pending' : 'chip-a'}><Fragment set:html={tick(12, '#003057')} />{c.label}{c.pending && ' (to confirm)'}</li>)}
 </ul></dd></div>
 </dl>
@@ -90,101 +90,101 @@ const tick = (size: number, color: string) => `<svg aria-hidden="true" width="${
 <ProfileLinks record="mousumi-majumder" />
 
 </div>
-</aside><section class="bleed" style="--bg: #F5F5F5"><div class="wrap band" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 72px; box-sizing: border-box"><section aria-labelledby="research">
-<h2 class="h2" id="research" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">What her research is about</h2>
-<p style="margin: 0 0 36px; font-size: 21px; line-height: 1.5; max-width: 760px">{t.research.intro}</p>
+</aside><section class="bleed" style="--bg: var(--grey-0)"><div class="wrap band" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 72px; box-sizing: border-box"><section aria-labelledby="research">
+<h2 class="h2" id="research" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: var(--navy); letter-spacing: -0.005em">What her research is about</h2>
+<p style="margin: 0 0 36px; font-size: 22px; line-height: 1.5; max-width: 760px">{t.research.intro}</p>
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 48px 64px; align-items: start">
 {t.research.themes.map(th => (
 <div>
-<h3 style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 500; font-size: 24px; color: #003057; padding-bottom: 10px; border-bottom: 3px solid #EAAA00; display: inline-block; max-width: 100%">{th.title}</h3>
+<h3 style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 500; font-size: 22px; color: var(--navy); padding-bottom: 10px; border-bottom: 3px solid var(--gold); display: inline-block; max-width: 100%">{th.title}</h3>
 <div style="margin-top: 18px; font-size: 19px; line-height: 1.6; display: flex; flex-direction: column; gap: 12px; max-width: 700px">
 {th.text.map(p => <p style="margin: 0" set:html={inline(p)} />)}
 </div>
 {th.progress && (
 <figure style="margin: 28px 0 0; max-width: 700px; font-family: Figtree, Calibri, sans-serif">
-<div role="img" aria-label={th.progress.label} style="height: 16px; background: #DADADA"><div style={`width: ${th.progress.percent}%; height: 100%; background: #003057`}></div></div>
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin-top: 8px; font-size: 16px; color: #003057"><span><b style="font-weight: 600">{th.progress.done}</b> {th.progress.done_text}</span><span><b style="font-weight: 600">{th.progress.goal}</b> {th.progress.goal_text}</span></div>
-<figcaption style="margin-top: 10px; font-size: 14px; line-height: 1.45; color: #5C5C5C">{th.progress.caption}</figcaption>
+<div role="img" aria-label={th.progress.label} style="height: 16px; background: #DADADA"><div style={`width: ${th.progress.percent}%; height: 100%; background: var(--navy)`}></div></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin-top: 8px; font-size: 17px; color: var(--navy)"><span><b style="font-weight: 600">{th.progress.done}</b> {th.progress.done_text}</span><span><b style="font-weight: 600">{th.progress.goal}</b> {th.progress.goal_text}</span></div>
+<figcaption style="margin-top: 10px; font-size: 15px; line-height: 1.45; color: var(--muted)">{th.progress.caption}</figcaption>
 </figure>
 )}
 <figure style="margin: 28px 0 0; background: #FFFFFF; padding: 24px 28px">
-<blockquote style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 21px; line-height: 1.4; color: #003057"><Fragment set:html={inline(th.quote.text)} /></blockquote>
-<figcaption style="margin-top: 12px; font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">{th.quote.source}{th.quote.link && <Fragment> <a href={th.quote.link.url} target="_blank" rel="noopener" aria-label={newTab(th.quote.link.aria ?? th.quote.link.label)}>{th.quote.link.label}</a></Fragment>}</figcaption>
+<blockquote style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 22px; line-height: 1.4; color: var(--navy)"><Fragment set:html={inline(th.quote.text)} /></blockquote>
+<figcaption style="margin-top: 12px; font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: var(--muted)">{th.quote.source}{th.quote.link && <Fragment> <a href={th.quote.link.url} target="_blank" rel="noopener" aria-label={newTab(th.quote.link.aria ?? th.quote.link.label)}>{th.quote.link.label}</a></Fragment>}</figcaption>
 </figure>
 </div>
 ))}
 </div>
 </section></div></section><section><div class="wrap band" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 64px; box-sizing: border-box"><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 56px 72px; align-items: start"><section aria-labelledby="milestones">
-<h2 class="h2" id="milestones" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">Milestones</h2>
+<h2 class="h2" id="milestones" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: var(--navy); letter-spacing: -0.005em">Milestones</h2>
 <ol class="tl">
-{t.milestones.map(m => <li><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 17px; font-weight: 600; color: #003057">{m.date}</p><p style="margin: 0; font-size: 19px; line-height: 1.5; max-width: 640px" set:html={inline(m.text)} /></li>)}
+{t.milestones.map(m => <li><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 17px; font-weight: 600; color: var(--navy)">{m.date}</p><p style="margin: 0; font-size: 19px; line-height: 1.5; max-width: 640px" set:html={inline(m.text)} /></li>)}
 </ol>
 </section><section aria-labelledby="where">
-<h2 class="h2" id="where" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">Where I work</h2>
+<h2 class="h2" id="where" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: var(--navy); letter-spacing: -0.005em">Where I work</h2>
 <div class="lab-split" style="display: flex; flex-direction: column; gap: 24px; align-items: stretch">
-<img src={asset('img/' + t.where_i_work.photo.file)} alt={t.where_i_work.photo.alt} width="640" height="437" style="display: block; flex: 1 1 300px; min-width: 0; max-width: 100%; width: 100%; max-width: 560px; height: auto; background: #ECECEC">
+<img src={asset('img/' + t.where_i_work.photo.file)} alt={t.where_i_work.photo.alt} width="640" height="437" style="display: block; flex: 1 1 300px; min-width: 0; max-width: 100%; width: 100%; max-width: 560px; height: auto; background: var(--grey-1)">
 <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <p style="margin: 0; font-size: 19px; line-height: 1.55" set:html={inline(t.where_i_work.text)} />
-<a class="lab-card" href={pageUrl(t.where_i_work.facility)} style="display: flex; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid #E3E3E3; border-bottom: 1px solid #E3E3E3; text-decoration: none; color: #404040; font-family: Figtree, Calibri, sans-serif">
-<img src={asset('img/' + t.where_i_work.thumb)} alt="" style="display: block; width: 72px; height: 72px; flex: 0 0 auto; object-fit: cover; object-position: 78% 60%; background: #ECECEC">
-<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #005283">{t.where_i_work.label}</span><span class="card-title" style="font-size: 19px; line-height: 1.3; color: #003057">{t.where_i_work.name}</span></span>
+<a class="lab-card" href={pageUrl(t.where_i_work.facility)} style="display: flex; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--text); font-family: Figtree, Calibri, sans-serif">
+<img src={asset('img/' + t.where_i_work.thumb)} alt="" style="display: block; width: 72px; height: 72px; flex: 0 0 auto; object-fit: cover; object-position: 78% 60%; background: var(--grey-1)">
+<span style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 13px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: var(--link)">{t.where_i_work.label}</span><span class="card-title" style="font-size: 19px; line-height: 1.3; color: var(--navy)">{t.where_i_work.name}</span></span>
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#003057" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto"><path d="M9 6l6 6-6 6"></path></svg>
 </a>
 </div>
 </div>
 </section></div></div></section><section class="bleed bleed-top" style="--bg: #FFFFFF"><div class="wrap band" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 72px; box-sizing: border-box"><section aria-labelledby="pubs">
-<h2 class="h2" id="pubs" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">Selected publications</h2>
+<h2 class="h2" id="pubs" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: var(--navy); letter-spacing: -0.005em">Selected publications</h2>
 <p style="margin: 0 0 20px; font-size: 19px; line-height: 1.5; max-width: 700px">{t.publications.intro}</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 0 56px; border-top: 1px solid #E3E3E3">
-{t.publications.list.map(p => <li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; font-weight: 600; color: #003057">{p.year}</span>
-<span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><a class="t" href={p.url} target="_blank" rel="noopener" aria-label={newTab(`${p.title} (${p.journal}, ${p.year})`)} style="font-family: Figtree, Calibri, sans-serif; font-size: 18px; line-height: 1.35">{p.title} ↗</a>
-<span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C"><i>{p.journal}</i></span>
-<span style="font-size: 18px; line-height: 1.45; margin-top: 4px" set:html={inline(p.summary)} /></span></li>)}
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 0 56px; border-top: 1px solid var(--rule)">
+{t.publications.list.map(p => <li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 17px; font-weight: 600; color: var(--navy)">{p.year}</span>
+<span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><a class="t" href={p.url} target="_blank" rel="noopener" aria-label={newTab(`${p.title} (${p.journal}, ${p.year})`)} style="font-family: Figtree, Calibri, sans-serif; font-size: 19px; line-height: 1.35">{p.title} ↗</a>
+<span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: var(--muted)"><i>{p.journal}</i></span>
+<span style="font-size: 19px; line-height: 1.45; margin-top: 4px" set:html={inline(p.summary)} /></span></li>)}
 </ul>
-<p style="margin: 16px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 16px; display: flex; flex-wrap: wrap; gap: 0 32px"><a href={t.publications.more.url} target="_blank" rel="noopener" aria-label={newTab(t.publications.more.aria ?? t.publications.more.label)} style="display: inline-flex; align-items: center; min-height: 44px">{t.publications.more.label} ↗</a></p>
-</section></div></section><section class="bleed" style="--bg: #F5F5F5"><div class="wrap band" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 72px; box-sizing: border-box"><section aria-labelledby="partners">
-<h2 class="h2" id="partners" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">Partners</h2>
+<p style="margin: 16px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 17px; display: flex; flex-wrap: wrap; gap: 0 32px"><a href={t.publications.more.url} target="_blank" rel="noopener" aria-label={newTab(t.publications.more.aria ?? t.publications.more.label)} style="display: inline-flex; align-items: center; min-height: 44px">{t.publications.more.label} ↗</a></p>
+</section></div></section><section class="bleed" style="--bg: var(--grey-0)"><div class="wrap band" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 72px; box-sizing: border-box"><section aria-labelledby="partners">
+<h2 class="h2" id="partners" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: var(--navy); letter-spacing: -0.005em">Partners</h2>
 <ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px 40px">
-{t.partners.map(p => <li style="min-width: 0; border-top: 1px solid #D4D4D4; padding-top: 12px"><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; line-height: 1.3; color: #003057">{p.name}</p><p style="margin: 0; font-size: 18px; line-height: 1.45" set:html={inline(p.text)} /></li>)}
+{t.partners.map(p => <li style="min-width: 0; border-top: 1px solid var(--grey-2); padding-top: 12px"><p style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-size: 19px; font-weight: 500; line-height: 1.3; color: var(--navy)">{p.name}</p><p style="margin: 0; font-size: 19px; line-height: 1.45" set:html={inline(p.text)} /></li>)}
 </ul>
 </section></div></section><section><div class="wrap band" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 72px; box-sizing: border-box"><section aria-labelledby="news">
-<h2 class="h2" id="news" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">In the news</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 36px 56px; align-items: start"><div><h3 style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; color: #003057">Brandon University News</h3>
-<ul style="margin: 0; padding: 0; list-style: none; border-top: 1px solid #E3E3E3; margin-top: 12px">
-{t.news.bu.map(n => <li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">{n.date}</span><a class="t" href={n.url} target="_blank" rel="noopener" aria-label={newTab(`${n.title} (BU News)`)} style="font-size: 18px; line-height: 1.4">{n.title} ↗</a></li>)}
+<h2 class="h2" id="news" style="margin: 0 0 16px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: var(--navy); letter-spacing: -0.005em">In the news</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 36px 56px; align-items: start"><div><h3 style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; color: var(--navy)">Brandon University News</h3>
+<ul style="margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); margin-top: 12px">
+{t.news.bu.map(n => <li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: var(--muted)">{n.date}</span><a class="t" href={n.url} target="_blank" rel="noopener" aria-label={newTab(`${n.title} (BU News)`)} style="font-size: 19px; line-height: 1.4">{n.title} ↗</a></li>)}
 </ul>
-</div><div><h3 style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; color: #003057">Other outlets</h3>
-<ul style="margin: 12px 0 0; padding: 0; list-style: none; border-top: 1px solid #E3E3E3">
-{t.news.other.map(n => <li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 14px; color: #5C5C5C">{n.date}</span><span style="min-width: 0; display: flex; flex-direction: column"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #5C5C5C">{n.outlet}</span><a class="t" href={n.url} target="_blank" rel="noopener" aria-label={newTab(`${n.title} (${n.outlet})`)} style="font-size: 18px; line-height: 1.4">{n.title} ↗</a></span></li>)}
+</div><div><h3 style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; color: var(--navy)">Other outlets</h3>
+<ul style="margin: 12px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule)">
+{t.news.other.map(n => <li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 15px; color: var(--muted)">{n.date}</span><span style="min-width: 0; display: flex; flex-direction: column"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: var(--muted)">{n.outlet}</span><a class="t" href={n.url} target="_blank" rel="noopener" aria-label={newTab(`${n.title} (${n.outlet})`)} style="font-size: 19px; line-height: 1.4">{n.title} ↗</a></span></li>)}
 </ul></div></div>
 </section></div></section>
-<section class="bleed" style="--bg: #F5F5F5" aria-labelledby="career"><div class="wrap band" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 64px; box-sizing: border-box">
-<h2 class="h2" id="career" style="margin: 0 0 12px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: #003057; letter-spacing: -0.005em">Career and education</h2>
+<section class="bleed" style="--bg: var(--grey-0)" aria-labelledby="career"><div class="wrap band" style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 64px; box-sizing: border-box">
+<h2 class="h2" id="career" style="margin: 0 0 12px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.15; color: var(--navy); letter-spacing: -0.005em">Career and education</h2>
 <p style="margin: 0 0 20px; font-size: 19px; line-height: 1.5; max-width: 700px">{t.career.intro}</p>
 <details>
 <summary class="cv-sum"><span class="cv-closed">Show degrees and positions</span><span class="cv-open">Hide degrees and positions</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg></summary>
 <ol class="cv-list">
-{t.career.list.map(c => <li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; font-weight: 600; color: #003057" class={c.years ? '' : 'cv-omit'}>{c.years ?? 'Year omitted'}</span><span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 18px; line-height: 1.35; color: #003057">{c.title}</span><span style="font-size: 18px; line-height: 1.45" set:html={inline(c.text)} /></span></li>)}
+{t.career.list.map(c => <li class="row-a"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 17px; font-weight: 600; color: var(--navy)" class={c.years ? '' : 'cv-omit'}>{c.years ?? 'Year omitted'}</span><span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-family: Figtree, Calibri, sans-serif; font-size: 19px; line-height: 1.35; color: var(--navy)">{c.title}</span><span style="font-size: 19px; line-height: 1.45" set:html={inline(c.text)} /></span></li>)}
 </ol>
 </details>
 </div></section>
 </div></div>
-<section id="contact" class="on-gold" aria-labelledby="work" style="background: #EAAA00; color: #003057">
+<section id="contact" class="on-gold" aria-labelledby="work" style="background: var(--gold); color: var(--navy)">
 <div class="wrap band" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; box-sizing: border-box">
 <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; margin-bottom: 40px">
 <div style="display: flex; flex-direction: column; gap: 10px; max-width: 640px">
 <h2 id="work" class="h2" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.1; letter-spacing: -0.005em">{t.contact.heading}</h2>
-{r.email && <p style="margin: 0; font-size: 20px; line-height: 1.4">{t.contact.before} <a class="ul" href={`mailto:${r.email}`}>{r.email}</a> {t.contact.after}</p>}
+{r.email && <p style="margin: 0; font-size: 19px; line-height: 1.4">{t.contact.before} <a class="ul" href={`mailto:${r.email}`}>{r.email}</a> {t.contact.after}</p>}
 </div>
 {r.email && <a class="btn-navy" href={`mailto:${r.email}`}>{t.contact.button}</a>}
 </div>
 <div class="cta-grid">
 {t.contact.cards.map(c => (
 <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
-<h3 style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 600; font-size: 20px">{c.title}</h3>
-<p style="margin: 0; font-size: 18px; line-height: 1.5" set:html={inline(c.text)} />
-{c.link && <a class="ul" href={c.link.url} target="_blank" rel="noopener" aria-label={newTab(c.link.aria ?? c.link.label)} style="display: inline-flex; align-items: center; min-height: 44px; font-family: Figtree, Calibri, sans-serif; font-size: 16px">{c.link.label} ↗</a>}
+<h3 style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 600; font-size: 19px">{c.title}</h3>
+<p style="margin: 0; font-size: 19px; line-height: 1.5" set:html={inline(c.text)} />
+{c.link && <a class="ul" href={c.link.url} target="_blank" rel="noopener" aria-label={newTab(c.link.aria ?? c.link.label)} style="display: inline-flex; align-items: center; min-height: 44px; font-family: Figtree, Calibri, sans-serif; font-size: 17px">{c.link.label} ↗</a>}
 </div>
 ))}
 </div>
@@ -197,9 +197,9 @@ const tick = (size: number, color: string) => `<svg aria-hidden="true" width="${
 <style is:global>
 .soc{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:500 15px Figtree,Calibri,sans-serif;text-decoration:none}
 .soc-navy{color:#FFFFFF;border:1px solid #5B7894}
-.soc-navy:hover{color:#FFFFFF;background:#11426E;border-color:#FFFFFF}
-.soc-white{color:#005283;border:1px solid #005283;background:#FFFFFF}
-.soc-white:hover{color:#FFFFFF;background:#005283}
+.soc-navy:hover{color:#FFFFFF;background:var(--navy-2);border-color:#FFFFFF}
+.soc-white{color:var(--link);border:1px solid var(--link);background:#FFFFFF}
+.soc-white:hover{color:#FFFFFF;background:var(--link)}
 @media (max-width: 640px){
 .kick{flex-direction:column;align-items:flex-start !important}
 .kick-sep{display:none !important}
@@ -209,14 +209,14 @@ const tick = (size: number, color: string) => `<svg aria-hidden="true" width="${
 .tl{margin:0;padding:0;list-style:none}
 .tl li{position:relative;padding:0 0 30px 30px;border-left:2px solid #C9D3DF;margin-left:6px}
 .tl li:last-child{padding-bottom:0;border-left-color:transparent}
-.tl li::before{content:"";position:absolute;left:-8px;top:5px;width:14px;height:14px;border-radius:50%;background:#EAAA00;box-shadow:0 0 0 2px #003057}
-.row-a{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 20px;padding:16px 0;border-bottom:1px solid #E3E3E3;align-items:baseline}
+.tl li::before{content:"";position:absolute;left:-8px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px var(--navy)}
+.row-a{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 20px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:baseline}
 .row-a a.t{display:inline-flex;align-items:center;min-height:44px}
 .strip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 44px}
 .cta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:32px 40px}
-.btn-navy{background:#003057;color:#FFFFFF;text-decoration:none;font-family:Figtree,Calibri,sans-serif;font-weight:600;font-size:14px;letter-spacing:0.075em;text-transform:uppercase;padding:0 18px;min-height:46px;display:inline-flex;align-items:center;gap:8px}
-.btn-navy:hover{background:#11426E;color:#FFFFFF}
-.on-gold a.ul{color:#003057;text-underline-offset:4px}
+.btn-navy{background:var(--navy);color:#FFFFFF;text-decoration:none;font-family:Figtree,Calibri,sans-serif;font-weight:600;font-size:15px;letter-spacing:0.075em;text-transform:uppercase;padding:0 18px;min-height:46px;display:inline-flex;align-items:center;gap:8px}
+.btn-navy:hover{background:var(--navy-2);color:#FFFFFF}
+.on-gold a.ul{color:var(--navy);text-underline-offset:4px}
 .lab-card:hover .card-title{text-decoration:underline;text-underline-offset:4px}
 @media (max-width: 640px){
 .row-a{grid-template-columns:1fr}
@@ -227,28 +227,28 @@ const tick = (size: number, color: string) => `<svg aria-hidden="true" width="${
 .pshell{max-width:1200px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:minmax(0,1fr)}
 .pshell>section{min-width:0}
 .paside{position:relative;z-index:1;min-width:0;display:flex;flex-direction:column;gap:36px;padding:0 0 48px}
-.psticky{display:flex;flex-direction:column;gap:28px;background:#FFFFFF;border:1px solid #D4D4D4;border-top:3px solid #003057;padding:20px 20px 22px}
+.psticky{display:flex;flex-direction:column;gap:28px;background:#FFFFFF;border:1px solid var(--grey-2);border-top:3px solid var(--navy);padding:20px 20px 22px}
 .pshell .wrap{max-width:none !important;padding-left:0 !important;padding-right:0 !important}
 .bleed{position:relative;isolation:isolate}
 .bleed::before{content:"";position:absolute;top:0;bottom:0;left:-100vmax;right:-100vmax;background:var(--bg);z-index:-1}
-.bleed-top::after{content:"";position:absolute;top:0;left:-100vmax;right:-100vmax;border-top:1px solid #D4D4D4}
-.plink{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font:500 16px Figtree,Calibri,sans-serif;color:#005283;text-decoration:underline;text-underline-offset:4px}
-.plist{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;border-top:1px solid #E3E3E3}
-.plink:hover{color:#003057}
-.chip-a{display:inline-flex;gap:8px;align-items:center;border:1px solid #8A9AAB;padding:5px 10px;font-size:14px;color:#404040;background:#FFFFFF}
+.bleed-top::after{content:"";position:absolute;top:0;left:-100vmax;right:-100vmax;border-top:1px solid var(--grey-2)}
+.plink{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font:500 17px Figtree,Calibri,sans-serif;color:var(--link);text-decoration:underline;text-underline-offset:4px}
+.plist{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;border-top:1px solid var(--rule)}
+.plink:hover{color:var(--navy)}
+.chip-a{display:inline-flex;gap:8px;align-items:center;border:1px solid #8A9AAB;padding:5px 10px;font-size:15px;color:var(--text);background:#FFFFFF}
 .chip-a.pending{border-style:dashed}
-.cv-sum{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 16px;border:1px solid #005283;background:#FFFFFF;color:#005283;font:500 16px Figtree,Calibri,sans-serif;cursor:pointer;list-style:none}
+.cv-sum{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 16px;border:1px solid var(--link);background:#FFFFFF;color:var(--link);font:500 17px Figtree,Calibri,sans-serif;cursor:pointer;list-style:none}
 .cv-sum::-webkit-details-marker{display:none}
-.cv-sum:hover{background:#005283;color:#FFFFFF}
-.cv-sum:focus-visible{outline:3px solid #005283;outline-offset:3px}
+.cv-sum:hover{background:var(--link);color:#FFFFFF}
+.cv-sum:focus-visible{outline:3px solid var(--link);outline-offset:3px}
 .cv-sum svg{transition:transform .15s}
 details[open]>.cv-sum svg{transform:rotate(180deg)}
 .cv-open{display:none}
 details[open]>.cv-sum .cv-open{display:inline}
 details[open]>.cv-sum .cv-closed{display:none}
-.cv-list{margin:20px 0 0;padding:0;list-style:none;border-top:1px solid #D4D4D4;max-width:760px}
+.cv-list{margin:20px 0 0;padding:0;list-style:none;border-top:1px solid var(--grey-2);max-width:760px}
 .cv-list .row-a{grid-template-columns:150px minmax(0,1fr)}
-.cv-omit{font-style:italic;color:#5C5C5C;font-weight:400}
+.cv-omit{font-style:italic;color:var(--muted);font-weight:400}
 @media (prefers-reduced-motion:reduce){
 .cv-sum svg{transition:none}
 }

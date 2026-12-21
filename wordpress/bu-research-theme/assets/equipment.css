@@ -1,31 +1,33 @@
 /* Copied from the built Astro page (site/dist/equipment), minus the shared base styles. */
-summary:focus-visible{outline-offset:3px;outline:3px solid #005283}
+summary:focus-visible{outline-offset:3px;outline:3px solid var(--link)}
 .eq-row:hover .eq-name{text-underline-offset:4px;text-decoration:underline}
 .eq-row[hidden]{display:none!important}
-.f-opt{cursor:pointer;align-items:center;gap:12px;min-height:44px;font-size:16px;display:flex}
-.f-opt input{accent-color:#003057;flex:none;width:20px;height:20px;margin:0}
-.f-sum{color:#003057;cursor:pointer;box-sizing:border-box;border:1px solid #003057;justify-content:space-between;align-items:center;min-height:48px;padding:0 16px;font-size:15px;font-weight:600;list-style:none;display:none}
+.f-opt{cursor:pointer;align-items:center;gap:12px;min-height:44px;font-size:17px;display:flex}
+.f-opt input{accent-color:var(--navy);flex:none;width:20px;height:20px;margin:0}
+.f-sum{color:var(--navy);cursor:pointer;box-sizing:border-box;border:1px solid var(--navy);justify-content:space-between;align-items:center;min-height:48px;padding:0 16px;font-size:15px;font-weight:600;list-style:none;display:none}
 .f-sum::-webkit-details-marker{display:none}
 details[open] .f-chev{transform:rotate(180deg)}
 details.filters::details-content{content-visibility:visible;display:block}
 @supports not selector(::details-content){.f-sum{display:flex}
 }
-.link-btn{color:#005283;text-underline-offset:3px;cursor:pointer;background:0 0;border:0;min-height:44px;padding:0;font:500 16px Figtree,Calibri,sans-serif;text-decoration:underline}
-@media (width<=640px){.f-aside{flex:100%!important;max-width:none!important}
+.link-btn{color:var(--link);text-underline-offset:3px;cursor:pointer;background:0 0;border:0;min-height:44px;padding:0;font:500 17px Figtree,Calibri,sans-serif;text-decoration:underline}
+@media (width<=927px){.f-aside{flex:100%!important;max-width:none!important}
 .f-sum{display:flex}
 details.filters:not([open])::details-content{content-visibility:hidden;display:none}
-.filters-:host{padding-top:16px;display:block}
+.filters-body{padding-top:16px}
+}
+@media (width<=640px){
 .eq-row{grid-template-columns:minmax(0,1fr)!important}
 .eq-side{text-align:left!important;flex-direction:row!important;justify-content:space-between!important;align-items:center!important}
 }
 .eq-pages{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:32px;font-family:Figtree,Calibri,sans-serif}
-.eq-pages button{min-width:44px;min-height:44px;padding:0 12px;border:1px solid #D4D4D4;background:#FFFFFF;color:#003057;font:500 16px Figtree,Calibri,sans-serif;cursor:pointer}
-.eq-pages button:hover:not(:disabled){border-color:#003057}
-.eq-pages button[aria-current=page]{background:#003057;border-color:#003057;color:#FFFFFF;font-weight:600}
+.eq-pages button{min-width:44px;min-height:44px;padding:0 12px;border:1px solid var(--grey-2);background:#FFFFFF;color:var(--navy);font:500 17px Figtree,Calibri,sans-serif;cursor:pointer}
+.eq-pages button:hover:not(:disabled){border-color:var(--navy)}
+.eq-pages button[aria-current=page]{background:var(--navy);border-color:var(--navy);color:#FFFFFF;font-weight:600}
 .eq-pages button:disabled{color:#9AA6B2;cursor:default}
-.eq-pages button:focus-visible,#eq-count:focus-visible{outline:3px solid #005283;outline-offset:2px}
+.eq-pages button:focus-visible,#eq-count:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 .eq-pages .step{padding:0 18px}
-.eq-pages .gap{min-width:20px;text-align:center;color:#5C5C5C}
-.eq-pages .of{display:none;font-size:16px;color:#404040}
+.eq-pages .gap{min-width:20px;text-align:center;color:var(--muted)}
+.eq-pages .of{display:none;font-size:17px;color:var(--text)}
 #eq-count:focus{outline:none}
 @media (max-width:640px){.eq-pages{justify-content:space-between}.eq-pages .num,.eq-pages .gap{display:none}.eq-pages .of{display:inline}}

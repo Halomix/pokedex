@@ -5,6 +5,7 @@ const q = $('#eq-search'), sort = $('#eq-sort');
 const list = $('#eq-list'), countEl = $('#eq-count'), none = $('#eq-none');
 const rows = [...list.querySelectorAll('.eq-row')];
 const pager = $('#eq-pages');
+const sumT = document.querySelector('.f-sum span');
 const boxes = [...document.querySelectorAll('.f-opt input')];
 const name = (r) => r.querySelector('.eq-name').textContent;
 
@@ -63,6 +64,8 @@ function apply(keep = false) {
     ? (n === rows.length ? `Showing ${n} entries` : `Showing ${n} of ${rows.length} entries`)
     : `Showing ${from + 1}\u2013${to} of ${n}${n === rows.length ? ' entries' : ' matching entries'}`;
   none.hidden = n > 0;
+  const on = boxes.filter(b => b.checked).length;
+  sumT.textContent = on ? `Filters (${on})` : 'Filters';
   drawPager(pages);
 }
 function order() {

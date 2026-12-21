@@ -46,7 +46,7 @@ const image = new URL(asset('img/' + (Astro.props.image ?? 'share.jpg')), Astro.
 <a class="skip" href="#main-content">Skip to main content</a>
 <div class="note">Prototype: pages built from interview notes and BU sources. Links that go nowhere yet say so. <a href={pageUrl('home')}>Start page</a></div>
 </div>
-<div style="font-family: 'Crimson Text', Georgia, serif; color: #404040; background: #FFFFFF; min-height: 100vh">
+<div style="font-family: 'Crimson Text', Georgia, serif; color: var(--text); background: #FFFFFF; min-height: 100vh">
 <SiteHeader current={current} />
 <main id="main-content" tabindex="-1">
 {braid && <div class="bu-braid" aria-hidden="true"></div>}

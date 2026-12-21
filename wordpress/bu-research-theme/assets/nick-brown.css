@@ -1,9 +1,9 @@
 /* Nick Brown's profile. Copied from the <style> block of site/src/pages/people/nick-brown.astro. */
 .soc{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:500 15px Figtree,Calibri,sans-serif;text-decoration:none}
 .soc-navy{color:#FFFFFF;border:1px solid #5B7894}
-.soc-navy:hover{color:#FFFFFF;background:#11426E;border-color:#FFFFFF}
-.soc-white{color:#005283;border:1px solid #005283;background:#FFFFFF}
-.soc-white:hover{color:#FFFFFF;background:#005283}
+.soc-navy:hover{color:#FFFFFF;background:var(--navy-2);border-color:#FFFFFF}
+.soc-white{color:var(--link);border:1px solid var(--link);background:#FFFFFF}
+.soc-white:hover{color:#FFFFFF;background:var(--link)}
 @media (max-width: 640px){
 .kick{flex-direction:column;align-items:flex-start !important}
 .kick-sep{display:none !important}
@@ -13,9 +13,9 @@
 /* ---- profile upgrade: sticky side panel, links ---- */
 .paside{display:flex;flex-direction:column;gap:36px}
 .psticky{display:flex;flex-direction:column;gap:20px}
-.plink{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font:500 16px Figtree,Calibri,sans-serif;color:#005283;text-decoration:underline;text-underline-offset:4px}
-.plist{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;border-top:1px solid #E3E3E3}
-.plink:hover{color:#003057}
+.plink{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font:500 17px Figtree,Calibri,sans-serif;color:var(--link);text-decoration:underline;text-underline-offset:4px}
+.plist{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;border-top:1px solid var(--rule)}
+.plink:hover{color:var(--navy)}
 @media (min-width:1024px){
 .paside{align-self:stretch}
 .psticky{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto}

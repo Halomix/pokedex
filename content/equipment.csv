@@ -18,7 +18,7 @@ live-cell-plate-reader,Live-cell plate reader,Reads many samples at once and wat
 hybrid-microscope,Hybrid microscope,A microscope that works as both an upright and an inverted scope.,,,Brodie Building,Department of Biology,Imaging and microscopy,Ask the department
 multiplex-protein-assay-system,Multiplex protein assay system,Measures dozens of proteins in one small sample.,,,Brodie Building,Department of Biology,Life sciences,Ask the department
 gene-gun,Gene gun,Shoots DNA-coated particles into cells and tissues.,,,Brodie Building,Department of Biology,Life sciences,Ask the department
-real-time-pcr-system-bb-bio-funcgen,Real-time PCR system,"Measures DNA as it is copied, for gene expression and genotyping.",,,Brodie Building,Department of Biology,Life sciences,Ask the department
+real-time-pcr-system-bb-bio-funcgen,Real-time PCR system for genotyping,"Measures DNA as it is copied, for gene expression and genotyping.",,,Brodie Building,Department of Biology,Life sciences,Ask the department
 heavy-metals-tester,Heavy metals tester,Measures heavy metals such as lead and cadmium in water.,,,Brodie Building,Department of Biology,Analytical chemistry,Ask the department
 research-microscopes-with-cameras,Research microscopes with cameras,Light microscopes set up to photograph what they see.,,,Brodie Building,Department of Biology,Imaging and microscopy,Ask the department
 stereo-microscopes,Stereo microscopes,Low-power 3D views for dissecting and sorting specimens.,,,Brodie Building,Department of Biology,Imaging and microscopy,Ask the department
@@ -74,12 +74,12 @@ scintillation-counter,Scintillation counter,Counts radioactivity in small sample
 polarimeter,Polarimeter,"Measures how a solution rotates polarized light, to tell mirror-image molecules apart.",,,Brodie Building,Department of Chemistry,Analytical chemistry,Ask the department
 gradient-maker,Gradient maker,Pours density gradients for separating cell parts and molecules.,,,Brodie Building,Department of Chemistry,Analytical chemistry,Ask the department
 spectrometer-and-electrochemistry-cell,Spectrometer and electrochemistry cell,Instruments for measuring chemical samples.,,,Brodie Building,Department of Chemistry,Analytical chemistry,Ask the department
-root-and-leaf-image-analysis,Root and leaf image analysis,Measures roots and leaves from scanned images.,,environmental-science-laboratories,Building to confirm,,Imaging and microscopy,Ask the department
-carbon-and-nitrogen-analyzer,Carbon and nitrogen analyzer,Measures the carbon and nitrogen in soil and plant samples.,Leco TruSpec,environmental-science-laboratories,Building to confirm,,Analytical chemistry,Ask the department
-plant-growth-chambers,Plant growth chambers,"Grow plants under set light, temperature and humidity.",Conviron,environmental-science-laboratories,Building to confirm,,Life sciences,Ask the department
-research-microscopes,Research microscopes,Microscope and macro imaging for soil and plant samples.,Olympus,environmental-science-laboratories,Building to confirm,,Imaging and microscopy,Ask the department
-spectrometer-with-autosampler,Spectrometer with autosampler,Measures elements in water and soil extracts.,Varian ICP-OES,environmental-science-laboratories,Building to confirm,,Analytical chemistry,Ask the department
-total-organic-carbon-analyzer,Total organic carbon analyzer,Measures the organic carbon in water samples.,Shimadzu,environmental-science-laboratories,Building to confirm,,Analytical chemistry,Ask the department
+root-and-leaf-image-analysis,Root and leaf image analysis,Measures roots and leaves from scanned images.,,environmental-science-laboratories,Location on request,,Imaging and microscopy,Ask the department
+carbon-and-nitrogen-analyzer,Carbon and nitrogen analyzer,Measures the carbon and nitrogen in soil and plant samples.,Leco TruSpec,environmental-science-laboratories,Location on request,,Analytical chemistry,Ask the department
+plant-growth-chambers,Plant growth chambers,"Grow plants under set light, temperature and humidity.",Conviron,environmental-science-laboratories,Location on request,,Life sciences,Ask the department
+research-microscopes,Research microscopes,Microscope and macro imaging for soil and plant samples.,Olympus,environmental-science-laboratories,Location on request,,Imaging and microscopy,Ask the department
+spectrometer-with-autosampler,Spectrometer with autosampler,Measures elements in water and soil extracts.,Varian ICP-OES,environmental-science-laboratories,Location on request,,Analytical chemistry,Ask the department
+total-organic-carbon-analyzer,Total organic carbon analyzer,Measures the organic carbon in water samples.,Shimadzu,environmental-science-laboratories,Location on request,,Analytical chemistry,Ask the department
 heating-and-freezing-stage,Heating and freezing stage,"Heats or freezes tiny fluid pockets trapped in minerals, to learn how rocks formed.",,micro-analytical-facility,Brodie Building,,Imaging and microscopy,Paid service
 cathodoluminescence-microscope,Cathodoluminescence microscope,"Makes minerals glow under an electron beam, showing growth zones.",,micro-analytical-facility,Brodie Building,,Imaging and microscopy,Paid service
 portable-xrf-analyzer,Portable XRF analyzer,A handheld reading of which elements a rock or material contains.,,micro-analytical-facility,Brodie Building,,Earth and field,Paid service
@@ -148,9 +148,9 @@ ultrasound-systems,Ultrasound systems,"Image muscles, tendons and the heart.",,,
 therapy-units,Therapy units,"Shockwave, electrical stimulation and ultrasound therapy for sports injuries.",,,Healthy Living Centre,Sports Medicine Centre,Health and exercise,Ask the department
 3d-scanner,3D scanner,Captures the shape of an object as a 3D model.,,,Library Building,Information Technology Services,Digital and media,Ask the department
 3d-printer-lib-3d,3D printer,Prints parts from digital designs.,,,Library Building,Information Technology Services,Digital and media,Ask the department
-gas-chromatograph-mass-spectrometer,Gas chromatograph-mass spectrometer,Identifies the fats and other residues left on ancient pottery and tools.,,,Building to confirm,Department of Anthropology,Analytical chemistry,Ask the department
-anthropometer,Anthropometer,Measures the human body for physical anthropology.,,,Building to confirm,Department of Anthropology,Health and exercise,Ask the department
-stereo-microscope,Stereo microscope,Low-power 3D views of artifacts and residues.,,,Building to confirm,Department of Anthropology,Imaging and microscopy,Ask the department
+gas-chromatograph-mass-spectrometer,Gas chromatograph-mass spectrometer,Identifies the fats and other residues left on ancient pottery and tools.,,,Location on request,Department of Anthropology,Analytical chemistry,Ask the department
+anthropometer,Anthropometer,Measures the human body for physical anthropology.,,,Location on request,Department of Anthropology,Health and exercise,Ask the department
+stereo-microscope,Stereo microscope,Low-power 3D views of artifacts and residues.,,,Location on request,Department of Anthropology,Imaging and microscopy,Ask the department
 clay-mixer-and-pugmill,Clay mixer and pugmill,Mix and de-air clay for the ceramics studio.,,,Library Building,Department of Visual Art,Art studio,Ask the department
 etching-press,Etching press,Prints etchings and other intaglio plates.,,,Library Building,Department of Visual Art,Art studio,Ask the department
 slab-roller-and-kiln-shuttle,Slab roller and kiln shuttle,Roll clay slabs and move work in and out of the kiln.,,,Library Building,Department of Visual Art,Art studio,Ask the department

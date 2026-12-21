@@ -158,27 +158,27 @@ function bur_access_costs(string $record, string $email): string {
 	$any_rate = (bool) array_filter(array_column($rates, 1), 'strlen');
 	$filled = $any_rate || !empty($r['access_who']) || !empty($r['booking']);
 	$ask = esc_url("mailto:$email");
-	$label = 'margin: 0 0 6px; font-family: Figtree, Calibri, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #005283';
-	$body = 'margin: 0; font-size: 20px; line-height: 1.5';
+	$label = 'margin: 0 0 6px; font-family: Figtree, Calibri, sans-serif; font-size: 15px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: var(--link)';
+	$body = 'margin: 0; font-size: 19px; line-height: 1.5';
 	ob_start(); ?>
 <section id="costs" class="band wrap" aria-labelledby="costs-h" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px; box-sizing: border-box">
-<div style="border-top: 1px solid #D4D4D4; padding-top: 48px">
-<h2 id="costs-h" class="h2" style="margin: 0 0 20px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.1; color: #003057; letter-spacing: -0.005em">Access and costs</h2>
+<div style="border-top: 1px solid var(--grey-2); padding-top: 48px">
+<h2 id="costs-h" class="h2" style="margin: 0 0 20px; font-family: Figtree, Calibri, sans-serif; font-weight: 300; font-size: 32px; line-height: 1.1; color: var(--navy); letter-spacing: -0.005em">Access and costs</h2>
 <?php if (!$filled): ?>
-<p style="margin: 0; font-size: 21px; line-height: 1.5; max-width: 640px">Costs and booking are being confirmed with the lab. <a href="<?= $ask ?>" style="font-family: Figtree, Calibri, sans-serif; font-size: 18px; font-weight: 500; display: inline-flex; align-items: center; min-height: 44px">Ask about access</a>.</p>
+<p style="margin: 0; font-size: 22px; line-height: 1.5; max-width: 640px">Costs and booking are being confirmed with the lab. <a href="<?= $ask ?>" style="font-family: Figtree, Calibri, sans-serif; font-size: 19px; font-weight: 500; display: inline-flex; align-items: center; min-height: 44px">Ask about access</a>.</p>
 <?php else: ?>
 <div class="ac" style="display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 32px 64px; align-items: start">
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 420px">
 <?php if (!empty($r['access_who'])): ?><div><h3 style="<?= $label ?>">Who can use it</h3><p style="<?= $body ?>"><?= esc_html($r['access_who']) ?></p></div><?php endif; ?>
 <?php if (!empty($r['booking'])): ?><div><h3 style="<?= $label ?>">How to book</h3><p style="<?= $body ?>"><?= esc_html($r['booking']) ?></p></div><?php endif; ?>
-<p style="margin: 8px 0 0"><a href="<?= $ask ?>" style="font-family: Figtree, Calibri, sans-serif; font-size: 16px; display: inline-flex; align-items: center; min-height: 44px">Ask about access</a></p>
+<p style="margin: 8px 0 0"><a href="<?= $ask ?>" style="font-family: Figtree, Calibri, sans-serif; font-size: 17px; display: inline-flex; align-items: center; min-height: 44px">Ask about access</a></p>
 </div>
 <?php if ($any_rate): ?>
 <div>
 <h3 style="<?= $label ?>">Rates</h3>
 <table class="ac-rates" style="width: 100%; border-collapse: collapse; font-family: Figtree, Calibri, sans-serif">
-<thead><tr><?php foreach ($rates as [$who]): ?><th scope="col" style="text-align: left; padding: 14px 16px; background: #F5F5F5; border-bottom: 3px solid #EAAA00; font-size: 15px; font-weight: 500; color: #003057"><?= esc_html($who) ?></th><?php endforeach; ?></tr></thead>
-<tbody><tr><?php foreach ($rates as [$who, $v]): ?><td data-who="<?= esc_attr($who) ?>" style="padding: 18px 16px; border-bottom: 1px solid #D4D4D4; font-size: 20px; line-height: 1.35; color: #003057; vertical-align: top"><?= esc_html($v ?: 'Ask') ?></td><?php endforeach; ?></tr></tbody>
+<thead><tr><?php foreach ($rates as [$who]): ?><th scope="col" style="text-align: left; padding: 14px 16px; background: var(--grey-0); border-bottom: 3px solid var(--gold); font-size: 15px; font-weight: 500; color: var(--navy)"><?= esc_html($who) ?></th><?php endforeach; ?></tr></thead>
+<tbody><tr><?php foreach ($rates as [$who, $v]): ?><td data-who="<?= esc_attr($who) ?>" style="padding: 18px 16px; border-bottom: 1px solid var(--grey-2); font-size: 19px; line-height: 1.35; color: var(--navy); vertical-align: top"><?= esc_html($v ?: 'Ask') ?></td><?php endforeach; ?></tr></tbody>
 </table>
 </div>
 <?php endif; ?>
@@ -199,12 +199,12 @@ function bur_profile_links(array $r, ?string $style = null): string {
 		['x', 'X'], ['youtube', 'YouTube'], ['instagram', 'Instagram'], ['researchgate', 'ResearchGate']] as [$k, $label]) {
 		if (empty($r[$k])) continue;
 		$aria = ($k === 'website' ? "Website of {$r['name']}" : "{$r['name']} on $label") . ' (opens in a new tab)';
-		$items .= '<li style="border-bottom: 1px solid #E3E3E3"><a class="plink" href="' . esc_url($r[$k]) . '" target="_blank" rel="noopener" aria-label="'
+		$items .= '<li style="border-bottom: 1px solid var(--rule)"><a class="plink" href="' . esc_url($r[$k]) . '" target="_blank" rel="noopener" aria-label="'
 			. esc_attr($aria) . '"><span>' . esc_html($label) . '</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"></path></svg></a></li>';
 	}
 	if ($items === '') return '';
 	return '<section aria-labelledby="links"' . ($style ? ' style="' . esc_attr($style) . '"' : '') . '>'
-		. "\n" . '<h2 id="links" style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; color: #003057">Links</h2>'
+		. "\n" . '<h2 id="links" style="margin: 0 0 4px; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; color: var(--navy)">Links</h2>'
 		. "\n" . '<ul class="plist">' . "\n" . $items . "\n</ul>\n</section>";
 }
 

@@ -74,7 +74,7 @@ get_header(null, ['current' => 'Equipment']);
 
 <section aria-label="Results" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
 <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 2px solid #003057; font-family: Figtree, Calibri, sans-serif">
-<p id="eq-count" role="status" aria-live="polite" aria-atomic="true" style="margin: 0; font-size: 17px">Showing <?= count($items) ?> entries</p>
+<p id="eq-count" tabindex="-1" role="status" aria-live="polite" aria-atomic="true" style="margin: 0; font-size: 17px">Showing <?= count($items) ?> entries</p>
 <label style="display: flex; gap: 10px; align-items: center; font-size: 16px">Sort by <select id="eq-sort" style="font: 16px Figtree, Calibri, sans-serif; padding: 8px 10px; border: 1px solid #6B6B6B; background: #FFFFFF; color: #404040; min-height: 44px"><option value="file">Most relevant</option><option value="name">Name A to Z</option><option value="building">Building</option></select></label>
 </div>
 <ul id="eq-list" style="margin: 0; padding: 0; list-style: none">
@@ -96,6 +96,7 @@ get_header(null, ['current' => 'Equipment']);
 <?php endforeach; ?>
 </ul>
 <p id="eq-none" hidden style="margin: 24px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 18px">No equipment matches. <button type="button" class="link-btn" data-clear>Clear search and filters</button>.</p>
+<nav id="eq-pages" class="eq-pages" aria-label="Equipment pages" hidden></nav>
 <div aria-hidden="true" style="margin-top: 56px"><img src="<?= esc_url(bur_asset('img/wheat-navy.webp')) ?>" alt="" style="display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto"></div>
 </section>
 </div>

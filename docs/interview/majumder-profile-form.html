@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Profile interview: Dr. Mousumi Majumder</title>
+<style>
+:root{--navy:#003057;--blue:#005283;--gold:#EAAA00;--ink:#2b2b2b;--soft:#5C5C5C;--rule:#D6D6D6;--bg:#EEF2F6;--ok:#1E7B46;--warn:#B25E00;
+--sans:Figtree,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;--serif:"Crimson Text",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
+.wrap{max-width:780px;margin:0 auto;padding:24px 16px 120px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:22px 24px;margin:0 0 14px}
+.head{border-top:10px solid var(--navy);position:relative}
+.head h1{font:600 30px/1.15 var(--serif);margin:0 0 6px;color:var(--navy)}
+.head p{margin:6px 0;color:var(--soft)}
+.head .gold{position:absolute;left:-1px;right:-1px;top:-10px;height:4px;background:var(--gold);border-radius:10px 10px 0 0}
+.sec{background:var(--navy);color:#fff;border:0;padding:16px 24px}
+.sec h2{margin:0;font:600 22px/1.2 var(--serif)}
+.sec p{margin:6px 0 0;opacity:.88;font-size:15px}
+.q label.t,.q .t{display:block;font-weight:600;margin:0 0 4px}
+.q .help{color:var(--soft);font-size:14px;margin:0 0 10px}
+.q.filled{border-left:5px solid var(--blue)}
+.cur{background:#F5F7FA;border:1px solid var(--rule);border-radius:6px;padding:10px 12px;margin:6px 0 12px;font-size:15px;white-space:pre-line}
+.cur b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin-bottom:2px}
+input[type=text],textarea{width:100%;font:inherit;border:0;border-bottom:1px solid #9aa5b1;padding:8px 2px;background:transparent;outline:none}
+input[type=text]:focus,textarea:focus{border-bottom:2px solid var(--blue)}
+textarea{resize:vertical;min-height:42px}
+.opts{display:flex;flex-direction:column;gap:6px;margin:4px 0 8px}
+.opts.row{flex-direction:row;flex-wrap:wrap;gap:6px 18px}
+.opts label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;padding:3px 0}
+.opts input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--blue);flex:none}
+.note{margin-top:6px}
+.hidden{display:none}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--rule);box-shadow:0 -2px 10px rgba(0,0,0,.06);z-index:5}
+.bar .in{max-width:780px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.prog{flex:1;min-width:140px;font-size:14px;color:var(--soft)}
+.prog .track{height:6px;background:#E3E8EE;border-radius:3px;margin-top:4px;overflow:hidden}
+.prog .fill{height:100%;width:0;background:var(--gold);transition:width .2s}
+button{font:600 15px var(--sans);border-radius:6px;padding:9px 14px;cursor:pointer;border:1px solid var(--blue);background:#fff;color:var(--blue)}
+button.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.saved{font-size:13px;color:var(--ok)}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.toc a{font-size:13px;color:var(--blue);background:#EEF4FA;border-radius:20px;padding:3px 10px;text-decoration:none}
+.tip{font-size:14px;background:#FFF8E5;border-left:4px solid var(--gold);padding:8px 12px;border-radius:4px;margin-top:10px}
+@media print{body{background:#fff}.bar,.toc,.noprint{display:none}.card{break-inside:avoid;border-color:#bbb}.wrap{padding:0}.sec{background:#fff;color:var(--navy);border-bottom:2px solid var(--navy);border-radius:0}}
+</style>
+</head>
+<body>
+<div class="wrap" id="form">
+  <div class="card head">
+    <div class="gold"></div>
+    <h1>Profile interview: Dr. Mousumi Majumder</h1>
+    <p>Her researcher profile page, draft built from public BU sources (Dec 2026). Go through it with her: confirm or correct what we have, fill the gaps, get permissions, then take the photos.</p>
+    <p>About 45 minutes plus the photo walk. If time is short, do sections 1 to 5 and send the rest by email.</p>
+    <div class="tip noprint">Answers save in this browser as you type, even offline. When you finish, press <b>Download answers</b> to save a copy on this laptop. Don't commit filled-in answers to git.</div>
+    <div class="toc noprint" id="toc"></div>
+  </div>
+</div>
+
+<div class="bar noprint"><div class="in">
+  <div class="prog"><span id="progtext">0 answered</span> <span class="saved" id="saved"></span><div class="track"><div class="fill" id="fill"></div></div></div>
+  <button type="button" class="primary" id="dl">Download answers</button>
+  <button type="button" id="copy">Copy</button>
+  <button type="button" id="print">Print</button>
+  <button type="button" id="clear">Clear</button>
+</div></div>
+
+<script>
+const KEY = 'bu-majumder-profile-interview-v1';
+const CONFIRM = ['Correct', 'Change it', 'Leave it off'];
+
+const FORM = [
+ {s:'Interview details', d:'Who, when and where.', q:[
+  {id:'date', t:'Date', type:'short'},
+  {id:'who', t:'Interviewed by', type:'short'},
+  {id:'others', t:'Anyone else in the room', type:'short'},
+ ]},
+ {s:'1. Check what we have', d:'Read each one out. She says it is correct, gives the change, or asks to leave it off.', q:[
+  {id:'c_name', t:'Name and how she wants it shown', type:'confirm', cur:'Dr. Mousumi Majumder, PhD'},
+  {id:'c_intro', t:'Intro line (first person, on her directory card)', type:'confirm', cur:'I study how breast cancer cells grow, spread and survive treatment, and whether a simple blood test could one day help find the disease earlier.'},
+  {id:'c_position', t:'Position', type:'confirm', cur:'Professor, Department of Biology'},
+  {id:'c_prof_year', t:'Year she became full Professor', type:'short', help:'Not published. We only know she was Associate Professor by April 2023.'},
+  {id:'c_chair', t:'Research chair', type:'confirm', cur:'Tier 2 Canada Research Chair in Genotoxicology, renewed June 2026 to May 2031 ($500,000 from CIHR).'},
+  {id:'c_chair1', t:'First Chair term', type:'confirm', cur:'Announced December 2020, $600,000 over five years.', help:'Also ask: which agency funded the first term (CIHR, NSERC or SSHRC), and the exact start date.'},
+  {id:'c_joined', t:'Joined BU', type:'confirm', cur:'2016, as Assistant Professor, Department of Biology'},
+  {id:'c_phd', t:'PhD', type:'confirm', cur:'PhD in Cancer Genetics and Epidemiology, completed in India.', help:'Ask for the university and the year.'},
+  {id:'c_postdoc', t:'Postdoc', type:'confirm', cur:'Western University, London, Ontario, from 2009, in the breast cancer lab of Dr. Peeyush Lala (Anatomy and Cell Biology).', help:'Ask for the end year.'},
+  {id:'c_about', t:'"About" paragraphs', type:'confirm', cur:'Professor in Biology, Tier 2 CRC in Genotoxicology. Founded the Breast Cancer Cell & Molecular Research Laboratory, where her team studies how breast cancer cells grow, spread and survive treatment.\nJoined BU in 2016 after a postdoc at Western in a breast cancer lab. PhD in India in cancer genetics and epidemiology. Students join her lab from second-year undergrad to master\'s level.'},
+  {id:'c_topics', t:'Research topics shown on the page', type:'confirm', cur:'MicroRNA · Breast cancer biomarkers · Chemotherapy resistance · Tumour microenvironment · Genotoxicology'},
+  {id:'c_research1', t:'Research theme 1: Finding it earlier', type:'confirm', cur:'Two microRNAs, miR-526b and miR-655, are high in breast tumours and help them grow and spread. The team is testing whether measuring them in blood could point to breast cancer early. Blood samples from CancerCare Manitoba and the London Regional Cancer Program.'},
+  {id:'c_samples', t:'Samples analysed so far', type:'confirm', cur:'About 300 of around 3,000 needed to fully validate (as of November 2025). Not yet a clinical test.', help:'Ask for today\'s number.'},
+  {id:'c_research2', t:'Research theme 2: Treating it better when it comes back', type:'confirm', cur:'About 30% of triple-negative breast cancers become resistant to chemotherapy. First Chair term: showed the two microRNAs\' effects can be blocked by targeting COX-2/EP4. 2026 to 2031: how the microRNAs help cells survive doxorubicin, whether doxorubicin plus a COX-2/EP4 blocker works better, and whether blood markers can predict who won\'t respond.'},
+  {id:'c_quotes', t:'Her three quotes (from BU News and the Brandon Sun)', type:'confirm', cur:'1. "Our goal isn\'t to replace mammograms but to support them…"\n2. "MicroRNAs are small in size, but they are master regulators of cancer…"\n3. "Too many patients do well at first and then find that the cancer has returned…"', help:'OK to use all three? Any she would rather swap?'},
+  {id:'c_funders', t:'Funders listed', type:'confirm', cur:'CIHR (Chair renewal $500,000) · NSERC Discovery Grant ($195,000 over 5 years) · CFI John R. Evans Leaders Fund ($457,197) · Research Manitoba (matched $457,197, plus master\'s studentships) · Butler Family Foundation ($25,000 a year) · Waves of Hope dragon boat team (Hope In Our Backyard campaign)'},
+  {id:'c_milestones', t:'Milestones', type:'confirm', cur:'2016 joins BU\nDec 2020 first Canada Research Chair, $600,000\nApr 2021 more than $1.2 million for the lab\nOct 2023 lab grand opening, Brodie Science Centre\nOct 2025 recognized in the Manitoba Legislature\nJan 2026 NSERC Discovery Grant, $195,000\nOct 2026 Chair renewed through 2031'},
+  {id:'c_partners', t:'Partners listed', type:'confirm', cur:'CancerCare Manitoba · London Regional Cancer Program and London Tumor Bank · Western University · BU Chemistry (mass spectrometry) · BU Biology (zebrafish model) · Waves of Hope dragon boat team'},
+  {id:'c_pubs', t:'Six selected publications (2021 to 2026)', type:'confirm', cur:'2026 Cancer Informatics, miR-526b metabolic biomarkers\n2025 Scientific Reports, miR-526b/655 and doxorubicin\n2025 Molecular Biology Reports, miR-526b and glucose metabolism\n2024 Breast Cancer: Targets and Therapy, YWHAB\n2023 Heliyon, secretome analysis\n2021 Cancers, blood biomarkers', help:'Happy with these six? Any she would rather feature?'},
+ ]},
+ {s:'2. Contact and reach', d:'How people get in touch with her, and for what.', q:[
+  {id:'email', t:'Public email', type:'confirm', cur:'majumderm@brandonu.ca', help:'She already agreed to this on the lab page. She hides contact details on BU People, so double-check it is fine on the profile too.'},
+  {id:'phone', t:'Phone', type:'radio', opts:['Don\'t show a phone','Show this number:'], note:'Two different numbers appear online. Which is right?'},
+  {id:'route', t:'Best way for outsiders to reach her', type:'checks', opts:['Her email','A lab inbox','Through BU Research Services','Other']},
+  {id:'reply', t:'Typical reply time', type:'short'},
+  {id:'available', t:'What she is open to (the "Available for" tags)', type:'checks', opts:['Public inquiries','Media inquiries','Collaboration','Student supervision','Speaking at events','Industry contracts']},
+ ]},
+ {s:'3. Media', d:'Fills the media formats on her profile.', q:[
+  {id:'media_ok', t:'Happy to do media interviews?', type:'radio', opts:['Yes','Only through BU Communications','No']},
+  {id:'media_formats', t:'Which kinds?', type:'checks', opts:['TV','Radio','Print or online','Podcast','Live (not pre-recorded)']},
+  {id:'media_who', t:'Who handles media requests?', type:'short', help:'Page currently says "through BU Research Services (route to be confirmed)".'},
+  {id:'media_topics', t:'Topics she is happy to talk about', type:'long'},
+ ]},
+ {s:'4. Working with her', d:'Fills the gold "Work with Dr. Majumder" band.', q:[
+  {id:'offer', t:'What can people outside BU actually work with her on?', type:'checks', opts:['RNA or microRNA work for partners','Blood-plasma biomarker testing','Cell-culture assays','Bioinformatics analysis','Shared equipment','Contract research','Student projects for companies or community groups']},
+  {id:'partners_want', t:'Partners she wants more of', type:'checks', opts:['Clinical sites','Biobanks','Industry','Other labs','Funders','Community groups']},
+  {id:'blood_test', t:'The blood test, in her words: where is it now?', type:'long', help:'What would a clinic or company need to do to join the validation work?'},
+  {id:'patents', t:'Any patents or patent applications?', type:'short'},
+  {id:'students', t:'Openings for students and postdocs right now', type:'long', help:'Her site lists a master\'s student and a postdoc. Still open?'},
+  {id:'donors', t:'Giving: is "BrandonU.ca/Give, choose BU Breast Cancer Cell & Molecular Research Laboratory" still right?', type:'confirm', cur:'Give at BrandonU.ca/Give and choose "BU Breast Cancer Cell & Molecular Research Laboratory", or contact BU\'s Office of Advancement & Alumni Affairs.'},
+ ]},
+ {s:'5. In her own words', d:'Write down her exact words where you can.', q:[
+  {id:'why', t:'Why breast cancer, and why Brandon?', type:'long', help:'One or two sentences.'},
+  {id:'student_msg', t:'What would she tell a student thinking about joining her lab?', type:'long'},
+  {id:'proud', t:'What is she proudest of from the last five years?', type:'long'},
+  {id:'plain', t:'Her research in one sentence for someone with no science background', type:'long'},
+ ]},
+ {s:'6. Links', d:'Leave blank if she has none.', q:[
+  {id:'orcid', t:'ORCID', type:'short'},
+  {id:'scholar', t:'Google Scholar', type:'confirm', cur:'https://scholar.google.ca/citations?user=sZfwjU4AAAAJ'},
+  {id:'website', t:'Lab website', type:'confirm', cur:'https://people.brandonu.ca/majumderm/'},
+  {id:'linkedin', t:'LinkedIn', type:'short'},
+  {id:'researchgate', t:'ResearchGate', type:'short'},
+  {id:'instagram', t:'Lab Instagram or other social media', type:'short'},
+ ]},
+ {s:'7. Things to verify', d:'On her own site but not confirmed elsewhere, so not on our page yet.', q:[
+  {id:'v_ywca', t:'YWCA Westman Women of Distinction (2025): winner or nominee?', type:'radio', opts:['Winner','Nominee','Leave it off']},
+  {id:'v_senate', t:'2020 Senate Research Excellence award', type:'radio', opts:['Confirmed, add it','Leave it off']},
+  {id:'v_vancouver', t:'The unnamed Vancouver foundation grant: can we name it?', type:'short'},
+  {id:'v_waves', t:'Waves of Hope campaign goal: which figure is current?', type:'short'},
+  {id:'v_trainees', t:'Total trainees supervised', type:'short'},
+  {id:'v_studentpapers', t:'Student-led papers she would like counted', type:'long'},
+  {id:'v_other', t:'Any other awards or honours to add', type:'long'},
+ ]},
+ {s:'8. Listing and permissions', d:'Needed before the profile goes public. Tick only what she clearly agrees to.', q:[
+  {id:'perm', t:'She agrees to', type:'checks', opts:['Her profile being public on the site','Being listed in the People directory','Being listed in BU\'s Research Experts directory (now hidden)','Being listed for media requests','Being listed for collaboration','Using the 5 current photos (portrait, lab coat, ribbon cutting, plaque, group photo)','Naming the photo credits (write them below)','Showing everyone in the group photo (each person agreed)','Naming her lab manager','Featuring student stories (write which below)']},
+  {id:'perm_notes', t:'Photo credits, names, and anything she said no to', type:'long'},
+ ]},
+ {s:'9. Photos to take', d:'Show her at work, never an empty room for the main shot. Landscape, wide and close of each. Name files majumder-mousumi-headshot.jpg, majumder-mousumi-action-1.jpg and so on.', q:[
+  {id:'photos', t:'Shots taken', type:'checks', opts:['New portrait at the bench (high resolution)','Headshot, plain background','Her working at the cell-culture hood','Her with a trainee at an instrument','Team group shot (everyone agreed)','Lab entrance or plaque wall (no room number)','Waves of Hope plaque']},
+  {id:'photo_avoid', t:'Checked each shot has none of these', type:'checks', opts:['Room numbers or door signs','Screens showing data','Sample labels','Anyone who hasn\'t agreed']},
+  {id:'portrait_orig', t:'Original of the October 2026 renewal portrait', type:'radio', opts:['Asked the BU photographer','She has it and will send it','Not available']},
+  {id:'photo_notes', t:'Photo notes (file names, who is in each, credit)', type:'long'},
+ ]},
+ {s:'10. Wrap-up', d:'', q:[
+  {id:'followup', t:'What she will send us after the interview', type:'long'},
+  {id:'review_ok', t:'She wants to see the page again before it goes public', type:'radio', opts:['Yes, send the updated draft','No, go ahead']},
+  {id:'notes', t:'Anything else', type:'long'},
+ ]},
+];
+
+let data = {};
+try { data = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const form = document.getElementById('form'), toc = document.getElementById('toc');
+
+function optList(q, opts, multi, row) {
+  const v = data[q.id];
+  return `<div class="opts${row?' row':''}" role="${multi?'group':'radiogroup'}" aria-label="${esc(q.t)}">` + opts.map((o,i) => {
+    const on = multi ? (Array.isArray(v) && v.includes(o)) : v === o;
+    return `<label><input type="${multi?'checkbox':'radio'}" name="${q.id}" value="${esc(o)}"${on?' checked':''}> <span>${esc(o)}</span></label>`;
+  }).join('') + '</div>';
+}
+
+FORM.forEach((sec, si) => {
+  const sid = 'sec' + si;
+  toc.insertAdjacentHTML('beforeend', `<a href="#${sid}">${esc(sec.s)}</a>`);
+  let h = `<div class="card sec" id="${sid}"><h2>${esc(sec.s)}</h2>${sec.d?`<p>${esc(sec.d)}</p>`:''}</div>`;
+  sec.q.forEach(q => {
+    h += `<div class="card q" data-q="${q.id}"><span class="t" id="t_${q.id}">${esc(q.t)}</span>`;
+    if (q.help) h += `<p class="help">${esc(q.help)}</p>`;
+    if (q.type === 'confirm') {
+      h += `<div class="cur"><b>We currently say</b>${esc(q.cur)}</div>` + optList(q, CONFIRM, false, true);
+      const show = data[q.id] && data[q.id] !== 'Correct';
+      h += `<textarea class="note${show?'':' hidden'}" data-note="${q.id}" rows="2" placeholder="What it should say" aria-label="${esc(q.t)}: correction">${esc(data[q.id+'__note']||'')}</textarea>`;
+    } else if (q.type === 'short') {
+      h += `<input type="text" data-text="${q.id}" aria-labelledby="t_${q.id}" placeholder="Your answer" value="${esc(data[q.id]||'')}">`;
+    } else if (q.type === 'long') {
+      h += `<textarea data-text="${q.id}" aria-labelledby="t_${q.id}" rows="3" placeholder="Your answer">${esc(data[q.id]||'')}</textarea>`;
+    } else {
+      h += optList(q, q.opts, q.type === 'checks');
+      h += `<input type="text" class="note" data-note="${q.id}" placeholder="${esc(q.note||'Notes')}" aria-label="${esc(q.t)}: notes" value="${esc(data[q.id+'__note']||'')}">`;
+    }
+    h += '</div>';
+  });
+  form.insertAdjacentHTML('beforeend', h);
+});
+
+let timer;
+function save() {
+  localStorage.setItem(KEY, JSON.stringify(data));
+  const s = document.getElementById('saved');
+  s.textContent = 'Saved ' + new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
+  progress();
+}
+function answered(id) { const v = data[id]; return Array.isArray(v) ? v.length > 0 : !!(v && String(v).trim()); }
+function progress() {
+  const all = FORM.flatMap(s => s.q);
+  let n = 0;
+  all.forEach(q => { const f = answered(q.id) || answered(q.id+'__note'); if (f) n++;
+    document.querySelector(`[data-q="${q.id}"]`).classList.toggle('filled', f); });
+  document.getElementById('progtext').textContent = `${n} of ${all.length} answered`;
+  document.getElementById('fill').style.width = (100 * n / all.length) + '%';
+}
+
+form.addEventListener('input', e => {
+  const el = e.target;
+  if (el.dataset.text) data[el.dataset.text] = el.value;
+  else if (el.dataset.note) data[el.dataset.note + '__note'] = el.value;
+  else if (el.type === 'radio') {
+    data[el.name] = el.value;
+    const n = form.querySelector(`textarea[data-note="${el.name}"]`);
+    if (n) { n.classList.toggle('hidden', el.value === 'Correct'); if (el.value !== 'Correct') n.focus(); }
+  } else if (el.type === 'checkbox') {
+    data[el.name] = [...form.querySelectorAll(`input[name="${el.name}"]:checked`)].map(x => x.value);
+  }
+  clearTimeout(timer); timer = setTimeout(save, 250);
+});
+
+function asText() {
+  const lines = ['# Profile interview: Dr. Mousumi Majumder', '', 'Exported ' + new Date().toLocaleString(), ''];
+  FORM.forEach(sec => {
+    lines.push('## ' + sec.s, '');
+    sec.q.forEach(q => {
+      const v = data[q.id], note = data[q.id+'__note'];
+      let a = Array.isArray(v) ? v.join('; ') : (v || '');
+      if (note && note.trim()) a += (a ? ' — ' : '') + note.trim();
+      lines.push('**' + q.t + '**');
+      if (q.type === 'confirm') lines.push('We had: ' + q.cur.replace(/\n/g, ' / '));
+      lines.push(a.trim() ? a.trim() : '_(no answer)_', '');
+    });
+  });
+  return lines.join('\n');
+}
+document.getElementById('dl').onclick = () => {
+  const b = new Blob([asText()], {type:'text/markdown'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(b);
+  a.download = 'majumder-profile-interview-' + new Date().toISOString().slice(0,10) + '.md';
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+document.getElementById('copy').onclick = async e => {
+  try { await navigator.clipboard.writeText(asText()); e.target.textContent = 'Copied'; }
+  catch (err) { e.target.textContent = 'Copy failed'; }
+  setTimeout(() => e.target.textContent = 'Copy', 1500);
+};
+document.getElementById('print').onclick = () => window.print();
+document.getElementById('clear').onclick = () => {
+  if (!confirm('Clear every answer on this form? Download them first if you need them.')) return;
+  localStorage.removeItem(KEY); location.reload();
+};
+progress();
+</script>
+</body>
+</html>

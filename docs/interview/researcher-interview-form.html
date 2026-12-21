@@ -65,6 +65,7 @@ button.add{border-style:dashed}
 .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:3px solid var(--gold);box-shadow:0 -2px 10px rgba(0,0,0,.08);z-index:10}
 .bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:10px;padding-bottom:10px}
 #status{margin-right:auto;color:var(--muted);font-size:.9rem}
+@media(max-width:560px){#status:empty{display:none}}
 .confirm{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--red);font-weight:600;font-size:.9rem}
 button.danger{background:var(--red);border-color:var(--red);color:#fff}
 [hidden]{display:none!important}
@@ -93,7 +94,7 @@ button.danger{background:var(--red);border-color:var(--red);color:#fff}
 <nav class="jump" aria-label="Sections"><div class="wrap" id="jump"></div></nav>
 <main class="wrap" id="form" aria-label="Interview form"></main>
 <div class="bar" role="region" aria-label="Actions"><div class="wrap">
-<span id="status" role="status" aria-live="polite">Saved on this laptop</span>
+<span id="status" role="status" aria-live="polite"></span>
 <span class="confirm" id="confirm" hidden>Wipe every answer on this page?
 <button class="danger" id="yes" type="button">Yes, clear</button><button id="no" type="button">Cancel</button></span>
 <span id="btns" style="display:contents">
@@ -109,9 +110,8 @@ var STATUS=["To contact","To schedule","Scheduled","Interviewed","Draft sent","A
 var KIND=[["","Not set"],"Faculty","Staff","Other"];
 var PRIORITY=["High","Normal","Low"];
 var S=[
-{t:"Basics",ask:["Confirm name, title, department and email from your prep.","How should your name appear? Any title before it (Dr., Prof.), letters after it (PhD, RN, P.Eng.), and pronouns if they want them shown (optional, never assumed).","Boxes marked \u201cFor us\u201d are our own notes: do not ask them."],f:[
-["name","Researcher name","text"],["prefix","Prefix (e.g. Dr., Prof.)","text"],["suffix","Letters after name (e.g. PhD, RN)","text"],["pronouns","Pronouns (optional, e.g. she/her)","text"],["title","Title","text"],["dept","Department and faculty","text",1],["email","Email","text"],
-["kind","For us: Faculty or staff","select",0,KIND]]},
+{t:"Basics",ask:["Confirm name, title, department and email from your prep.","How should your name appear? Any title before it (Dr., Prof.), letters after it (PhD, RN, P.Eng.), and pronouns if they want them shown (optional, never assumed)."],f:[
+["name","Researcher name","text"],["prefix","Prefix (e.g. Dr., Prof.)","text"],["suffix","Letters after name (e.g. PhD, RN)","text"],["pronouns","Pronouns (optional, e.g. she/her)","text"],["title","Title","text"],["dept","Department and faculty","text",1],["email","Email","text"]]},
 {t:"What they do",ask:["How did you end up doing this work?","How would you explain what you do to someone who never went to university?","Who benefits? Give an example from the last year.","Which 3\u20136 words should people search to find you?","What surprises people about your field?"],f:[
 ["bio","How they ended up doing this work, plus background, teaching, students","area",1],["oneLiner","Draft one-liner: \"I \u2026 so that \u2026\"","words",1],["benefits","Who benefits: an example from the last year","area",1],["tags","Expertise tags, comma-separated (3\u20136)","tags",1],["surprises","What surprises people about their field","area",1],["quote","Listen for: their best line, word for word (from any answer)","area",1]]},
 {t:"Current work",ask:["What is the project called and what are you trying to find out or make?","Who are you working with?","Active or wrapped up? What is next?","Is there a photo, or something we can photograph?"],g:{key:"projects",name:"Project",max:3,add:"+ Add a project",f:[
@@ -125,7 +125,7 @@ var S=[
 {t:"Photos",ask:["Can we take a headshot today or book one?","Where could we photograph you at work?"],f:[
 ["headshot","Headshot","select",0,[["","Not discussed yet"],"Has a recent headshot","Book a Comms session","Taken at interview"]],["photoIdeas","\u201cIn action\u201d photo ideas","area",1]]},
 {t:"Closing and approval",ask:["Anything we did not ask that a partner should know?","Anything you do not want on your profile?","Tell them: draft within one week, nothing published until approved."],f:[
-["extra","Anything else they want partners to know","area",1],["offRecord","Off the record / do not publish","area",1],["followUps","For us: Follow-ups we owe them","area",1],["draftSent","For us: Draft sent on","date"],["approvedOn","For us: Approved on","date"]]}
+["extra","Anything else they want partners to know","area",1],["offRecord","Off the record / do not publish","area",1]]}
 ];
 var $=function(s,r){return(r||document).querySelector(s)};
 // Questions lead; a trailing non-question sentence becomes a quieter detail line; non-questions are notes to the interviewer.
@@ -206,7 +206,7 @@ function refresh(){
 }
 var st=$("#status");
 function save(){
- try{localStorage.setItem(KEY,JSON.stringify(collect()));st.textContent="Saved on this laptop"}
+ try{localStorage.setItem(KEY,JSON.stringify(collect()));st.textContent=""}
  catch(e){st.textContent="Could not save here. Use Download (.md) to keep your notes."}
 }
 function apply(d){
@@ -253,7 +253,7 @@ function md(){
  return out.join("\n\n")+"\n";
 }
 function slug(){var n=(collect().name||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");return n||"researcher"}
-function flash(m){st.textContent=m;setTimeout(function(){st.textContent="Saved on this laptop"},2200)}
+function flash(m){st.textContent=m;setTimeout(function(){st.textContent=""},2200)}
 $("#copy").onclick=function(){var t=md();
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){flash("Notes copied")},fb)}else fb();
  function fb(){var a=el("textarea",{});a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");flash("Notes copied")}catch(e){flash("Copy failed. Use Download.")}document.body.removeChild(a)}};

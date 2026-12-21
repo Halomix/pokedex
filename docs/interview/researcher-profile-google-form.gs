@@ -10,6 +10,7 @@
  * Run it once: each run makes a new form.
  */
 
+// Run buildResearcherProfileForm. Names ending in _ are helpers and are hidden from the Run menu.
 var STATUS = ['To contact', 'To schedule', 'Scheduled', 'Interviewed', 'Draft sent', 'Approved', 'Published'];
 var AVAIL = ['Contract research or sample analysis', 'Consulting or expert advice', 'Research collaboration or joint grants', 'Student projects or internships', 'Media interviews or public talks'];
 var HL = ['Award', 'In the news', 'Paper', 'Grant', 'Performance', 'Media'];
@@ -42,7 +43,7 @@ var SECTIONS = [
     ['Draft sent on', 'date'], ['Approved on', 'date']]}
 ];
 
-function addField(form, label, type, extra) {
+function addField_(form, label, type, extra) {
   var item;
   if (type === 'area') item = form.addParagraphTextItem();
   else if (type === 'date') item = form.addDateItem();
@@ -61,11 +62,11 @@ function buildResearcherProfileForm() {
     var help = s.ask.map(function (a) { return '▸ ' + a; }).join('\n');
     if (i === 0) form.addSectionHeaderItem().setTitle(s.t).setHelpText(help);
     else form.addPageBreakItem().setTitle(s.t).setHelpText(help);
-    if (s.f) s.f.forEach(function (f) { addField(form, f[0], f[1], f[2]); });
+    if (s.f) s.f.forEach(function (f) { addField_(form, f[0], f[1], f[2]); });
     if (s.repeat) {
       for (var n = 1; n <= s.repeat.n; n++) {
         form.addSectionHeaderItem().setTitle(s.repeat.name + ' ' + n + (n > 1 ? ' (if any)' : ''));
-        s.repeat.f.forEach(function (f) { addField(form, s.repeat.name + ' ' + n + ': ' + f[0], f[1], f[2]); });
+        s.repeat.f.forEach(function (f) { addField_(form, s.repeat.name + ' ' + n + ': ' + f[0], f[1], f[2]); });
       }
     }
   });

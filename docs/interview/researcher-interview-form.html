@@ -24,9 +24,13 @@ nav.jump a{text-decoration:none;padding:6px 0;min-height:32px;display:inline-fle
 nav.jump a:hover{border-bottom-color:var(--gold)}
 section.sec{display:grid;grid-template-columns:220px 1fr;gap:20px 40px;padding:36px 0;border-bottom:1px solid var(--line)}
 section.sec h2{margin:0 0 10px;font-size:1.3rem;line-height:1.2;color:var(--navy)}
-.ask{list-style:none;margin:0;padding:0;color:var(--muted);font-size:.9rem}
-.ask li{position:relative;padding-left:16px;margin:0 0 8px}
-.ask li::before{content:"\25B8";color:var(--gold);position:absolute;left:0;top:0;font-size:.9em}
+.ask{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.ask .q{font-size:1rem;line-height:1.4;font-weight:500;color:var(--ink);text-wrap:pretty}
+.ask .q small{display:block;margin-top:3px;font-size:.875rem;font-weight:400;line-height:1.45;color:var(--muted)}
+.ask .note{font-size:.875rem;line-height:1.45;color:var(--muted)}
+.ask .note:not(:first-child){padding-top:14px;border-top:1px solid var(--line)}
+.ask .q+.q{padding-top:14px;border-top:1px solid var(--soft)}
+.ask .note b{font-weight:600;color:var(--navy)}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;align-content:start}
 .full{grid-column:1/-1}
 .f{display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -107,7 +111,7 @@ var PRIORITY=["High","Normal","Low"];
 var S=[
 {t:"Basics",ask:["Confirm name, title, department and email from your prep.","How should your name appear? Any title before it (Dr., Prof.), letters after it (PhD, RN, P.Eng.), and pronouns if they want them shown (optional, never assumed).","Boxes marked \u201cFor us\u201d are our own notes: do not ask them."],f:[
 ["name","Researcher name","text"],["prefix","Prefix (e.g. Dr., Prof.)","text"],["suffix","Letters after name (e.g. PhD, RN)","text"],["pronouns","Pronouns (optional, e.g. she/her)","text"],["title","Title","text"],["dept","Department and faculty","text",1],["email","Email","text"],
-["kind","For us: Faculty or staff","select",0,KIND],["priority","For us: Priority","select",0,PRIORITY],["source","For us: Suggested by","text"],["why","For us: Why add them","text",1],["date","For us: Interview date","date"],["status","For us: Status","select",0,STATUS],["interviewer","For us: Interviewer","text"],["notetaker","For us: Note-taker","text"]]},
+["kind","For us: Faculty or staff","select",0,KIND]]},
 {t:"What they do",ask:["How did you end up doing this work?","How would you explain what you do to someone who never went to university?","Who benefits? Give an example from the last year.","Which 3\u20136 words should people search to find you?","What surprises people about your field?"],f:[
 ["bio","How they ended up doing this work, plus background, teaching, students","area",1],["oneLiner","Draft one-liner: \"I \u2026 so that \u2026\"","words",1],["benefits","Who benefits: an example from the last year","area",1],["tags","Expertise tags, comma-separated (3\u20136)","tags",1],["surprises","What surprises people about their field","area",1],["quote","Listen for: their best line, word for word (from any answer)","area",1]]},
 {t:"Current work",ask:["What is the project called and what are you trying to find out or make?","Who are you working with?","Active or wrapped up? What is next?","Is there a photo, or something we can photograph?"],g:{key:"projects",name:"Project",max:3,add:"+ Add a project",f:[
@@ -124,6 +128,12 @@ var S=[
 ["extra","Anything else they want partners to know","area",1],["offRecord","Off the record / do not publish","area",1],["followUps","For us: Follow-ups we owe them","area",1],["draftSent","For us: Draft sent on","date"],["approvedOn","For us: Approved on","date"]]}
 ];
 var $=function(s,r){return(r||document).querySelector(s)};
+// Questions lead; a trailing non-question sentence becomes a quieter detail line; non-questions are notes to the interviewer.
+function askItem(a){var i=a.indexOf("?");
+ if(i<0){var m=a.match(/^(Tell them:)\s*(.*)$/);return m?el("li",{class:"note"},[el("b",{text:m[1]+" "}),document.createTextNode(m[2])]):el("li",{class:"note",text:a})}
+ var q=a.slice(0,i+1),rest=a.slice(i+1).trim();
+ if(!rest||/\?$/.test(rest))return el("li",{class:"q",text:a});
+ return el("li",{class:"q"},[document.createTextNode(q),el("small",{text:rest})])}
 function el(tag,attrs,kids){var e=document.createElement(tag);for(var k in(attrs||{})){if(k==="class")e.className=attrs[k];else if(k==="text")e.textContent=attrs[k];else e.setAttribute(k,attrs[k]);}(kids||[]).forEach(function(c){e.appendChild(c)});return e}
 var uid=0;
 function mkField(f,id,base){
@@ -139,7 +149,7 @@ function mkField(f,id,base){
  var lab=el("label",{"for":id,text:label});
  var ctl;
  if(type==="select"){ctl=el("select",{id:id,"data-k":name});(opts||[]).forEach(function(o){var v=Array.isArray(o)?o[0]:o,t=Array.isArray(o)?o[1]:o;ctl.appendChild(el("option",{value:v,text:t}))});
-  if(!(opts[0] instanceof Array)){ctl.insertBefore(el("option",{value:"",text:""}),ctl.firstChild)}ctl.value=name==="priority"?"Normal":""}
+  if(!(opts[0] instanceof Array)){ctl.insertBefore(el("option",{value:"",text:""}),ctl.firstChild)}ctl.selectedIndex=0}
  else if(type==="area"||type==="words"){ctl=el("textarea",{id:id,"data-k":name,rows:String(f[5]||(type==="words"?2:4))})}
  else if(type==="date"){ctl=el("input",{id:id,type:"date","data-k":name})}
  else if(type==="url"){ctl=el("input",{id:id,type:"url","data-k":name,placeholder:"https://",inputmode:"url"})}
@@ -155,7 +165,7 @@ var groups={};
 S.forEach(function(s,si){
  var sec=el("section",{class:"sec",id:"s"+si});
  var left=el("div",{},[el("h2",{text:s.t})]);
- var ul=el("ul",{class:"ask"});s.ask.forEach(function(a){ul.appendChild(el("li",{text:a}))});left.appendChild(ul);
+ var ul=el("ul",{class:"ask"});s.ask.forEach(function(a){ul.appendChild(askItem(a))});left.appendChild(ul);
  var right=el("div",{});
  if(s.f){var g=el("div",{class:"fields"});s.f.forEach(function(f,i){g.appendChild(mkField(f,"f"+si+"_"+i,""))});right.appendChild(g)}
  if(s.g){var gg=s.g;var holder=el("div",{});var addBtn=el("button",{type:"button",class:"add",text:gg.add});var act=el("div",{class:"actions"},[addBtn]);

@@ -38,7 +38,7 @@ const nickBrown = obj({
 
 /** A name with a line of text under it: funders, partners. */
 const named = obj({ name: str, text: str });
-/** The grey "Awaiting confirmation" box at the foot of draft pages. */
+/** What is still to confirm on a draft page. Kept as an internal record; not shown on the site. */
 const awaiting = obj({ title: str, items: strs, note: str });
 
 const mousumiMajumder = obj({

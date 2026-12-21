@@ -52,7 +52,7 @@ equipment:
   - { name: Teleprompter, place: Knowledge Mobilization Suite, photo: eq-teleprompter.jpg }
 
 contact:
-  heading: work with Nick.
+  heading: Work with Nick
   text: "Book the Knowledge Mobilization Suite or get help sharing your research. Tell us how long you'd need the space and how much support you'd like. Weekdays only, not evenings or weekends."
   button: Send an inquiry
 

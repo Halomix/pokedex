@@ -283,18 +283,9 @@ get_header(null, ['current' => 'Facilities']);
 <a href="https://www.brandonu.ca/campus-map/" target="_blank" rel="noopener" aria-label="<?= $a(bur_new_tab('Find it on the BU campus map')) ?>" style="<?= $ext ?>; font-size: 17px">Find it on the BU campus map</a>
 <p style="<?= $small ?>"><?= $e($t['updated']) ?></p>
 </div>
-<?php if (!empty($t['contact']['photo']) || !empty($t['awaiting']) || $sources): ?>
+<?php if (!empty($t['contact']['photo']) || $sources): ?>
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
 <?php if (!empty($t['contact']['photo'])): ?><img class="fig" src="<?= $img($t['contact']['photo']) ?>" alt="" loading="lazy"><?php endif; ?>
-<?php if (!empty($t['awaiting'])): ?>
-<section style="font-family: Figtree, Calibri, sans-serif; background: #F5F5F5; padding: 20px 24px; border-left: 4px solid #EAAA00" aria-labelledby="note">
-<h3 id="note" style="margin: 0 0 8px; font-weight: 500; font-size: 18px; color: #003057"><?= $e($t['awaiting']['title']) ?></h3>
-<ul style="margin: 0; padding: 0 0 0 18px; font-size: 16px; line-height: 1.5; color: #404040; display: flex; flex-direction: column; gap: 4px">
-<?php foreach ($t['awaiting']['items'] as $x): ?><li><?= bur_inline($x) ?></li><?php endforeach; ?>
-</ul>
-<p style="margin: 10px 0 0; font-size: 14px; color: #5C5C5C"><?= $e($t['awaiting']['note']) ?></p>
-</section>
-<?php endif; ?>
 <?php if ($sources): ?>
 <section style="font-family: Figtree, Calibri, sans-serif" aria-labelledby="sources">
 <h3 id="sources" style="margin: 0 0 4px; font-weight: 500; font-size: 16px; color: #003057">Sources</h3>

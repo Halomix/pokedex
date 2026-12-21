@@ -19,7 +19,25 @@ a{color:var(--link)}
 .band h1{margin:0;font-size:2rem;line-height:1.15;font-weight:700;letter-spacing:-.01em}
 .band p{margin:6px 0 0;color:#d7e1ec;max-width:60ch}
 nav.jump{border-bottom:1px solid var(--line);background:#fff}
-nav.jump .wrap{display:flex;flex-wrap:wrap;gap:4px 20px;padding-top:10px;padding-bottom:10px;font-size:.9rem}
+nav.jump .wrap{display:flex;flex-direction:column;gap:2px;padding-top:8px;padding-bottom:8px;font-size:.9rem}
+nav.jump .row{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:0 20px}
+nav.jump .row b{width:112px;padding-top:7px;font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+nav.jump .row b[hidden]{display:none}
+nav.jump .row b[hidden]+.links{grid-column:1/-1}
+nav.jump .links{display:flex;flex-wrap:wrap;gap:0 20px}
+@media(max-width:560px){nav.jump .row{grid-template-columns:1fr}nav.jump .row b{padding-top:4px}
+ nav.jump .links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px;white-space:nowrap}
+ nav.jump .links::-webkit-scrollbar{display:none}}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tiles label{position:relative;display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);background:#fff;cursor:pointer;transition:border-color .15s,background-color .15s}
+.tiles label:hover{border-color:#9aa3ad}
+.tiles input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.tiles b{font-weight:600;color:var(--navy);font-size:1rem;line-height:1.3}
+.tiles small{font-size:.85rem;line-height:1.4;color:var(--muted)}
+.tiles label:has(input:checked){border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);background:#f2f6fa}
+.tiles label:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:700px){.tiles{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.tiles label{transition:none}}
 nav.jump a{text-decoration:none;padding:6px 0;min-height:32px;display:inline-flex;align-items:center;border-bottom:2px solid transparent}
 nav.jump a:hover{border-bottom-color:var(--gold)}
 section.sec{display:grid;grid-template-columns:220px 1fr;gap:20px 40px;padding:36px 0;border-bottom:1px solid var(--line)}
@@ -147,9 +165,8 @@ function mkField(f,id,base){
  var wrap=el("div",{class:"f"+(full?" full":"")});if(f[6])wrap.setAttribute("data-solo","1");
  var name=base+key;
  if(type==="radio"){
-  wrap.appendChild(el("div",{class:"lab",text:label}));
-  var rb=el("div",{class:"checks",role:"radiogroup"});
-  opts.forEach(function(o,i){var l=el("label");var c=el("input",{type:"radio",name:name,value:o[0],"data-k":name});c.checked=!i;l.appendChild(c);l.appendChild(el("span",{text:o[1]}));rb.appendChild(l)});
+  var rb=el("div",{class:"tiles",role:"radiogroup","aria-label":label});
+  opts.forEach(function(o,i){var l=el("label");var c=el("input",{type:"radio",name:name,value:o[0],"data-k":name});c.checked=!i;l.appendChild(c);l.appendChild(el("b",{text:o[1]}));l.appendChild(el("small",{text:o[2]}));rb.appendChild(l)});
   wrap.appendChild(rb);return wrap;
  }
  if(type==="checks"){
@@ -174,13 +191,15 @@ function mkField(f,id,base){
 }
 var form=$("#form"),jump=$("#jump");
 var groups={};
-var MODES=[["p","A person"],["pf","A person and the lab or facility they run"],["f","A space only (no researcher profile)"]];
+var MODES=[["p","A person","Researcher profile only"],["pf","A person and their lab","Researcher profile, plus the lab or facility they run"],["f","A space only","Lab or facility page, no researcher profile"]];
 (function(){var sec=el("section",{class:"sec",id:"who"});
  var left=el("div",{},[el("h2",{text:"Who we\u2019re profiling"})]);
  var ul=el("ul",{class:"ask"});["Do you run a lab or facility that other people use?","Pick one. Change it any time: nothing you typed is lost."].forEach(function(a){ul.appendChild(askItem(a))});left.appendChild(ul);
- var g=el("div",{class:"fields"});g.appendChild(mkField(["mode","Profiling","radio",1,MODES],"mode",""));
+ var g=el("div",{class:"fields"});g.appendChild(mkField(["mode","Who we\u2019re profiling","radio",1,MODES],"mode",""));
  sec.appendChild(left);sec.appendChild(el("div",{},[g]));form.appendChild(sec);})();
 var secs=[],links=[];
+var lnP=el("div",{class:"links"}),lnF=el("div",{class:"links"});
+var rowP=el("div",{class:"row"},[el("b",{text:"Person"}),lnP]),rowF=el("div",{class:"row"},[el("b",{text:"Lab or facility"}),lnF]);jump.appendChild(rowP);jump.appendChild(rowF);
 S.forEach(function(s,si){
  var sec=el("section",{class:"sec",id:"s"+si});secs.push(sec);
  var left=el("div",{},[el("h2",{text:s.t})]);
@@ -190,7 +209,7 @@ S.forEach(function(s,si){
  if(s.g){var gg=s.g;var holder=el("div",{});var addBtn=el("button",{type:"button",class:"add",text:gg.add});var act=el("div",{class:"actions"},[addBtn]);
   groups[gg.key]={cfg:gg,holder:holder,add:addBtn,n:0};right.appendChild(holder);right.appendChild(act);}
  sec.appendChild(left);sec.appendChild(right);form.appendChild(sec);
- var ln=el("a",{href:"#s"+si,text:s.t});links.push(ln);jump.appendChild(ln);
+ var ln=el("a",{href:"#s"+si,text:s.t});links.push(ln);(s.w==="f"?lnF:lnP).appendChild(ln);
 });
 function renderGroup(key,n){
  var G=groups[key],c=G.cfg;G.n=n;G.holder.textContent="";
@@ -209,6 +228,8 @@ Object.keys(groups).forEach(function(k){renderGroup(k,1)});
 function mode(){var r=$('input[name="mode"]:checked');return r?r.value:"p"}
 function shows(s){var m=mode();return s.w==="pf"||m.indexOf(s.w)>-1}
 function applyMode(){var m=mode();S.forEach(function(s,i){var on=shows(s);secs[i].hidden=!on;links[i].hidden=!on});
+ var close=links[links.length-1];(m==="p"?lnP:lnF).appendChild(close);
+ rowP.hidden=m==="f";rowF.hidden=m==="p";rowP.firstChild.hidden=rowF.firstChild.hidden=m!=="pf";
  document.querySelectorAll("[data-solo]").forEach(function(e){e.hidden=m!=="f"})}
 
 function fields(){return Array.prototype.slice.call(document.querySelectorAll("[data-k]"))}

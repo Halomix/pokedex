@@ -65,7 +65,7 @@ const lead = "Instruments, collections and specialist gear across campus. If it'
 
 <section aria-label="Results" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
 <div style="display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 2px solid #003057; font-family: Figtree, Calibri, sans-serif">
-<p id="eq-count" role="status" aria-live="polite" aria-atomic="true" style="margin: 0; font-size: 17px">Showing {rows.length} entries</p>
+<p id="eq-count" tabindex="-1" role="status" aria-live="polite" aria-atomic="true" style="margin: 0; font-size: 17px">Showing {rows.length} entries</p>
 <label style="display: flex; gap: 10px; align-items: center; font-size: 16px">Sort by <select id="eq-sort" style="font: 16px Figtree, Calibri, sans-serif; padding: 8px 10px; border: 1px solid #6B6B6B; background: #FFFFFF; color: #404040; min-height: 44px"><option value="file">Most relevant</option><option value="name">Name A to Z</option><option value="building">Building</option></select></label>
 </div>
 <ul id="eq-list" style="margin: 0; padding: 0; list-style: none">
@@ -88,6 +88,7 @@ const lead = "Instruments, collections and specialist gear across campus. If it'
 ))}
 </ul>
 <p id="eq-none" hidden style="margin: 24px 0 0; font-family: Figtree, Calibri, sans-serif; font-size: 18px">No equipment matches. <button type="button" class="link-btn" data-clear>Clear search and filters</button>.</p>
+<nav id="eq-pages" class="eq-pages" aria-label="Equipment pages" hidden></nav>
 <div aria-hidden="true" style="margin-top: 56px"><img src={asset('img/wheat-navy.webp')} alt="" style="display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto"></div>
 </section>
 </div>
@@ -105,6 +106,17 @@ summary:focus-visible{outline:3px solid #005283;outline-offset:3px}
 details[open] .f-chev{transform:rotate(180deg)}
 details.filters::details-content{content-visibility:visible;display:block}
 @supports not selector(::details-content){.f-sum{display:flex}}
+.eq-pages{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:32px;font-family:Figtree,Calibri,sans-serif}
+.eq-pages button{min-width:44px;min-height:44px;padding:0 12px;border:1px solid #D4D4D4;background:#FFFFFF;color:#003057;font:500 16px Figtree,Calibri,sans-serif;cursor:pointer}
+.eq-pages button:hover:not(:disabled){border-color:#003057}
+.eq-pages button[aria-current=page]{background:#003057;border-color:#003057;color:#FFFFFF;font-weight:600}
+.eq-pages button:disabled{color:#9AA6B2;cursor:default}
+.eq-pages button:focus-visible,#eq-count:focus-visible{outline:3px solid #005283;outline-offset:2px}
+.eq-pages .step{padding:0 18px}
+.eq-pages .gap{min-width:20px;text-align:center;color:#5C5C5C}
+.eq-pages .of{display:none;font-size:16px;color:#404040}
+#eq-count:focus{outline:none}
+@media (max-width:640px){.eq-pages{justify-content:space-between}.eq-pages .num,.eq-pages .gap{display:none}.eq-pages .of{display:inline}}
 .link-btn{font:500 16px Figtree,Calibri,sans-serif;color:#005283;background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:640px){
 .f-aside{max-width:none !important;flex:1 1 100% !important}
@@ -122,34 +134,88 @@ details.filters:not([open])::details-content{content-visibility:hidden;display:n
   const q = $('#eq-search') as HTMLInputElement, sort = $('#eq-sort') as HTMLSelectElement;
   const list = $('#eq-list'), countEl = $('#eq-count'), none = $('#eq-none');
   const rows = [...list.querySelectorAll<HTMLElement>('.eq-row')];
+  const pager = $('#eq-pages');
   const boxes = [...document.querySelectorAll<HTMLInputElement>('.f-opt input')];
   const name = (r: HTMLElement) => r.querySelector('.eq-name')!.textContent!;
 
-  function apply() {
+  const PER = 20;
+  let page = 1;
+  function pageList(p: number, n: number) {
+    if (n <= 7) return Array.from({ length: n }, (_, i) => i + 1);
+    const keep = new Set([1, n, p - 1, p, p + 1]);
+    if (p <= 4) [2, 3, 4, 5].forEach(x => keep.add(x));
+    if (p >= n - 3) [n - 4, n - 3, n - 2, n - 1].forEach(x => keep.add(x));
+    const out: number[] = [];
+    let last = 0;
+    for (const x of [...keep].filter(x => x >= 1 && x <= n).sort((a, b) => a - b)) {
+      if (x - last > 1) out.push(0);
+      out.push(x);
+      last = x;
+    }
+    return out;
+  }
+  function btn(text: string, to: number, extra?: Record<string, string>) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = text;
+    b.dataset.page = String(to);
+    if (extra) for (const [k, v] of Object.entries(extra)) b.setAttribute(k, v);
+    return b;
+  }
+  function drawPager(pages: number) {
+    pager.hidden = pages < 2;
+    pager.textContent = '';
+    if (pages < 2) return;
+    pager.append(btn('Previous', page - 1, page === 1 ? { class: 'step', disabled: '' } : { class: 'step' }));
+    for (const x of pageList(page, pages)) {
+      if (!x) { const g = document.createElement('span'); g.className = 'gap'; g.textContent = '\u2026'; g.setAttribute('aria-hidden', 'true'); pager.append(g); continue; }
+      pager.append(btn(String(x), x, x === page ? { class: 'num', 'aria-current': 'page', 'aria-label': 'Page ' + x } : { class: 'num', 'aria-label': 'Page ' + x }));
+    }
+    const of = document.createElement('span');
+    of.className = 'of';
+    of.textContent = 'Page ' + page + ' of ' + pages;
+    pager.append(of, btn('Next', page + 1, page === pages ? { class: 'step', disabled: '' } : { class: 'step' }));
+  }
+  // Shows one page of the matching rows, in the current sort order. keep: stay on the same page.
+  function apply(keep: boolean = false) {
     const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const ticked: Record<string, string[]> = {};
     for (const b of boxes) if (b.checked) (ticked[b.name] ??= []).push(b.value);
-    let shown = 0;
-    for (const r of rows) {
-      const ok = Object.entries(ticked).every(([k, vals]) => vals.includes(r.dataset[k]!))
-        && words.every(w => r.dataset.text!.includes(w));
-      r.hidden = !ok;
-      if (ok) shown++;
-    }
-    countEl.textContent = shown === rows.length ? `Showing ${shown} entries` : `Showing ${shown} of ${rows.length} entries`;
-    none.hidden = shown > 0;
+    const matched = [...list.children as HTMLCollectionOf<HTMLElement>].filter(r =>
+      Object.entries(ticked).every(([k, vals]) => vals.includes(r.dataset[k]!))
+      && words.every(w => r.dataset.text!.includes(w)));
+    const n = matched.length, pages = Math.max(1, Math.ceil(n / PER));
+    page = keep ? Math.min(page, pages) : 1;
+    const from = (page - 1) * PER, to = Math.min(from + PER, n);
+    for (const r of rows) r.hidden = true;
+    for (const r of matched.slice(from, to)) r.hidden = false;
+    countEl.textContent = n <= PER
+      ? (n === rows.length ? `Showing ${n} entries` : `Showing ${n} of ${rows.length} entries`)
+      : `Showing ${from + 1}\u2013${to} of ${n}${n === rows.length ? ' entries' : ' matching entries'}`;
+    none.hidden = n > 0;
+    drawPager(pages);
   }
   function order() {
     const by = sort.value;
     const sorted = by === 'file' ? rows : [...rows].sort((a, b) =>
       (by === 'building' ? a.dataset.building!.localeCompare(b.dataset.building!) : 0) || name(a).localeCompare(name(b)));
     list.append(...sorted);
+    apply();
   }
   function reset() { for (const b of boxes) b.checked = false; q.value = ''; apply(); q.focus(); }
 
   $('#eq-form').addEventListener('submit', e => { e.preventDefault(); apply(); });
-  q.addEventListener('input', apply);
-  for (const b of boxes) b.addEventListener('change', apply);
+  q.addEventListener('input', () => apply());
+  for (const b of boxes) b.addEventListener('change', () => apply());
   sort.addEventListener('change', order);
   none.querySelector('[data-clear]')!.addEventListener('click', reset);
+  pager.addEventListener('click', e => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (!b || b.disabled) return;
+    page = Number(b.dataset.page);
+    apply(true);
+    countEl.scrollIntoView({ block: 'start' });
+    countEl.focus({ preventScroll: true });
+  });
+  apply();
 </script>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Researcher interview</title>
+<title>Profile interview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -89,7 +89,7 @@ button.danger{background:var(--red);border-color:var(--red);color:#fff}
 </head>
 <body>
 <header class="band"><div class="wrap">
-<h1>Researcher interview</h1>
+<h1>Profile interview</h1>
 </div></header>
 <nav class="jump" aria-label="Sections"><div class="wrap" id="jump"></div></nav>
 <main class="wrap" id="form" aria-label="Interview form"></main>
@@ -105,27 +105,33 @@ button.danger{background:var(--red);border-color:var(--red);color:#fff}
 </div></div>
 <script>
 (function(){
-var KEY="bu-researcher-interview-form-v1";
+var KEY="bu-profile-interview-form-v1";
 var STATUS=["To contact","To schedule","Scheduled","Interviewed","Draft sent","Approved","Published"];
 var KIND=[["","Not set"],"Faculty","Staff","Other"];
 var PRIORITY=["High","Normal","Low"];
 var S=[
-{t:"Basics",ask:["Confirm name, title, department and email from your prep.","How should your name appear? Any title before it (Dr., Prof.), letters after it (PhD, RN, P.Eng.), and pronouns if they want them shown (optional, never assumed)."],f:[
+{w:"p",t:"Basics",ask:["Confirm name, title, department and email from your prep.","How should your name appear? Any title before it (Dr., Prof.), letters after it (PhD, RN, P.Eng.), and pronouns if they want them shown (optional, never assumed)."],f:[
 ["name","Researcher name","text"],["prefix","Prefix (e.g. Dr., Prof.)","text"],["suffix","Letters after name (e.g. PhD, RN)","text"],["pronouns","Pronouns (optional, e.g. she/her)","text"],["title","Title","text"],["dept","Department and faculty","text",1],["email","Email","text"]]},
-{t:"What they do",ask:["How did you end up doing this work?","How would you explain what you do to someone who never went to university?","Who benefits? Give an example from the last year.","Which 3\u20136 words should people search to find you?","What surprises people about your field?"],f:[
+{w:"p",t:"What they do",ask:["How did you end up doing this work?","How would you explain what you do to someone who never went to university?","Who benefits? Give an example from the last year.","Which 3\u20136 words should people search to find you?","What surprises people about your field?"],f:[
 ["bio","How they ended up doing this work, plus background, teaching, students","area",1],["oneLiner","Draft one-liner: \"I \u2026 so that \u2026\"","words",1],["benefits","Who benefits: an example from the last year","area",1],["tags","Expertise tags, comma-separated (3\u20136)","tags",1],["surprises","What surprises people about their field","area",1],["quote","Listen for: their best line, word for word (from any answer)","area",1]]},
-{t:"Current work",ask:["What is the project called and what are you trying to find out or make?","Who are you working with?","Active or wrapped up? What is next?","Is there a photo, or something we can photograph?"],g:{key:"projects",name:"Project",max:3,add:"+ Add a project",f:[
+{w:"p",t:"Current work",ask:["What is the project called and what are you trying to find out or make?","Who are you working with?","Active or wrapped up? What is next?","Is there a photo, or something we can photograph?"],g:{key:"projects",name:"Project",max:3,add:"+ Add a project",f:[
 ["title","Title","text",1],["summary","Summary: what and why, 1\u20132 sentences","area",1,null,2],["partners","Partners","text"],["status","Status","select",0,["Active","Completed","Starting soon"]],["photo","Photo idea","text",1]]}},
-{t:"Spaces and equipment",ask:["Where does your work mostly happen? Which is your main space?","What equipment, instruments or collections do you use?","Anything cool missing from our list, scientific or not?","Can outsiders use any of it? How, and who do they contact?"],f:[
+{w:"p",t:"Spaces and equipment",ask:["Where does your work mostly happen? Which is your main space?","What equipment, instruments or collections do you use?","Anything cool missing from our list, scientific or not?","Can outsiders use any of it? How, and who do they contact?"],f:[
 ["primarySpace","Primary space","text"],["otherSpaces","Other spaces","text"],["equipment","Equipment used","area",1],["missing","Cool items missing from the catalogue","area",1],["access","Outside access: how (service, collaboration, booking, none)","text"],["accessContact","Access contact","text"]]},
-{t:"Working with partners",ask:["What could a company, agency, school or university hire or ask you to do?","What should a good first enquiry tell you?","Anything you are not available for right now?"],f:[
+{w:"p",t:"Working with partners",ask:["What could a company, agency, school or university hire or ask you to do?","What should a good first enquiry tell you?","Anything you are not available for right now?"],f:[
 ["available","Available for (tick each kind of work they mention)","checks",1,["Contract research or sample analysis","Consulting or expert advice","Research collaboration or joint grants","Student projects or internships","Media interviews or public talks"]],["enquiry","What a good first enquiry looks like","area",1],["notAvailable","Not available for","text"]]},
-{t:"Highlights",ask:["What are you most proud of from the last few years?","Is there a link for each?"],g:{key:"highlights",name:"Highlight",max:5,add:"+ Add a highlight",f:[
+{w:"p",t:"Highlights",ask:["What are you most proud of from the last few years?","Is there a link for each?"],g:{key:"highlights",name:"Highlight",max:5,add:"+ Add a highlight",f:[
 ["type","Type","select",0,["Award","In the news","Paper","Grant","Performance","Media"]],["link","Link","url"],["text","What it is","text",1]]}},
-{t:"Photos",ask:["Can we take a headshot today or book one?","Where could we photograph you at work?"],f:[
+{w:"p",t:"Photos",ask:["Can we take a headshot today or book one?","Where could we photograph you at work?"],f:[
 ["headshot","Headshot","select",0,[["","Not discussed yet"],"Has a recent headshot","Book a Comms session","Taken at interview"]],["photoIdeas","\u201cIn action\u201d photo ideas","area",1]]},
-{t:"Closing and approval",ask:["Anything we did not ask that a partner should know?","Anything you do not want on your profile?","Tell them: draft within one week, nothing published until approved."],f:[
-["extra","Anything else they want partners to know","area",1],["offRecord","Off the record / do not publish","area",1]]}
+{"t": "The lab or facility", "w": "f", "ask": ["Confirm the name, the unit that runs it and the contact from your prep.", "What do people call this space? Is there an official name?", "Which department or office runs it, and what kind of space is it?"], "f": [["f_name", "Facility name", "text"], ["f_dept", "Department or office that runs it", "text"], ["f_spaceType", "Kind of space (lab, core facility, studio, collection)", "text"], ["f_building", "Building", "text"], ["f_contact", "Facility contact", "text", 0, null, null, 1], ["f_email", "Contact email", "text", 0, null, null, 1]]},
+{"t": "The space", "w": "f", "ask": ["In one sentence, what can someone find out, make or do here?", "Who uses it day to day: faculty, students, staff, outside clients, the public?", "Walk me through a typical job from start to finish.", "What do students do here? Do they learn the instruments?"], "f": [["f_oneLiner", "One-liner: what someone can find out, make or do here", "area", 1], ["f_users", "Who uses it day to day", "area", 1], ["f_work", "A typical job, start to finish", "area", 1], ["f_students", "What students do here", "area", 1]]},
+{"t": "Working with outsiders", "w": "f", "ask": ["What could a company, school or another researcher get done here? Two or three real examples.", "For each: paid service, collaboration, booking, or not open to outsiders?", "Who are your usual outside partners?", "Are rates published? Typical turnaround?", "Three steps for an outsider: how they ask, what happens next, how they get results.", "Who takes inquiries, bookings and quotes?"], "f": [["f_services", "What outsiders can get done (real examples)", "area", 1], ["f_access", "For each: paid service, collaboration, booking or not open", "area", 1], ["f_partners", "Usual outside partners", "text", 1], ["f_fees", "Where rates are published (link)", "text"], ["f_turnaround", "Typical turnaround", "text"], ["f_steps", "Three steps: ask, what happens next, results", "area", 1], ["f_inquiries", "Who takes inquiries, bookings and quotes", "text", 1]]},
+{"t": "People and equipment", "w": "f", "ask": ["Who works here, and in what role? Who would like a profile?", "Which instrument would impress a visitor most? What does it do that most places can’t?", "Here is our equipment list for this space. What is wrong, missing or gone?"], "f": [["f_people", "People, roles, and who wants a profile", "area", 1], ["f_featured", "Featured instrument and what makes it special", "area", 1], ["f_equipment", "Equipment list corrections", "area", 1]]},
+{"t": "Projects, visits and news", "w": "f", "ask": ["What current or recent projects used this space? Who led them?", "Any visiting rules: appointment only, safety training, accessibility?", "Can we show the room number?", "Any recent news, awards, funding or milestones?"], "f": [["f_projects", "Projects and who led them", "area", 1], ["f_rules", "Visiting rules, training, accessibility", "area", 1], ["f_room", "Room number on the page", "select", 0, [["", "Not set"], "Yes, show it", "No, leave it off"]], ["f_news", "News, awards, milestones", "area", 1]]},
+{"t": "Photos of the space", "w": "f", "ask": ["Shoot the space in use, never an empty room for the main shot.", "Clear screens and desks first. Only people with signed consent in frame.", "If you are also doing the contact’s researcher profile, shot 7 is their headshot: take it once."], "f": [["f_shots", "Shots taken", "checks", 1, ["Someone using the main instrument (header, 4:3)", "The whole room, wide, from the doorway", "Step 1 of the work", "Step 2 of the work", "Featured instrument on its own", "A screen or result", "Facility contact headshot (1:1)", "Others who want a profile", "Students at work (signed consent only)", "Building entrance or signage"]], ["f_photoIdeas", "Photo notes", "area", 1]]},
+{"t": "Documents to collect", "w": "f", "ask": ["Each one fills a part of the page the interview alone cannot.", "Never on the page: asset tags, serial numbers, prices paid, security or access details."], "f": [["f_docs", "Collected", "checks", 1, ["Confirmed equipment list", "Fee schedule or price list", "Inquiry contact: name, title, email", "Names and roles for People", "One or two projects: title, lead, summary", "Links: own site, news, publications", "Signed photo consent", "Yes or no on showing the room number"]]]},
+{"t": "Closing and approval", "w": "pf", "ask": ["Anything we did not ask that a partner or visitor should know?", "Anything you do not want on the page?", "Tell them: draft within one week, nothing published until approved."], "f": [["extra", "Anything else partners or visitors should know", "area", 1], ["offRecord", "Off the record / do not publish", "area", 1]]}
 ];
 var $=function(s,r){return(r||document).querySelector(s)};
 // Questions lead; a trailing non-question sentence becomes a quieter detail line; non-questions are notes to the interviewer.
@@ -138,8 +144,14 @@ function el(tag,attrs,kids){var e=document.createElement(tag);for(var k in(attrs
 var uid=0;
 function mkField(f,id,base){
  var key=f[0],label=f[1],type=f[2],full=f[3],opts=f[4];
- var wrap=el("div",{class:"f"+(full?" full":"")+(/^For us:/.test(label)?" us":"")});
+ var wrap=el("div",{class:"f"+(full?" full":"")});if(f[6])wrap.setAttribute("data-solo","1");
  var name=base+key;
+ if(type==="radio"){
+  wrap.appendChild(el("div",{class:"lab",text:label}));
+  var rb=el("div",{class:"checks",role:"radiogroup"});
+  opts.forEach(function(o,i){var l=el("label");var c=el("input",{type:"radio",name:name,value:o[0],"data-k":name});c.checked=!i;l.appendChild(c);l.appendChild(el("span",{text:o[1]}));rb.appendChild(l)});
+  wrap.appendChild(rb);return wrap;
+ }
  if(type==="checks"){
   wrap.appendChild(el("div",{class:"lab",text:label}));
   var box=el("div",{class:"checks",role:"group"});
@@ -162,8 +174,15 @@ function mkField(f,id,base){
 }
 var form=$("#form"),jump=$("#jump");
 var groups={};
+var MODES=[["p","A person"],["pf","A person and the lab or facility they run"],["f","A space only (no researcher profile)"]];
+(function(){var sec=el("section",{class:"sec",id:"who"});
+ var left=el("div",{},[el("h2",{text:"Who we\u2019re profiling"})]);
+ var ul=el("ul",{class:"ask"});["Do you run a lab or facility that other people use?","Pick one. Change it any time: nothing you typed is lost."].forEach(function(a){ul.appendChild(askItem(a))});left.appendChild(ul);
+ var g=el("div",{class:"fields"});g.appendChild(mkField(["mode","Profiling","radio",1,MODES],"mode",""));
+ sec.appendChild(left);sec.appendChild(el("div",{},[g]));form.appendChild(sec);})();
+var secs=[],links=[];
 S.forEach(function(s,si){
- var sec=el("section",{class:"sec",id:"s"+si});
+ var sec=el("section",{class:"sec",id:"s"+si});secs.push(sec);
  var left=el("div",{},[el("h2",{text:s.t})]);
  var ul=el("ul",{class:"ask"});s.ask.forEach(function(a){ul.appendChild(askItem(a))});left.appendChild(ul);
  var right=el("div",{});
@@ -171,7 +190,7 @@ S.forEach(function(s,si){
  if(s.g){var gg=s.g;var holder=el("div",{});var addBtn=el("button",{type:"button",class:"add",text:gg.add});var act=el("div",{class:"actions"},[addBtn]);
   groups[gg.key]={cfg:gg,holder:holder,add:addBtn,n:0};right.appendChild(holder);right.appendChild(act);}
  sec.appendChild(left);sec.appendChild(right);form.appendChild(sec);
- jump.appendChild(el("a",{href:"#s"+si,text:s.t}));
+ var ln=el("a",{href:"#s"+si,text:s.t});links.push(ln);jump.appendChild(ln);
 });
 function renderGroup(key,n){
  var G=groups[key],c=G.cfg;G.n=n;G.holder.textContent="";
@@ -187,12 +206,17 @@ function renderGroup(key,n){
  G.add.hidden=n>=c.max;
 }
 Object.keys(groups).forEach(function(k){renderGroup(k,1)});
+function mode(){var r=$('input[name="mode"]:checked');return r?r.value:"p"}
+function shows(s){var m=mode();return s.w==="pf"||m.indexOf(s.w)>-1}
+function applyMode(){var m=mode();S.forEach(function(s,i){var on=shows(s);secs[i].hidden=!on;links[i].hidden=!on});
+ document.querySelectorAll("[data-solo]").forEach(function(e){e.hidden=m!=="f"})}
 
 function fields(){return Array.prototype.slice.call(document.querySelectorAll("[data-k]"))}
 function collect(){
  var d={};
  fields().forEach(function(e){
-  if(e.type==="checkbox"){if(e.checked){(d[e.getAttribute("data-k")]=d[e.getAttribute("data-k")]||[]).push(e.getAttribute("data-opt"))}}
+  if(e.type==="radio"){if(e.checked)d[e.getAttribute("data-k")]=e.value}
+  else if(e.type==="checkbox"){if(e.checked){(d[e.getAttribute("data-k")]=d[e.getAttribute("data-k")]||[]).push(e.getAttribute("data-opt"))}}
   else if(e.value!=="")d[e.getAttribute("data-k")]=e.value;
  });
  d._n={};Object.keys(groups).forEach(function(k){d._n[k]=groups[k].n});
@@ -212,13 +236,14 @@ function save(){
 function apply(d){
  Object.keys(groups).forEach(function(k){renderGroup(k,Math.min(groups[k].cfg.max,Math.max(1,(d._n&&d._n[k])||1)))});
  fields().forEach(function(e){var v=d[e.getAttribute("data-k")];
-  if(e.type==="checkbox")e.checked=Array.isArray(v)&&v.indexOf(e.getAttribute("data-opt"))>-1;
+  if(e.type==="radio")e.checked=e.value===(v||"p");
+  else if(e.type==="checkbox")e.checked=Array.isArray(v)&&v.indexOf(e.getAttribute("data-opt"))>-1;
   else e.value=typeof v==="string"?v:"";});
- refresh();
+ refresh();applyMode();
 }
 function restore(){try{var r=localStorage.getItem(KEY);if(r)apply(JSON.parse(r))}catch(e){}}
 document.addEventListener("input",function(e){if(e.target.matches("[data-k]")){refresh();save()}});
-document.addEventListener("change",function(e){if(e.target.matches("[data-k]")){refresh();save()}});
+document.addEventListener("change",function(e){if(e.target.matches("[data-k]")){refresh();applyMode();save()}});
 document.addEventListener("click",function(e){
  var t=e.target;
  Object.keys(groups).forEach(function(k){if(t===groups[k].add){var d=collect();d._n[k]=Math.min(groups[k].cfg.max,groups[k].n+1);apply(d);save();
@@ -231,11 +256,15 @@ document.addEventListener("click",function(e){
 });
 function md(){
  var d=collect();var out=[];
- var name=(d.name||"").trim(),pre=(d.prefix||"").trim(),suf=(d.suffix||"").trim();
- out.push("# "+[pre,name].filter(Boolean).join(" ")+(suf?", "+suf:""));
+ var m=mode(),name=(d.name||"").trim(),pre=(d.prefix||"").trim(),suf=(d.suffix||"").trim(),fac=(d.f_name||"").trim();
+ var who=[pre,name].filter(Boolean).join(" ")+(suf?", "+suf:"");
+ out.push("# "+(m==="f"?fac:m==="pf"&&fac?who+" and "+fac:who));
+ out.push("Profiling: "+MODES.filter(function(x){return x[0]===m})[0][1]);
  S.forEach(function(s){
+  if(!shows(s))return;
   var lines=[];
   function one(f,base,ind){
+   if(f[6]&&m!=="f")return;
    var v=d[base+f[0]];if(!v||!v.length)return;
    if(f[2]==="checks"){lines.push(ind+"**"+f[1]+":**");f[4].forEach(function(o){lines.push(ind+"- ["+(v.indexOf(o)>-1?"x":" ")+"] "+o)})}
    else lines.push(ind+"**"+f[1]+":** "+String(v).replace(/\n/g,"\n"+ind));
@@ -252,7 +281,7 @@ function md(){
  });
  return out.join("\n\n")+"\n";
 }
-function slug(){var n=(collect().name||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");return n||"researcher"}
+function slug(){var d=collect();var n=((mode()==="f"?d.f_name:d.name)||"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");return n||"profile"}
 function flash(m){st.textContent=m;setTimeout(function(){st.textContent=""},2200)}
 $("#copy").onclick=function(){var t=md();
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){flash("Notes copied")},fb)}else fb();
@@ -265,7 +294,7 @@ $("#clear").onclick=function(){$("#confirm").hidden=false;$("#btns").hidden=true
 function endConfirm(){$("#confirm").hidden=true;$("#btns").hidden=false;st.hidden=false}
 $("#no").onclick=function(){endConfirm();$("#clear").focus()};
 $("#yes").onclick=function(){try{localStorage.removeItem(KEY)}catch(e){}apply({});endConfirm();flash("Cleared")};
-restore();refresh();
+restore();refresh();applyMode();
 })();
 </script>
 </body>

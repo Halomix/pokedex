@@ -109,7 +109,6 @@ button.danger{background:var(--red);border-color:var(--red);color:#fff}
 <header class="band"><div class="wrap">
 <h1>Profile interview</h1>
 </div></header>
-<nav class="jump" aria-label="Sections"><div class="wrap" id="jump"></div></nav>
 <main class="wrap" id="form" aria-label="Interview form"></main>
 <div class="bar" role="region" aria-label="Actions"><div class="wrap">
 <span id="status" role="status" aria-live="polite"></span>
@@ -148,7 +147,7 @@ var S=[
 {"t": "People and equipment", "w": "f", "ask": ["Who works here, and in what role? Who would like a profile?", "Which instrument would impress a visitor most? What does it do that most places can’t?", "Here is our equipment list for this space. What is wrong, missing or gone?"], "f": [["f_people", "People, roles, and who wants a profile", "area", 1], ["f_featured", "Featured instrument and what makes it special", "area", 1], ["f_equipment", "Equipment list corrections", "area", 1]]},
 {"t": "Projects, visits and news", "w": "f", "ask": ["What current or recent projects used this space? Who led them?", "Any visiting rules: appointment only, safety training, accessibility?", "Can we show the room number?", "Any recent news, awards, funding or milestones?"], "f": [["f_projects", "Projects and who led them", "area", 1], ["f_rules", "Visiting rules, training, accessibility", "area", 1], ["f_room", "Room number on the page", "select", 0, [["", "Not set"], "Yes, show it", "No, leave it off"]], ["f_news", "News, awards, milestones", "area", 1]]},
 {"t": "Photos of the space", "w": "f", "ask": ["Shoot the space in use, never an empty room for the main shot.", "Clear screens and desks first. Only people with signed consent in frame.", "If you are also doing the contact’s researcher profile, shot 7 is their headshot: take it once."], "f": [["f_shots", "Shots taken", "checks", 1, ["Someone using the main instrument (header, 4:3)", "The whole room, wide, from the doorway", "Step 1 of the work", "Step 2 of the work", "Featured instrument on its own", "A screen or result", "Facility contact headshot (1:1)", "Others who want a profile", "Students at work (signed consent only)", "Building entrance or signage"]], ["f_photoIdeas", "Photo notes", "area", 1]]},
-{"t": "Documents to collect", "w": "f", "ask": ["Each one fills a part of the page the interview alone cannot.", "Never on the page: asset tags, serial numbers, prices paid, security or access details."], "f": [["f_docs", "Collected", "checks", 1, ["Confirmed equipment list", "Fee schedule or price list", "Inquiry contact: name, title, email", "Names and roles for People", "One or two projects: title, lead, summary", "Links: own site, news, publications", "Signed photo consent", "Yes or no on showing the room number"]]]},
+{"t": "Details to collect", "w": "f", "ask": ["Fill in what you can now. If they have a document (equipment list, price list, consent form), ask them to send it after.", "Never on the page: asset tags, serial numbers, prices paid, security or access details."], "f": [["f_d_equip", "Equipment list: what is there now", "area", 1], ["f_d_fees", "Fees or prices, or where they are published", "area", 1], ["f_d_contact", "Inquiry contact: name, title, email", "text", 1], ["f_d_people", "Names and roles for the People section", "area", 1], ["f_d_projects", "One or two projects: title, lead, summary", "area", 1], ["f_d_links", "Links: own site, news, publications", "area", 1], ["f_d_consent", "Photo consent", "select", 0, [["", "Not set"], "Signed", "Asked, not signed yet", "Not needed (no people in photos)"]]]},
 {"t": "Closing and approval", "w": "pf", "ask": ["Anything we did not ask that a partner or visitor should know?", "Anything you do not want on the page?", "Tell them: draft within one week, nothing published until approved."], "f": [["extra", "Anything else partners or visitors should know", "area", 1], ["offRecord", "Off the record / do not publish", "area", 1]]}
 ];
 var $=function(s,r){return(r||document).querySelector(s)};
@@ -189,12 +188,12 @@ function mkField(f,id,base){
  if(type==="tags"){ctl.setAttribute("data-tags","1");wrap.appendChild(el("div",{class:"chips","data-chips":name}))}
  return wrap;
 }
-var form=$("#form"),jump=$("#jump");
+var form=$("#form"),jump=el("div");
 var groups={};
 var MODES=[["p","A person","Researcher profile only"],["pf","A person and their lab","Researcher profile, plus the lab or facility they run"],["f","A space only","Lab or facility page, no researcher profile"]];
 (function(){var sec=el("section",{class:"sec",id:"who"});
  var left=el("div",{},[el("h2",{text:"Who we\u2019re profiling"})]);
- var ul=el("ul",{class:"ask"});["Do you run a lab or facility that other people use?","Pick one. Change it any time: nothing you typed is lost."].forEach(function(a){ul.appendChild(askItem(a))});left.appendChild(ul);
+ var ul=el("ul",{class:"ask"});["Do you run a lab or facility that other people use?"].forEach(function(a){ul.appendChild(askItem(a))});left.appendChild(ul);
  var g=el("div",{class:"fields"});g.appendChild(mkField(["mode","Who we\u2019re profiling","radio",1,MODES],"mode",""));
  sec.appendChild(left);sec.appendChild(el("div",{},[g]));form.appendChild(sec);})();
 var secs=[],links=[];

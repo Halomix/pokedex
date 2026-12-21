@@ -27,7 +27,7 @@ partners_todo: "[Partner organizations, if any. Optional: this block is left out
 funding_todo: "[Funder and program, if any. Optional: this block is left out if empty.]"
 
 contact:
-  heading: get in touch.
+  heading: Get in touch
   text: "Questions about the project, a media request, or a way to take part? Write to Nick Brown, the lead researcher, and say a little about what you're after."
   button: Contact Nick Brown
 

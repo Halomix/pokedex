@@ -201,12 +201,5 @@ get_header(null, ['current' => 'People']);
 </div>
 </section>
 
-<div style="background: #FFFFFF"><div class="wrap" style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 40px; box-sizing: border-box"><section style="font-family: Figtree, Calibri, sans-serif; background: #F5F5F5; padding: 20px 24px; max-width: 720px" aria-labelledby="note">
-<h2 id="note" style="margin: 0 0 8px; font-weight: 500; font-size: 15px; color: #003057"><?= $e($t['awaiting']['title']) ?></h2>
-<ul style="margin: 0; padding: 0 0 0 18px; font-size: 13px; line-height: 1.5; color: #404040; display: flex; flex-direction: column; gap: 4px">
-<?php foreach ($t['awaiting']['items'] as $x): ?><li><?= bur_inline($x) ?></li><?php endforeach; ?>
-</ul>
-<p style="margin: 10px 0 0; font-size: 13px; color: #5C5C5C"><?= $e($t['awaiting']['note']) ?></p>
-</section></div></div>
 <div class="wrap" aria-hidden="true" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 56px; box-sizing: border-box"><img src="<?= esc_url(bur_asset('img/wheat-navy.webp')) ?>" alt="" style="display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto"></div>
 <?php get_footer();

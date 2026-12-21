@@ -81,7 +81,6 @@ const crumbs = t.breadcrumb.slice(0, -1), here = t.breadcrumb.at(-1);
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px">
 {t.projects.map(w => { const p = projects.get(w.id); if (!p) throw new Error(`nick-brown.yaml: no project "${w.id}" in projects.csv`); return (
 <a class="card" href={p.page ? pageUrl(p.page) : '#'} style="display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #404040">
-<div data-picture-slot="" style="width: 100%; aspect-ratio: 16 / 9; background: #ECECEC; color: #404040; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Project photo</div>
 <span style="margin-top: 4px; font-family: Figtree, Calibri, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #005283">{p.department}</span>
 <h3 class="card-title" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; line-height: 1.25; color: #003057">{p.title}</h3>
 <p style="margin: 0; font-size: 18px; line-height: 1.45">{p.summary}</p>
@@ -117,7 +116,6 @@ const crumbs = t.breadcrumb.slice(0, -1), here = t.breadcrumb.at(-1);
 <p style="margin: 0; font-size: 17px; line-height: 1.45">{t.contact.text}</p>
 <a href="#" style="background: #003057; color: #FFFFFF; text-decoration: none; font-family: Figtree, Calibri, sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.075em; text-transform: uppercase; padding: 13px 18px; text-align: center; min-height: 46px; box-sizing: border-box">{t.contact.button}</a>
 </section>
-<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 13px; color: #5C5C5C">{t.status.map((x, i) => <Fragment>{i > 0 && <span aria-hidden="true" style="display: inline-block; width: 1px; height: 10px; background: #9AA6B2; margin: 0 8px; vertical-align: -1px"></span>}{x}</Fragment>)}</p>
 </div>
 </aside>
 </div>

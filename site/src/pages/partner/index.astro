@@ -40,7 +40,6 @@ const EXT = '<svg class="pt-ext" width="12" height="12" viewBox="0 0 12 12" aria
 <div class="pt-side">
 <h2 id="describe" class="h2 pt-h2" style="margin:0" tabindex="-1">Describe your challenge</h2>
 <p style="margin:0;font-size:20px;line-height:1.5" set:html={inline(t.describe.intro)} />
-<div class="tbc"><b>{t.describe.talk_first}</b>{t.describe.contact}</div>
 </div>
 <div class="pt-formcol">
 <div id="pt-summary" class="pt-summary" tabindex="-1" hidden><h3>{f.error_title}</h3><ul id="pt-summary-l"></ul></div>
@@ -71,10 +70,6 @@ const EXT = '<svg class="pt-ext" width="12" height="12" viewBox="0 0 12 12" aria
 </ul>
 <p class="pt-cfi"><b style="font-family:Figtree,Calibri,sans-serif;font-weight:500;color:#003057">{t.funding.navigator.title}</b> <Fragment set:html={inline(t.funding.navigator.text)} /> <a href={t.funding.navigator.link.url} target="_blank" rel="noopener noreferrer">{t.funding.navigator.link.label}<span class="sr"> ({t.funding.navigator.link.site} website, opens in a new tab)</span><Fragment set:html={EXT} /></a></p>
 </div></section>
-<section class="wrap pt" aria-labelledby="note" style="max-width:1200px;margin:0 auto;padding:56px 32px 64px">
-<div class="pt-awaiting"><h2 id="note">{t.awaiting.title}</h2>
-<ul>{t.awaiting.items.map(x => <li set:html={inline(x)} />)}</ul>
-<p>{t.awaiting.note}</p></div></section>
 </Base>
 
 <style is:global>
@@ -134,8 +129,6 @@ const EXT = '<svg class="pt-ext" width="12" height="12" viewBox="0 0 12 12" aria
 .pt-done h3:focus{outline:none}
 .pt-done p{margin:0 0 20px;font-size:20px;line-height:1.5;max-width:56ch}
 .pt-done .pt-actions{margin-top:8px}
-.tbc{background:#F5F5F5;border:1px dashed #6B6B6B;padding:14px 16px;font:16px/1.45 Figtree,Calibri,sans-serif;color:#404040}
-.tbc b{display:block;margin-bottom:2px;font-weight:600;color:#003057}
 .pt-fund{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px}
 .pt-fund li{background:#FFFFFF;border-top:3px solid #EAAA00;padding:22px 24px 12px;display:flex;flex-direction:column;gap:10px}
 .pt-fund h3{margin:0;font:500 22px/1.25 Figtree,Calibri,sans-serif;color:#003057}
@@ -143,10 +136,6 @@ const EXT = '<svg class="pt-ext" width="12" height="12" viewBox="0 0 12 12" aria
 .pt-fund a{margin-top:auto;display:inline-flex;align-items:center;min-height:44px;font:500 16px Figtree,Calibri,sans-serif}
 .pt-cfi{margin:36px 0 0;max-width:64ch;font-size:19px;line-height:1.5}
 .pt-ext{vertical-align:-1px;margin-left:6px}
-.pt-awaiting{max-width:560px;font-family:Figtree,Calibri,sans-serif;background:#F5F5F5;padding:20px 24px}
-.pt-awaiting h2{margin:0 0 8px;font-weight:500;font-size:16px;color:#003057}
-.pt-awaiting ul{margin:0;padding:0 0 0 18px;font-size:14px;line-height:1.5;color:#404040;display:flex;flex-direction:column;gap:4px}
-.pt-awaiting p{margin:10px 0 0;font-size:13px;color:#5C5C5C}
 @media (max-width:640px){
 .pt-h2{font-size:28px}
 .pt-lead{font-size:19px}

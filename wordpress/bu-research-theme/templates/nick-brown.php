@@ -90,7 +90,6 @@ get_header(null, ['current' => 'People']);
 <?php foreach ($t['projects'] as $w): $p = bur_project($w['id']);
 	if (!$p) throw new RuntimeException("nick-brown: no published project \"{$w['id']}\"."); ?>
 <a class="card" href="<?= esc_url(!empty($p['page']) ? bur_url($p['page']) : '#') ?>" style="display: flex; flex-direction: column; gap: 10px; text-decoration: none; color: #404040">
-<div data-picture-slot="" style="width: 100%; aspect-ratio: 16 / 9; background: #ECECEC; color: #404040; display: flex; align-items: center; justify-content: center; font-family: Figtree, Calibri, sans-serif; font-size: 14px">Project photo</div>
 <span style="margin-top: 4px; font-family: Figtree, Calibri, sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.075em; text-transform: uppercase; color: #005283"><?= $e($p['department'] ?? '') ?></span>
 <h3 class="card-title" style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-weight: 400; font-size: 22px; line-height: 1.25; color: #003057"><?= $e($p['title']) ?></h3>
 <p style="margin: 0; font-size: 18px; line-height: 1.45"><?= $e($p['summary'] ?? '') ?></p>
@@ -126,7 +125,6 @@ get_header(null, ['current' => 'People']);
 <p style="margin: 0; font-size: 17px; line-height: 1.45"><?= $e($t['contact']['text']) ?></p>
 <a href="#" style="background: #003057; color: #FFFFFF; text-decoration: none; font-family: Figtree, Calibri, sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 0.075em; text-transform: uppercase; padding: 13px 18px; text-align: center; min-height: 46px; box-sizing: border-box"><?= $e($t['contact']['button']) ?></a>
 </section>
-<p style="margin: 0; font-family: Figtree, Calibri, sans-serif; font-size: 13px; color: #5C5C5C"><?php foreach ($t['status'] as $i => $x): ?><?php if ($i > 0): ?><span aria-hidden="true" style="display: inline-block; width: 1px; height: 10px; background: #9AA6B2; margin: 0 8px; vertical-align: -1px"></span><?php endif; ?><?= $e($x) ?><?php endforeach; ?></p>
 </div>
 </aside>
 </div>

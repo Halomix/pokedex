@@ -53,7 +53,6 @@ get_header(null, ['current' => 'Partner with BU', 'braid' => false]);
 <div class="pt-side">
 <h2 id="describe" class="h2 pt-h2" style="margin:0" tabindex="-1">Describe your challenge</h2>
 <p style="margin:0;font-size:20px;line-height:1.5"><?= bur_inline($t['describe']['intro']) ?></p>
-<div class="tbc"><b><?= $e($t['describe']['talk_first']) ?></b><?= $e($t['describe']['contact']) ?></div>
 </div>
 <div class="pt-formcol">
 <div id="pt-summary" class="pt-summary" tabindex="-1"<?= $failed ? '' : ' hidden' ?>><h3><?= $e($f['error_title']) ?></h3><ul id="pt-summary-l"><?php if ($failed): ?><li><?= $e($f['live']['failed']) ?></li><?php endif; ?></ul></div>
@@ -85,8 +84,4 @@ get_header(null, ['current' => 'Partner with BU', 'braid' => false]);
 </ul>
 <p class="pt-cfi"><b style="font-family:Figtree,Calibri,sans-serif;font-weight:500;color:#003057"><?= $e($nav['title']) ?></b> <?= bur_inline($nav['text']) ?> <?= $out($nav['link']) ?></p>
 </div></section>
-<section class="wrap pt" aria-labelledby="note" style="max-width:1200px;margin:0 auto;padding:56px 32px 64px">
-<div class="pt-awaiting"><h2 id="note"><?= $e($t['awaiting']['title']) ?></h2>
-<ul><?php foreach ($t['awaiting']['items'] as $x): ?><li><?= bur_inline($x) ?></li><?php endforeach; ?></ul>
-<p><?= $e($t['awaiting']['note']) ?></p></div></section>
 <?php get_footer(); ?>
